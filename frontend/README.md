@@ -52,5 +52,8 @@ types can't drift from the API.
 | `VITE_API_URL` | Backend origin, if it's on a different domain. Leave unset when `/v1` is served from the same origin. Add the frontend's origin to the backend's `SAARATHI_CORS_ORIGINS` when it differs. |
 | `VITE_USE_SAMPLE` | `1` to always show the sample without calling the API. |
 
-`vercel.json` sets a strict Content-Security-Policy and other security
-headers for the deployed site.
+## Deploying
+
+The repo-root `vercel.json` deploys this site and the backend as one Vercel
+project (Vercel Services): `/v1/*` goes to FastAPI, everything else here. It
+also sets a strict Content-Security-Policy and other security headers.

@@ -10,8 +10,16 @@ and API evaluation are in `documents/Personal_Spiritual_App_Agreements.docx` —
 it before making architectural changes. `Sandhyavandanam.pdf` is the source
 ritual text the Sankalpam wording/slots are transcribed from.
 
-All code lives under `backend/` (and later `frontend/`). The repo root holds only these source docs
-plus this file — keep it that way; don't scatter code at the root.
+All code lives under `backend/` and `frontend/`. The repo root holds only these source docs,
+this file, and `vercel.json` — keep it that way; don't scatter code at the root.
+
+`vercel.json` is the one deliberate exception: it deploys both apps as one
+Vercel project using Vercel Services. `/v1/*`, `/health`, `/docs` and
+`/openapi.json` go to the FastAPI service in `backend/` (entrypoint
+`saarathi.api:app`, also set under `[tool.vercel]` in `pyproject.toml`); every
+other path goes to the Vite site in `frontend/`. Same origin, so no CORS or
+`VITE_API_URL` is needed in that deployment. The `Dockerfile` is unrelated to
+Vercel and stays for local runs and other container hosts.
 
 `documents/` holds the other source PDFs, including
 `book_Books_sandhyavandhanam.pdf` — a separate print edition (Jeeyar
