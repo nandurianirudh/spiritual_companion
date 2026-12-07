@@ -30,3 +30,16 @@ def test_pravara_unknown_gotra_is_400():
 def test_cors_allows_dev_origin():
     r = client.get("/health", headers={"Origin": "http://localhost:5173"})
     assert r.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_sankalpam_provider_failure_is_502(monkeypatch):
+    import httpx
+
+    from saarathi.api.routers import sankalpam as route
+
+    def boom(*a, **k):
+        raise httpx.HTTPStatusError("403", request=httpx.Request("GET", "https://x"), response=httpx.Response(403))
+
+    monkeypatch.setattr(route, "get_panchangam", boom)
+    r = client.get("/v1/sankalpam", params={"date": "2026-08-29", "time": "06:00"})
+    assert r.status_code == 502

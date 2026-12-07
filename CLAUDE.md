@@ -10,8 +10,18 @@ and API evaluation are in `documents/Personal_Spiritual_App_Agreements.docx` —
 it before making architectural changes. `Sandhyavandanam.pdf` is the source
 ritual text the Sankalpam wording/slots are transcribed from.
 
-All code lives under `backend/` (and later `frontend/`). The repo root holds only these source docs
-plus this file — keep it that way; don't scatter code at the root.
+All code lives under `backend/` and `frontend/`. The repo root holds only these source docs,
+this file, and `vercel.json` — keep it that way; don't scatter code at the root.
+
+`vercel.json` is the one deliberate exception: it deploys both apps as one
+Vercel project using Vercel Services. `/v1/*`, `/health`, `/docs` and
+`/openapi.json` go to the FastAPI service in `backend/` (entrypoint
+`vercel_app:app`, a shim that re-exports `saarathi.api:app` because Vercel
+resolves entrypoints to files and doesn't know the src/ layout; also set under
+`[tool.vercel]` in `pyproject.toml`); every
+other path goes to the Vite site in `frontend/`. Same origin, so no CORS or
+`VITE_API_URL` is needed in that deployment. The `Dockerfile` is unrelated to
+Vercel and stays for local runs and other container hosts.
 
 `documents/` holds the other source PDFs, including
 `book_Books_sandhyavandhanam.pdf` — a separate print edition (Jeeyar
@@ -200,5 +210,12 @@ layers cache independently of source changes) and runs
 
 ### Frontend (`frontend/`)
 
-Not started — only `frontend/README.md` (the plan) exists. When built, it
+React + Vite + TypeScript (see `frontend/README.md` for commands). It
 consumes `/v1/*` only and never reimplements Panchangam/ritual logic.
+`src/api/client.ts` is the single API module; `src/api/schema.ts` is generated
+from the backend's OpenAPI schema (`npm run gen:api`) — regenerate it when a
+response model changes. If the backend is unreachable the UI shows a bundled
+sample (`src/api/sample-sankalpam.json`, real `build_sankalpam` output) with a
+visible banner; a 400 is shown as an input error, never replaced by the sample.
+Run from `frontend/`: `npm install`, `npm run dev` (proxies `/v1` to :8000),
+`npm test`, `npm run typecheck`, `npm run build`.
