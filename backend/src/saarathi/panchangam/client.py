@@ -72,6 +72,13 @@ from saarathi.panchangam.schema import Location, Panchangam, Transition
 
 BASE_URL = "https://telugupanchangam.app/api/panchangam"
 
+# Identify the app to the provider. httpx's default "python-httpx/x.y" UA
+# gets 403s from some hosts' bot filters when called from cloud IPs.
+HEADERS = {
+    "User-Agent": "saarathi/0.1 (+https://github.com/nandurianirudh/spiritual_companion)",
+    "Accept": "application/json",
+}
+
 
 @lru_cache(maxsize=512)
 def _fetch_day(date: str, lat: float, lng: float, tz: str, lang: str) -> dict:
@@ -80,7 +87,7 @@ def _fetch_day(date: str, lat: float, lng: float, tz: str, lang: str) -> dict:
     process is safe. Callers must treat the returned dict as read-only —
     it's the same cached object handed to every caller."""
     params = {"date": date, "lat": lat, "lng": lng, "tz": tz, "lang": lang}
-    response = httpx.get(BASE_URL, params=params, timeout=10.0)
+    response = httpx.get(BASE_URL, params=params, headers=HEADERS, timeout=10.0)
     response.raise_for_status()
     return response.json()
 

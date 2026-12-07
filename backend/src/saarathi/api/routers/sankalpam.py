@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+import httpx
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
@@ -79,6 +80,9 @@ def sankalpam(
         raise HTTPException(
             status_code=400, detail=f"Invalid date/time: {e}. `date` must be ISO YYYY-MM-DD, `time` must be HH:MM."
         ) from e
+    except httpx.HTTPError as e:
+        # Upstream outage/refusal is not the caller's fault: 502, not 500.
+        raise HTTPException(status_code=502, detail="Panchangam provider unavailable.") from e
     return {
         "sankalpam": build_sankalpam(panchangam, lang=lang),
         "panchangam": panchangam,
