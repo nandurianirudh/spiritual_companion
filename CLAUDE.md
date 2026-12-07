@@ -200,5 +200,12 @@ layers cache independently of source changes) and runs
 
 ### Frontend (`frontend/`)
 
-Not started — only `frontend/README.md` (the plan) exists. When built, it
+React + Vite + TypeScript (see `frontend/README.md` for commands). It
 consumes `/v1/*` only and never reimplements Panchangam/ritual logic.
+`src/api/client.ts` is the single API module; `src/api/schema.ts` is generated
+from the backend's OpenAPI schema (`npm run gen:api`) — regenerate it when a
+response model changes. If the backend is unreachable the UI shows a bundled
+sample (`src/api/sample-sankalpam.json`, real `build_sankalpam` output) with a
+visible banner; a 400 is shown as an input error, never replaced by the sample.
+Run from `frontend/`: `npm install`, `npm run dev` (proxies `/v1` to :8000),
+`npm test`, `npm run typecheck`, `npm run build`.

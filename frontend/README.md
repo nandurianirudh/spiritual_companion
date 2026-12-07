@@ -1,30 +1,56 @@
-# Frontend (planned, not started)
+# Frontend
 
-Web app, responsive for phone and laptop. Consumes the backend's `/v1/*`
-API only — no Panchangam or ritual logic here.
+React + Vite + TypeScript web app, mobile-first. Consumes the backend's
+`/v1/*` API only: no Panchangam or ritual logic lives here.
 
-## Plan
+Screens: **Sankalpam** (done). Pravara and Achamanam/Pranayamam are next.
 
-- **Stack:** React + Vite + TypeScript SPA.
-- **API access:** one client module for all `/v1` calls; dev server proxies
-  `/v1` to `localhost:8000`. Prod: `VITE_API_URL` + add the origin to the
-  backend's `SAARATHI_CORS_ORIGINS`.
-- **Types:** generate from the backend's OpenAPI schema (`/openapi.json`)
-  so UI and API can't drift.
-- **Layout:** mobile-first CSS, tap-sized controls, a font that renders
-  Telugu script well.
-- **Screens, in order:**
-  1. Sankalpam — date, place, time, language toggle (MVP).
-  2. Pravara — gotra picker, sutra/shakha/name.
-  3. Achamanam / Pranayamam — fixed text, step-by-step view.
-- **Language:** te/en toggle on every screen, matching the API's `lang`.
+## Run it
 
-## Start
-
-From this folder:
+Requires Node 20+. From this folder:
 
 ```
-npm create vite@latest . -- --template react-ts
+npm install
+npm run dev        # http://localhost:5173, proxies /v1 to localhost:8000
 ```
 
-then follow the plan above.
+Start the backend alongside it (from `../backend`):
+`uv run uvicorn saarathi.api:app --reload`.
+
+If the backend isn't running, the screen still works: it shows a bundled
+sample Sankalpam with a clear "Showing a sample" banner.
+
+```
+npm test           # vitest unit tests
+npm run typecheck  # tsc
+npm run build      # production build to dist/
+npm run gen:api    # regenerate src/api/schema.ts from the backend's OpenAPI schema
+```
+
+Run `npm run gen:api` whenever a backend response model changes, so the UI's
+types can't drift from the API.
+
+## How it's built
+
+- `src/api/client.ts` is the only module that calls the backend. It returns
+  `live`, `sample` (backend unreachable, 5xx, timeout or bad response) or
+  `error` (a 400, meaning bad input, which is never hidden behind the sample).
+- `src/api/schema.ts` is generated; don't edit it by hand.
+- `src/api/sample-sankalpam.json` is a real `build_sankalpam` output for
+  2026-08-29 06:00 Hyderabad, in both scripts, so the sample's wording always
+  matches the backend template. Regenerate it if the template changes.
+- `src/sankalpam/` holds the screen, the highlighted text view and the
+  Panchangam details grid. Highlighting only marks the 8 slot values the
+  backend reports; it doesn't parse the ritual text.
+- Styling is one plain CSS file with light/dark themes. Runtime deps are
+  React and a self-hosted Telugu font, nothing else.
+
+## Configuration
+
+| Env var | Purpose |
+| --- | --- |
+| `VITE_API_URL` | Backend origin, if it's on a different domain. Leave unset when `/v1` is served from the same origin. Add the frontend's origin to the backend's `SAARATHI_CORS_ORIGINS` when it differs. |
+| `VITE_USE_SAMPLE` | `1` to always show the sample without calling the API. |
+
+`vercel.json` sets a strict Content-Security-Policy and other security
+headers for the deployed site.

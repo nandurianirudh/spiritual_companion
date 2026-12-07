@@ -1,0 +1,100 @@
+/**
+ * The only module that talks to the backend. Every `/v1` call goes through
+ * here, typed by `schema.ts` (generated from the backend's OpenAPI schema).
+ *
+ * If the backend can't be reached (offline, not deployed, 5xx, timeout), we
+ * fall back to a bundled sample response and say so in the UI, so the app is
+ * always demo-able. A 400 is the user's input, not an outage: that is surfaced
+ * as an error, never papered over with sample data.
+ */
+import type { components } from "./schema";
+import sample from "./sample-sankalpam.json";
+
+export type Lang = "te" | "en";
+export type Panchangam = components["schemas"]["Panchangam"];
+export type SankalpamResponse = components["schemas"]["SankalpamResponse"];
+
+export interface SankalpamQuery {
+  lang: Lang;
+  date: string; // YYYY-MM-DD
+  time: string; // HH:MM
+  lat: number;
+  lng: number;
+  city: string;
+  tz: string;
+}
+
+export type SankalpamResult =
+  | { kind: "live"; data: SankalpamResponse }
+  | { kind: "sample"; data: SankalpamResponse; reason: string }
+  | { kind: "error"; message: string };
+
+const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+const FORCE_SAMPLE = import.meta.env.VITE_USE_SAMPLE === "1";
+const TIMEOUT_MS = 15_000;
+
+const SAMPLES = sample as Record<Lang, SankalpamResponse>;
+
+export function sampleSankalpam(lang: Lang): SankalpamResponse {
+  return SAMPLES[lang];
+}
+
+export function buildSankalpamUrl(q: SankalpamQuery, base = API_URL): string {
+  const params = new URLSearchParams({
+    lang: q.lang,
+    date: q.date,
+    time: q.time,
+    lat: q.lat.toFixed(4),
+    lng: q.lng.toFixed(4),
+    city: q.city,
+    tz: q.tz,
+  });
+  return `${base}/v1/sankalpam?${params}`;
+}
+
+function isSankalpamResponse(x: unknown): x is SankalpamResponse {
+  if (typeof x !== "object" || x === null) return false;
+  const r = x as Record<string, unknown>;
+  return typeof r.sankalpam === "string" && typeof r.panchangam === "object" && r.panchangam !== null;
+}
+
+export async function fetchSankalpam(
+  q: SankalpamQuery,
+  { signal, fetchImpl = fetch }: { signal?: AbortSignal; fetchImpl?: typeof fetch } = {},
+): Promise<SankalpamResult> {
+  const fallback = (reason: string): SankalpamResult => ({
+    kind: "sample",
+    data: sampleSankalpam(q.lang),
+    reason,
+  });
+  if (FORCE_SAMPLE) return fallback("This preview runs without the live Panchangam service.");
+
+  const timeout = AbortSignal.timeout(TIMEOUT_MS);
+  const combined = signal ? AbortSignal.any([signal, timeout]) : timeout;
+
+  let res: Response;
+  try {
+    res = await fetchImpl(buildSankalpamUrl(q), {
+      signal: combined,
+      headers: { Accept: "application/json" },
+    });
+  } catch (e) {
+    if (signal?.aborted) throw e; // caller cancelled; not an outage
+    return fallback("The Panchangam service couldn't be reached.");
+  }
+
+  if (res.status === 400) {
+    const body: unknown = await res.json().catch(() => null);
+    const detail =
+      body && typeof body === "object" && typeof (body as { detail?: unknown }).detail === "string"
+        ? (body as { detail: string }).detail
+        : "Please check the date, time and place.";
+    return { kind: "error", message: detail };
+  }
+
+  if (!res.ok) return fallback(`The Panchangam service returned an error (${res.status}).`);
+
+  const body: unknown = await res.json().catch(() => null);
+  if (!isSankalpamResponse(body)) return fallback("The Panchangam service sent an unexpected response.");
+  return { kind: "live", data: body };
+}
