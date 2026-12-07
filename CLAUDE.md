@@ -16,7 +16,9 @@ this file, and `vercel.json` — keep it that way; don't scatter code at the roo
 `vercel.json` is the one deliberate exception: it deploys both apps as one
 Vercel project using Vercel Services. `/v1/*`, `/health`, `/docs` and
 `/openapi.json` go to the FastAPI service in `backend/` (entrypoint
-`saarathi.api:app`, also set under `[tool.vercel]` in `pyproject.toml`); every
+`vercel_app:app`, a shim that re-exports `saarathi.api:app` because Vercel
+resolves entrypoints to files and doesn't know the src/ layout; also set under
+`[tool.vercel]` in `pyproject.toml`); every
 other path goes to the Vite site in `frontend/`. Same origin, so no CORS or
 `VITE_API_URL` is needed in that deployment. The `Dockerfile` is unrelated to
 Vercel and stays for local runs and other container hosts.

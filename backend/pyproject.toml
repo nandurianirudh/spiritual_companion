@@ -31,4 +31,4 @@ dev = [
 
 # Vercel runs the FastAPI app from here (see the repo-root vercel.json).
 [tool.vercel]
-entrypoint = "saarathi.api:app"
+entrypoint = "vercel_app:app"

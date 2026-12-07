@@ -6,7 +6,7 @@
     },
     "backend": {
       "root": "backend/",
-      "entrypoint": "saarathi.api:app"
+      "entrypoint": "vercel_app:app"
     }
   },
   "rewrites": [
