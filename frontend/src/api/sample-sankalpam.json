@@ -1,6 +1,6 @@
 {
   "te": {
-    "sankalpam": "శ్రీ గోవింద! గోవింద! గోవింద! శ్రీ మహావిష్ణోరాజ్ఞయా ప్రవర్తమానస్య అద్య బ్రహ్మణః ద్వితీయ పరార్ధే శ్రీ శ్వేతవరాహ కల్పే వైవస్వత మన్వంతరే, కలియుగే, ప్రథమపాదే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోర్దక్షిణ దిగ్భాగే, శ్రీరంగస్య ఉత్తర దిక్పార్శ్వదేశే, గంగాకావేర్యోర్మధ్యదేశే, భగవత్ భాగవతాచార్య సన్నిధౌ, అస్మిన్ వర్తమాన వ్యావహారిక చాంద్రమాన ప్రభవాది షష్టి సంవత్సరాణాం మధ్యే పరాభవ సంవత్సరే దక్షిణాయనం అయనే వర్ష ఋతౌ శ్రావణ మాసే కృష్ణ పక్షే పాడ్యమి తిథౌ శని వాసరే పూర్వాభాద్ర నక్షత్రే శుభయోగే శుభకరణే ఏవంగుణ విశేషణ విశిష్టాయాం అస్యాం శుభ తిథౌ భగవదాజ్ఞయా భాగవతాచార్య కైంకర్యరూపేణ ప్రాతః సంధ్యావందనం కరిష్యే.",
+    "sankalpam": "శ్రీ గోవింద! గోవింద! గోవింద! శ్రీ మహావిష్ణోరాజ్ఞయా ప్రవర్తమానస్య అద్య బ్రహ్మణః ద్వితీయ పరార్ధే శ్రీ శ్వేతవరాహ కల్పే వైవస్వత మన్వంతరే, కలియుగే, ప్రథమపాదే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోర్దక్షిణ దిగ్భాగే, శ్రీరంగస్య ఉత్తర దిక్పార్శ్వదేశే, గంగాకావేర్యోర్మధ్యదేశే, భగవత్ భాగవతాచార్య సన్నిధౌ, అస్మిన్ వర్తమాన వ్యావహారిక చాంద్రమాన ప్రభవాది షష్టి సంవత్సరాణాం మధ్యే పరాభవ సంవత్సరే దక్షిణాయనం అయనే శరద్ ఋతువు ఋతౌ శ్రావణం మాసే కృష్ణ పక్షం పక్షే పాడ్యమి తిథౌ శనివారం వాసరే పూర్వభాద్ర నక్షత్రే శుభయోగే శుభకరణే ఏవంగుణ విశేషణ విశిష్టాయాం అస్యాం శుభ తిథౌ భగవదాజ్ఞయా భాగవతాచార్య కైంకర్యరూపేణ ప్రాతః సంధ్యావందనం కరిష్యే.",
     "panchangam": {
       "date": "2026-08-29",
       "location": {
@@ -11,35 +11,45 @@
       },
       "ritual_time": "06:00",
       "samvatsara": "పరాభవ",
-      "masa": "శ్రావణ",
+      "masa": "శ్రావణం",
       "is_adhika_masa": false,
-      "paksha": "కృష్ణ",
+      "paksha": "కృష్ణ పక్షం",
       "tithi": "పాడ్యమి",
-      "nakshatra": "పూర్వాభాద్ర",
+      "nakshatra": "పూర్వభాద్ర",
       "nakshatra_pada": 2,
       "yoga": "సుకర్మ",
       "karana": "కౌలవ",
-      "vara": "శని",
+      "vara": "శనివారం",
       "ayana": "దక్షిణాయనం",
-      "ritu": "వర్ష",
-      "sunrise": "2026-08-29T06:02:00+05:30",
-      "sunset": "2026-08-29T18:32:00+05:30",
+      "ritu": "శరద్ ఋతువు",
+      "sunrise": "2026-08-29T06:03:07+05:30",
+      "sunset": "2026-08-29T18:34:12+05:30",
       "transitions": {
         "tithi": {
           "name": "పాడ్యమి",
-          "end_time": "2026-08-29T15:10:00+05:30",
+          "end_time": "2026-08-29T09:57:17+05:30",
           "next_name": "విదియ"
         },
         "nakshatra": {
-          "name": "పూర్వాభాద్ర",
-          "end_time": "2026-08-30T03:42:00+05:30",
-          "next_name": "ఉత్తరాభాద్ర"
+          "name": "పూర్వభాద్ర",
+          "end_time": "2026-08-30T03:42:06+05:30",
+          "next_name": "ఉత్తరభాద్ర"
+        },
+        "yoga": {
+          "name": "సుకర్మ",
+          "end_time": "2026-08-29T06:35:47+05:30",
+          "next_name": "శూల"
+        },
+        "karana": {
+          "name": "కౌలవ",
+          "end_time": "2026-08-29T09:57:17+05:30",
+          "next_name": "గరజ"
         }
       }
     }
   },
   "en": {
-    "sankalpam": "śrī govinda! govinda! govinda! śrī mahāviṣṇōrājñayā pravartamānasya adya brahmaṇaḥ dvitīya parārdhe śrī śvētavarāha kalpē vaivasvata manvantarē, kaliyugē, prathamapādē, jambūdvīpē, bharatavarṣē, bharatakhaṇḍē, mērōrdakṣiṇa digbhāgē, śrīraṅgasya uttara dikpārśvadēśē, gaṅgākāvēryōrmadhyadēśē, bhagavat bhāgavatācārya sannidhau, asmin vartamāna vyāvahārika cāndramāna prabhavādi ṣaṣṭi saṁvatsarāṇāṁ madhyē Parabhava saṁvatsarē Dakshinayana ayanē Varsha ṛtau Shravana māsē Krishna pakṣē Pratipada tithau Shani vāsarē Purva Bhadrapada nakṣatrē śubhayōgē śubhakaraṇē ēvaṁguṇa viśēṣaṇa viśiṣṭāyāṁ asyāṁ śubha tithau bhagavadājñayā bhāgavatācārya kaiṅkaryarūpēṇa prātaḥ sandhyāvandanaṁ kariṣyē.",
+    "sankalpam": "śrī govinda! govinda! govinda! śrī mahāviṣṇōrājñayā pravartamānasya adya brahmaṇaḥ dvitīya parārdhe śrī śvētavarāha kalpē vaivasvata manvantarē, kaliyugē, prathamapādē, jambūdvīpē, bharatavarṣē, bharatakhaṇḍē, mērōrdakṣiṇa digbhāgē, śrīraṅgasya uttara dikpārśvadēśē, gaṅgākāvēryōrmadhyadēśē, bhagavat bhāgavatācārya sannidhau, asmin vartamāna vyāvahārika cāndramāna prabhavādi ṣaṣṭi saṁvatsarāṇāṁ madhyē Parabhava saṁvatsarē Dakshinayana ayanē Sharada (Autumn) ṛtau Shravana māsē Krishna Paksha pakṣē Pratipada tithau Saturday vāsarē Purva Bhadrapada nakṣatrē śubhayōgē śubhakaraṇē ēvaṁguṇa viśēṣaṇa viśiṣṭāyāṁ asyāṁ śubha tithau bhagavadājñayā bhāgavatācārya kaiṅkaryarūpēṇa prātaḥ sandhyāvandanaṁ kariṣyē.",
     "panchangam": {
       "date": "2026-08-29",
       "location": {
@@ -52,27 +62,37 @@
       "samvatsara": "Parabhava",
       "masa": "Shravana",
       "is_adhika_masa": false,
-      "paksha": "Krishna",
+      "paksha": "Krishna Paksha",
       "tithi": "Pratipada",
       "nakshatra": "Purva Bhadrapada",
       "nakshatra_pada": 2,
       "yoga": "Sukarma",
       "karana": "Kaulava",
-      "vara": "Shani",
+      "vara": "Saturday",
       "ayana": "Dakshinayana",
-      "ritu": "Varsha",
-      "sunrise": "2026-08-29T06:02:00+05:30",
-      "sunset": "2026-08-29T18:32:00+05:30",
+      "ritu": "Sharada (Autumn)",
+      "sunrise": "2026-08-29T06:03:07+05:30",
+      "sunset": "2026-08-29T18:34:12+05:30",
       "transitions": {
         "tithi": {
           "name": "Pratipada",
-          "end_time": "2026-08-29T15:10:00+05:30",
+          "end_time": "2026-08-29T09:57:17+05:30",
           "next_name": "Dwitiya"
         },
         "nakshatra": {
           "name": "Purva Bhadrapada",
-          "end_time": "2026-08-30T03:42:00+05:30",
+          "end_time": "2026-08-30T03:42:06+05:30",
           "next_name": "Uttara Bhadrapada"
+        },
+        "yoga": {
+          "name": "Sukarma",
+          "end_time": "2026-08-29T06:35:47+05:30",
+          "next_name": "Shula"
+        },
+        "karana": {
+          "name": "Kaulava",
+          "end_time": "2026-08-29T09:57:17+05:30",
+          "next_name": "Garija"
         }
       }
     }

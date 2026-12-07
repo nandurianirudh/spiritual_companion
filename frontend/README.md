@@ -36,9 +36,9 @@ types can't drift from the API.
   `live`, `sample` (backend unreachable, 5xx, timeout or bad response) or
   `error` (a 400, meaning bad input, which is never hidden behind the sample).
 - `src/api/schema.ts` is generated; don't edit it by hand.
-- `src/api/sample-sankalpam.json` is a real `build_sankalpam` output for
-  2026-08-29 06:00 Hyderabad, in both scripts, so the sample's wording always
-  matches the backend template. Regenerate it if the template changes.
+- `src/api/sample-sankalpam.json` is the real `/v1/sankalpam` response for
+  2026-08-29 06:00 Hyderabad (live provider data), in both scripts.
+  Regenerate it if the template or provider mapping changes.
 - `src/sankalpam/` holds the screen, the highlighted text view and the
   Panchangam details grid. Highlighting only marks the 8 slot values the
   backend reports; it doesn't parse the ritual text.
