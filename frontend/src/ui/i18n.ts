@@ -19,6 +19,12 @@ const L = {
   whenToChange: { te: "ఎప్పుడు మార్చాలి? (p.40-41, ప్ర.13)", en: "When to change it (p.40-41, Q13)" },
   threadN: { te: "యజ్ఞోపవీతం", en: "Thread" },
   holdIt: { te: "ఎలా పట్టుకోవాలి", en: "How to hold it" },
+  holdAlt: {
+    te: "కుడి చేయి పైకెత్తి కుడివైపు, అరచేయి పైకి, ముడి అరచేతి మీద; ఎడమ చేయి క్రిందుగా, అరచేయి క్రిందికి",
+    en: "Right hand raised out to the right, palm up, knot on the palm; left hand lower, palm down",
+  },
+  hisRight: { te: "↑ ఆయన కుడి చేయి · అరచేయి పైకి", en: "↑ His right hand · palm up" },
+  hisLeft: { te: "ఆయన ఎడమ చేయి · అరచేయి క్రిందికి ↑", en: "His left hand · palm down ↑" },
   howItSits: { te: "ఎలా ధరించాలి", en: "How it sits" },
   notInBook: { te: "పుస్తకంలో లేదు", en: "Not in the book" },
   tapEach: { te: "ప్రతి జపానికి ఒకసారి తట్టండి", en: "Tap once for each recitation" },

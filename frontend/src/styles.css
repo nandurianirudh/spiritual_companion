@@ -637,3 +637,7 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind, html[lang="te"] .list-head
 .japa-n { font-size: 34px; font-weight: 700; fill: var(--maroon); }
 .japa-of { font-size: 14px; fill: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) { .japa-fill { transition: none; } }
+.hold-fig { margin: 0; display: grid; gap: 4px; }
+.hold-fig img { width: 100%; height: auto; border-radius: 10px; display: block; }
+.hold-fig figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; font-weight: 700; color: var(--maroon); }
+.hold-tag { flex: 1; } .hold-tag.right { text-align: right; }

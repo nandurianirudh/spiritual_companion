@@ -1,6 +1,7 @@
 import { fetchYajnopavita, type Lang } from "../api/client";
 import { glue } from "../pooja/flow";
 import { t } from "../ui/i18n";
+import holdImg from "./hold.webp";
 import { TouchLines } from "./TouchLines";
 import { useLangData } from "./useData";
 import { WearDiagram } from "./WearDiagram";
@@ -40,6 +41,14 @@ export function DharanaCard({ lang, thread, threads }: { lang: Lang; thread: num
       </div>
       <div className="aside">
         <p className="label">{t(lang, "holdIt")}</p>
+        <figure className="hold-fig">
+          {/* User-made illustration (2026-12-08), front view: his right hand is on the picture's left. */}
+          <img src={holdImg} alt={t(lang, "holdAlt")} width={640} height={640} loading="lazy" />
+          <figcaption>
+            <span className="hold-tag left">{t(lang, "hisRight")}</span>
+            <span className="hold-tag right">{t(lang, "hisLeft")}</span>
+          </figcaption>
+        </figure>
         <ol className="plain-list">
           {d.hold.map((h, i) => (
             <li key={i}>{h}</li>
