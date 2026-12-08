@@ -208,7 +208,11 @@ an offering line (with or without the common formula) or a text id;
 `GET /v1/upacharas`. `rituals/shuddhi/` is the prokshana verse from
 book_Books_sandhyavandhanam (same te/en exception as Achamanam: English
 instructions). The pooja practice's steps end in `upacharas`, which the UI
-expands into 16 cards (`src/pooja/`). Never add a text that isn't in the
+expands into 16 cards (`src/pooja/`). Recitations open in a full-screen
+read-along (`ReadAlong` in `src/pooja/TextReader.tsx`: scroll, Skip/Next/Done, jump
+list, text size, wake lock). In Short mode the సమస్త పరివార… formula shows only on
+card 1's first offering and on the last card (`showFormula` in `src/pooja/flow.ts`);
+Long shows it before every offering, as the book does. Never add a text that isn't in the
 user's books without showing it to them first. All of it is pending priest review.
 
 ### Bilingual (te/en) convention — applies to every future ritual-text feature

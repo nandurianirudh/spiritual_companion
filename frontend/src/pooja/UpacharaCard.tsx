@@ -1,8 +1,8 @@
 import { useState } from "react";
 import type { Lang, Length, Upachara, UpacharaItem } from "../api/client";
 import { countOf, t } from "../ui/i18n";
-import { includedByDefault, runs, selectedTexts } from "./flow";
-import { TextReader } from "./TextReader";
+import { glue, includedByDefault, runs, selectedTexts, showFormula } from "./flow";
+import { ReadAlong } from "./TextReader";
 
 function LengthPill({ lang, length, onChange }: { lang: Lang; length: Length; onChange: (l: Length) => void }) {
   return (
@@ -17,15 +17,15 @@ function LengthPill({ lang, length, onChange }: { lang: Lang; length: Length; on
   );
 }
 
-function Offering({ item, formula, lang }: { item: UpacharaItem; formula: string[]; lang: Lang }) {
+function Offering({ item, formula, withFormula, lang }: { item: UpacharaItem; formula: string[]; withFormula: boolean; lang: Lang }) {
   const l = lang === "te" ? "te" : "sa-Latn";
   return (
     <div className="offering">
-      {item.formula && (
+      {withFormula && (
         <p className={`formula verse-${lang}`} lang={l}>
           {formula.map((f, i) => (
             <span key={i}>
-              {f}
+              {glue(f)}
               <br />
             </span>
           ))}
@@ -35,7 +35,7 @@ function Offering({ item, formula, lang }: { item: UpacharaItem; formula: string
         <mark>
           {item.lines.map((x, i) => (
             <span key={i}>
-              {x}
+              {glue(x)}
               {i < item.lines.length - 1 && <br />}
             </span>
           ))}
@@ -95,9 +95,12 @@ export function UpacharaCard({
       </p>
 
       {runs(up.items).map((run, ri) => {
-        if (run.kind === "offering") return <Offering key={ri} item={run.item} formula={formula} lang={lang} />;
+        if (run.kind === "offering") {
+          const ordinal = up.items.slice(0, run.index).filter((x) => x.type === "offering" && x.formula).length;
+          const withFormula = !!run.item.formula && showFormula(length, up.n, total, ordinal);
+          return <Offering key={ri} item={run.item} formula={formula} withFormula={withFormula} lang={lang} />;
+        }
         const ids = selectedTexts(run.items, length, ticks, ashtottaram);
-        if (reading === ri) return <TextReader key={ri} ids={ids} lang={lang} length={length} onFinish={() => read(null)} />;
         return (
           <section key={ri} className="recite">
             <p className="step-kind">{t(lang, "recited")}</p>
@@ -119,6 +122,7 @@ export function UpacharaCard({
             <button type="button" className="secondary begin" disabled={ids.length === 0} onClick={() => read(ri)}>
               {t(lang, "beginRecitation")} ›
             </button>
+            {reading === ri && <ReadAlong ids={ids} lang={lang} length={length} heading={up.title} onClose={() => read(null)} />}
           </section>
         );
       })}
@@ -129,7 +133,7 @@ export function UpacharaCard({
           <p className={`offer-line verse-${lang}`} lang={lang === "te" ? "te" : "sa-Latn"}>
             {closing.map((c, i) => (
               <span key={i}>
-                {c}
+                {glue(c)}
                 <br />
               </span>
             ))}

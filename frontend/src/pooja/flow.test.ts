@@ -37,3 +37,21 @@ describe("pooja flow", () => {
     expect(r[1]!.kind === "texts" && r[1]!.items.map((i) => i.index)).toEqual([1, 2]);
   });
 });
+
+describe("formula and line glue", () => {
+  it("prints the formula everywhere in Long, only at the start and on the last card in Short", async () => {
+    const { showFormula } = await import("./flow");
+    expect(showFormula("long", 5, 16, 1)).toBe(true);
+    expect(showFormula("short", 1, 16, 0)).toBe(true);
+    expect(showFormula("short", 1, 16, 1)).toBe(false);
+    expect(showFormula("short", 7, 16, 0)).toBe(false);
+    expect(showFormula("short", 16, 16, 1)).toBe(true);
+  });
+
+  it("glues dandas to the previous word", async () => {
+    const { glue } = await import("./flow");
+    expect(glue("సమర్పయామి ॥")).toBe("సమర్పయామి ॥");
+    expect(glue("namaḥ |")).toBe("namaḥ |");
+    expect(glue("a । b ॥")).toBe("a । b ॥");
+  });
+});

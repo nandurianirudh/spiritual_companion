@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchShuddhi, type Lang, type ShuddhiResponse } from "../api/client";
+import { glue } from "../pooja/flow";
 
 /** Shuddhi (prokshana): the verse, then ఓం పుండరీకాక్షాయ నమః three times while sprinkling water. */
 export function ShuddhiView({ lang }: { lang: Lang }) {
@@ -23,7 +24,7 @@ export function ShuddhiView({ lang }: { lang: Lang }) {
           <p className={`verse verse-${lang}`} lang={lang === "te" ? "te" : "sa-Latn"}>
             {s.lines.map((l, j) => (
               <span key={j}>
-                {l}
+                {glue(l)}
                 <br />
               </span>
             ))}

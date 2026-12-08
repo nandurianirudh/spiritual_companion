@@ -79,3 +79,19 @@ export function savePlace(id: string, index: number): void {
     /* storage blocked: place is kept in memory only */
   }
 }
+
+/**
+ * Whether to print the సమస్త పరివార… formula before an offering (user decision 2026-12-08):
+ * Long = before every formula offering, as in the book. Short = once at the very start
+ * (first formula offering of card 1) and on the last card; skipped on the cards between.
+ */
+export function showFormula(length: Length, n: number, total: number, formulaOrdinal: number): boolean {
+  if (length === "long") return true;
+  if (n === total) return true;
+  return n === 1 && formulaOrdinal === 0;
+}
+
+/** Keeps ।, ॥ (and their IAST | ||) on the same line as the word before them. */
+export function glue(line: string): string {
+  return line.replace(/ +(?=[।॥|])/g, " ");
+}
