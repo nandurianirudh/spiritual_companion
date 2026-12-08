@@ -1,5 +1,6 @@
 import type { Lang, Purpose } from "../api/client";
-import { FixedTextStep } from "./FixedTextStep";
+import { AchamanamGuide } from "../guide/AchamanamGuide";
+import { PranayamamGuide } from "../guide/PranayamamGuide";
 import { PravaraView } from "./PravaraView";
 import { SankalpamStep } from "./SankalpamStep";
 
@@ -13,8 +14,9 @@ export const STEP_TITLES: Record<string, { en: string; te: string }> = {
 export function StepView({ step, lang, purpose }: { step: string; lang: Lang; purpose: Purpose }) {
   switch (step) {
     case "achamanam":
+      return <AchamanamGuide lang={lang} />;
     case "pranayamam":
-      return <FixedTextStep step={step} lang={lang} />;
+      return <PranayamamGuide lang={lang} />;
     case "sankalpam":
       return <SankalpamStep purpose={purpose} lang={lang} />;
     case "pravara":
