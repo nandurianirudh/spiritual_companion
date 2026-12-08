@@ -70,14 +70,17 @@ export function BreathCard({ phases, lang }: { phases: Phases; lang: Lang }) {
             <p className="phase-name">
               {PHASE_LABELS[p.phase as Phase].en} · <span lang="te">{PHASE_LABELS[p.phase as Phase].te}</span>
             </p>
-            <p className="instruction" lang={lang === "te" ? "te" : undefined}>
-              {p.instruction}
+            <p className="phase-do" lang={lang === "te" ? "te" : undefined}>
+              <span className="tag">Do</span> {p.instruction}
             </p>
-            {p.lines.map((l) => (
-              <p key={l} className={`mantra small verse-${lang}`} lang={lang === "te" ? "te" : "sa-Latn"}>
-                {l}
-              </p>
-            ))}
+            <div className="phase-chant">
+              <span className="tag chant">Chant</span>
+              {p.lines.map((l) => (
+                <p key={l} className={`mantra small verse-${lang}`} lang={lang === "te" ? "te" : "sa-Latn"}>
+                  {l}
+                </p>
+              ))}
+            </div>
           </li>
         ))}
       </ol>

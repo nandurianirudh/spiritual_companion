@@ -317,7 +317,8 @@ select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
 .body-diagram figcaption, .hand-pose figcaption, .nose figcaption { font-size: 0.75rem; color: var(--ink-soft); text-align: center; }
 .outline path, .outline ellipse, .outline rect { stroke: var(--ink-soft); stroke-width: 1.6; }
 .outline .soft { stroke: var(--line); }
-.outline .tilak { stroke: var(--saffron); stroke-width: 2; }
+.namam { fill: #ffffff; stroke: var(--ink-soft); stroke-width: 1; }
+.srichurnam { stroke: #d32f2f; stroke-width: 3.5; stroke-linecap: round; fill: none; }
 .dot { fill: var(--line); }
 .hotspot .core { fill: var(--saffron); }
 .hotspot .pulse { fill: var(--saffron); opacity: 0.25; transform-box: fill-box; transform-origin: center; animation: glow 1.6s ease-in-out infinite; }
@@ -349,3 +350,9 @@ select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
 .speed { display: grid; gap: 6px; font-weight: 400; }
 .speed input { min-height: 32px; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .ring-fill { transition: none; } }
+
+.phase-do { margin: 0; display: flex; gap: 8px; align-items: baseline; font-size: 0.9rem; color: var(--ink-soft); }
+.phase-chant { display: grid; gap: 4px; padding: 8px 12px; border-left: 3px solid var(--saffron); border-radius: 0 10px 10px 0; background: var(--surface); }
+.phase-chant .mantra.small { color: var(--accent); font-size: 1.15rem; }
+.tag { flex: none; font: 600 0.65rem/1.6 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; padding: 0 6px; border-radius: 4px; background: var(--line); color: var(--ink); }
+.tag.chant { justify-self: start; background: var(--saffron); color: #fff; }

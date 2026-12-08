@@ -44,8 +44,6 @@ export function BodyDiagram({ part, side, label }: { part?: BodyPart | null; sid
           <path d="M80 65 q5 -3 10 0 M110 65 q5 -3 10 0" />
           <path d="M100 66 v16 q-5 4 -7 3 M100 82 q5 4 7 3" />
           <path d="M89 100 q11 7 22 0" />
-          {/* tilak */}
-          <path d="M96 30 v14 M104 30 v14 M96 44 q4 4 8 0" className="tilak" />
           {/* neck, shoulders, torso */}
           <path d="M88 116 v14 q-30 4 -48 22 q-6 8 -7 30 M112 116 v14 q30 4 48 22 q6 8 7 30" />
           <path d="M52 168 q4 40 10 74 M148 168 q-4 40 -10 74" />
@@ -53,6 +51,12 @@ export function BodyDiagram({ part, side, label }: { part?: BodyPart | null; sid
           {/* seat */}
           <rect x="44" y="246" width="112" height="14" rx="7" className="soft" />
         </g>
+        {/* Urdhva pundram (Tirumala style): white namam with red srichurnam in the middle */}
+        <path
+          d="M89 24 V53 Q89 65 100 65 Q111 65 111 53 V24 H105 V52 Q105 59 100 59 Q95 59 95 52 V24 Z"
+          className="namam"
+        />
+        <path d="M100 27 V57" className="srichurnam" />
         {faint.map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r="2.5" className="dot" />
         ))}
