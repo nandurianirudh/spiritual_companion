@@ -31,12 +31,12 @@ export function ProfileScreen() {
       >
         <div className="field">
           <label htmlFor="p-name">Name</label>
-          <input id="p-name" maxLength={80} autoComplete="given-name" placeholder="అనిరుద్ధ" value={draft.name} onChange={(e) => set({ name: e.target.value })} />
+          <input id="p-name" maxLength={80} autoComplete="given-name" placeholder="Type your name" value={draft.name} onChange={(e) => set({ name: e.target.value })} />
           <p className="hint">Write it in the script you recite in. Used in yajnopavita and pooja Sankalpams.</p>
         </div>
         <div className="field">
           <label htmlFor="p-gotra">Gotra</label>
-          <input id="p-gotra" maxLength={40} placeholder="కౌశిక / Kaushika" value={draft.gotra} onChange={(e) => set({ gotra: e.target.value })} />
+          <input id="p-gotra" maxLength={40} placeholder="Type your gotra, e.g. Kaushika" value={draft.gotra} onChange={(e) => set({ gotra: e.target.value })} />
         </div>
         <div className="field">
           <label htmlFor="p-place">Place</label>
