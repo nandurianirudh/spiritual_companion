@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from saarathi.api.deps import Lang
-from saarathi.rituals.pravara.data import GOTRA_NAMES
+from saarathi.rituals.pravara.data import GOTRA_NAMES, GOTRA_PRAVARAS
 from saarathi.rituals.pravara.rules import DEFAULT_NAME, DEFAULT_SHAKHA, DEFAULT_SUTRA, build_pravara
 
 router = APIRouter()
@@ -52,3 +52,23 @@ def pravara(
         return {"pravara": build_pravara(gotra, sutra=sutra, shakha=shakha, name=name, lang=lang)}
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+class Gotra(BaseModel):
+    id: str = Field(description="Canonical (Telugu) key; also accepted as the `gotra` param anywhere.")
+    te: str
+    en: str
+    rishis: int = Field(description="Number of pravara rishis (3 = trayarsheya, 5 = pancharsheya).")
+
+
+class GotrasResponse(BaseModel):
+    gotras: list[Gotra]
+
+
+@router.get("/gotras", response_model=GotrasResponse, summary="Gotras the app has pravara data for")
+def gotras() -> dict:
+    return {
+        "gotras": [
+            {"id": key, **names, "rishis": len(GOTRA_PRAVARAS[key]["te"])} for key, names in GOTRA_NAMES.items()
+        ]
+    }
