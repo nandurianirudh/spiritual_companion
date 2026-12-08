@@ -125,6 +125,53 @@ export interface components {
              * @description Fixed Achamanam text, in the language requested via `lang`.
              */
             achamanam: string;
+            /**
+             * Steps
+             * @description The same text as guided steps (3 sips, 13 touches).
+             * @default []
+             */
+            steps: components["schemas"]["AchamanamStep"][];
+        };
+        /** AchamanamStep */
+        AchamanamStep: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "sip" | "touch";
+            /** Mantra */
+            mantra: string;
+            /** Instruction */
+            instruction: string;
+            /**
+             * Body Part
+             * @description lips | eye | nostril | ear | shoulder | navel | heart | head
+             */
+            body_part: string;
+            /**
+             * Side
+             * @description The practitioner's own side, if any.
+             */
+            side: ("right" | "left") | null;
+            /**
+             * Fingers
+             * @description gokarna | index_thumb | ring_thumb | little_thumb | all5 | palm
+             */
+            fingers: string;
+        };
+        /** BreathPhase */
+        BreathPhase: {
+            /**
+             * Phase
+             * @enum {string}
+             */
+            phase: "puraka" | "kumbhaka" | "rechaka";
+            /** Open Nostril */
+            open_nostril: ("left" | "right") | null;
+            /** Instruction */
+            instruction: string;
+            /** Lines */
+            lines: string[];
         };
         /** Desha */
         Desha: {
@@ -296,6 +343,17 @@ export interface components {
              * @description Fixed Pranayamam text, in the language requested via `lang`.
              */
             pranayamam: string;
+            /** @description The same text as guided steps. */
+            steps?: components["schemas"]["PranayamamSteps"] | null;
+        };
+        /** PranayamamSteps */
+        PranayamamSteps: {
+            /** Viniyoga */
+            viniyoga: components["schemas"]["ViniyogaLine"][];
+            /** Mudra */
+            mudra: string;
+            /** Phases */
+            phases: components["schemas"]["BreathPhase"][];
         };
         /** PravaraResponse */
         PravaraResponse: {
@@ -355,6 +413,16 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** ViniyogaLine */
+        ViniyogaLine: {
+            /** Mantra */
+            mantra: string;
+            /**
+             * Body Part
+             * @description head | nose | heart | seat, or none.
+             */
+            body_part: string | null;
         };
     };
     responses: never;
