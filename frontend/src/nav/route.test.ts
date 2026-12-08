@@ -8,6 +8,7 @@ describe("parseRoute", () => {
     ["#/practice/pooja", { tab: "today", practice: "pooja" }],
     ["#/library", { tab: "library" }],
     ["#/library/achamanam", { tab: "library", step: "achamanam" }],
+    ["#/library/text/mangalam", { tab: "library", text: "mangalam" }],
     ["#/profile", { tab: "profile" }],
     ["#/junk", { tab: "today" }],
   ])("%s", (hash, route) => expect(parseRoute(hash)).toEqual(route));

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { fetchSankalpam, type Lang, type Purpose, type SankalpamQuery, type SankalpamResult } from "../api/client";
 import { href } from "../nav/route";
 import { placeOf, useProfile, type Profile } from "../profile/profile";
-import { LangToggle } from "../ui/LangToggle";
 import { PanchangamDetails } from "./PanchangamDetails";
 import { PLACES, nowIn, type Place } from "./places";
 import { SankalpamText } from "./SankalpamText";
@@ -56,10 +55,12 @@ export function SankalpamScreen() {
     setQuery((q) => ({ ...q, purpose }));
   };
 
-  const setLang = (lang: Lang) => {
-    setDraft((d) => ({ ...d, lang }));
-    setQuery((q) => ({ ...q, lang }));
-  };
+  // Script follows the header's తె/En pill (saved in Profile).
+  useEffect(() => {
+    const lang: Lang = profile.lang;
+    setDraft((d) => (d.lang === lang ? d : { ...d, lang }));
+    setQuery((q) => (q.lang === lang ? q : { ...q, lang }));
+  }, [profile.lang]);
 
   const applyPlace = (p: Place) =>
     setDraft((d) => ({ ...d, city: p.city, lat: p.lat, lng: p.lng, tz: p.tz }));
@@ -200,7 +201,6 @@ export function SankalpamScreen() {
       <section className="card result" aria-live="polite" aria-busy={loading}>
         <div className="result-head">
           <h2>Your Sankalpam</h2>
-          <LangToggle lang={query.lang} onChange={setLang} />
         </div>
 
         {result?.kind === "sample" && (

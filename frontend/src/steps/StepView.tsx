@@ -3,8 +3,10 @@ import { AchamanamGuide } from "../guide/AchamanamGuide";
 import { PranayamamGuide } from "../guide/PranayamamGuide";
 import { PravaraView } from "./PravaraView";
 import { SankalpamStep } from "./SankalpamStep";
+import { ShuddhiView } from "./ShuddhiView";
 
 export const STEP_TITLES: Record<string, { en: string; te: string }> = {
+  shuddhi: { en: "Shuddhi", te: "శుద్ధి" },
   achamanam: { en: "Achamanam", te: "ఆచమనం" },
   pranayamam: { en: "Pranayamam", te: "ప్రాణాయామం" },
   sankalpam: { en: "Sankalpam", te: "సంకల్పం" },
@@ -13,6 +15,8 @@ export const STEP_TITLES: Record<string, { en: string; te: string }> = {
 
 export function StepView({ step, lang, purpose }: { step: string; lang: Lang; purpose: Purpose }) {
   switch (step) {
+    case "shuddhi":
+      return <ShuddhiView lang={lang} />;
     case "achamanam":
       return <AchamanamGuide lang={lang} />;
     case "pranayamam":
@@ -22,6 +26,6 @@ export function StepView({ step, lang, purpose }: { step: string; lang: Lang; pu
     case "pravara":
       return <PravaraView lang={lang} />;
     default:
-      return <p className="notice">This step isn't available in the app yet.</p>;
+      return <p className="notice">{lang === "te" ? "ఈ విభాగం ఇంకా అందుబాటులో లేదు." : "This step isn't available in the app yet."}</p>;
   }
 }

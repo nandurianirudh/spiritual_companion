@@ -31,9 +31,11 @@
         "id": "pooja",
         "title": "షోడశోపచార పూజ",
         "steps": [
+          "shuddhi",
           "achamanam",
           "pranayamam",
-          "sankalpam"
+          "sankalpam",
+          "upacharas"
         ],
         "purposes": [
           "pooja"
@@ -73,9 +75,11 @@
         "id": "pooja",
         "title": "Shodashopachara pooja",
         "steps": [
+          "shuddhi",
           "achamanam",
           "pranayamam",
-          "sankalpam"
+          "sankalpam",
+          "upacharas"
         ],
         "purposes": [
           "pooja"

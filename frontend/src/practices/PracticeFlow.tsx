@@ -1,18 +1,26 @@
 import { useEffect, useState } from "react";
-import { fetchPractices, type Lang, type Practice, type Purpose } from "../api/client";
+import { fetchPractices, fetchUpacharas, type Length, type Practice, type Purpose, type UpacharasResponse } from "../api/client";
 import { href } from "../nav/route";
+import { BeforeBegin } from "../pooja/BeforeBegin";
+import { buildSlots, loadPlace, savePlace, sections, UPACHARAS_STEP, type Slot } from "../pooja/flow";
+import { SegmentBar } from "../pooja/SegmentBar";
+import { UpacharaCard } from "../pooja/UpacharaCard";
 import { placeOf, useProfile } from "../profile/profile";
 import { nowIn } from "../sankalpam/places";
 import { STEP_TITLES, StepView } from "../steps/StepView";
-import { LangToggle } from "../ui/LangToggle";
+import { t } from "../ui/i18n";
 import { PURPOSE_LABELS, sandhyaForTime } from "./sandhya";
 
 export function PracticeFlow({ id }: { id: string }) {
   const [profile] = useProfile();
-  const [lang, setLang] = useState<Lang>(profile.lang);
+  const { lang } = profile;
   const [practice, setPractice] = useState<Practice | null | undefined>(undefined);
-  const [index, setIndex] = useState(0);
+  const [ups, setUps] = useState<UpacharasResponse | null>(null);
+  // -1 = "Before you begin" (pooja only); otherwise a slot index. Kept for the sitting.
+  const [index, setIndex] = useState(() => loadPlace(id) || -1);
   const [purpose, setPurpose] = useState<Purpose | null>(null);
+  const [cardLength, setCardLength] = useState<Record<number, Length>>({});
+  const [reading, setReading] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -25,54 +33,106 @@ export function PracticeFlow({ id }: { id: string }) {
         const byClock = sandhyaForTime(nowIn(placeOf(profile).tz).time);
         setPurpose(purposes.includes(byClock) ? byClock : purposes[0]!);
       }
+      if (p?.steps.includes(UPACHARAS_STEP)) fetchUpacharas(lang).then((u) => live && setUps(u));
     });
     return () => {
       live = false;
     };
   }, [id, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (practice === undefined) return <main className="screen"><div className="skeleton" aria-hidden="true"><span /><span /></div></main>;
+  const hasUpacharas = !!practice?.steps.includes(UPACHARAS_STEP);
+  useEffect(() => {
+    if (practice && !hasUpacharas && index < 0) setIndex(0);
+  }, [practice, hasUpacharas, index]);
+
+  if (practice === undefined || (hasUpacharas && !ups))
+    return (
+      <main className="screen">
+        <div className="skeleton" aria-hidden="true">
+          <span />
+          <span />
+        </div>
+      </main>
+    );
   if (practice === null)
     return (
       <main className="screen">
-        <p className="notice">This practice isn't available. <a href={href.today}>Back to Today</a></p>
+        <p className="notice">
+          This practice isn't available. <a href={href.today}>{t(lang, "today")}</a>
+        </p>
       </main>
     );
 
-  const steps = practice.steps;
-  const step = steps[index]!;
-  const title = STEP_TITLES[step] ?? { en: step, te: step };
-  const last = index === steps.length - 1;
-  const go = (i: number) => {
-    setIndex(i);
+  const slots: Slot[] = buildSlots(practice.steps, ups?.upacharas.length ?? 0);
+  const { prep, main } = sections(slots);
+  const titleOf = (s: Slot) =>
+    s.kind === "step" ? (STEP_TITLES[s.step]?.[lang] ?? s.step) : (ups?.upacharas[s.n - 1]?.title ?? String(s.n));
+  const titles = slots.map(titleOf);
+  const i = Math.min(index, slots.length - 1);
+  const slot = i >= 0 ? slots[i]! : null;
+  const last = i === slots.length - 1;
+  const go = (n: number) => {
+    setIndex(n);
+    savePlace(id, Math.max(n, 0));
+    setReading(false);
     window.scrollTo(0, 0);
   };
+  const tl = lang === "te" ? "te" : undefined;
+
+  let body;
+  if (!slot) {
+    body = <BeforeBegin lang={lang} ashtottarams={ups?.ashtottarams ?? []} />;
+  } else if (slot.kind === "upachara" && ups) {
+    const up = ups.upacharas[slot.n - 1]!;
+    body = (
+      <UpacharaCard
+        key={slot.n}
+        up={up}
+        total={ups.upacharas.length}
+        formula={ups.formula}
+        closing={slot.n === ups.upacharas.length ? ups.closing : undefined}
+        lang={lang}
+        length={cardLength[slot.n] ?? profile.length}
+        onLength={(l) => setCardLength((x) => ({ ...x, [slot.n]: l }))}
+        ashtottaram={profile.ashtottaram}
+        ashtottaramTitle={ups.ashtottarams.find((a) => a.id === profile.ashtottaram)?.title ?? profile.ashtottaram}
+        onReading={setReading}
+      />
+    );
+  } else if (slot.kind === "step") {
+    body = purpose && <StepView step={slot.step} lang={lang} purpose={purpose} />;
+  }
 
   return (
     <main className="screen flow">
       <header className="flow-head">
-        <a className="back" href={href.today} aria-label="Back to Today">‹</a>
         <div>
-          <p className="eyebrow">{practice.title}</p>
-          <h1 className="flow-title">
-            {title.en} <span lang="te">{title.te}</span>
+          <p className="eyebrow" lang={tl}>
+            {practice.title}
+          </p>
+          <h1 className="flow-title" lang={tl}>
+            {slot ? titleOf(slot) : t(lang, "beforeBegin")}
           </h1>
         </div>
       </header>
 
-      <ol className="progress" aria-label={`Step ${index + 1} of ${steps.length}`}>
-        {steps.map((s, i) => (
-          <li key={s} className={i < index ? "done" : i === index ? "current" : undefined}>
-            <button type="button" onClick={() => go(i)} aria-current={i === index ? "step" : undefined}>
-              {STEP_TITLES[s]?.en ?? s}
-            </button>
-          </li>
-        ))}
-      </ol>
+      {hasUpacharas ? (
+        <SegmentBar prep={prep} main={main} index={i} onJump={go} lang={lang} titles={titles} />
+      ) : (
+        <ol className="progress" aria-label={`${i + 1} / ${slots.length}`}>
+          {slots.map((_, n) => (
+            <li key={n} className={n < i ? "done" : n === i ? "current" : undefined}>
+              <button type="button" onClick={() => go(n)} aria-current={n === i ? "step" : undefined} lang={tl}>
+                {titles[n]}
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
 
       <section className="card result">
-        <div className="result-head">
-          {practice.purposes.length > 1 && purpose ? (
+        {practice.purposes.length > 1 && purpose && slot?.kind === "step" && slot.step === "sankalpam" && (
+          <div className="result-head">
             <select aria-label="Which sandhya" className="compact" value={purpose} onChange={(e) => setPurpose(e.target.value as Purpose)}>
               {(practice.purposes as Purpose[]).map((p) => (
                 <option key={p} value={p}>
@@ -80,28 +140,33 @@ export function PracticeFlow({ id }: { id: string }) {
                 </option>
               ))}
             </select>
-          ) : (
-            <span />
-          )}
-          <LangToggle lang={lang} onChange={setLang} />
-        </div>
-        {purpose && <StepView step={step} lang={lang} purpose={purpose} />}
+          </div>
+        )}
+        {body}
       </section>
 
-      <div className="flow-nav">
-        <button type="button" className="secondary" disabled={index === 0} onClick={() => go(index - 1)}>
-          Back
-        </button>
-        {last ? (
-          <a className="primary as-button" href={href.today}>
-            Done
-          </a>
-        ) : (
-          <button type="button" className="primary" onClick={() => go(index + 1)}>
-            Next: {STEP_TITLES[steps[index + 1]!]?.en ?? steps[index + 1]}
+      {!reading && (
+        <div className="flow-nav" lang={tl}>
+          <button type="button" className="secondary" disabled={i <= (hasUpacharas ? -1 : 0)} onClick={() => go(i - 1)}>
+            {t(lang, "back")}
           </button>
-        )}
-      </div>
+          {last ? (
+            <a
+              className="primary as-button"
+              href={href.today}
+              onClick={() => {
+                savePlace(id, 0);
+              }}
+            >
+              {t(lang, "done")}
+            </a>
+          ) : (
+            <button type="button" className="primary" onClick={() => go(i + 1)}>
+              {i < 0 ? t(lang, "begin") : `${t(lang, "next")}: ${titles[i + 1]}`}
+            </button>
+          )}
+        </div>
+      )}
     </main>
   );
 }

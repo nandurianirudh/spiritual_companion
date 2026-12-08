@@ -131,6 +131,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/shuddhi": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the Shuddhi (prokshana) steps
+         * @description అపవిత్రః పవిత్రో వా... then ఓం పుండరీకాక్షాయ నమః ×3 (book_Books_sandhyavandhanam.pdf, ప్రోక్షణ).
+         */
+        get: operations["shuddhi_v1_shuddhi_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/upacharas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the 16 upacharas of Shodasopachara pooja
+         * @description Nityanusthanam pp.82-99, grouped into the customary 16. Recitations are referenced by text id; fetch them from `/v1/texts/{id}`.
+         */
+        get: operations["upacharas_v1_upacharas_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/texts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List recitation texts (suktams, stotras, songs) */
+        get: operations["texts_v1_texts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/texts/{text_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get one recitation text
+         * @description Telugu, or IAST for `lang=en` (transliteration, not translation). `length=short` gives the customary short form where one exists, else the full text.
+         */
+        get: operations["text_v1_texts__text_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -421,6 +498,96 @@ export interface components {
             /** @description Canonical Panchangam values the Sankalpam was resolved against, including each anga's transition time and next value. */
             panchangam: components["schemas"]["Panchangam"];
         };
+        /** ShuddhiResponse */
+        ShuddhiResponse: {
+            /** Steps */
+            steps: components["schemas"]["ShuddhiStep"][];
+        };
+        /** ShuddhiStep */
+        ShuddhiStep: {
+            /**
+             * Lines
+             * @description Mantra lines (Telugu, or IAST for `en`).
+             */
+            lines: string[];
+            /**
+             * Instruction
+             * @description What to do (Telugu, or English for `en`).
+             */
+            instruction: string;
+        };
+        /** TextInfo */
+        TextInfo: {
+            /** Id */
+            id: string;
+            /**
+             * Title
+             * @description Display name, in `lang`.
+             */
+            title: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "vedic" | "stotra" | "song";
+            /**
+             * Source
+             * @description Book and page(s) the text is typed from.
+             */
+            source: string;
+            /**
+             * Has Short
+             * @description True if `length=short` gives a shorter version.
+             */
+            has_short: boolean;
+        };
+        /** TextRef */
+        TextRef: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+        };
+        /** TextResponse */
+        TextResponse: {
+            /** Id */
+            id: string;
+            /**
+             * Title
+             * @description Display name, in `lang`.
+             */
+            title: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "vedic" | "stotra" | "song";
+            /**
+             * Source
+             * @description Book and page(s) the text is typed from.
+             */
+            source: string;
+            /**
+             * Has Short
+             * @description True if `length=short` gives a shorter version.
+             */
+            has_short: boolean;
+            /**
+             * Length
+             * @enum {string}
+             */
+            length: "short" | "long";
+            /**
+             * Verses
+             * @description Verses in order; each verse is a list of lines.
+             */
+            verses: string[][];
+        };
+        /** TextsResponse */
+        TextsResponse: {
+            /** Texts */
+            texts: components["schemas"]["TextInfo"][];
+        };
         /** Transition */
         Transition: {
             /**
@@ -439,6 +606,77 @@ export interface components {
              * @description The anga's next value after end_time, if known.
              */
             next_name?: string | null;
+        };
+        /** Upachara */
+        Upachara: {
+            /** Id */
+            id: string;
+            /**
+             * N
+             * @description 1-16.
+             */
+            n: number;
+            /** Title */
+            title: string;
+            /** Instruction */
+            instruction: string;
+            /**
+             * Pages
+             * @description Nityanusthanam page(s).
+             */
+            pages: string;
+            /** Items */
+            items: components["schemas"]["UpacharaItem"][];
+        };
+        /** UpacharaItem */
+        UpacharaItem: {
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "offering" | "text" | "ashtottaram";
+            /**
+             * Formula
+             * @description offering: shown after the common formula lines.
+             * @default false
+             */
+            formula: boolean;
+            /**
+             * Lines
+             * @description offering: the offering line(s).
+             * @default []
+             */
+            lines: string[];
+            /**
+             * Text Id
+             * @description text: id for `/v1/texts/{id}`.
+             */
+            text_id?: string | null;
+            /** Title */
+            title?: string | null;
+            /**
+             * Long Only
+             * @description text/ashtottaram: recited in Long mode only.
+             * @default false
+             */
+            long_only: boolean;
+        };
+        /** UpacharasResponse */
+        UpacharasResponse: {
+            /**
+             * Formula
+             * @description సమస్త పరివార సమేతాయ ... shown before each formula offering.
+             */
+            formula: string[];
+            /** Upacharas */
+            upacharas: components["schemas"]["Upachara"][];
+            /** Closing */
+            closing: string[];
+            /**
+             * Ashtottarams
+             * @description Choices for the ashtottaram in Pushpam.
+             */
+            ashtottarams: components["schemas"]["TextRef"][];
         };
         /** ValidationError */
         ValidationError: {
@@ -685,6 +923,138 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PracticesResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shuddhi_v1_shuddhi_get: {
+        parameters: {
+            query?: {
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShuddhiResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upacharas_v1_upacharas_get: {
+        parameters: {
+            query?: {
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UpacharasResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    texts_v1_texts_get: {
+        parameters: {
+            query?: {
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TextsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    text_v1_texts__text_id__get: {
+        parameters: {
+            query?: {
+                /** @description `short` or `long`. */
+                length?: string;
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                text_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TextResponse"];
                 };
             };
             /** @description Validation Error */

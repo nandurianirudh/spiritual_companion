@@ -7,15 +7,34 @@ import { useCallback, useSyncExternalStore } from "react";
 import type { Lang } from "../api/client";
 import { DEFAULT_PLACE, PLACES, type Place } from "../sankalpam/places";
 
+export type Theme = "system" | "light" | "dark";
+export type Length = "short" | "long";
+
 export interface Profile {
   name: string;
   gotra: string;
   placeId: string;
   lang: Lang;
+  /** Header ☀/☾ pill; "system" follows the device until the user picks one. */
+  theme: Theme;
+  /** Header Short/Long pill: default length of recitations (mangalam, mantrapushpam...). */
+  length: Length;
+  /** Ashtottaram recited at Pushpam in Long mode (a `/v1/texts` id). */
+  ashtottaram: string;
 }
 
+export const DEFAULT_ASHTOTTARAM = "krishna_ashtottaram";
+
 export const STORAGE_KEY = "saarathi.profile.v1";
-export const EMPTY_PROFILE: Profile = { name: "", gotra: "", placeId: DEFAULT_PLACE.id, lang: "te" };
+export const EMPTY_PROFILE: Profile = {
+  name: "",
+  gotra: "",
+  placeId: DEFAULT_PLACE.id,
+  lang: "te",
+  theme: "system",
+  length: "short",
+  ashtottaram: DEFAULT_ASHTOTTARAM,
+};
 
 export function parseProfile(raw: string | null): Profile {
   if (!raw) return EMPTY_PROFILE;
@@ -26,6 +45,9 @@ export function parseProfile(raw: string | null): Profile {
       gotra: typeof v.gotra === "string" ? v.gotra : "",
       placeId: PLACES.some((p) => p.id === v.placeId) ? v.placeId! : DEFAULT_PLACE.id,
       lang: v.lang === "en" ? "en" : "te",
+      theme: v.theme === "light" || v.theme === "dark" ? v.theme : "system",
+      length: v.length === "long" ? "long" : "short",
+      ashtottaram: typeof v.ashtottaram === "string" && /^[a-z_]+$/.test(v.ashtottaram) ? v.ashtottaram : DEFAULT_ASHTOTTARAM,
     };
   } catch {
     return EMPTY_PROFILE;
