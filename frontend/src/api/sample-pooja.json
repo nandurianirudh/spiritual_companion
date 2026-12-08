@@ -108,7 +108,7 @@
        "patra": {
         "source": "padyam",
         "target": "pratigraha",
-        "times": 2
+        "times": 1
        }
       }
      ]
@@ -132,7 +132,7 @@
        "patra": {
         "source": "arghyam",
         "target": "pratigraha",
-        "times": 1
+        "times": 2
        }
       }
      ]
@@ -418,7 +418,7 @@
        "patra": {
         "source": "padyam",
         "target": "pratigraha",
-        "times": 2
+        "times": 1
        }
       },
       {
@@ -433,7 +433,7 @@
        "patra": {
         "source": "arghyam",
         "target": "pratigraha",
-        "times": 1
+        "times": 2
        }
       },
       {
@@ -564,7 +564,7 @@
        "patra": {
         "source": "padyam",
         "target": "pratigraha",
-        "times": 2
+        "times": 1
        }
       },
       {
@@ -579,7 +579,7 @@
        "patra": {
         "source": "arghyam",
         "target": "pratigraha",
-        "times": 1
+        "times": 2
        }
       },
       {
@@ -779,7 +779,7 @@
       "position": "near_right",
       "name": "అర్ఘ్యం",
       "use": "హస్తములకు",
-      "times": 1
+      "times": 2
      },
      {
       "id": "padyam",
@@ -787,7 +787,7 @@
       "position": "near_left",
       "name": "పాద్యం",
       "use": "పాదములకు",
-      "times": 2
+      "times": 1
      },
      {
       "id": "achamaniyam",
@@ -955,7 +955,7 @@
        "patra": {
         "source": "padyam",
         "target": "pratigraha",
-        "times": 2
+        "times": 1
        }
       }
      ]
@@ -979,7 +979,7 @@
        "patra": {
         "source": "arghyam",
         "target": "pratigraha",
-        "times": 1
+        "times": 2
        }
       }
      ]
@@ -1265,7 +1265,7 @@
        "patra": {
         "source": "padyam",
         "target": "pratigraha",
-        "times": 2
+        "times": 1
        }
       },
       {
@@ -1280,7 +1280,7 @@
        "patra": {
         "source": "arghyam",
         "target": "pratigraha",
-        "times": 1
+        "times": 2
        }
       },
       {
@@ -1411,7 +1411,7 @@
        "patra": {
         "source": "padyam",
         "target": "pratigraha",
-        "times": 2
+        "times": 1
        }
       },
       {
@@ -1426,7 +1426,7 @@
        "patra": {
         "source": "arghyam",
         "target": "pratigraha",
-        "times": 1
+        "times": 2
        }
       },
       {
@@ -1626,7 +1626,7 @@
       "position": "near_right",
       "name": "arghyaṁ",
       "use": "for the hands",
-      "times": 1
+      "times": 2
      },
      {
       "id": "padyam",
@@ -1634,7 +1634,7 @@
       "position": "near_left",
       "name": "pādyaṁ",
       "use": "for the feet",
-      "times": 2
+      "times": 1
      },
      {
       "id": "achamaniyam",

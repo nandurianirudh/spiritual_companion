@@ -14,7 +14,7 @@ router = APIRouter()
 class PatraMove(BaseModel):
     source: str = Field(description="5-patra vessel id (`/v1/patra`); with 2 patras it is always pooja_jalam.")
     target: Literal["pratigraha", "lord"] = Field(description="lord = abhishekam.")
-    times: int = Field(1, description="Uddharini spoons: arghya 1, padya 2, achamaniya 3, snaniya 1.")
+    times: int = Field(1, description="Uddharini spoons: padya 1, arghya 2, achamaniya 3, snaniya 1.")
 
 
 class UpacharaItem(BaseModel):

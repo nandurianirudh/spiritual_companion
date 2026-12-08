@@ -22,12 +22,13 @@ from __future__ import annotations
 COUNTS = (5, 2)
 
 # id -> uddharini spoons per offering (`times`, offering vessels only), Telugu
-# name, uses. Spoons: arghya 1, padya 2, achamaniya 3 (ramanuja.org bhakti
-# dec98/0158; Oppiliappan jan05 msg00066; counts vary by tradition). Snaniya = 1
-# and shuddhachamaniyam = achamaniya (3): user decisions 2026-12-08.
+# name, uses. Spoons are the user's family practice (2026-12-08): padya 1,
+# arghya 2, achamaniya and shuddhachamaniya 3, snaniya 1; the uddharini is rinsed
+# in shuddhodaka after every spoon. (ramanuja.org bhakti dec98/0158 gives
+# arghya 1, padya 2, achamaniya 3 and notes counts vary by tradition.)
 VESSELS: dict[str, dict] = {
-    "arghyam": {"times": 1, "te": "అర్ఘ్యం", "use_te": "హస్తములకు", "use_en": "for the hands"},
-    "padyam": {"times": 2, "te": "పాద్యం", "use_te": "పాదములకు", "use_en": "for the feet"},
+    "arghyam": {"times": 2, "te": "అర్ఘ్యం", "use_te": "హస్తములకు", "use_en": "for the hands"},
+    "padyam": {"times": 1, "te": "పాద్యం", "use_te": "పాదములకు", "use_en": "for the feet"},
     "achamaniyam": {"times": 3, "te": "ఆచమనీయం", "use_te": "ఆచమనమునకు", "use_en": "to sip"},
     "snaniyam": {
         "times": 1,

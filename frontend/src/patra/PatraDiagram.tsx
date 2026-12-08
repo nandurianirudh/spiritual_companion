@@ -1,7 +1,7 @@
 import type { Lang, PatraCount, Vessel } from "../api/client";
 import type { Seating } from "../profile/profile";
 import { t } from "../ui/i18n";
-import { GEOMETRY, type Move, SPOON, START } from "./patra";
+import { DROP, GEOMETRY, type Move, spoonLength, START } from "./patra";
 
 /**
  * Top-down picture of the pooja vessels (original SVG, user-approved layout).
@@ -63,6 +63,7 @@ export function PatraDiagram({
     }
   }
 
+  const cycle = move ? spoonLength(move) : 0;
   const pratiLabel = prati ? `${count === 2 ? `${prati.num} · ` : ""}${prati.name}` : "";
   return (
     <svg className={`pd ${full ? "pd-full" : "pd-mini"}`} viewBox={`0 0 340 ${height}`} role="img" aria-label={t(lang, "patraSetup")}>
@@ -124,17 +125,20 @@ export function PatraDiagram({
           {pour && <path className="pd-pour" d={pour} pathLength={1} markerEnd="url(#pd-a)" />}
           {pour &&
             Array.from({ length: move.times }, (_, i) => (
-              <path key={i} className="pd-drop" d={pour} pathLength={1} style={{ animationDelay: `${START + i * SPOON}s` }} />
+              <path key={i} className="pd-drop" d={pour} pathLength={1} style={{ animationDelay: `${START + i * cycle}s` }} />
             ))}
-          {rinse && (
-            <path
-              className="pd-rinse"
-              d={rinse}
-              pathLength={1}
-              markerEnd="url(#pd-b)"
-              style={{ animationDelay: `${START + move.times * SPOON}s` }}
-            />
-          )}
+          {/* Rinse after every spoon; the last rinse arrow stays. */}
+          {rinse &&
+            Array.from({ length: move.times }, (_, i) => (
+              <path
+                key={i}
+                className={`pd-rinse ${i === move.times - 1 ? "last" : ""}`}
+                d={rinse}
+                pathLength={1}
+                markerEnd="url(#pd-b)"
+                style={{ animationDelay: `${START + i * cycle + DROP}s` }}
+              />
+            ))}
           {/* Spoon counter: one label per spoon, each shown while its drop runs; the last stays. */}
           <g className="pd-counter">
             <rect x="6" y="6" width={te ? 104 : 96} height="24" rx="12" />
@@ -145,7 +149,7 @@ export function PatraDiagram({
                 x={te ? 58 : 54}
                 y="22"
                 textAnchor="middle"
-                style={{ animationDelay: `${START + i * SPOON}s` }}
+                style={{ animationDelay: `${START + i * cycle}s`, animationDuration: `${cycle}s` }}
               >
                 {te ? `ఉద్ధరిణి ${i + 1} / ${move.times}` : `spoon ${i + 1} of ${move.times}`}
               </text>

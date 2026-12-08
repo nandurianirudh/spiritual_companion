@@ -5,9 +5,9 @@ import type { Seating } from "../profile/profile";
 export interface Move {
   source: string;
   target: "pratigraha" | "lord";
-  /** 5 patras: rinse the uddharini in shuddhodakam after pouring (not after abhishekam). */
+  /** 5 patras: rinse the uddharini in shuddhodakam after every spoon (not after abhishekam). */
   rinse: boolean;
-  /** Uddharini spoons: arghya 1, padya 2, achamaniya (and shuddhachamaniya) 3, snaniya 1. */
+  /** Uddharini spoons: padya 1, arghya 2, achamaniya (and shuddhachamaniya) 3, snaniya 1. */
   times: number;
 }
 
@@ -24,9 +24,15 @@ export function spoons(n: number, te: boolean): string {
   return te ? `${n} ${n === 1 ? "ఉద్ధరిణి" : "ఉద్ధరిణులు"}` : `${n} ${n === 1 ? "spoon" : "spoons"}`;
 }
 
-/** Each spoon's drop takes SPOON seconds, starting at START; the rinse follows the last. */
+/** Timeline: from START, each spoon is a drop (DROP s) and, with a rinse, a rinse (RINSE s). */
 export const START = 0.3;
-export const SPOON = 1.3;
+export const DROP = 1.3;
+export const RINSE = 1.1;
+
+/** Seconds one spoon takes, including its rinse. */
+export function spoonLength(move: Move): number {
+  return DROP + (move.rinse ? RINSE : 0);
+}
 
 /** Indexes of the card's items that move water, in order. */
 export function waterItems(items: UpacharaItem[]): number[] {

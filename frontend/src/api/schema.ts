@@ -462,7 +462,7 @@ export interface components {
             target: "pratigraha" | "lord";
             /**
              * Times
-             * @description Uddharini spoons: arghya 1, padya 2, achamaniya 3, snaniya 1.
+             * @description Uddharini spoons: padya 1, arghya 2, achamaniya 3, snaniya 1.
              * @default 1
              */
             times: number;

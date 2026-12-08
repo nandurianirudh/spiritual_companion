@@ -42,7 +42,7 @@ def test_every_water_line_has_a_patra_and_dry_lines_none():
             assert (it["patra"] is not None) == water, line
             if it["patra"]:
                 tagged[line] = (it["patra"]["source"], it["patra"]["target"])
-                spoons = {"arghyam": 1, "padyam": 2, "achamaniyam": 3, "snaniyam": 1}[it["patra"]["source"]]
+                spoons = {"arghyam": 2, "padyam": 1, "achamaniyam": 3, "snaniyam": 1}[it["patra"]["source"]]
                 assert it["patra"]["times"] == spoons, line
     assert tagged["మధుపర్కం సమర్పయామి ॥"] == ("snaniyam", "pratigraha")
     assert tagged["స్నానం ॥"] == ("snaniyam", "lord")
