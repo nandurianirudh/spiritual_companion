@@ -215,6 +215,20 @@ card 1's first offering and on the last card (`showFormula` in `src/pooja/flow.t
 Long shows it before every offering, as the book does. Never add a text that isn't in the
 user's books without showing it to them first. All of it is pending priest review.
 
+### Panchapatra (vessel) setup and patra guide
+
+Not in the user's books: `rituals/patra/data.py` follows Sri Vaishnava thiruvaradhanam
+write-ups (sources in its docstring), user-approved. 5 patras (arghya near right, padya
+near left, achamaniya far left, snaniya far right, shuddhodaka centre) + pratigraha
+between the plate and the Lord (its water is the theertham), or 2 (pooja water +
+pratigraha, our adaptation). `GET /v1/patra?count=5|2`. Water offerings in
+`rituals/upacharas/data.py` carry a patra tag (5-patra source vessel; `(id, "lord")` for
+abhishekam; madhuparkam = snaniya per granthams.koyil.org); `/v1/upacharas` returns it as
+`patra`. The pooja's first step is `patra` (`src/patra/PatraSetup.tsx`). On cards,
+`src/patra/PatraDiagram.tsx` draws the plate (seating: facing the Lord | Lord on your left)
+and plays take → pour → rinse in CSS (static under reduced motion); `moveFor()` maps a tag
+to the 2-patra set. Profile: `patras`, `seating`, `patraGuide` (also chosen on the start screen).
+
 ### Bilingual (te/en) convention — applies to every future ritual-text feature
 
 Every ritual-text feature ships bilingual from the start, following the

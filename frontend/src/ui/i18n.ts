@@ -43,6 +43,30 @@ const L = {
   closing: { te: "ముగింపు", en: "Closing" },
   light: { te: "లేత", en: "Light" },
   dark: { te: "ముదురు", en: "Dark" },
+  patraSetup: { te: "పాత్రల అమరిక", en: "Vessel setup" },
+  patras: { te: "పాత్రలు", en: "Patras" },
+  patrasHint: {
+    te: "5 = పాద్య, అర్ఘ్య, ఆచమనీయ, స్నానీయ, శుద్ధోదక పాత్రలు + ప్రతిగ్రహ. 2 = పూజా జలం + ప్రతిగ్రహ.",
+    en: "5 = padya, arghya, achamaniya, snaniya, shuddhodaka + pratigraha. 2 = pooja water + pratigraha.",
+  },
+  seating: { te: "మీరు కూర్చునే విధం", en: "Seating" },
+  facingLord: { te: "స్వామికి ఎదురుగా", en: "facing the Lord" },
+  lordOnLeft: { te: "స్వామి ఎడమవైపు", en: "Lord on your left" },
+  yourAchamana: { te: "మీ ఆచమన పాత్ర", en: "your achamana patra" },
+  replay: { te: "మళ్ళీ చూపు", en: "Replay" },
+  rinseIn: { te: "ఉద్ధరిణిని శుద్ధోదకంలో కడగాలి", en: "rinse the uddharini in shuddhodakam" },
+  toLord: { te: "స్వామికి అభిషేకం", en: "onto the Lord" },
+  patraGuide: { te: "పాత్రల సూచన (కదలిక)", en: "Patra guide (animation)" },
+  on: { te: "చూపు", en: "On" },
+  off: { te: "వద్దు", en: "Off" },
+  theertham: {
+    te: "సమర్పించిన ప్రతి జలమూ ప్రతిగ్రహ పాత్రలో పోయాలి; పూజ తరువాత అదే తీర్థం.",
+    en: "Pour every offering into the pratigraha; after the pooja that water is the theertham.",
+  },
+  patraSource: {
+    te: "శ్రీవైష్ణవ తిరువారాధన క్రమం ఆధారంగా; పండితుల పరిశీలన కావాలి.",
+    en: "From Sri Vaishnava thiruvaradhanam write-ups; pending priest review.",
+  },
 } as const;
 
 export type LabelKey = keyof typeof L;

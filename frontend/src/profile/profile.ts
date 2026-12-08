@@ -9,6 +9,7 @@ import { DEFAULT_PLACE, PLACES, type Place } from "../sankalpam/places";
 
 export type Theme = "system" | "light" | "dark";
 export type Length = "short" | "long";
+export type Seating = "facing" | "left";
 
 export interface Profile {
   name: string;
@@ -21,6 +22,12 @@ export interface Profile {
   length: Length;
   /** Ashtottaram recited at Pushpam in Long mode (a `/v1/texts` id). */
   ashtottaram: string;
+  /** Pooja vessels: 5 (panchapatra + pratigraha) or 2 (pooja water + pratigraha). */
+  patras: 5 | 2;
+  /** Where the Lord is: in front of you, or on your left. Only changes the drawing. */
+  seating: Seating;
+  /** Show the patra diagram and chips on the upachara cards. */
+  patraGuide: boolean;
 }
 
 export const DEFAULT_ASHTOTTARAM = "krishna_ashtottaram";
@@ -34,6 +41,9 @@ export const EMPTY_PROFILE: Profile = {
   theme: "system",
   length: "short",
   ashtottaram: DEFAULT_ASHTOTTARAM,
+  patras: 5,
+  seating: "facing",
+  patraGuide: true,
 };
 
 export function parseProfile(raw: string | null): Profile {
@@ -48,6 +58,9 @@ export function parseProfile(raw: string | null): Profile {
       theme: v.theme === "light" || v.theme === "dark" ? v.theme : "system",
       length: v.length === "long" ? "long" : "short",
       ashtottaram: typeof v.ashtottaram === "string" && /^[a-z_]+$/.test(v.ashtottaram) ? v.ashtottaram : DEFAULT_ASHTOTTARAM,
+      patras: v.patras === 2 ? 2 : 5,
+      seating: v.seating === "left" ? "left" : "facing",
+      patraGuide: v.patraGuide !== false,
     };
   } catch {
     return EMPTY_PROFILE;

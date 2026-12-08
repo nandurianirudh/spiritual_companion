@@ -4,8 +4,10 @@
 The book lists ~23 offerings; the user chose the customary 16 Telugu
 grouping (2026-12-08), with the book's smaller offerings as sub-steps inside
 a card, in book order. Each item is one of:
-  ("offer", te_line)          formula + offering line (book's pattern)
-  ("line", te_line)           offering line the book prints without formula
+  ("offer", te_line[, patra])          formula + offering line (book's pattern)
+  ("line", te_line[, patra])           offering line the book prints without formula
+  patra = 5-patra vessel id the water comes from (to the pratigraha), or
+  (vessel id, "lord") for abhishekam; see rituals/patra/data.py
   ("text", text_id, mode)     a recitation from rituals/texts; mode = "both" | "long"
   ("ashtottaram",)            the user's chosen ashtottaram (Long only)
 
@@ -17,9 +19,9 @@ from __future__ import annotations
 FORMULA = ("సమస్త పరివార సమేతాయ", "సర్వదివ్యమంగళ స్వరూపాయ", "శ్రీమతే నారాయణాయ నమః ।")
 
 _PADYA_ARGHYA_ACHAMANA = (
-    ("offer", "పాదయోః పాద్యం సమర్పయామి ॥"),
-    ("offer", "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"),
-    ("offer", "ముఖే ఆచమనీయం సమర్పయామి ॥"),
+    ("offer", "పాదయోః పాద్యం సమర్పయామి ॥", "padyam"),
+    ("offer", "హస్తయోః అర్ఘ్యం సమర్పయామి ॥", "arghyam"),
+    ("offer", "ముఖే ఆచమనీయం సమర్పయామి ॥", "achamaniyam"),
 )
 
 UPACHARAS: tuple[dict, ...] = (
@@ -49,21 +51,21 @@ UPACHARAS: tuple[dict, ...] = (
         "title": {"te": "పాద్యం", "en": "Pādyam"},
         "instruction": {"te": "పాదములకు జలము సమర్పించవలెను.", "en": "Offer water at the feet."},
         "pages": "83",
-        "items": (("offer", "పాదయోః పాద్యం సమర్పయామి ॥"),),
+        "items": (("offer", "పాదయోః పాద్యం సమర్పయామి ॥", "padyam"),),
     },
     {
         "id": "arghyam",
         "title": {"te": "అర్ఘ్యం", "en": "Arghyam"},
         "instruction": {"te": "హస్తములకు జలము సమర్పించవలెను.", "en": "Offer water to the hands."},
         "pages": "83",
-        "items": (("offer", "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"),),
+        "items": (("offer", "హస్తయోః అర్ఘ్యం సమర్పయామి ॥", "arghyam"),),
     },
     {
         "id": "achamaniyam",
         "title": {"te": "ఆచమనీయం", "en": "Ācamanīyam"},
         "instruction": {"te": "ముఖమునకు ఆచమన జలము సమర్పించవలెను.", "en": "Offer water to sip."},
         "pages": "83",
-        "items": (("offer", "ముఖే ఆచమనీయం సమర్పయామి ॥"),),
+        "items": (("offer", "ముఖే ఆచమనీయం సమర్పయామి ॥", "achamaniyam"),),
     },
     {
         "id": "snanam",
@@ -74,16 +76,16 @@ UPACHARAS: tuple[dict, ...] = (
         },
         "pages": "83-89",
         "items": (
-            ("offer", "మధుపర్కం సమర్పయామి ॥"),
-            ("line", "మధుపర్కానంతరం శుద్ధాచమనీయం సమర్పయామి ॥"),
+            ("offer", "మధుపర్కం సమర్పయామి ॥", "snaniyam"),
+            ("line", "మధుపర్కానంతరం శుద్ధాచమనీయం సమర్పయామి ॥", "achamaniyam"),
             ("offer", "స్నానాసనం సమర్పయామి ॥"),
-            ("line", "స్నానం ॥"),
+            ("line", "స్నానం ॥", ("snaniyam", "lord")),
             ("text", "lali", "long"),
             ("text", "rama_keertana", "both"),
             ("text", "purusha_suktam", "both"),
             ("text", "sri_suktam", "both"),
             ("text", "narayanopanishat", "long"),
-            ("offer", "స్నానానంతరం శుద్ధాచమనీయం సమర్పయామి ॥"),
+            ("offer", "స్నానానంతరం శుద్ధాచమనీయం సమర్పయామి ॥", "achamaniyam"),
         ),
     },
     {
@@ -134,7 +136,7 @@ UPACHARAS: tuple[dict, ...] = (
         "title": {"te": "దీపం", "en": "Dīpam"},
         "instruction": {"te": "దీపం చూపించవలెను.", "en": "Show the lamp."},
         "pages": "91",
-        "items": (("offer", "దీపం దర్శయామి ॥"), ("offer", "ధూపదీపానంతరం శుద్ధాచమనీయం సమర్పయామి ॥")),
+        "items": (("offer", "దీపం దర్శయామి ॥"), ("offer", "ధూపదీపానంతరం శుద్ధాచమనీయం సమర్పయామి ॥", "achamaniyam")),
     },
     {
         "id": "naivedyam",
@@ -144,7 +146,7 @@ UPACHARAS: tuple[dict, ...] = (
         "items": (
             ("offer", "భోజ్యాసనం సమర్పయామి ॥"),
             ("line", "నివేదనం ॥"),
-            ("offer", "మధ్యే మధ్యే పానీయం సమర్పయామి ॥"),
+            ("offer", "మధ్యే మధ్యే పానీయం సమర్పయామి ॥", "snaniyam"),
             *_PADYA_ARGHYA_ACHAMANA,
         ),
     },
@@ -158,10 +160,10 @@ UPACHARAS: tuple[dict, ...] = (
         "pages": "93-98",
         "items": (
             ("offer", "కర్పూరతాంబూలం సమర్పయామి ॥"),
-            ("line", "తాంబూల చర్వణానంతరం\nశుద్ధ ఆచమనీయం సమర్పయామి ॥"),
+            ("line", "తాంబూల చర్వణానంతరం\nశుద్ధ ఆచమనీయం సమర్పయామి ॥", "achamaniyam"),
             ("offer", "నీరాజనం సమర్పయామి ॥"),
             ("text", "mangalam", "both"),
-            ("offer", "నీరాజనానంతరం శుద్ధాచమనీయం సమర్పయామి ॥"),
+            ("offer", "నీరాజనానంతరం శుద్ధాచమనీయం సమర్పయామి ॥", "achamaniyam"),
         ),
     },
     {

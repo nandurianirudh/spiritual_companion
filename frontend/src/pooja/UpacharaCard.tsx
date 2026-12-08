@@ -1,5 +1,9 @@
-import { useState } from "react";
-import type { Lang, Length, Upachara, UpacharaItem } from "../api/client";
+import { type ReactNode, useState } from "react";
+import type { Lang, Length, PatraCount, Upachara, UpacharaItem, Vessel } from "../api/client";
+import { moveFor, waterItems, type Move } from "../patra/patra";
+import { PatraDiagram } from "../patra/PatraDiagram";
+import { usePatra } from "../patra/PatraSetup";
+import type { Seating } from "../profile/profile";
 import { countOf, t } from "../ui/i18n";
 import { glue, includedByDefault, runs, selectedTexts, showFormula } from "./flow";
 import { ReadAlong } from "./TextReader";
@@ -17,10 +21,45 @@ function LengthPill({ lang, length, onChange }: { lang: Lang; length: Length; on
   );
 }
 
-function Offering({ item, formula, withFormula, lang }: { item: UpacharaItem; formula: string[]; withFormula: boolean; lang: Lang }) {
+/** "② పాద్యం → ప్రతిగ్రహ · rinse..." for an offering's water. */
+function PatraChip({ move, vessels, lang, onPlay }: { move: Move; vessels: Vessel[]; lang: Lang; onPlay: () => void }) {
+  const v = vessels.find((x) => x.id === move.source);
+  const to = move.target === "lord" ? t(lang, "toLord") : (vessels.find((x) => x.id === "pratigraha")?.name ?? "");
+  return (
+    <button
+      type="button"
+      className="patra-chip"
+      onClick={(e) => {
+        e.stopPropagation();
+        onPlay();
+      }} lang={lang === "te" ? "te" : undefined}>
+      <span className="patra-num">{v?.num}</span>
+      {v?.name} → {to}
+      {move.rinse && <span className="patra-rinse"> · {t(lang, "rinseIn")}</span>}
+    </button>
+  );
+}
+
+function Offering({
+  item,
+  formula,
+  withFormula,
+  lang,
+  chip,
+  current,
+  onSelect,
+}: {
+  item: UpacharaItem;
+  formula: string[];
+  withFormula: boolean;
+  lang: Lang;
+  chip?: ReactNode;
+  current?: boolean;
+  onSelect?: () => void;
+}) {
   const l = lang === "te" ? "te" : "sa-Latn";
   return (
-    <div className="offering">
+    <div className={`offering ${chip ? "water" : ""} ${current ? "current" : ""}`} onClick={onSelect}>
       {withFormula && (
         <p className={`formula verse-${lang}`} lang={l}>
           {formula.map((f, i) => (
@@ -41,6 +80,7 @@ function Offering({ item, formula, withFormula, lang }: { item: UpacharaItem; fo
           ))}
         </mark>
       </p>
+      {chip}
     </div>
   );
 }
@@ -61,6 +101,9 @@ export function UpacharaCard({
   ashtottaram,
   ashtottaramTitle,
   onReading,
+  patras,
+  seating,
+  patraGuide,
 }: {
   up: Upachara;
   total: number;
@@ -72,11 +115,24 @@ export function UpacharaCard({
   ashtottaram: string;
   ashtottaramTitle: string;
   onReading: (reading: boolean) => void;
+  patras: PatraCount;
+  seating: Seating;
+  patraGuide: boolean;
 }) {
   const [ticks, setTicks] = useState<Record<number, boolean>>({});
   const [reading, setReading] = useState<number | null>(null);
   const hasTexts = up.items.some((i) => i.type !== "offering");
   const tl = lang === "te" ? "te" : undefined;
+  const water = patraGuide ? waterItems(up.items) : [];
+  const patra = usePatra(patras, lang);
+  const [cur, setCur] = useState<number | null>(null);
+  const [playKey, setPlayKey] = useState(0);
+  const curIndex = cur ?? water[0];
+  const play = (i: number) => {
+    setCur(i);
+    setPlayKey((k) => k + 1);
+  };
+  const curMove = curIndex === undefined ? null : moveFor(up.items[curIndex]?.patra, patras);
   const read = (r: number | null) => {
     setReading(r);
     onReading(r !== null);
@@ -93,12 +149,34 @@ export function UpacharaCard({
       <p className="instruction" lang={tl}>
         {up.instruction}
       </p>
+      {water.length > 0 && patra && (
+        <div className="patra-mini">
+          <PatraDiagram vessels={patra.vessels} count={patras} seating={seating} move={curMove} playKey={playKey} lang={lang} />
+          {curIndex !== undefined && (
+            <button type="button" className="patra-replay" onClick={() => play(curIndex)}>
+              ↻ {t(lang, "replay")}
+            </button>
+          )}
+        </div>
+      )}
 
       {runs(up.items).map((run, ri) => {
         if (run.kind === "offering") {
           const ordinal = up.items.slice(0, run.index).filter((x) => x.type === "offering" && x.formula).length;
           const withFormula = !!run.item.formula && showFormula(length, up.n, total, ordinal);
-          return <Offering key={ri} item={run.item} formula={formula} withFormula={withFormula} lang={lang} />;
+          const move = water.includes(run.index) && patra ? moveFor(run.item.patra, patras) : null;
+          return (
+            <Offering
+              key={ri}
+              item={run.item}
+              formula={formula}
+              withFormula={withFormula}
+              lang={lang}
+              current={!!move && water.length > 1 && run.index === curIndex}
+              onSelect={move ? () => play(run.index) : undefined}
+              chip={move && patra ? <PatraChip move={move} vessels={patra.vessels} lang={lang} onPlay={() => play(run.index)} /> : undefined}
+            />
+          );
         }
         const ids = selectedTexts(run.items, length, ticks, ashtottaram);
         return (

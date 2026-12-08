@@ -81,4 +81,4 @@ def test_shuddhi_and_pooja_practice():
     s = client.get("/v1/shuddhi", params={"lang": "en"}).json()["steps"]
     assert s[0]["lines"][0].startswith("apavitraḥ") and len(s[1]["lines"]) == 3
     pooja = next(p for p in client.get("/v1/practices").json()["practices"] if p["id"] == "pooja")
-    assert pooja["steps"] == ["shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas"]
+    assert pooja["steps"] == ["patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas"]

@@ -20,7 +20,8 @@
        "lines": [],
        "text_id": "dhyana",
        "title": "ధ్యాన శ్లోకం",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -31,7 +32,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -51,7 +53,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -70,7 +73,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -80,7 +84,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -99,7 +104,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "padyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -118,7 +127,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "arghyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -137,7 +150,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -156,7 +173,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "snaniyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -166,7 +187,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -176,7 +201,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -186,7 +212,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "snaniyam",
+        "target": "lord"
+       }
       },
       {
        "type": "text",
@@ -194,7 +224,8 @@
        "lines": [],
        "text_id": "lali",
        "title": "లాలి",
-       "long_only": true
+       "long_only": true,
+       "patra": null
       },
       {
        "type": "text",
@@ -202,7 +233,8 @@
        "lines": [],
        "text_id": "rama_keertana",
        "title": "శ్రీరామా జయరామా",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -210,7 +242,8 @@
        "lines": [],
        "text_id": "purusha_suktam",
        "title": "పురుష సూక్తము",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -218,7 +251,8 @@
        "lines": [],
        "text_id": "sri_suktam",
        "title": "శ్రీ సూక్తము",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -226,7 +260,8 @@
        "lines": [],
        "text_id": "narayanopanishat",
        "title": "శ్రీమన్నారాయణోపనిషత్తు",
-       "long_only": true
+       "long_only": true,
+       "patra": null
       },
       {
        "type": "offering",
@@ -236,7 +271,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -255,7 +294,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -265,7 +305,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -284,7 +325,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -303,7 +345,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -313,7 +356,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -332,7 +376,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -342,7 +387,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "ashtottaram",
@@ -350,7 +396,8 @@
        "lines": [],
        "text_id": null,
        "title": "అష్టోత్తరం",
-       "long_only": true
+       "long_only": true,
+       "patra": null
       },
       {
        "type": "offering",
@@ -360,7 +407,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "padyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -370,7 +421,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "arghyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -380,7 +435,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -399,7 +458,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -418,7 +478,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -428,7 +489,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -447,7 +512,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -457,7 +523,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -467,7 +534,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "snaniyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -477,7 +548,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "padyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -487,7 +562,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "arghyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -497,7 +576,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -516,7 +599,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -527,7 +611,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -537,7 +625,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -545,7 +634,8 @@
        "lines": [],
        "text_id": "mangalam",
        "title": "మంగళం",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -555,7 +645,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -574,7 +668,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -582,7 +677,8 @@
        "lines": [],
        "text_id": "mantrapushpam",
        "title": "మంత్రపుష్పం",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -592,7 +688,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -600,7 +697,8 @@
        "lines": [],
        "text_id": "ramayana_chamaram",
        "title": "చామర శ్లోకములు (రామాయణం)",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     }
@@ -653,6 +751,74 @@
      "instruction": "శిరస్సు మీద జలమును కుడిచేతి బ్రొటన వ్రేలితో చల్లుకుంటూ (మూడు సార్లు)"
     }
    ]
+  },
+  "patra": {
+   "5": {
+    "count": 5,
+    "vessels": [
+     {
+      "id": "arghyam",
+      "num": "1",
+      "position": "near_right",
+      "name": "అర్ఘ్యం",
+      "use": "హస్తములకు"
+     },
+     {
+      "id": "padyam",
+      "num": "2",
+      "position": "near_left",
+      "name": "పాద్యం",
+      "use": "పాదములకు"
+     },
+     {
+      "id": "achamaniyam",
+      "num": "3",
+      "position": "far_left",
+      "name": "ఆచమనీయం",
+      "use": "ఆచమనమునకు"
+     },
+     {
+      "id": "snaniyam",
+      "num": "4",
+      "position": "far_right",
+      "name": "స్నానీయం",
+      "use": "స్నానం, మధుపర్కం, పానీయం"
+     },
+     {
+      "id": "shuddhodakam",
+      "num": "5",
+      "position": "centre",
+      "name": "శుద్ధోదకం",
+      "use": "ఉద్ధరిణి శుద్ధి చేయుటకు"
+     },
+     {
+      "id": "pratigraha",
+      "num": "P",
+      "position": "toward_lord",
+      "name": "ప్రతిగ్రహ పాత్ర",
+      "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం"
+     }
+    ]
+   },
+   "2": {
+    "count": 2,
+    "vessels": [
+     {
+      "id": "pooja_jalam",
+      "num": "1",
+      "position": "near_right",
+      "name": "పూజా జలం",
+      "use": "అన్ని ఉపచారములకు"
+     },
+     {
+      "id": "pratigraha",
+      "num": "2",
+      "position": "toward_lord",
+      "name": "ప్రతిగ్రహ పాత్ర",
+      "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం"
+     }
+    ]
+   }
   }
  },
  "en": {
@@ -676,7 +842,8 @@
        "lines": [],
        "text_id": "dhyana",
        "title": "Dhyāna ślōka",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -687,7 +854,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -707,7 +875,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -726,7 +895,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -736,7 +906,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -755,7 +926,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "padyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -774,7 +949,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "arghyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -793,7 +972,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -812,7 +995,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "snaniyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -822,7 +1009,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -832,7 +1023,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -842,7 +1034,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "snaniyam",
+        "target": "lord"
+       }
       },
       {
        "type": "text",
@@ -850,7 +1046,8 @@
        "lines": [],
        "text_id": "lali",
        "title": "Lāli",
-       "long_only": true
+       "long_only": true,
+       "patra": null
       },
       {
        "type": "text",
@@ -858,7 +1055,8 @@
        "lines": [],
        "text_id": "rama_keertana",
        "title": "Śrīrāmā jayarāmā",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -866,7 +1064,8 @@
        "lines": [],
        "text_id": "purusha_suktam",
        "title": "Puruṣa sūktam",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -874,7 +1073,8 @@
        "lines": [],
        "text_id": "sri_suktam",
        "title": "Śrī sūktam",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -882,7 +1082,8 @@
        "lines": [],
        "text_id": "narayanopanishat",
        "title": "Śrīman nārāyaṇōpaniṣat",
-       "long_only": true
+       "long_only": true,
+       "patra": null
       },
       {
        "type": "offering",
@@ -892,7 +1093,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -911,7 +1116,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -921,7 +1127,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -940,7 +1147,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -959,7 +1167,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -969,7 +1178,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -988,7 +1198,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -998,7 +1209,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "ashtottaram",
@@ -1006,7 +1218,8 @@
        "lines": [],
        "text_id": null,
        "title": "Aṣṭōttaram",
-       "long_only": true
+       "long_only": true,
+       "patra": null
       },
       {
        "type": "offering",
@@ -1016,7 +1229,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "padyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -1026,7 +1243,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "arghyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -1036,7 +1257,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -1055,7 +1280,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     },
@@ -1074,7 +1300,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -1084,7 +1311,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -1103,7 +1334,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -1113,7 +1345,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -1123,7 +1356,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "snaniyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -1133,7 +1370,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "padyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -1143,7 +1384,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "arghyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -1153,7 +1398,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -1172,7 +1421,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -1183,7 +1433,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       },
       {
        "type": "offering",
@@ -1193,7 +1447,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -1201,7 +1456,8 @@
        "lines": [],
        "text_id": "mangalam",
        "title": "Maṅgaḷam",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -1211,7 +1467,11 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": {
+        "source": "achamaniyam",
+        "target": "pratigraha"
+       }
       }
      ]
     },
@@ -1230,7 +1490,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -1238,7 +1499,8 @@
        "lines": [],
        "text_id": "mantrapushpam",
        "title": "Mantrapuṣpam",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "offering",
@@ -1248,7 +1510,8 @@
        ],
        "text_id": null,
        "title": null,
-       "long_only": false
+       "long_only": false,
+       "patra": null
       },
       {
        "type": "text",
@@ -1256,7 +1519,8 @@
        "lines": [],
        "text_id": "ramayana_chamaram",
        "title": "Cāmara ślōkas (Rāmāyaṇa)",
-       "long_only": false
+       "long_only": false,
+       "patra": null
       }
      ]
     }
@@ -1309,6 +1573,74 @@
      "instruction": "Sprinkle water on your head with the right thumb while saying this, three times."
     }
    ]
+  },
+  "patra": {
+   "5": {
+    "count": 5,
+    "vessels": [
+     {
+      "id": "arghyam",
+      "num": "1",
+      "position": "near_right",
+      "name": "arghyaṁ",
+      "use": "for the hands"
+     },
+     {
+      "id": "padyam",
+      "num": "2",
+      "position": "near_left",
+      "name": "pādyaṁ",
+      "use": "for the feet"
+     },
+     {
+      "id": "achamaniyam",
+      "num": "3",
+      "position": "far_left",
+      "name": "ācamanīyaṁ",
+      "use": "to sip"
+     },
+     {
+      "id": "snaniyam",
+      "num": "4",
+      "position": "far_right",
+      "name": "snānīyaṁ",
+      "use": "bath, madhuparkam, drinking water"
+     },
+     {
+      "id": "shuddhodakam",
+      "num": "5",
+      "position": "centre",
+      "name": "śuddhōdakaṁ",
+      "use": "to rinse the uddharini"
+     },
+     {
+      "id": "pratigraha",
+      "num": "P",
+      "position": "toward_lord",
+      "name": "pratigraha pātra",
+      "use": "pour each offering here; this is the theertham"
+     }
+    ]
+   },
+   "2": {
+    "count": 2,
+    "vessels": [
+     {
+      "id": "pooja_jalam",
+      "num": "1",
+      "position": "near_right",
+      "name": "pūjā jalaṁ",
+      "use": "for every offering"
+     },
+     {
+      "id": "pratigraha",
+      "num": "2",
+      "position": "toward_lord",
+      "name": "pratigraha pātra",
+      "use": "pour each offering here; this is the theertham"
+     }
+    ]
+   }
   }
  }
 }
