@@ -145,7 +145,7 @@ export function SankalpamScreen() {
                 id="name"
                 maxLength={80}
                 autoComplete="given-name"
-                placeholder={draft.lang === "te" ? "అనిరుద్ధ" : "aniruddha"}
+                placeholder="Type your name"
                 value={draft.name}
                 onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
                 onBlur={commitWho}
@@ -156,13 +156,16 @@ export function SankalpamScreen() {
               <input
                 id="gotra"
                 maxLength={40}
-                placeholder={draft.lang === "te" ? "కౌశిక" : "Kaushika"}
+                placeholder="Type your gotra"
                 value={draft.gotra}
                 onChange={(e) => setDraft((d) => ({ ...d, gotra: e.target.value }))}
                 onBlur={commitWho}
               />
             </div>
           </div>
+        )}
+        {draft.purpose && !draft.purpose.startsWith("sandhya") && (!draft.name?.trim() || !draft.gotra?.trim()) && (
+          <p className="hint">Until you type your name and gotra, they show as ____ in the Sankalpam.</p>
         )}
         <div className="field">
           <label htmlFor="place">Place</label>
