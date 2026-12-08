@@ -8,6 +8,7 @@
  * as an error, never papered over with sample data.
  */
 import type { components } from "./schema";
+import gotrasSample from "./sample-gotras.json";
 import practicesSample from "./sample-practices.json";
 import sample from "./sample-sankalpam.json";
 
@@ -155,6 +156,17 @@ export async function fetchPravara(
   if (r.ok && typeof (r.body as { pravara?: unknown }).pravara === "string") {
     return { kind: "ok", text: (r.body as { pravara: string }).pravara };
   }
-  if (!r.ok && r.status === 400) return { kind: "error", message: "This gotra isn't in the app yet (known: Kaushika, Bharadwaja)." };
+  if (!r.ok && r.status === 400) return { kind: "error", message: "No pravara data for this gotra yet. Pick one from the list in Profile." };
   return { kind: "error", message: "Couldn't reach the service. Try again." };
+}
+
+export type Gotra = components["schemas"]["Gotra"];
+
+/** Gotras with pravara data; falls back to the bundled copy so Profile always has the list. */
+export async function fetchGotras(fetchImpl: typeof fetch = fetch): Promise<Gotra[]> {
+  const fallback = (gotrasSample as { gotras: Gotra[] }).gotras;
+  if (FORCE_SAMPLE) return fallback;
+  const r = await getJson("/v1/gotras", fetchImpl);
+  const list = r.ok ? (r.body as { gotras?: Gotra[] }).gotras : undefined;
+  return Array.isArray(list) && list.length ? list : fallback;
 }

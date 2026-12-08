@@ -1,12 +1,21 @@
-import { useState } from "react";
-import type { Lang } from "../api/client";
+import { useEffect, useState } from "react";
+import { fetchGotras, type Gotra, type Lang } from "../api/client";
 import { PLACES } from "../sankalpam/places";
 import { type Profile, useProfile } from "./profile";
+
+const OTHER = "__other__";
 
 export function ProfileScreen() {
   const [saved, save] = useProfile();
   const [draft, setDraft] = useState<Profile>(saved);
   const [done, setDone] = useState(false);
+  const [gotras, setGotras] = useState<Gotra[]>([]);
+  useEffect(() => {
+    fetchGotras().then(setGotras);
+  }, []);
+  const known = gotras.find((g) => [g.en, g.te, g.id].some((n) => n.toLowerCase() === draft.gotra.trim().toLowerCase()));
+  const [other, setOther] = useState(false);
+  const gotraChoice = other || (draft.gotra && gotras.length > 0 && !known) ? OTHER : (known?.en ?? "");
   const set = (patch: Partial<Profile>) => {
     setDraft((d) => ({ ...d, ...patch }));
     setDone(false);
@@ -36,7 +45,35 @@ export function ProfileScreen() {
         </div>
         <div className="field">
           <label htmlFor="p-gotra">Gotra</label>
-          <input id="p-gotra" maxLength={40} placeholder="Type your gotra, e.g. Kaushika" value={draft.gotra} onChange={(e) => set({ gotra: e.target.value })} />
+          <select
+            id="p-gotra"
+            value={gotraChoice}
+            onChange={(e) => {
+              const v = e.target.value;
+              setOther(v === OTHER);
+              set({ gotra: v === OTHER ? "" : v });
+            }}
+          >
+            <option value="">Choose your gotra</option>
+            {gotras.map((g) => (
+              <option key={g.id} value={g.en}>
+                {g.en} ({g.te})
+              </option>
+            ))}
+            <option value={OTHER}>Other (type it)</option>
+          </select>
+          {gotraChoice === OTHER && (
+            <input
+              aria-label="Your gotra"
+              maxLength={40}
+              placeholder="Type your gotra"
+              value={draft.gotra}
+              onChange={(e) => set({ gotra: e.target.value })}
+            />
+          )}
+          {gotraChoice === OTHER && (
+            <p className="hint">Used as typed in the Sankalpam. Pravara is only available for gotras in the list.</p>
+          )}
         </div>
         <div className="field">
           <label htmlFor="p-place">Place</label>

@@ -46,9 +46,26 @@ export interface paths {
         };
         /**
          * Generate a Pravara/Abhivadana for a gotra
-         * @description Looks up the pravara rishis for the given gotra and fills the fixed Pravara/Abhivadana template with them plus sutra/shakha/name. Known gotras (Telugu or English spelling accepted): ['కౌశిక', 'భరద్వాజ'].
+         * @description Looks up the pravara rishis for the given gotra and fills the fixed Pravara/Abhivadana template with them plus sutra/shakha/name. Known gotras (Telugu or English spelling accepted): ['ఆత్రేయ', 'కాశ్యప', 'కౌండిన్య', 'కౌశిక', 'భరద్వాజ', 'విశ్వామిత్ర', 'శ్రీవత్స'].
          */
         get: operations["pravara_v1_pravara_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/gotras": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gotras the app has pravara data for */
+        get: operations["gotras_v1_gotras_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -140,6 +157,28 @@ export interface components {
              * @description True while a priest still has to confirm this row's wording.
              */
             needs_review: boolean;
+        };
+        /** Gotra */
+        Gotra: {
+            /**
+             * Id
+             * @description Canonical (Telugu) key; also accepted as the `gotra` param anywhere.
+             */
+            id: string;
+            /** Te */
+            te: string;
+            /** En */
+            en: string;
+            /**
+             * Rishis
+             * @description Number of pravara rishis (3 = trayarsheya, 5 = pancharsheya).
+             */
+            rishis: number;
+        };
+        /** GotrasResponse */
+        GotrasResponse: {
+            /** Gotras */
+            gotras: components["schemas"]["Gotra"][];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -438,7 +477,7 @@ export interface operations {
     pravara_v1_pravara_get: {
         parameters: {
             query: {
-                /** @description Gotra name, Telugu or English spelling. One of: ['కౌశిక', 'భరద్వాజ']. */
+                /** @description Gotra name, Telugu or English spelling. One of: ['ఆత్రేయ', 'కాశ్యప', 'కౌండిన్య', 'కౌశిక', 'భరద్వాజ', 'విశ్వామిత్ర', 'శ్రీవత్స']. */
                 gotra: string;
                 /** @description Sutra (e.g. Apastamba). Defaults to the source example's, in `lang`. */
                 sutra?: string | null;
@@ -471,6 +510,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    gotras_v1_gotras_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GotrasResponse"];
                 };
             };
         };

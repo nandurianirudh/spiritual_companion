@@ -148,6 +148,11 @@ resolves through `GOTRA_ALIASES` — an index *derived* from `GOTRA_NAMES`
 drift when a gotra is added. The canonical key stored everywhere else
 (`GOTRA_PRAVARAS`, `GOTRA_LABELS`) stays Telugu-script regardless of `lang`.
 
+Seven gotras have pravara data (Kaushika, Bharadwaja, Kaundinya, Vishwamitra,
+Kashyapa, Srivatsa, Atreya); sources per gotra are in `data.py`'s docstring.
+`GET /v1/gotras` lists them for the Profile dropdown, and `EXTRA_ALIASES`
+accepts common alternate spellings (Kausika, Koundinya, Athreya, ...).
+
 Same "OCR-transcribed, not priest-verified" caveat as the Sankalpam template
 applies to both the `te` and `en` Pravara wording — doubly so for the
 Bharadwaja gotra data, which (per `rituals/pravara/data.py`'s docstring) came from
