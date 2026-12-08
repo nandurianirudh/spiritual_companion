@@ -45,6 +45,14 @@ export function SankalpamScreen() {
     return () => ctrl.abort();
   }, [query]);
 
+  // Purpose applies at once (like the script toggle), so the closing changes without a separate tap.
+  const setPurpose = (purpose: Purpose) => {
+    setDraft((d) => ({ ...d, purpose }));
+    setQuery((q) => ({ ...q, purpose }));
+  };
+  // Name/gotra apply when the field loses focus, as well as on Generate.
+  const commitWho = () => setQuery((q) => ({ ...q, name: draft.name, gotra: draft.gotra }));
+
   const setLang = (lang: Lang) => {
     setDraft((d) => ({ ...d, lang }));
     setQuery((q) => ({ ...q, lang }));
@@ -120,7 +128,7 @@ export function SankalpamScreen() {
           <select
             id="purpose"
             value={draft.purpose}
-            onChange={(e) => setDraft((d) => ({ ...d, purpose: e.target.value as Purpose }))}
+            onChange={(e) => setPurpose(e.target.value as Purpose)}
           >
             {PURPOSES.map((p) => (
               <option key={p.id} value={p.id}>
@@ -140,6 +148,7 @@ export function SankalpamScreen() {
                 placeholder={draft.lang === "te" ? "అనిరుద్ధ" : "aniruddha"}
                 value={draft.name}
                 onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
+                onBlur={commitWho}
               />
             </div>
             <div className="field">
@@ -150,6 +159,7 @@ export function SankalpamScreen() {
                 placeholder={draft.lang === "te" ? "కౌశిక" : "Kaushika"}
                 value={draft.gotra}
                 onChange={(e) => setDraft((d) => ({ ...d, gotra: e.target.value }))}
+                onBlur={commitWho}
               />
             </div>
           </div>
