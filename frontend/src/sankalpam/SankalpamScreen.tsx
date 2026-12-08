@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { fetchSankalpam, type Lang, type Purpose, type SankalpamQuery, type SankalpamResult } from "../api/client";
+import { href } from "../nav/route";
+import { placeOf, useProfile, type Profile } from "../profile/profile";
+import { LangToggle } from "../ui/LangToggle";
 import { PanchangamDetails } from "./PanchangamDetails";
-import { DEFAULT_PLACE, PLACES, nowIn, type Place } from "./places";
+import { PLACES, nowIn, type Place } from "./places";
 import { SankalpamText } from "./SankalpamText";
 
 const HERE_ID = "here";
@@ -14,16 +17,18 @@ const PURPOSES: { id: Purpose; label: string }[] = [
   { id: "pooja", label: "Shodashopachara pooja" },
 ];
 
-function initialQuery(): SankalpamQuery {
-  const { date, time } = nowIn(DEFAULT_PLACE.tz);
-  const { city, lat, lng, tz } = DEFAULT_PLACE;
-  return { lang: "te", purpose: "sandhya_pratah", name: "", gotra: "", date, time, city, lat, lng, tz };
+function initialQuery(profile: Profile): SankalpamQuery {
+  const place = placeOf(profile);
+  const { date, time } = nowIn(place.tz);
+  const { city, lat, lng, tz } = place;
+  return { lang: profile.lang, purpose: "sandhya_pratah", name: profile.name, gotra: profile.gotra, date, time, city, lat, lng, tz };
 }
 
 export function SankalpamScreen() {
   // `draft` is what the form shows; `query` is what was last submitted and fetched.
-  const [draft, setDraft] = useState<SankalpamQuery>(initialQuery);
-  const [placeId, setPlaceId] = useState<string>(DEFAULT_PLACE.id);
+  const [profile] = useProfile();
+  const [draft, setDraft] = useState<SankalpamQuery>(() => initialQuery(profile));
+  const [placeId, setPlaceId] = useState<string>(profile.placeId);
   const [here, setHere] = useState<Place | null>(null);
   const [locating, setLocating] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
@@ -105,7 +110,8 @@ export function SankalpamScreen() {
   return (
     <main className="screen">
       <header className="hero">
-        <p className="eyebrow">Daily Sandhyavandanam</p>
+        <a className="back floating" href={href.library()} aria-label="Back to Library">‹</a>
+        <p className="eyebrow">Library</p>
         <h1>
           Sankalpam <span lang="te">సంకల్పం</span>
         </h1>
@@ -130,29 +136,10 @@ export function SankalpamScreen() {
           </select>
         </div>
         {draft.purpose && !draft.purpose.startsWith("sandhya") && (
-          <div className="row">
-            <div className="field">
-              <label htmlFor="name">Name</label>
-              <input
-                id="name"
-                maxLength={80}
-                autoComplete="given-name"
-                placeholder={draft.lang === "te" ? "అనిరుద్ధ" : "aniruddha"}
-                value={draft.name}
-                onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="gotra">Gotra</label>
-              <input
-                id="gotra"
-                maxLength={40}
-                placeholder={draft.lang === "te" ? "కౌశిక" : "Kaushika"}
-                value={draft.gotra}
-                onChange={(e) => setDraft((d) => ({ ...d, gotra: e.target.value }))}
-              />
-            </div>
-          </div>
+          <p className="hint">
+            {profile.name && profile.gotra ? `Name and gotra from your profile: ${profile.name}, ${profile.gotra}. ` : "No name or gotra yet; they show as blanks. "}
+            <a href={href.profile}>Edit profile</a>
+          </p>
         )}
         <div className="field">
           <label htmlFor="place">Place</label>
@@ -252,18 +239,5 @@ export function SankalpamScreen() {
         </p>
       </footer>
     </main>
-  );
-}
-
-function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
-  return (
-    <div className="toggle" role="group" aria-label="Script">
-      <button type="button" aria-pressed={lang === "te"} onClick={() => onChange("te")} lang="te">
-        తెలుగు
-      </button>
-      <button type="button" aria-pressed={lang === "en"} onClick={() => onChange("en")}>
-        English
-      </button>
-    </div>
   );
 }

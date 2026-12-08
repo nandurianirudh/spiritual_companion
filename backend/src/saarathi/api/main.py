@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from saarathi.api.routers import achamanam, pranayamam, pravara, sankalpam
+from saarathi.api.routers import achamanam, practices, pranayamam, pravara, sankalpam
 
 API_PREFIX = "/v1"
 
@@ -44,5 +44,5 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-for _module in (sankalpam, pravara, achamanam, pranayamam):
+for _module in (sankalpam, pravara, achamanam, pranayamam, practices):
     app.include_router(_module.router, prefix=API_PREFIX)

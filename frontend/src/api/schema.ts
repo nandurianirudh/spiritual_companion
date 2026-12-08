@@ -97,6 +97,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/practices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List practices and their steps */
+        get: operations["practices_v1_practices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -246,6 +263,31 @@ export interface components {
             transitions: {
                 [key: string]: components["schemas"]["Transition"];
             };
+        };
+        /** Practice */
+        Practice: {
+            /** Id */
+            id: string;
+            /**
+             * Title
+             * @description Display name, in `lang`.
+             */
+            title: string;
+            /**
+             * Steps
+             * @description Step ids in order; each is also a `/v1/<step>` endpoint.
+             */
+            steps: string[];
+            /**
+             * Purposes
+             * @description Sankalpam `purpose` values this practice uses; first is the default.
+             */
+            purposes: string[];
+        };
+        /** PracticesResponse */
+        PracticesResponse: {
+            /** Practices */
+            practices: components["schemas"]["Practice"][];
         };
         /** PranayamamResponse */
         PranayamamResponse: {
@@ -484,6 +526,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PranayamamResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    practices_v1_practices_get: {
+        parameters: {
+            query?: {
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticesResponse"];
                 };
             };
             /** @description Validation Error */

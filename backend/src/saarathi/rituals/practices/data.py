@@ -1,0 +1,31 @@
+"""Practices: named flows of reusable steps (user decision 2026-12-08).
+
+A practice is just an ordered list of step ids plus the Sankalpam purposes
+it can use. Adding a practice = adding a row here; the web UI renders any
+step id it knows. Step ids map 1:1 to `/v1/<step>` endpoints.
+"""
+
+from __future__ import annotations
+
+STEPS = ("achamanam", "pranayamam", "sankalpam")
+
+PRACTICES: tuple[dict, ...] = (
+    {
+        "id": "sandhyavandanam",
+        "title": {"te": "సంధ్యావందనం", "en": "Sandhyavandanam"},
+        "steps": ["achamanam", "pranayamam", "sankalpam"],
+        "purposes": ["sandhya_pratah", "sandhya_madhyahnika", "sandhya_sayam"],
+    },
+    {
+        "id": "yajnopavita",
+        "title": {"te": "యజ్ఞోపవీత ధారణం", "en": "Yajnopavita dharana"},
+        "steps": ["achamanam", "pranayamam", "sankalpam"],
+        "purposes": ["yajnopavita"],
+    },
+    {
+        "id": "pooja",
+        "title": {"te": "షోడశోపచార పూజ", "en": "Shodashopachara pooja"},
+        "steps": ["achamanam", "pranayamam", "sankalpam"],
+        "purposes": ["pooja"],
+    },
+)

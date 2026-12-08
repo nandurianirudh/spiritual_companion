@@ -1,0 +1,70 @@
+import { useState } from "react";
+import type { Lang } from "../api/client";
+import { PLACES } from "../sankalpam/places";
+import { type Profile, useProfile } from "./profile";
+
+export function ProfileScreen() {
+  const [saved, save] = useProfile();
+  const [draft, setDraft] = useState<Profile>(saved);
+  const [done, setDone] = useState(false);
+  const set = (patch: Partial<Profile>) => {
+    setDraft((d) => ({ ...d, ...patch }));
+    setDone(false);
+  };
+
+  return (
+    <main className="screen">
+      <header className="hero">
+        <p className="eyebrow">Profile</p>
+        <h1>
+          About you <span lang="te">వివరాలు</span>
+        </h1>
+        <p className="lede">Entered once, used in every Sankalpam. Saved only on this device.</p>
+      </header>
+      <form
+        className="card form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          save({ ...draft, name: draft.name.trim(), gotra: draft.gotra.trim() });
+          setDone(true);
+        }}
+      >
+        <div className="field">
+          <label htmlFor="p-name">Name</label>
+          <input id="p-name" maxLength={80} autoComplete="given-name" placeholder="అనిరుద్ధ" value={draft.name} onChange={(e) => set({ name: e.target.value })} />
+          <p className="hint">Write it in the script you recite in. Used in yajnopavita and pooja Sankalpams.</p>
+        </div>
+        <div className="field">
+          <label htmlFor="p-gotra">Gotra</label>
+          <input id="p-gotra" maxLength={40} placeholder="కౌశిక / Kaushika" value={draft.gotra} onChange={(e) => set({ gotra: e.target.value })} />
+        </div>
+        <div className="field">
+          <label htmlFor="p-place">Place</label>
+          <select id="p-place" value={draft.placeId} onChange={(e) => set({ placeId: e.target.value })}>
+            {PLACES.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.city}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="p-lang">Script</label>
+          <select id="p-lang" value={draft.lang} onChange={(e) => set({ lang: e.target.value as Lang })}>
+            <option value="te">తెలుగు</option>
+            <option value="en">English (IAST)</option>
+          </select>
+        </div>
+        <button type="submit" className="primary">
+          Save
+        </button>
+        {done && (
+          <p className="hint" role="status">
+            Saved on this device.
+          </p>
+        )}
+      </form>
+      <p className="footer">Clearing your browser data or switching phones removes the profile.</p>
+    </main>
+  );
+}

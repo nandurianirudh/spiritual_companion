@@ -43,3 +43,15 @@ def test_sankalpam_provider_failure_is_502(monkeypatch):
     monkeypatch.setattr(route, "get_panchangam", boom)
     r = client.get("/v1/sankalpam", params={"date": "2026-08-29", "time": "06:00"})
     assert r.status_code == 502
+
+
+def test_practices_list_steps_and_purposes():
+    from saarathi.rituals.practices.data import STEPS
+    from saarathi.rituals.sankalpam.purpose import PURPOSES
+
+    for lang in ("te", "en"):
+        body = client.get("/v1/practices", params={"lang": lang}).json()
+        ids = [p["id"] for p in body["practices"]]
+        assert ids == ["sandhyavandanam", "yajnopavita", "pooja"]
+        for p in body["practices"]:
+            assert set(p["steps"]) <= set(STEPS) and set(p["purposes"]) <= set(PURPOSES)
