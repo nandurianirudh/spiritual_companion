@@ -8,7 +8,7 @@ export type Side = "right" | "left" | null | undefined;
 
 const CX = 100;
 const POINTS: Record<BodyPart, { y: number; dx: number }> = {
-  head: { y: 28, dx: 0 },
+  head: { y: 22, dx: 0 },
   eye: { y: 64, dx: 15 },
   ear: { y: 74, dx: 41 },
   nose: { y: 80, dx: 0 },
@@ -42,7 +42,7 @@ export function BodyDiagram({ part, side, label }: { part?: BodyPart | null; sid
           {/* brows, eyes, nose, mouth */}
           <path d="M78 56 q7 -4 14 0 M108 56 q7 -4 14 0" />
           <path d="M80 65 q5 -3 10 0 M110 65 q5 -3 10 0" />
-          <path d="M100 66 v16 q-5 4 -7 3 M100 82 q5 4 7 3" />
+          <path d="M94 81 q-3 3 0 5 q6 3 12 0 q3 -2 0 -5" />
           <path d="M89 100 q11 7 22 0" />
           {/* neck, shoulders, torso */}
           <path d="M88 116 v14 q-30 4 -48 22 q-6 8 -7 30 M112 116 v14 q30 4 48 22 q6 8 7 30" />
@@ -51,15 +51,10 @@ export function BodyDiagram({ part, side, label }: { part?: BodyPart | null; sid
           {/* seat */}
           <rect x="44" y="246" width="112" height="14" rx="7" className="soft" />
         </g>
-        {/* hairline, so the forehead reads clearly */}
-        <path d="M70 50 Q100 22 130 50" className="outline-soft" fill="none" />
-        {/* Urdhva pundram (Tirumala style): white Y-shaped namam from the nose bridge up to the
-            hairline, with a red srichurnam line in the middle. Kept within the forehead. */}
-        <path
-          d="M84.5 41.5 L90.5 40.5 Q91.5 50 100 55 Q108.5 50 109.5 40.5 L115.5 41.5 Q114.5 55 102.2 60.5 L101.6 68 L98.4 68 L97.8 60.5 Q85.5 55 84.5 41.5 Z"
-          className="namam"
-        />
-        <path d="M100 40 V55" className="srichurnam" />
+        {/* Thenkalai urdhva pundram: white namam with a flat base and a short padam on the
+            nose bridge, red srichurnam in the middle. Shape approved by the user from renders. */}
+        <path d="M89 32 H95 V56 H105 V32 H111 V61 H102 V67 H98 V61 H89 Z" className="namam" />
+        <path d="M100 34 V55" className="srichurnam" />
         {faint.map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r="2.5" className="dot" />
         ))}
