@@ -9,6 +9,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
 
 from saarathi.core.lang import validate_lang
 from saarathi.panchangam.client import get_panchangam
+from saarathi.rituals.sankalpam.purpose import validate_purpose
 from saarathi.rituals.sankalpam.rules import build_sankalpam
 
 app = typer.Typer()
@@ -27,13 +28,19 @@ def sankalpam(
     lang: str = typer.Option(
         "te", help="Output script: 'te' (Telugu) or 'en' (IAST-romanized)."
     ),
+    purpose: str = typer.Option(
+        "sandhya_pratah", help="sandhya_pratah | sandhya_madhyahnika | sandhya_sayam | yajnopavita | pooja"
+    ),
+    name: str = typer.Option("", help="Performer's name (yajnopavita/pooja)."),
+    gotra: str = typer.Option("", help="Performer's gotra (yajnopavita/pooja)."),
 ):
     try:
         validate_lang(lang)
+        validate_purpose(purpose)
     except ValueError as e:
         raise typer.BadParameter(str(e)) from e
     panchangam = get_panchangam(date, lat, lng, city=city, tz=tz, lang=lang, ritual_time=time)
-    typer.echo(build_sankalpam(panchangam, lang=lang))
+    typer.echo(build_sankalpam(panchangam, lang=lang, purpose=purpose, name=name, gotra=gotra))
 
 
 def main() -> None:

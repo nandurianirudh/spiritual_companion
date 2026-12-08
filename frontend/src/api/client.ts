@@ -14,8 +14,13 @@ export type Lang = "te" | "en";
 export type Panchangam = components["schemas"]["Panchangam"];
 export type SankalpamResponse = components["schemas"]["SankalpamResponse"];
 
+export type Purpose = "sandhya_pratah" | "sandhya_madhyahnika" | "sandhya_sayam" | "yajnopavita" | "pooja";
+
 export interface SankalpamQuery {
   lang: Lang;
+  purpose?: Purpose; // backend default: sandhya_pratah
+  name?: string; // used by yajnopavita / pooja only
+  gotra?: string;
   date: string; // YYYY-MM-DD
   time: string; // HH:MM
   lat: number;
@@ -49,6 +54,9 @@ export function buildSankalpamUrl(q: SankalpamQuery, base = API_URL): string {
     city: q.city,
     tz: q.tz,
   });
+  if (q.purpose) params.set("purpose", q.purpose);
+  if (q.name?.trim()) params.set("name", q.name.trim());
+  if (q.gotra?.trim()) params.set("gotra", q.gotra.trim());
   return `${base}/v1/sankalpam?${params}`;
 }
 

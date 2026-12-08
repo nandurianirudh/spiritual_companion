@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Lang, Panchangam } from "../api/client";
+import type { Lang } from "../api/client";
 import { segmentSankalpam, type Slot } from "./highlight";
 
 const SLOT_LABELS: Record<Slot, string> = {
@@ -11,9 +11,19 @@ const SLOT_LABELS: Record<Slot, string> = {
   tithi: "Lunar day (tithi)",
   vara: "Weekday (vara)",
   nakshatra: "Star (nakshatra)",
+  gotra: "Your gotra",
+  name: "Your name",
 };
 
-export function SankalpamText({ text, panchangam, lang }: { text: string; panchangam: Panchangam; lang: Lang }) {
+export function SankalpamText({
+  text,
+  slots,
+  lang,
+}: {
+  text: string;
+  slots: Partial<Record<Slot, string>>;
+  lang: Lang;
+}) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -29,7 +39,7 @@ export function SankalpamText({ text, panchangam, lang }: { text: string; pancha
   return (
     <figure className="sankalpam">
       <blockquote lang={lang === "te" ? "te" : "sa-Latn"} className={`verse verse-${lang}`}>
-        {segmentSankalpam(text, panchangam).map((s, i) =>
+        {segmentSankalpam(text, slots).map((s, i) =>
           s.slot ? (
             <mark key={i} title={SLOT_LABELS[s.slot]}>
               {s.text}
@@ -41,7 +51,7 @@ export function SankalpamText({ text, panchangam, lang }: { text: string; pancha
       </blockquote>
       <figcaption>
         <span className="legend">
-          <mark>Highlighted</mark> words come from today's Panchangam.
+          <mark>Highlighted</mark> words change with the Panchangam or your profile.
         </span>
         <button type="button" className="secondary" onClick={copy}>
           {copied ? "Copied" : "Copy text"}

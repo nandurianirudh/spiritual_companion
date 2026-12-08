@@ -1,15 +1,23 @@
 import { useEffect, useState } from "react";
-import { fetchSankalpam, type Lang, type SankalpamQuery, type SankalpamResult } from "../api/client";
+import { fetchSankalpam, type Lang, type Purpose, type SankalpamQuery, type SankalpamResult } from "../api/client";
 import { PanchangamDetails } from "./PanchangamDetails";
 import { DEFAULT_PLACE, PLACES, nowIn, type Place } from "./places";
 import { SankalpamText } from "./SankalpamText";
 
 const HERE_ID = "here";
 
+const PURPOSES: { id: Purpose; label: string }[] = [
+  { id: "sandhya_pratah", label: "Sandhyavandanam: morning (prātaḥ)" },
+  { id: "sandhya_madhyahnika", label: "Sandhyavandanam: midday (mādhyāhnika)" },
+  { id: "sandhya_sayam", label: "Sandhyavandanam: evening (sāyaṁ)" },
+  { id: "yajnopavita", label: "Yajnopavita dharana" },
+  { id: "pooja", label: "Shodashopachara pooja" },
+];
+
 function initialQuery(): SankalpamQuery {
   const { date, time } = nowIn(DEFAULT_PLACE.tz);
   const { city, lat, lng, tz } = DEFAULT_PLACE;
-  return { lang: "te", date, time, city, lat, lng, tz };
+  return { lang: "te", purpose: "sandhya_pratah", name: "", gotra: "", date, time, city, lat, lng, tz };
 }
 
 export function SankalpamScreen() {
@@ -36,6 +44,14 @@ export function SankalpamScreen() {
       });
     return () => ctrl.abort();
   }, [query]);
+
+  // Purpose applies at once (like the script toggle), so the closing changes without a separate tap.
+  const setPurpose = (purpose: Purpose) => {
+    setDraft((d) => ({ ...d, purpose }));
+    setQuery((q) => ({ ...q, purpose }));
+  };
+  // Name/gotra apply when the field loses focus, as well as on Generate.
+  const commitWho = () => setQuery((q) => ({ ...q, name: draft.name, gotra: draft.gotra }));
 
   const setLang = (lang: Lang) => {
     setDraft((d) => ({ ...d, lang }));
@@ -107,6 +123,50 @@ export function SankalpamScreen() {
       </header>
 
       <form className="card form" onSubmit={onSubmit} aria-label="Ritual details">
+        <div className="field">
+          <label htmlFor="purpose">For</label>
+          <select
+            id="purpose"
+            value={draft.purpose}
+            onChange={(e) => setPurpose(e.target.value as Purpose)}
+          >
+            {PURPOSES.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        {draft.purpose && !draft.purpose.startsWith("sandhya") && (
+          <div className="row">
+            <div className="field">
+              <label htmlFor="name">Name</label>
+              <input
+                id="name"
+                maxLength={80}
+                autoComplete="given-name"
+                placeholder="Type your name"
+                value={draft.name}
+                onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
+                onBlur={commitWho}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="gotra">Gotra</label>
+              <input
+                id="gotra"
+                maxLength={40}
+                placeholder="Type your gotra"
+                value={draft.gotra}
+                onChange={(e) => setDraft((d) => ({ ...d, gotra: e.target.value }))}
+                onBlur={commitWho}
+              />
+            </div>
+          </div>
+        )}
+        {draft.purpose && !draft.purpose.startsWith("sandhya") && (!draft.name?.trim() || !draft.gotra?.trim()) && (
+          <p className="hint">Until you type your name and gotra, they show as ____ in the Sankalpam.</p>
+        )}
         <div className="field">
           <label htmlFor="place">Place</label>
           <select id="place" value={placeId} onChange={(e) => onPlaceChange(e.target.value)}>
@@ -185,7 +245,13 @@ export function SankalpamScreen() {
         ) : (
           showing && (
             <div className={loading ? "stale" : undefined}>
-              <SankalpamText text={showing.sankalpam} panchangam={showing.panchangam} lang={query.lang} />
+              <SankalpamText text={showing.sankalpam} slots={showing.slots ?? {}} lang={query.lang} />
+              {showing.desha && (
+                <p className="hint">
+                  Place line: {showing.desha.region_id === "default" ? "book's wording (no curated place nearby)" : showing.desha.label}
+                  {showing.desha.needs_review && " · awaiting priest check"}
+                </p>
+              )}
               <PanchangamDetails p={showing.panchangam} />
             </div>
           )

@@ -1,16 +1,60 @@
-"""Fills the fixed Sankalpam template with dynamic Panchangam values."""
+"""Fills the Sankalpam template: Panchangam slots, desha line, closing clause."""
 
 from __future__ import annotations
 
-from saarathi.panchangam.schema import Panchangam
+from dataclasses import dataclass, field
+
 from saarathi.core.lang import validate_lang
+from saarathi.panchangam.schema import Panchangam
+from saarathi.rituals.pravara.data import GOTRA_NAMES, resolve_gotra
+from saarathi.rituals.sankalpam.desha import DEFAULT, Region, desha_forms, nearest_region
+from saarathi.rituals.sankalpam.forms import slot_forms
+from saarathi.rituals.sankalpam.purpose import closing, uses_name, validate_purpose
 from saarathi.rituals.sankalpam.template import SANKALPAM_TEMPLATES, SLOT_FIELDS
 
 
-def build_sankalpam(panchangam: Panchangam, *, lang: str = "te") -> str:
+@dataclass(frozen=True)
+class SankalpamResult:
+    text: str
+    slots: dict[str, str] = field(default_factory=dict)
+    region: Region = DEFAULT
+
+
+def gotra_form(gotra: str, lang: str) -> str:
+    """A known gotra in `lang`'s script ("Kaushika" -> "కౌశిక" for te);
+    anything else is used exactly as typed."""
+    key = resolve_gotra(gotra) if gotra.strip() else None
+    return GOTRA_NAMES[key][lang] if key else gotra.strip()
+
+
+def resolve_sankalpam(
+    panchangam: Panchangam,
+    *,
+    lang: str = "te",
+    purpose: str = "sandhya_pratah",
+    name: str = "",
+    gotra: str = "",
+) -> SankalpamResult:
     validate_lang(lang)
-    slots = {field: getattr(panchangam, field) for field in SLOT_FIELDS}
-    missing = [field for field, value in slots.items() if not value]
+    validate_purpose(purpose)
+    missing = [f for f in SLOT_FIELDS if not getattr(panchangam, f)]
     if missing:
         raise ValueError(f"Panchangam missing required field(s) for Sankalpam: {missing}")
-    return SANKALPAM_TEMPLATES[lang].format(**slots)
+    slots = slot_forms(panchangam, lang)
+    loc = panchangam.location
+    region = nearest_region(loc.latitude, loc.longitude)
+    text = SANKALPAM_TEMPLATES[lang].format(
+        **slots,
+        **desha_forms(region, lang),
+        closing=closing(purpose, lang, name=name.strip(), gotra=gotra_form(gotra, lang)),
+    )
+    if uses_name(purpose):
+        if name.strip():
+            slots["name"] = name.strip()
+        if gotra.strip():
+            slots["gotra"] = gotra_form(gotra, lang)
+    return SankalpamResult(text=text, slots=slots, region=region)
+
+
+def build_sankalpam(panchangam: Panchangam, *, lang: str = "te", **kwargs: str) -> str:
+    return resolve_sankalpam(panchangam, lang=lang, **kwargs).text
