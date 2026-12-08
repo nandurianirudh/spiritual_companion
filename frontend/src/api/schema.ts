@@ -109,6 +109,21 @@ export interface components {
              */
             achamanam: string;
         };
+        /** Desha */
+        Desha: {
+            /**
+             * Region Id
+             * @description Curated place the location snapped to, or 'default' (book wording).
+             */
+            region_id: string;
+            /** Label */
+            label: string;
+            /**
+             * Needs Review
+             * @description True while a priest still has to confirm this row's wording.
+             */
+            needs_review: boolean;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -255,6 +270,15 @@ export interface components {
              * @description Filled Sankalpam text, in the language requested via `lang`.
              */
             sankalpam: string;
+            /**
+             * Slots
+             * @description The exact strings filled into the text, keyed by slot (the 8 Panchangam slots, plus name/gotra when used). Use these, not `panchangam`, to highlight the text.
+             * @default {}
+             */
+            slots: {
+                [key: string]: string;
+            };
+            desha?: components["schemas"]["Desha"] | null;
             /** @description Canonical Panchangam values the Sankalpam was resolved against, including each anga's transition time and next value. */
             panchangam: components["schemas"]["Panchangam"];
         };
@@ -332,6 +356,12 @@ export interface operations {
                 city?: string;
                 /** @description IANA timezone of the ritual location. Also used to compute the default `time` (current clock time) when `time` is omitted. */
                 tz?: string;
+                /** @description Practice the Sankalpam is for; sets the closing clause. One of: sandhya_pratah, sandhya_madhyahnika, sandhya_sayam, yajnopavita, pooja. */
+                purpose?: string;
+                /** @description Performer's name (yajnopavita/pooja only), in `lang`'s script. */
+                name?: string;
+                /** @description Performer's gotra (yajnopavita/pooja only). */
+                gotra?: string;
                 /** @description Ritual time, 24h `HH:MM`. Determines which side of each anga's transition (tithi/nakshatra/yoga/karana) is used — e.g. a nakshatra that changes mid-morning shows differently before vs. after that instant. Defaults to the current time in `tz` if omitted. */
                 time?: string | null;
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */

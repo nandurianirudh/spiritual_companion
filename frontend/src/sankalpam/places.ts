@@ -10,6 +10,8 @@ export interface Place {
 export const PLACES: readonly Place[] = [
   { id: "hyderabad", city: "Hyderabad", lat: 17.385, lng: 78.486, tz: "Asia/Kolkata" },
   { id: "vijayawada", city: "Vijayawada", lat: 16.5062, lng: 80.648, tz: "Asia/Kolkata" },
+  { id: "tempalle", city: "Tempalle (Gannavaram)", lat: 16.59, lng: 80.831, tz: "Asia/Kolkata" },
+  { id: "peddamuttevi", city: "Peddamuttevi (Movva)", lat: 16.226, lng: 80.917, tz: "Asia/Kolkata" },
   { id: "visakhapatnam", city: "Visakhapatnam", lat: 17.6868, lng: 83.2185, tz: "Asia/Kolkata" },
   { id: "tirupati", city: "Tirupati", lat: 13.6288, lng: 79.4192, tz: "Asia/Kolkata" },
   { id: "warangal", city: "Warangal", lat: 17.9689, lng: 79.5941, tz: "Asia/Kolkata" },

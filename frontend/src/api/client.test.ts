@@ -28,6 +28,13 @@ describe("buildSankalpamUrl", () => {
       tz: "Asia/Kolkata",
     });
   });
+
+  it("adds purpose, name and gotra only when set", () => {
+    const url = new URL(buildSankalpamUrl({ ...q, purpose: "pooja", name: " అనిరుద్ధ ", gotra: "" }, "https://x.test"));
+    expect(url.searchParams.get("purpose")).toBe("pooja");
+    expect(url.searchParams.get("name")).toBe("అనిరుద్ధ");
+    expect(url.searchParams.has("gotra")).toBe(false);
+  });
 });
 
 describe("fetchSankalpam", () => {

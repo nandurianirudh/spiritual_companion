@@ -1,15 +1,23 @@
 import { useEffect, useState } from "react";
-import { fetchSankalpam, type Lang, type SankalpamQuery, type SankalpamResult } from "../api/client";
+import { fetchSankalpam, type Lang, type Purpose, type SankalpamQuery, type SankalpamResult } from "../api/client";
 import { PanchangamDetails } from "./PanchangamDetails";
 import { DEFAULT_PLACE, PLACES, nowIn, type Place } from "./places";
 import { SankalpamText } from "./SankalpamText";
 
 const HERE_ID = "here";
 
+const PURPOSES: { id: Purpose; label: string }[] = [
+  { id: "sandhya_pratah", label: "Sandhyavandanam: morning (prātaḥ)" },
+  { id: "sandhya_madhyahnika", label: "Sandhyavandanam: midday (mādhyāhnika)" },
+  { id: "sandhya_sayam", label: "Sandhyavandanam: evening (sāyaṁ)" },
+  { id: "yajnopavita", label: "Yajnopavita dharana" },
+  { id: "pooja", label: "Shodashopachara pooja" },
+];
+
 function initialQuery(): SankalpamQuery {
   const { date, time } = nowIn(DEFAULT_PLACE.tz);
   const { city, lat, lng, tz } = DEFAULT_PLACE;
-  return { lang: "te", date, time, city, lat, lng, tz };
+  return { lang: "te", purpose: "sandhya_pratah", name: "", gotra: "", date, time, city, lat, lng, tz };
 }
 
 export function SankalpamScreen() {
@@ -108,6 +116,45 @@ export function SankalpamScreen() {
 
       <form className="card form" onSubmit={onSubmit} aria-label="Ritual details">
         <div className="field">
+          <label htmlFor="purpose">For</label>
+          <select
+            id="purpose"
+            value={draft.purpose}
+            onChange={(e) => setDraft((d) => ({ ...d, purpose: e.target.value as Purpose }))}
+          >
+            {PURPOSES.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        {draft.purpose && !draft.purpose.startsWith("sandhya") && (
+          <div className="row">
+            <div className="field">
+              <label htmlFor="name">Name</label>
+              <input
+                id="name"
+                maxLength={80}
+                autoComplete="given-name"
+                placeholder={draft.lang === "te" ? "అనిరుద్ధ" : "aniruddha"}
+                value={draft.name}
+                onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="gotra">Gotra</label>
+              <input
+                id="gotra"
+                maxLength={40}
+                placeholder={draft.lang === "te" ? "కౌశిక" : "Kaushika"}
+                value={draft.gotra}
+                onChange={(e) => setDraft((d) => ({ ...d, gotra: e.target.value }))}
+              />
+            </div>
+          </div>
+        )}
+        <div className="field">
           <label htmlFor="place">Place</label>
           <select id="place" value={placeId} onChange={(e) => onPlaceChange(e.target.value)}>
             {here && <option value={HERE_ID}>My location ({here.tz})</option>}
@@ -185,7 +232,13 @@ export function SankalpamScreen() {
         ) : (
           showing && (
             <div className={loading ? "stale" : undefined}>
-              <SankalpamText text={showing.sankalpam} panchangam={showing.panchangam} lang={query.lang} />
+              <SankalpamText text={showing.sankalpam} slots={showing.slots ?? {}} lang={query.lang} />
+              {showing.desha && (
+                <p className="hint">
+                  Place line: {showing.desha.region_id === "default" ? "book's wording (no curated place nearby)" : showing.desha.label}
+                  {showing.desha.needs_review && " · awaiting priest check"}
+                </p>
+              )}
               <PanchangamDetails p={showing.panchangam} />
             </div>
           )

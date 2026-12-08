@@ -115,6 +115,16 @@ agreement doc's canonical schema — these field names are shared 1:1 between
 from the source PDF and not yet verified against a priest/authoritative
 source — flag this if editing ritual text.
 
+Beyond the 8 Panchangam slots the template has three more, each from its own module:
+`forms.py` reshapes provider values first (strips "ఋతువు"/"వారం"/"పక్షం"/"(Autumn)" so
+endings aren't doubled; customary weekday names from the book, printed p.94, e.g.
+"భౌమ వాసరే"; ayana as one compound "దక్షిణాయనే"). `desha.py` fills `{direction}`/`{rivers}`
+from a curated table (Srirangam anchor), snapping to the nearest curated place within
+150 km, else the book's own wording. `purpose.py` fills `{closing}` per practice
+(`sandhya_pratah|sandhya_madhyahnika|sandhya_sayam|yajnopavita|pooja`; name + gotra only
+for the last two). `resolve_sankalpam()` returns the text plus `slots` (exact strings
+inserted, which the UI highlights) and the matched region.
+
 `build_sankalpam(panchangam, lang="te")` picks between `SANKALPAM_TEMPLATE`
 (Telugu) and `SANKALPAM_TEMPLATE_EN` (IAST-romanized) — the `en` side is a
 transliteration of the identical wording, never a semantic translation.
