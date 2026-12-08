@@ -227,5 +227,12 @@ from the backend's OpenAPI schema (`npm run gen:api`) — regenerate it when a
 response model changes. If the backend is unreachable the UI shows a bundled
 sample (`src/api/sample-sankalpam.json`, real `build_sankalpam` output) with a
 visible banner; a 400 is shown as an input error, never replaced by the sample.
+App shell: hash routes (`src/nav/route.ts`) with three bottom tabs: Today
+(practice cards from `GET /v1/practices`, each a guided flow of step ids in
+`src/practices/PracticeFlow.tsx`), Library (each step alone, `src/steps/StepView.tsx`
+maps step id -> component), Profile (name, gotra, place, script in localStorage
+via `src/profile/profile.ts`; never sent anywhere except as Sankalpam/Pravara
+params). A new practice is a row in `rituals/practices/data.py`; a new step is
+a backend endpoint plus a case in `StepView`.
 Run from `frontend/`: `npm install`, `npm run dev` (proxies `/v1` to :8000),
 `npm test`, `npm run typecheck`, `npm run build`.

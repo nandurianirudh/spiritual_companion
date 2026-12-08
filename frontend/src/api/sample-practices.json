@@ -1,0 +1,86 @@
+{
+  "te": {
+    "practices": [
+      {
+        "id": "sandhyavandanam",
+        "title": "సంధ్యావందనం",
+        "steps": [
+          "achamanam",
+          "pranayamam",
+          "sankalpam"
+        ],
+        "purposes": [
+          "sandhya_pratah",
+          "sandhya_madhyahnika",
+          "sandhya_sayam"
+        ]
+      },
+      {
+        "id": "yajnopavita",
+        "title": "యజ్ఞోపవీత ధారణం",
+        "steps": [
+          "achamanam",
+          "pranayamam",
+          "sankalpam"
+        ],
+        "purposes": [
+          "yajnopavita"
+        ]
+      },
+      {
+        "id": "pooja",
+        "title": "షోడశోపచార పూజ",
+        "steps": [
+          "achamanam",
+          "pranayamam",
+          "sankalpam"
+        ],
+        "purposes": [
+          "pooja"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "practices": [
+      {
+        "id": "sandhyavandanam",
+        "title": "Sandhyavandanam",
+        "steps": [
+          "achamanam",
+          "pranayamam",
+          "sankalpam"
+        ],
+        "purposes": [
+          "sandhya_pratah",
+          "sandhya_madhyahnika",
+          "sandhya_sayam"
+        ]
+      },
+      {
+        "id": "yajnopavita",
+        "title": "Yajnopavita dharana",
+        "steps": [
+          "achamanam",
+          "pranayamam",
+          "sankalpam"
+        ],
+        "purposes": [
+          "yajnopavita"
+        ]
+      },
+      {
+        "id": "pooja",
+        "title": "Shodashopachara pooja",
+        "steps": [
+          "achamanam",
+          "pranayamam",
+          "sankalpam"
+        ],
+        "purposes": [
+          "pooja"
+        ]
+      }
+    ]
+  }
+}

@@ -8,6 +8,7 @@
  * as an error, never papered over with sample data.
  */
 import type { components } from "./schema";
+import practicesSample from "./sample-practices.json";
 import sample from "./sample-sankalpam.json";
 
 export type Lang = "te" | "en";
@@ -105,4 +106,55 @@ export async function fetchSankalpam(
   const body: unknown = await res.json().catch(() => null);
   if (!isSankalpamResponse(body)) return fallback("The Panchangam service sent an unexpected response.");
   return { kind: "live", data: body };
+}
+
+// ---- Practices, fixed texts, pravara --------------------------------------
+
+export type Practice = components["schemas"]["Practice"];
+export type StepText = "achamanam" | "pranayamam";
+
+const PRACTICE_SAMPLES = practicesSample as Record<Lang, { practices: Practice[] }>;
+
+async function getJson(path: string, fetchImpl: typeof fetch = fetch): Promise<{ ok: true; body: unknown } | { ok: false; status: number }> {
+  try {
+    const res = await fetchImpl(`${API_URL}${path}`, {
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return { ok: false, status: res.status };
+    return { ok: true, body: await res.json() };
+  } catch {
+    return { ok: false, status: 0 };
+  }
+}
+
+/** Practices list; falls back to the bundled copy so Today always renders. */
+export async function fetchPractices(lang: Lang, fetchImpl: typeof fetch = fetch): Promise<Practice[]> {
+  if (FORCE_SAMPLE) return PRACTICE_SAMPLES[lang].practices;
+  const r = await getJson(`/v1/practices?lang=${lang}`, fetchImpl);
+  const list = r.ok ? (r.body as { practices?: Practice[] }).practices : undefined;
+  return Array.isArray(list) ? list : PRACTICE_SAMPLES[lang].practices;
+}
+
+export async function fetchStepText(step: StepText, lang: Lang, fetchImpl: typeof fetch = fetch): Promise<string | null> {
+  const r = await getJson(`/v1/${step}?lang=${lang}`, fetchImpl);
+  if (!r.ok) return null;
+  const text = (r.body as Record<string, unknown>)[step];
+  return typeof text === "string" ? text : null;
+}
+
+export type PravaraResult = { kind: "ok"; text: string } | { kind: "error"; message: string };
+
+export async function fetchPravara(
+  q: { lang: Lang; gotra: string; name?: string },
+  fetchImpl: typeof fetch = fetch,
+): Promise<PravaraResult> {
+  const params = new URLSearchParams({ lang: q.lang, gotra: q.gotra });
+  if (q.name?.trim()) params.set("name", q.name.trim());
+  const r = await getJson(`/v1/pravara?${params}`, fetchImpl);
+  if (r.ok && typeof (r.body as { pravara?: unknown }).pravara === "string") {
+    return { kind: "ok", text: (r.body as { pravara: string }).pravara };
+  }
+  if (!r.ok && r.status === 400) return { kind: "error", message: "This gotra isn't in the app yet (known: Kaushika, Bharadwaja)." };
+  return { kind: "error", message: "Couldn't reach the service. Try again." };
 }

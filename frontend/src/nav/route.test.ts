@@ -1,0 +1,19 @@
+import { describe, expect, it } from "vitest";
+import { href, parseRoute } from "./route";
+
+describe("parseRoute", () => {
+  it.each([
+    ["", { tab: "today" }],
+    ["#/today", { tab: "today" }],
+    ["#/practice/pooja", { tab: "today", practice: "pooja" }],
+    ["#/library", { tab: "library" }],
+    ["#/library/achamanam", { tab: "library", step: "achamanam" }],
+    ["#/profile", { tab: "profile" }],
+    ["#/junk", { tab: "today" }],
+  ])("%s", (hash, route) => expect(parseRoute(hash)).toEqual(route));
+
+  it("round-trips hrefs", () => {
+    expect(parseRoute(href.practice("sandhyavandanam"))).toEqual({ tab: "today", practice: "sandhyavandanam" });
+    expect(parseRoute(href.library("pravara"))).toEqual({ tab: "library", step: "pravara" });
+  });
+});
