@@ -13,6 +13,7 @@ export function SegmentBar({
   onJump,
   lang,
   titles,
+  mainLabel,
 }: {
   prep: number;
   main: number;
@@ -20,6 +21,8 @@ export function SegmentBar({
   onJump: (i: number) => void;
   lang: Lang;
   titles: string[];
+  /** Label for the maroon part; defaults to "Upacharas". */
+  mainLabel?: string;
 }) {
   const seg = (i: number, group: "prep" | "main") => (
     <li key={i} className={`seg ${group} ${i < index ? "done" : i === index ? "current" : ""}`}>
@@ -40,7 +43,7 @@ export function SegmentBar({
           {t(lang, "prep")} {prepDone >= prep ? "✓" : `${Math.min(index + 1, prep)}/${prep}`}
         </span>
         <span className="main">
-          {t(lang, "upacharas")} {mainAt}/{main}
+          {mainLabel ?? t(lang, "upacharas")} {mainAt}/{main}
         </span>
       </div>
     </div>

@@ -28,7 +28,11 @@ export interface Profile {
   seating: Seating;
   /** Show the patra diagram and chips on the upachara cards. */
   patraGuide: boolean;
+  /** Yajnopavitas worn (book p.43): 1 brahmachari, 2 grihastha, 3 with uttariya. */
+  threads: Threads;
 }
+
+export type Threads = 1 | 2 | 3;
 
 export const DEFAULT_ASHTOTTARAM = "krishna_ashtottaram";
 
@@ -44,6 +48,7 @@ export const EMPTY_PROFILE: Profile = {
   patras: 5,
   seating: "facing",
   patraGuide: true,
+  threads: 2,
 };
 
 export function parseProfile(raw: string | null): Profile {
@@ -61,6 +66,7 @@ export function parseProfile(raw: string | null): Profile {
       patras: v.patras === 2 ? 2 : 5,
       seating: v.seating === "left" ? "left" : "facing",
       patraGuide: v.patraGuide !== false,
+      threads: v.threads === 1 || v.threads === 3 ? v.threads : 2,
     };
   } catch {
     return EMPTY_PROFILE;

@@ -228,6 +228,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/yajnopavita": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the Yajnopavita dharana texts
+         * @description Book_Books_sandhyavandhanam.pdf pp.38-45, plus user-approved additions (see rituals/yajnopavita/data.py).
+         */
+        get: operations["yajnopavita_v1_yajnopavita_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/gayatri": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the Gayatri japa
+         * @description Book_Books_sandhyavandhanam.pdf pp.15-16.
+         */
+        get: operations["gayatri_v1_gayatri_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -301,6 +341,32 @@ export interface components {
              * @description True while a priest still has to confirm this row's wording.
              */
             needs_review: boolean;
+        };
+        /** GayatriResponse */
+        GayatriResponse: {
+            /** Mantra */
+            mantra: string[];
+            /**
+             * Count
+             * @description Default number of recitations.
+             */
+            count: number;
+            /** Japa Instruction */
+            japa_instruction: string;
+            /**
+             * Avahana
+             * @description Long mode: nyasa lines before the japa.
+             */
+            avahana: components["schemas"]["TouchLine"][];
+            /** Avahana Instruction */
+            avahana_instruction: string;
+            /**
+             * Sampurnam
+             * @description Long mode: closing line after the japa.
+             */
+            sampurnam: string;
+            /** Sampurnam Instruction */
+            sampurnam_instruction: string;
         };
         /** Gotra */
         Gotra: {
@@ -635,6 +701,23 @@ export interface components {
             /** Texts */
             texts: components["schemas"]["TextInfo"][];
         };
+        /** ThreadCount */
+        ThreadCount: {
+            /** Count */
+            count: number;
+            /** Label */
+            label: string;
+        };
+        /** TouchLine */
+        TouchLine: {
+            /** Mantra */
+            mantra: string;
+            /**
+             * Body Part
+             * @description head | nose | heart, or none.
+             */
+            body_part: string | null;
+        };
         /** Transition */
         Transition: {
             /**
@@ -776,6 +859,42 @@ export interface components {
              * @description head | nose | heart | seat, or none.
              */
             body_part: string | null;
+        };
+        /** YajnopavitaResponse */
+        YajnopavitaResponse: {
+            /** Viniyoga */
+            viniyoga: components["schemas"]["TouchLine"][];
+            /** Viniyoga Instruction */
+            viniyoga_instruction: string;
+            /**
+             * Thread Lines
+             * @description Line said before thread n (keys '2', '3').
+             */
+            thread_lines: {
+                [key: string]: string;
+            };
+            /**
+             * Hold
+             * @description How to hold the thread while reciting.
+             */
+            hold: string[];
+            /** Mantra */
+            mantra: string[];
+            /** Mantra Instruction */
+            mantra_instruction: string;
+            /**
+             * Wear
+             * @description How the thread sits once worn.
+             */
+            wear: string[];
+            /** Remove Old */
+            remove_old: string;
+            /** Remove Note */
+            remove_note: string;
+            /** When To Change */
+            when_to_change: string[];
+            /** Thread Counts */
+            thread_counts: components["schemas"]["ThreadCount"][];
         };
     };
     responses: never;
@@ -1165,6 +1284,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PatraResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    yajnopavita_v1_yajnopavita_get: {
+        parameters: {
+            query?: {
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YajnopavitaResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    gayatri_v1_gayatri_get: {
+        parameters: {
+            query?: {
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GayatriResponse"];
                 };
             };
             /** @description Validation Error */

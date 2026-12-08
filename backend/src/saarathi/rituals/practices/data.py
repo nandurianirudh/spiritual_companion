@@ -7,7 +7,7 @@ step id it knows. Step ids map 1:1 to `/v1/<step>` endpoints.
 
 from __future__ import annotations
 
-STEPS = ("patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas")
+STEPS = ("patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas", "yajnopavita")
 
 PRACTICES: tuple[dict, ...] = (
     {
@@ -19,7 +19,9 @@ PRACTICES: tuple[dict, ...] = (
     {
         "id": "yajnopavita",
         "title": {"te": "యజ్ఞోపవీత ధారణం", "en": "Yajnopavita dharana"},
-        "steps": ["achamanam", "pranayamam", "sankalpam"],
+        # Preparation, then "yajnopavita", which the UI expands per thread into
+        # dharana -> achamanam -> Gayatri ×11, then removing the old thread.
+        "steps": ["achamanam", "pranayamam", "sankalpam", "yajnopavita"],
         "purposes": ["yajnopavita"],
     },
     {

@@ -11,6 +11,7 @@ import type { components } from "./schema";
 import gotrasSample from "./sample-gotras.json";
 import practicesSample from "./sample-practices.json";
 import poojaSample from "./sample-pooja.json";
+import yajnopavitaSample from "./sample-yajnopavita.json";
 import sample from "./sample-sankalpam.json";
 
 export type Lang = "te" | "en";
@@ -251,4 +252,31 @@ export function fetchText(id: string, lang: Lang, length: Length, fetchImpl: typ
   });
   textCache.set(key, p);
   return p;
+}
+
+// ---- Yajnopavita dharana ------------------------------------------------------
+
+export type YajnopavitaResponse = components["schemas"]["YajnopavitaResponse"];
+export type GayatriResponse = components["schemas"]["GayatriResponse"];
+
+const YAJNOPAVITA_SAMPLES = yajnopavitaSample as unknown as Record<Lang, { yajnopavita: YajnopavitaResponse; gayatri: GayatriResponse }>;
+const dharanaCache = new Map<string, Promise<unknown>>();
+
+function cachedWithSample<T>(path: string, ok: (b: T) => boolean, sample: T, fetchImpl: typeof fetch): Promise<T> {
+  if (FORCE_SAMPLE) return Promise.resolve(sample);
+  const hit = dharanaCache.get(path) as Promise<T> | undefined;
+  if (hit) return hit;
+  const p = getJson(path, fetchImpl).then((r) => (r.ok && ok(r.body as T) ? (r.body as T) : sample));
+  dharanaCache.set(path, p);
+  return p;
+}
+
+/** Dharana texts (book pp.38-45); falls back to the bundled copy. */
+export function fetchYajnopavita(lang: Lang, fetchImpl: typeof fetch = fetch): Promise<YajnopavitaResponse> {
+  return cachedWithSample(`/v1/yajnopavita?lang=${lang}`, (b) => Array.isArray(b?.mantra), YAJNOPAVITA_SAMPLES[lang].yajnopavita, fetchImpl);
+}
+
+/** Gayatri japa (book pp.15-16); falls back to the bundled copy. */
+export function fetchGayatri(lang: Lang, fetchImpl: typeof fetch = fetch): Promise<GayatriResponse> {
+  return cachedWithSample(`/v1/gayatri?lang=${lang}`, (b) => Array.isArray(b?.mantra), YAJNOPAVITA_SAMPLES[lang].gayatri, fetchImpl);
 }

@@ -231,6 +231,18 @@ shuddhachamaniya 3, snaniya 1, each spoon followed by a rinse, with a k/N counte
 motion); `moveFor()` maps a tag
 to the 2-patra set. Profile: `patras`, `seating`, `patraGuide` (also chosen on the start screen).
 
+### Yajnopavita dharana
+
+`rituals/yajnopavita/` (texts from book_Books_sandhyavandhanam Q&A pp.38-45, plus
+user-approved additions listed in its `data.py` docstring: rishi line, 2nd/3rd thread
+line, achamanam + Gayatri ×11 after each thread, how to hold) and `rituals/gayatri/`
+(book pp.15-16; Long adds the avahana touches and సంపూర్ణమ్). `GET /v1/yajnopavita`,
+`GET /v1/gayatri`. The practice's last step `yajnopavita` is expanded by the UI
+(`buildSlots` in `src/pooja/flow.ts`) per thread into dharana → achamanam → gayatri,
+then `remove_old` (no visarjana mantra: the book says it isn't shishtachara).
+Thread count is `profile.threads` (1|2|3), chosen on the start screen. Same te/en
+exception as Achamanam: English instructions. Pending priest review.
+
 ### Bilingual (te/en) convention — applies to every future ritual-text feature
 
 Every ritual-text feature ships bilingual from the start, following the

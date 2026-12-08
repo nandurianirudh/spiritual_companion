@@ -6,22 +6,30 @@
  */
 import type { Length, UpacharaItem } from "../api/client";
 
-export type Slot = { kind: "step"; step: string } | { kind: "upachara"; n: number };
+export type Slot = { kind: "step"; step: string; main?: boolean; thread?: number } | { kind: "upachara"; n: number };
 
 export const UPACHARAS_STEP = "upacharas";
+/** Expands per thread into dharana -> achamanam -> Gayatri, then removing the old thread. */
+export const YAJNOPAVITA_STEP = "yajnopavita";
+/** Practice steps that expand into the maroon (main) part of the progress bar. */
+export const MAIN_STEPS = [UPACHARAS_STEP, YAJNOPAVITA_STEP];
 
-export function buildSlots(steps: string[], upacharaCount: number): Slot[] {
+export function buildSlots(steps: string[], upacharaCount: number, threads = 1): Slot[] {
   const slots: Slot[] = [];
   for (const s of steps) {
     if (s === UPACHARAS_STEP) for (let n = 1; n <= upacharaCount; n++) slots.push({ kind: "upachara", n });
-    else slots.push({ kind: "step", step: s });
+    else if (s === YAJNOPAVITA_STEP) {
+      for (let thread = 1; thread <= threads; thread++)
+        for (const step of ["dharana", "achamanam", "gayatri"]) slots.push({ kind: "step", step, main: true, thread });
+      slots.push({ kind: "step", step: "remove_old", main: true });
+    } else slots.push({ kind: "step", step: s });
   }
   return slots;
 }
 
-/** How many prep slots come before the upacharas, and how many upacharas. */
+/** How many prep slots come before the main part (upacharas / dharana), and how many main slots. */
 export function sections(slots: Slot[]): { prep: number; main: number } {
-  const main = slots.filter((s) => s.kind === "upachara").length;
+  const main = slots.filter((s) => s.kind === "upachara" || s.main).length;
   return { prep: slots.length - main, main };
 }
 

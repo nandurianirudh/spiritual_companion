@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import { fetchPractices, fetchUpacharas, type Length, type Practice, type Purpose, type UpacharasResponse } from "../api/client";
 import { href } from "../nav/route";
 import { BeforeBegin } from "../pooja/BeforeBegin";
-import { buildSlots, loadPlace, savePlace, sections, UPACHARAS_STEP, type Slot } from "../pooja/flow";
+import { buildSlots, loadPlace, MAIN_STEPS, savePlace, sections, UPACHARAS_STEP, YAJNOPAVITA_STEP, type Slot } from "../pooja/flow";
 import { SegmentBar } from "../pooja/SegmentBar";
 import { UpacharaCard } from "../pooja/UpacharaCard";
 import { placeOf, useProfile } from "../profile/profile";
 import { nowIn } from "../sankalpam/places";
 import { STEP_TITLES, StepView } from "../steps/StepView";
 import { t } from "../ui/i18n";
+import { DharanaBefore } from "../yajnopavita/DharanaBefore";
 import { PURPOSE_LABELS, sandhyaForTime } from "./sandhya";
 
 export function PracticeFlow({ id }: { id: string }) {
@@ -41,9 +42,12 @@ export function PracticeFlow({ id }: { id: string }) {
   }, [id, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const hasUpacharas = !!practice?.steps.includes(UPACHARAS_STEP);
+  const isDharana = !!practice?.steps.includes(YAJNOPAVITA_STEP);
+  // Practices with a main (maroon) part get the two-colour bar and a "Before you begin" screen.
+  const hasMain = !!practice?.steps.some((s) => MAIN_STEPS.includes(s));
   useEffect(() => {
-    if (practice && !hasUpacharas && index < 0) setIndex(0);
-  }, [practice, hasUpacharas, index]);
+    if (practice && !hasMain && index < 0) setIndex(0);
+  }, [practice, hasMain, index]);
 
   if (practice === undefined || (hasUpacharas && !ups))
     return (
@@ -63,10 +67,14 @@ export function PracticeFlow({ id }: { id: string }) {
       </main>
     );
 
-  const slots: Slot[] = buildSlots(practice.steps, ups?.upacharas.length ?? 0);
+  const slots: Slot[] = buildSlots(practice.steps, ups?.upacharas.length ?? 0, profile.threads);
   const { prep, main } = sections(slots);
-  const titleOf = (s: Slot) =>
-    s.kind === "step" ? (STEP_TITLES[s.step]?.[lang] ?? s.step) : (ups?.upacharas[s.n - 1]?.title ?? String(s.n));
+  const titleOf = (s: Slot) => {
+    if (s.kind === "upachara") return ups?.upacharas[s.n - 1]?.title ?? String(s.n);
+    const base = STEP_TITLES[s.step]?.[lang] ?? s.step;
+    // Dharana slots name their thread when there's more than one: "ధారణం 2".
+    return s.thread && profile.threads > 1 && s.step === "dharana" ? `${base} ${s.thread}` : base;
+  };
   const titles = slots.map(titleOf);
   const i = Math.min(index, slots.length - 1);
   const slot = i >= 0 ? slots[i]! : null;
@@ -81,7 +89,7 @@ export function PracticeFlow({ id }: { id: string }) {
 
   let body;
   if (!slot) {
-    body = <BeforeBegin lang={lang} ashtottarams={ups?.ashtottarams ?? []} />;
+    body = isDharana ? <DharanaBefore lang={lang} /> : <BeforeBegin lang={lang} ashtottarams={ups?.ashtottarams ?? []} />;
   } else if (slot.kind === "upachara" && ups) {
     const up = ups.upacharas[slot.n - 1]!;
     body = (
@@ -103,7 +111,17 @@ export function PracticeFlow({ id }: { id: string }) {
       />
     );
   } else if (slot.kind === "step") {
-    body = purpose && <StepView step={slot.step} lang={lang} purpose={purpose} />;
+    body = purpose && (
+      <StepView
+        key={i}
+        step={slot.step}
+        lang={lang}
+        purpose={purpose}
+        thread={slot.thread}
+        threads={profile.threads}
+        length={profile.length}
+      />
+    );
   }
 
   return (
@@ -119,8 +137,16 @@ export function PracticeFlow({ id }: { id: string }) {
         </div>
       </header>
 
-      {hasUpacharas ? (
-        <SegmentBar prep={prep} main={main} index={i} onJump={go} lang={lang} titles={titles} />
+      {hasMain ? (
+        <SegmentBar
+          prep={prep}
+          main={main}
+          index={i}
+          onJump={go}
+          lang={lang}
+          titles={titles}
+          mainLabel={isDharana ? t(lang, "dharana") : undefined}
+        />
       ) : (
         <ol className="progress" aria-label={`${i + 1} / ${slots.length}`}>
           {slots.map((_, n) => (
@@ -150,7 +176,7 @@ export function PracticeFlow({ id }: { id: string }) {
 
       {!reading && (
         <div className="flow-nav" lang={tl}>
-          <button type="button" className="secondary" disabled={i <= (hasUpacharas ? -1 : 0)} onClick={() => go(i - 1)}>
+          <button type="button" className="secondary" disabled={i <= (hasMain ? -1 : 0)} onClick={() => go(i - 1)}>
             {t(lang, "back")}
           </button>
           {last ? (

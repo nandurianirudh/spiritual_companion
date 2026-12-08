@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchGotras, type Gotra, type Lang } from "../api/client";
 import { PLACES } from "../sankalpam/places";
-import { type Length, type Profile, type Seating, useProfile } from "./profile";
+import { type Length, type Profile, type Seating, type Threads, useProfile } from "./profile";
 
 const OTHER = "__other__";
 
@@ -10,8 +10,8 @@ export function ProfileScreen() {
   const [draft, setDraft] = useState<Profile>(saved);
   // The header pills save straight to the profile; keep the form in step with them.
   useEffect(() => {
-    setDraft((d) => ({ ...d, lang: saved.lang, length: saved.length, theme: saved.theme, patras: saved.patras, seating: saved.seating }));
-  }, [saved.lang, saved.length, saved.theme, saved.patras, saved.seating]);
+    setDraft((d) => ({ ...d, lang: saved.lang, length: saved.length, theme: saved.theme, patras: saved.patras, seating: saved.seating, threads: saved.threads }));
+  }, [saved.lang, saved.length, saved.theme, saved.patras, saved.seating, saved.threads]);
   const [done, setDone] = useState(false);
   const [gotras, setGotras] = useState<Gotra[]>([]);
   useEffect(() => {
@@ -103,6 +103,15 @@ export function ProfileScreen() {
             <option value="long">Long (full text)</option>
           </select>
           <p className="hint">Default for mangalam, mantrapushpam and other recitations. Also on the header pill.</p>
+        </div>
+        <div className="field">
+          <label htmlFor="p-threads">Yajnopavitas worn</label>
+          <select id="p-threads" value={draft.threads} onChange={(e) => set({ threads: Number(e.target.value) as Threads })}>
+            <option value="1">1 (brahmachari)</option>
+            <option value="2">2 (grihastha)</option>
+            <option value="3">3 (with uttariya)</option>
+          </select>
+          <p className="hint">Used by Yajnopavita dharana; also chosen at its start.</p>
         </div>
         <div className="field">
           <label htmlFor="p-patras">Pooja vessels (patras)</label>
