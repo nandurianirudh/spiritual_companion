@@ -2,7 +2,7 @@ import { fetchYajnopavita, type Lang } from "../api/client";
 import { glue } from "../pooja/flow";
 import { t } from "../ui/i18n";
 import holdImg from "./hold.webp";
-import { TouchLines } from "./TouchLines";
+import { ViniyogaTouches } from "./ViniyogaTouches";
 import { useLangData } from "./useData";
 import { WearDiagram } from "./WearDiagram";
 
@@ -37,7 +37,7 @@ export function DharanaCard({ lang, thread, threads }: { lang: Lang; thread: num
       )}
       <div className="aside">
         <p className="instruction">{d.viniyoga_instruction}</p>
-        <TouchLines lines={d.viniyoga} lang={lang} />
+        <ViniyogaTouches key={thread} lines={d.viniyoga} lang={lang} />
       </div>
       <div className="aside">
         <p className="label">{t(lang, "holdIt")}</p>
