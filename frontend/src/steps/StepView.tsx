@@ -1,10 +1,13 @@
-import type { Lang, Purpose } from "../api/client";
+import type { Lang, Length, Purpose } from "../api/client";
 import { AchamanamGuide } from "../guide/AchamanamGuide";
 import { PranayamamGuide } from "../guide/PranayamamGuide";
 import { PatraSetup } from "../patra/PatraSetup";
 import { PravaraView } from "./PravaraView";
 import { SankalpamStep } from "./SankalpamStep";
 import { ShuddhiView } from "./ShuddhiView";
+import { DharanaCard } from "../yajnopavita/DharanaCard";
+import { GayatriCard } from "../yajnopavita/GayatriCard";
+import { RemoveOldCard } from "../yajnopavita/RemoveOldCard";
 
 export const STEP_TITLES: Record<string, { en: string; te: string }> = {
   patra: { en: "Vessel setup", te: "పాత్రల అమరిక" },
@@ -13,9 +16,27 @@ export const STEP_TITLES: Record<string, { en: string; te: string }> = {
   pranayamam: { en: "Pranayamam", te: "ప్రాణాయామం" },
   sankalpam: { en: "Sankalpam", te: "సంకల్పం" },
   pravara: { en: "Pravara", te: "ప్రవర" },
+  dharana: { en: "Dharana", te: "ధారణం" },
+  gayatri: { en: "Gayatri ×11", te: "గాయత్రీ ×11" },
+  remove_old: { en: "Old thread", te: "పాత యజ్ఞోపవీతం" },
 };
 
-export function StepView({ step, lang, purpose }: { step: string; lang: Lang; purpose: Purpose }) {
+export function StepView({
+  step,
+  lang,
+  purpose,
+  thread,
+  threads = 1,
+  length = "short",
+}: {
+  step: string;
+  lang: Lang;
+  purpose: Purpose;
+  /** Dharana flow: which thread this slot belongs to, and how many in all. */
+  thread?: number;
+  threads?: number;
+  length?: Length;
+}) {
   switch (step) {
     case "patra":
       return <PatraSetup lang={lang} />;
@@ -29,6 +50,12 @@ export function StepView({ step, lang, purpose }: { step: string; lang: Lang; pu
       return <SankalpamStep purpose={purpose} lang={lang} />;
     case "pravara":
       return <PravaraView lang={lang} />;
+    case "dharana":
+      return <DharanaCard lang={lang} thread={thread ?? 1} threads={threads} />;
+    case "gayatri":
+      return <GayatriCard lang={lang} length={length} thread={thread} threads={threads} />;
+    case "remove_old":
+      return <RemoveOldCard lang={lang} />;
     default:
       return <p className="notice">{lang === "te" ? "ఈ విభాగం ఇంకా అందుబాటులో లేదు." : "This step isn't available in the app yet."}</p>;
   }
