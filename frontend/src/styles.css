@@ -293,3 +293,66 @@ mark {
 select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
 
 .verse.plain { white-space: pre-line; }
+
+/* ---- Guided steps: deck, body diagram, hand poses, breath ring ---- */
+.deck { display: grid; gap: 14px; }
+.dots { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
+.dots li { flex: 1; min-width: 8px; height: 5px; border-radius: 3px; background: var(--line); }
+.dots li.done { background: var(--saffron); }
+.dots li.current { background: var(--accent); }
+.deck-card { display: grid; gap: 10px; min-height: 360px; align-content: start; }
+.deck-nav { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; text-align: center; }
+.deck-nav .secondary { min-height: 48px; font-size: 1.4rem; padding: 0; }
+.deck-count { font-size: 0.85rem; color: var(--ink-soft); }
+.step-kind { margin: 0; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--saffron); font-weight: 600; }
+.mantra { margin: 0; font-family: var(--font-verse); font-size: 1.7rem; line-height: 1.5; color: var(--accent); }
+.mantra.verse-en { font-size: 1.4rem; }
+.mantra.small { font-size: 1.1rem; color: var(--ink); }
+.instruction { margin: 0; color: var(--ink-soft); }
+.guide-art { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; align-items: end; }
+.guide-art.single { grid-template-columns: minmax(0, 220px); justify-content: center; }
+.body-diagram, .hand-pose, .nose { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.body-diagram svg { width: 100%; max-width: 240px; height: auto; }
+.hand-pose svg { width: 100%; max-width: 140px; height: auto; }
+.body-diagram figcaption, .hand-pose figcaption, .nose figcaption { font-size: 0.75rem; color: var(--ink-soft); text-align: center; }
+.outline path, .outline ellipse, .outline rect { stroke: var(--ink-soft); stroke-width: 1.6; }
+.outline .soft { stroke: var(--line); }
+.namam { fill: #ffffff; stroke: var(--ink-soft); stroke-width: 0.9; stroke-linejoin: round; }
+.srichurnam { stroke: #d32f2f; stroke-width: 3; stroke-linecap: round; fill: none; }
+.dot { fill: var(--line); }
+.hotspot .core { fill: var(--saffron); }
+.hotspot .pulse { fill: var(--saffron); opacity: 0.25; transform-box: fill-box; transform-origin: center; animation: glow 1.6s ease-in-out infinite; }
+.hotspot .side { font: 700 12px var(--font-ui); fill: var(--accent); }
+@keyframes glow { 50% { transform: scale(1.35); opacity: 0.08; } }
+.palm, .digit { fill: var(--bg); stroke: var(--ink-soft); stroke-width: 1.5; }
+.palm.on, .digit.on { fill: var(--saffron); stroke: var(--accent); }
+
+.breath { display: grid; gap: 14px; }
+.breath-top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+.ring { width: 100%; max-width: 200px; justify-self: center; }
+.ring-track { fill: none; stroke: var(--line); stroke-width: 10; }
+.ring-fill { fill: none; stroke: var(--saffron); stroke-width: 10; stroke-linecap: round; transition-property: stroke-dashoffset; transition-timing-function: linear; }
+.ring-verb { font: 600 15px var(--font-ui); fill: var(--ink); }
+.ring-sub { font: 13px var(--font-verse); fill: var(--ink-soft); }
+.nose svg { width: 80px; }
+.nose-line { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; stroke-linecap: round; }
+.nose .open ellipse { fill: var(--saffron); }
+.nose .closed ellipse { fill: var(--bg); stroke: var(--ink-soft); }
+.nose .closed path { stroke: var(--error); stroke-width: 2; }
+.phases { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.phases li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; opacity: 0.6; display: grid; gap: 4px; }
+.phases li.active { opacity: 1; border-color: var(--saffron); background: var(--notice); }
+.phases li.past { opacity: 0.45; }
+.phase-name { margin: 0; font-weight: 600; font-size: 0.85rem; }
+.timed { display: grid; gap: 8px; font-size: 0.9rem; color: var(--ink-soft); }
+.switch { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.switch input { width: 20px; min-height: 20px; }
+.speed { display: grid; gap: 6px; font-weight: 400; }
+.speed input { min-height: 32px; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .ring-fill { transition: none; } }
+
+.phase-do { margin: 0; display: flex; gap: 8px; align-items: baseline; font-size: 0.9rem; color: var(--ink-soft); }
+.phase-chant { display: grid; gap: 4px; padding: 8px 12px; border-left: 3px solid var(--saffron); border-radius: 0 10px 10px 0; background: var(--surface); }
+.phase-chant .mantra.small { color: var(--accent); font-size: 1.15rem; }
+.tag { flex: none; font: 600 0.65rem/1.6 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; padding: 0 6px; border-radius: 4px; background: var(--line); color: var(--ink); }
+.tag.chant { justify-self: start; background: var(--saffron); color: #fff; }

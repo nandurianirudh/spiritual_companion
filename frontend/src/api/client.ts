@@ -112,7 +112,6 @@ export async function fetchSankalpam(
 // ---- Practices, fixed texts, pravara --------------------------------------
 
 export type Practice = components["schemas"]["Practice"];
-export type StepText = "achamanam" | "pranayamam";
 
 const PRACTICE_SAMPLES = practicesSample as Record<Lang, { practices: Practice[] }>;
 
@@ -135,13 +134,6 @@ export async function fetchPractices(lang: Lang, fetchImpl: typeof fetch = fetch
   const r = await getJson(`/v1/practices?lang=${lang}`, fetchImpl);
   const list = r.ok ? (r.body as { practices?: Practice[] }).practices : undefined;
   return Array.isArray(list) ? list : PRACTICE_SAMPLES[lang].practices;
-}
-
-export async function fetchStepText(step: StepText, lang: Lang, fetchImpl: typeof fetch = fetch): Promise<string | null> {
-  const r = await getJson(`/v1/${step}?lang=${lang}`, fetchImpl);
-  if (!r.ok) return null;
-  const text = (r.body as Record<string, unknown>)[step];
-  return typeof text === "string" ? text : null;
 }
 
 export type PravaraResult = { kind: "ok"; text: string } | { kind: "error"; message: string };
@@ -169,4 +161,17 @@ export async function fetchGotras(fetchImpl: typeof fetch = fetch): Promise<Gotr
   const r = await getJson("/v1/gotras", fetchImpl);
   const list = r.ok ? (r.body as { gotras?: Gotra[] }).gotras : undefined;
   return Array.isArray(list) && list.length ? list : fallback;
+}
+
+export type AchamanamResponse = components["schemas"]["AchamanamResponse"];
+export type PranayamamResponse = components["schemas"]["PranayamamResponse"];
+
+export async function fetchGuide<T extends "achamanam" | "pranayamam">(
+  step: T,
+  lang: Lang,
+  fetchImpl: typeof fetch = fetch,
+): Promise<(T extends "achamanam" ? AchamanamResponse : PranayamamResponse) | null> {
+  const r = await getJson(`/v1/${step}?lang=${lang}`, fetchImpl);
+  if (!r.ok || typeof r.body !== "object" || r.body === null || !("steps" in r.body)) return null;
+  return r.body as T extends "achamanam" ? AchamanamResponse : PranayamamResponse;
 }

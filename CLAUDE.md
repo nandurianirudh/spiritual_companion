@@ -174,6 +174,15 @@ instructions for the practitioner ("- చూపుడు వ్రేలు, బ
 output includes both, by design; this is a step-by-step ritual guide, not
 a slot-filled sentence.
 
+Both endpoints also return `steps` for the guided UI (`rituals/*/steps.py`):
+Achamanam is the book's 13-name form (user decision; not the Sri Vaishnava
+12-name form), with `body_part`/`side`/`fingers` ids shared with the
+frontend's `src/guide/BodyDiagram.tsx` and `HandPose.tsx` (original SVG,
+mirror view: the practitioner's right is on screen right). Pranayamam steps
+are viniyoga lines (with body part), the nose-holding mudra, and the three
+breath phases with their lines and open nostril; `BreathCard.tsx` is
+tap-to-advance by default with an optional timed 1:4:2 mode.
+
 **Deliberate exception to the te/en convention below:** in these two
 modules' `en` templates, mantra lines stay IAST transliteration but
 instruction lines are actual English translation (not transliterated
