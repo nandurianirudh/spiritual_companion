@@ -10,6 +10,7 @@
 import type { components } from "./schema";
 import gotrasSample from "./sample-gotras.json";
 import practicesSample from "./sample-practices.json";
+import poojaSample from "./sample-pooja.json";
 import sample from "./sample-sankalpam.json";
 
 export type Lang = "te" | "en";
@@ -174,4 +175,56 @@ export async function fetchGuide<T extends "achamanam" | "pranayamam">(
   const r = await getJson(`/v1/${step}?lang=${lang}`, fetchImpl);
   if (!r.ok || typeof r.body !== "object" || r.body === null || !("steps" in r.body)) return null;
   return r.body as T extends "achamanam" ? AchamanamResponse : PranayamamResponse;
+}
+
+// ---- Pooja: shuddhi, the 16 upacharas, recitation texts --------------------
+
+export type ShuddhiResponse = components["schemas"]["ShuddhiResponse"];
+export type UpacharasResponse = components["schemas"]["UpacharasResponse"];
+export type Upachara = components["schemas"]["Upachara"];
+export type UpacharaItem = components["schemas"]["UpacharaItem"];
+export type TextInfo = components["schemas"]["TextInfo"];
+export type TextResponse = components["schemas"]["TextResponse"];
+export type Length = "short" | "long";
+
+const POOJA_SAMPLES = poojaSample as unknown as Record<Lang, { upacharas: UpacharasResponse; shuddhi: ShuddhiResponse }>;
+
+/** The 16 upacharas; falls back to the bundled copy so the pooja flow always renders. */
+export async function fetchUpacharas(lang: Lang, fetchImpl: typeof fetch = fetch): Promise<UpacharasResponse> {
+  if (FORCE_SAMPLE) return POOJA_SAMPLES[lang].upacharas;
+  const r = await getJson(`/v1/upacharas?lang=${lang}`, fetchImpl);
+  const body = r.ok ? (r.body as UpacharasResponse) : undefined;
+  return body && Array.isArray(body.upacharas) ? body : POOJA_SAMPLES[lang].upacharas;
+}
+
+export async function fetchShuddhi(lang: Lang, fetchImpl: typeof fetch = fetch): Promise<ShuddhiResponse> {
+  if (FORCE_SAMPLE) return POOJA_SAMPLES[lang].shuddhi;
+  const r = await getJson(`/v1/shuddhi?lang=${lang}`, fetchImpl);
+  const body = r.ok ? (r.body as ShuddhiResponse) : undefined;
+  return body && Array.isArray(body.steps) ? body : POOJA_SAMPLES[lang].shuddhi;
+}
+
+export async function fetchTexts(lang: Lang, fetchImpl: typeof fetch = fetch): Promise<TextInfo[] | null> {
+  const r = await getJson(`/v1/texts?lang=${lang}`, fetchImpl);
+  const list = r.ok ? (r.body as { texts?: TextInfo[] }).texts : undefined;
+  return Array.isArray(list) ? list : null;
+}
+
+const textCache = new Map<string, Promise<TextResponse | null>>();
+
+/** One recitation text, cached per (id, lang, length) for the session. Null if it can't be loaded. */
+export function fetchText(id: string, lang: Lang, length: Length, fetchImpl: typeof fetch = fetch): Promise<TextResponse | null> {
+  const key = `${id}|${lang}|${length}`;
+  const hit = textCache.get(key);
+  if (hit) return hit;
+  const p = getJson(`/v1/texts/${encodeURIComponent(id)}?lang=${lang}&length=${length}`, fetchImpl).then((r) => {
+    const body = r.ok ? (r.body as TextResponse) : null;
+    if (!body || !Array.isArray(body.verses)) {
+      textCache.delete(key);
+      return null;
+    }
+    return body;
+  });
+  textCache.set(key, p);
+  return p;
 }

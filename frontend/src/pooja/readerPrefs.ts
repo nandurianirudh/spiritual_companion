@@ -1,0 +1,60 @@
+/** Reader preferences kept on this device: text size step and "keep screen on". */
+import { useCallback, useSyncExternalStore } from "react";
+
+export interface ReaderPrefs {
+  size: number; // 0..4
+  awake: boolean;
+}
+
+const KEY = "saarathi.reader.v1";
+const DEFAULT: ReaderPrefs = { size: 1, awake: true };
+export const SIZES = [1.05, 1.2, 1.35, 1.55, 1.8]; // rem
+
+export function parsePrefs(raw: string | null): ReaderPrefs {
+  try {
+    const v = raw ? (JSON.parse(raw) as Partial<ReaderPrefs>) : {};
+    const size = Number.isInteger(v.size) && v.size! >= 0 && v.size! < SIZES.length ? v.size! : DEFAULT.size;
+    return { size, awake: typeof v.awake === "boolean" ? v.awake : DEFAULT.awake };
+  } catch {
+    return DEFAULT;
+  }
+}
+
+const listeners = new Set<() => void>();
+let rawCache: string | null | undefined;
+let cache = DEFAULT;
+
+function read(): ReaderPrefs {
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(KEY);
+  } catch {
+    return cache;
+  }
+  if (raw !== rawCache) {
+    rawCache = raw;
+    cache = parsePrefs(raw);
+  }
+  return cache;
+}
+
+function write(p: ReaderPrefs) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(p));
+  } catch {
+    cache = p;
+  }
+  listeners.forEach((l) => l());
+}
+
+export function useReaderPrefs(): [ReaderPrefs, (p: ReaderPrefs) => void] {
+  const prefs = useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    read,
+    () => DEFAULT,
+  );
+  return [prefs, useCallback(write, [])];
+}

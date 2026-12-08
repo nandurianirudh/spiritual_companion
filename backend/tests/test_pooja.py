@@ -1,0 +1,84 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from saarathi.api import app
+from saarathi.rituals.texts.data import ASHTOTTARAMS, TEXTS
+from saarathi.rituals.texts.rules import build_text
+
+client = TestClient(app)
+
+
+def test_texts_list_has_every_registered_text():
+    body = client.get("/v1/texts", params={"lang": "te"}).json()
+    assert [t["id"] for t in body["texts"]] == list(TEXTS)
+    short = {t["id"] for t in body["texts"] if t["has_short"]}
+    assert short == {"mangalam", "mantrapushpam"}
+
+
+@pytest.mark.parametrize("text_id", list(TEXTS))
+@pytest.mark.parametrize("lang", ["te", "en"])
+def test_every_text_builds_in_both_scripts(text_id, lang):
+    t = build_text(text_id, lang=lang, length="long")
+    assert t["verses"] and all(t["verses"])
+    joined = " ".join(" ".join(v) for v in t["verses"])
+    assert "@" not in joined
+    if lang == "en":
+        assert not any("ఀ" <= ch <= "౿" for ch in joined)
+
+
+def test_mangalam_short_is_the_twelve_approved_verses():
+    short = build_text("mangalam", length="short")["verses"]
+    assert len(short) == 12
+    assert short[0][0].startswith("లక్ష్మీచరణ")
+    assert short[-1][0].startswith("మంగళాశాసనపరై")
+
+
+def test_mantrapushpam_short_starts_at_rajadhirajaya_and_includes_gayatris():
+    short = build_text("mantrapushpam", length="short")["verses"]
+    long_ = build_text("mantrapushpam", length="long")["verses"]
+    assert short[0][0].startswith("రాజాధిరాజాయ")
+    assert long_[-len(short):] == short
+    assert any("నారాయణాయ విద్మహే" in line for v in short for line in v)
+
+
+def test_text_endpoint_errors():
+    assert client.get("/v1/texts/nope").status_code == 404
+    assert client.get("/v1/texts/mangalam", params={"length": "medium"}).status_code == 400
+    assert client.get("/v1/texts/mangalam", params={"lang": "hi"}).status_code == 400
+    r = client.get("/v1/texts/mangalam", params={"lang": "en", "length": "short"}).json()
+    assert r["length"] == "short" and len(r["verses"]) == 12
+
+
+def test_upacharas_are_the_sixteen_with_chamaram_last():
+    for lang in ("te", "en"):
+        body = client.get("/v1/upacharas", params={"lang": lang}).json()
+        ups = body["upacharas"]
+        assert [u["n"] for u in ups] == list(range(1, 17))
+        last = ups[-1]["items"]
+        assert last[-2]["lines"][0].startswith("చామరం" if lang == "te" else "cāmara")
+        assert {a["id"] for a in body["ashtottarams"]} == set(ASHTOTTARAMS)
+        for u in ups:
+            for item in u["items"]:
+                if item["type"] == "text":
+                    assert item["text_id"] in TEXTS
+    snanam = client.get("/v1/upacharas").json()["upacharas"][6]
+    recited = {i["text_id"]: i["long_only"] for i in snanam["items"] if i["type"] == "text"}
+    assert recited == {
+        "lali": True,
+        "rama_keertana": False,
+        "purusha_suktam": False,
+        "sri_suktam": False,
+        "narayanopanishat": True,
+    }
+
+
+def test_no_pradakshina_anywhere():
+    body = client.get("/v1/upacharas").json()
+    assert "ప్రదక్షిణ" not in str(body)
+
+
+def test_shuddhi_and_pooja_practice():
+    s = client.get("/v1/shuddhi", params={"lang": "en"}).json()["steps"]
+    assert s[0]["lines"][0].startswith("apavitraḥ") and len(s[1]["lines"]) == 3
+    pooja = next(p for p in client.get("/v1/practices").json()["practices"] if p["id"] == "pooja")
+    assert pooja["steps"] == ["shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas"]

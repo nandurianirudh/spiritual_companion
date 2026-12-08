@@ -45,7 +45,13 @@ export function TodayScreen() {
             <a className="card practice-card" href={href.practice(p.id)}>
               <span className="practice-title">{p.title}</span>
               <span className="practice-meta">
-                {p.id === "sandhyavandanam" ? `Now: ${PURPOSE_LABELS[sandhyaForTime(time)]}` : `${p.steps.length} steps`}
+                {p.id === "sandhyavandanam"
+                  ? `Now: ${PURPOSE_LABELS[sandhyaForTime(time)]}`
+                  : p.steps.includes("upacharas")
+                    ? profile.lang === "te"
+                      ? "సిద్ధత 4 + ఉపచారాలు 16"
+                      : "4 preparation steps + 16 upacharas"
+                    : `${p.steps.length} steps`}
               </span>
               <span className="chev" aria-hidden="true">›</span>
             </a>

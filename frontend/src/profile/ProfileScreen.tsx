@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 import { fetchGotras, type Gotra, type Lang } from "../api/client";
 import { PLACES } from "../sankalpam/places";
-import { type Profile, useProfile } from "./profile";
+import { type Length, type Profile, useProfile } from "./profile";
 
 const OTHER = "__other__";
 
 export function ProfileScreen() {
   const [saved, save] = useProfile();
   const [draft, setDraft] = useState<Profile>(saved);
+  // The header pills save straight to the profile; keep the form in step with them.
+  useEffect(() => {
+    setDraft((d) => ({ ...d, lang: saved.lang, length: saved.length, theme: saved.theme }));
+  }, [saved.lang, saved.length, saved.theme]);
   const [done, setDone] = useState(false);
   const [gotras, setGotras] = useState<Gotra[]>([]);
   useEffect(() => {
@@ -91,6 +95,14 @@ export function ProfileScreen() {
             <option value="te">తెలుగు</option>
             <option value="en">English (IAST)</option>
           </select>
+        </div>
+        <div className="field">
+          <label htmlFor="p-length">Recitation length</label>
+          <select id="p-length" value={draft.length} onChange={(e) => set({ length: e.target.value as Length })}>
+            <option value="short">Short (customary)</option>
+            <option value="long">Long (full text)</option>
+          </select>
+          <p className="hint">Default for mangalam, mantrapushpam and other recitations. Also on the header pill.</p>
         </div>
         <button type="submit" className="primary">
           Save

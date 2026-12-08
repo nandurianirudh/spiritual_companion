@@ -191,6 +191,30 @@ something, not just sound like something. Every other feature in this
 project follows the transliteration-only rule; don't extend this
 exception without a reason as deliberate as this one.
 
+### Shodasopachara pooja, recitation texts, Shuddhi
+
+Source: `documents/nityanusthanam_230312_184928.pdf` (Jeeyar trust
+Nityanusandhanam; PDF page == printed page; its text layer is garbage, so
+texts were typed from page images). `rituals/texts/corpus/<id>.py` holds one
+`TEXT` per recitation (suktams, mangalam, mantrapushpam, ashtottarams, songs);
+`corpus/README.md` documents the format and the `@s` / `@short` Short-version
+markers. `rituals/texts/rules.py` parses them; `en` is generated IAST via
+`core/translit.py` (indic-transliteration, ISO 15919). No Vedic svara marks yet.
+`GET /v1/texts` lists them, `GET /v1/texts/{id}?lang&length=short|long` returns verses.
+
+`rituals/upacharas/data.py` is the 16 upacharas (user-chosen Telugu grouping;
+the book's smaller offerings are items inside a card, in book order), each item
+an offering line (with or without the common formula) or a text id;
+`GET /v1/upacharas`. `rituals/shuddhi/` is the prokshana verse from
+book_Books_sandhyavandhanam (same te/en exception as Achamanam: English
+instructions). The pooja practice's steps end in `upacharas`, which the UI
+expands into 16 cards (`src/pooja/`). Recitations open in a full-screen
+read-along (`ReadAlong` in `src/pooja/TextReader.tsx`: scroll, Skip/Next/Done, jump
+list, text size, wake lock). In Short mode the సమస్త పరివార… formula shows only on
+card 1's first offering and on the last card (`showFormula` in `src/pooja/flow.ts`);
+Long shows it before every offering, as the book does. Never add a text that isn't in the
+user's books without showing it to them first. All of it is pending priest review.
+
 ### Bilingual (te/en) convention — applies to every future ritual-text feature
 
 Every ritual-text feature ships bilingual from the start, following the
@@ -244,9 +268,11 @@ visible banner; a 400 is shown as an input error, never replaced by the sample.
 App shell: hash routes (`src/nav/route.ts`) with three bottom tabs: Today
 (practice cards from `GET /v1/practices`, each a guided flow of step ids in
 `src/practices/PracticeFlow.tsx`), Library (each step alone, `src/steps/StepView.tsx`
-maps step id -> component), Profile (name, gotra, place, script in localStorage
+maps step id -> component), Profile (name, gotra, place, script, theme, Short/Long length, ashtottaram in localStorage
 via `src/profile/profile.ts`; never sent anywhere except as Sankalpam/Pravara
-params). A new practice is a row in `rituals/practices/data.py`; a new step is
+params). `src/ui/AppHeader.tsx` is on every screen (⌂ to Today, light/dark, తె/En,
+Short/Long pills saved in Profile); UI labels come from `src/ui/i18n.ts`.
+A new practice is a row in `rituals/practices/data.py`; a new step is
 a backend endpoint plus a case in `StepView`.
 Run from `frontend/`: `npm install`, `npm run dev` (proxies `/v1` to :8000),
 `npm test`, `npm run typecheck`, `npm run build`.

@@ -1,16 +1,20 @@
 import { LibraryScreen } from "./library/LibraryScreen";
+import { TextView } from "./library/TextView";
 import { useRoute } from "./nav/route";
 import { PracticeFlow } from "./practices/PracticeFlow";
 import { ProfileScreen } from "./profile/ProfileScreen";
 import { TodayScreen } from "./today/TodayScreen";
+import { AppHeader } from "./ui/AppHeader";
 import { TabBar } from "./ui/TabBar";
 
 export function App() {
   const route = useRoute();
   return (
     <div className="app">
+      <AppHeader />
       {route.tab === "today" && ("practice" in route ? <PracticeFlow key={route.practice} id={route.practice} /> : <TodayScreen />)}
-      {route.tab === "library" && <LibraryScreen key={route.step ?? ""} step={route.step} />}
+      {route.tab === "library" &&
+        ("text" in route ? <TextView key={route.text} id={route.text} /> : <LibraryScreen key={route.step ?? ""} step={route.step} />)}
       {route.tab === "profile" && <ProfileScreen />}
       <TabBar active={route.tab} />
     </div>

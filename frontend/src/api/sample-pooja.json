@@ -1,0 +1,1314 @@
+{
+ "te": {
+  "upacharas": {
+   "formula": [
+    "సమస్త పరివార సమేతాయ",
+    "సర్వదివ్యమంగళ స్వరూపాయ",
+    "శ్రీమతే నారాయణాయ నమః ।"
+   ],
+   "upacharas": [
+    {
+     "id": "dhyanam",
+     "n": 1,
+     "title": "ధ్యానం",
+     "instruction": "స్వామిని మనసులో ధ్యానించవలెను.",
+     "pages": "7, 82",
+     "items": [
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "dhyana",
+       "title": "ధ్యాన శ్లోకం",
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ధ్యాయామి ।",
+        "ధ్యానం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "avahanam",
+     "n": 2,
+     "title": "ఆవాహనం",
+     "instruction": "స్వామిని ఆహ్వానించవలెను.",
+     "pages": "82",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ఆవాహయామి ।",
+        "ఆవాహనం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "asanam",
+     "n": 3,
+     "title": "ఆసనం",
+     "instruction": "స్వాగతం పలికి ఆసనం సమర్పించవలెను.",
+     "pages": "82",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "స్వాగతం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "రత్నఖచిత దివ్యసింహాసనం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "padyam",
+     "n": 4,
+     "title": "పాద్యం",
+     "instruction": "పాదములకు జలము సమర్పించవలెను.",
+     "pages": "83",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "పాదయోః పాద్యం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "arghyam",
+     "n": 5,
+     "title": "అర్ఘ్యం",
+     "instruction": "హస్తములకు జలము సమర్పించవలెను.",
+     "pages": "83",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "achamaniyam",
+     "n": 6,
+     "title": "ఆచమనీయం",
+     "instruction": "ముఖమునకు ఆచమన జలము సమర్పించవలెను.",
+     "pages": "83",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ముఖే ఆచమనీయం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "snanam",
+     "n": 7,
+     "title": "స్నానం",
+     "instruction": "మధుపర్కం సమర్పించి, అభిషేకం చేస్తూ క్రింది వాటిని పఠించవలెను.",
+     "pages": "83-89",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "మధుపర్కం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": false,
+       "lines": [
+        "మధుపర్కానంతరం శుద్ధాచమనీయం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "స్నానాసనం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": false,
+       "lines": [
+        "స్నానం ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "lali",
+       "title": "లాలి",
+       "long_only": true
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "rama_keertana",
+       "title": "శ్రీరామా జయరామా",
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "purusha_suktam",
+       "title": "పురుష సూక్తము",
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "sri_suktam",
+       "title": "శ్రీ సూక్తము",
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "narayanopanishat",
+       "title": "శ్రీమన్నారాయణోపనిషత్తు",
+       "long_only": true
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "స్నానానంతరం శుద్ధాచమనీయం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "vastram",
+     "n": 8,
+     "title": "వస్త్రం",
+     "instruction": "వస్త్రములు సమర్పించవలెను.",
+     "pages": "89",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ధౌతవస్త్రం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "దివ్యపీతాంబరయుగ్మం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "yajnopavitam",
+     "n": 9,
+     "title": "యజ్ఞోపవీతం",
+     "instruction": "యజ్ఞోపవీతం సమర్పించవలెను.",
+     "pages": "89",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "దివ్యసువర్ణ యజ్ఞోపవీతం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "gandham",
+     "n": 10,
+     "title": "గంధం",
+     "instruction": "ఊర్ధ్వపుండ్రములు, చందనం సమర్పించవలెను.",
+     "pages": "89-90",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ఊర్ధ్వపుండ్రాన్ సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "దివ్యశ్రీచందనం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "pushpam",
+     "n": 11,
+     "title": "పుష్పం",
+     "instruction": "అలంకారములు చేసి, పుష్పములతో పూజించవలెను.",
+     "pages": "90-91",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "సర్వాలంకారాన్ సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "పుష్పైః పూజయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "ashtottaram",
+       "formula": false,
+       "lines": [],
+       "text_id": null,
+       "title": "అష్టోత్తరం",
+       "long_only": true
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "పాదయోః పాద్యం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ముఖే ఆచమనీయం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "dhupam",
+     "n": 12,
+     "title": "ధూపం",
+     "instruction": "ధూపం చూపించవలెను.",
+     "pages": "91",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ధూపం ఆఘ్రాపయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "deepam",
+     "n": 13,
+     "title": "దీపం",
+     "instruction": "దీపం చూపించవలెను.",
+     "pages": "91",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "దీపం దర్శయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ధూపదీపానంతరం శుద్ధాచమనీయం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "naivedyam",
+     "n": 14,
+     "title": "నైవేద్యం",
+     "instruction": "నైవేద్యం నివేదించవలెను.",
+     "pages": "92",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "భోజ్యాసనం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": false,
+       "lines": [
+        "నివేదనం ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "మధ్యే మధ్యే పానీయం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "పాదయోః పాద్యం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ముఖే ఆచమనీయం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "tambulam_neerajanam",
+     "n": 15,
+     "title": "తాంబూలం, నీరాజనం",
+     "instruction": "తాంబూలం సమర్పించి, కర్పూర నీరాజనం ఇస్తూ మంగళం పాడవలెను.",
+     "pages": "93-98",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "కర్పూరతాంబూలం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": false,
+       "lines": [
+        "తాంబూల చర్వణానంతరం",
+        "శుద్ధ ఆచమనీయం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "నీరాజనం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "mangalam",
+       "title": "మంగళం",
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "నీరాజనానంతరం శుద్ధాచమనీయం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "mantrapushpam_chamaram",
+     "n": 16,
+     "title": "మంత్రపుష్పం, చామరం",
+     "instruction": "మంత్రపుష్పం సమర్పించి, చామరం వీచవలెను.",
+     "pages": "98-99, 130-140",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "సువర్ణదివ్య మంత్రపుష్పం సమర్పయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "mantrapushpam",
+       "title": "మంత్రపుష్పం",
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "చామరం వీజయామి ॥"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "ramayana_chamaram",
+       "title": "చామర శ్లోకములు (రామాయణం)",
+       "long_only": false
+      }
+     ]
+    }
+   ],
+   "closing": [
+    "సమస్త పరివార సమేతాయ",
+    "సర్వదివ్యమంగళ విగ్రహాయ",
+    "శ్రీమతే నారాయణాయ నమః ।",
+    "సర్వోపచారాన్ సమర్పయామి ॥",
+    "విశ్రాంత్యాసనం సమర్పయామి ॥"
+   ],
+   "ashtottarams": [
+    {
+     "id": "krishna_ashtottaram",
+     "title": "శ్రీకృష్ణాష్టోత్తరం"
+    },
+    {
+     "id": "lakshmi_ashtottaram",
+     "title": "శ్రీలక్ష్మ్యష్టోత్తరం"
+    },
+    {
+     "id": "rama_ashtottaram",
+     "title": "శ్రీరామాష్టోత్తరం"
+    },
+    {
+     "id": "goda_ashtottaram",
+     "title": "శ్రీగోదాష్టోత్తరం"
+    },
+    {
+     "id": "ramanuja_ashtottaram",
+     "title": "శ్రీరామానుజాష్టోత్తరం"
+    }
+   ]
+  },
+  "shuddhi": {
+   "steps": [
+    {
+     "lines": [
+      "అపవిత్రః పవిత్రో వా సర్వావస్థాంగతోఽపి వా ।",
+      "యః స్మరేత్ పుండరీకాక్షం స బాహ్యాభ్యంతర శుచిః ॥"
+     ],
+     "instruction": "తూర్పు దిశగా సుఖాసనమున కూర్చొని నమస్కారం చేస్తూ"
+    },
+    {
+     "lines": [
+      "ఓం పుండరీకాక్షాయ నమః",
+      "ఓం పుండరీకాక్షాయ నమః",
+      "ఓం పుండరీకాక్షాయ నమః"
+     ],
+     "instruction": "శిరస్సు మీద జలమును కుడిచేతి బ్రొటన వ్రేలితో చల్లుకుంటూ (మూడు సార్లు)"
+    }
+   ]
+  }
+ },
+ "en": {
+  "upacharas": {
+   "formula": [
+    "samasta parivāra samētāya",
+    "sarvadivyamaṁgaḷa svarūpāya",
+    "śrīmatē nārāyaṇāya namaḥ |"
+   ],
+   "upacharas": [
+    {
+     "id": "dhyanam",
+     "n": 1,
+     "title": "Dhyānam",
+     "instruction": "Meditate on the Lord's form.",
+     "pages": "7, 82",
+     "items": [
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "dhyana",
+       "title": "Dhyāna ślōka",
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "dhyāyāmi |",
+        "dhyānaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "avahanam",
+     "n": 2,
+     "title": "Āvāhanam",
+     "instruction": "Invite the Lord into the image.",
+     "pages": "82",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "āvāhayāmi |",
+        "āvāhanaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "asanam",
+     "n": 3,
+     "title": "Āsanam",
+     "instruction": "Welcome the Lord and offer a seat.",
+     "pages": "82",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "svāgataṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ratnakhacita divyasiṁhāsanaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "padyam",
+     "n": 4,
+     "title": "Pādyam",
+     "instruction": "Offer water at the feet.",
+     "pages": "83",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "pādayōḥ pādyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "arghyam",
+     "n": 5,
+     "title": "Arghyam",
+     "instruction": "Offer water to the hands.",
+     "pages": "83",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "hastayōḥ arghyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "achamaniyam",
+     "n": 6,
+     "title": "Ācamanīyam",
+     "instruction": "Offer water to sip.",
+     "pages": "83",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "mukhē ācamanīyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "snanam",
+     "n": 7,
+     "title": "Snānam",
+     "instruction": "Offer madhuparka, then bathe the Lord while reciting the texts below.",
+     "pages": "83-89",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "madhuparkaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": false,
+       "lines": [
+        "madhuparkānaṁtaraṁ śuddhācamanīyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "snānāsanaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": false,
+       "lines": [
+        "snānaṁ ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "lali",
+       "title": "Lāli",
+       "long_only": true
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "rama_keertana",
+       "title": "Śrīrāmā jayarāmā",
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "purusha_suktam",
+       "title": "Puruṣa sūktam",
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "sri_suktam",
+       "title": "Śrī sūktam",
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "narayanopanishat",
+       "title": "Śrīman nārāyaṇōpaniṣat",
+       "long_only": true
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "snānānaṁtaraṁ śuddhācamanīyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "vastram",
+     "n": 8,
+     "title": "Vastram",
+     "instruction": "Offer clothes.",
+     "pages": "89",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "dhautavastraṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "divyapītāṁbarayugmaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "yajnopavitam",
+     "n": 9,
+     "title": "Yajñōpavītam",
+     "instruction": "Offer the sacred thread.",
+     "pages": "89",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "divyasuvarṇa yajñōpavītaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "gandham",
+     "n": 10,
+     "title": "Gandham",
+     "instruction": "Offer ūrdhvapuṇḍra and sandal paste.",
+     "pages": "89-90",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "ūrdhvapuṁḍrān samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "divyaśrīcaṁdanaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "pushpam",
+     "n": 11,
+     "title": "Puṣpam",
+     "instruction": "Adorn the Lord and worship with flowers.",
+     "pages": "90-91",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "sarvālaṁkārān samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "puṣpaiḥ pūjayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "ashtottaram",
+       "formula": false,
+       "lines": [],
+       "text_id": null,
+       "title": "Aṣṭōttaram",
+       "long_only": true
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "pādayōḥ pādyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "hastayōḥ arghyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "mukhē ācamanīyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "dhupam",
+     "n": 12,
+     "title": "Dhūpam",
+     "instruction": "Offer incense.",
+     "pages": "91",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "dhūpaṁ āghrāpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "deepam",
+     "n": 13,
+     "title": "Dīpam",
+     "instruction": "Show the lamp.",
+     "pages": "91",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "dīpaṁ darśayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "dhūpadīpānaṁtaraṁ śuddhācamanīyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "naivedyam",
+     "n": 14,
+     "title": "Naivēdyam",
+     "instruction": "Offer food.",
+     "pages": "92",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "bhōjyāsanaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": false,
+       "lines": [
+        "nivēdanaṁ ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "madhyē madhyē pānīyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "pādayōḥ pādyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "hastayōḥ arghyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "mukhē ācamanīyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "tambulam_neerajanam",
+     "n": 15,
+     "title": "Tāmbūlam, nīrājanam",
+     "instruction": "Offer betel, then wave the camphor flame while singing mangalam.",
+     "pages": "93-98",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "karpūratāṁbūlaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": false,
+       "lines": [
+        "tāṁbūla carvaṇānaṁtaraṁ",
+        "śuddha ācamanīyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "nīrājanaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "mangalam",
+       "title": "Maṅgaḷam",
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "nīrājanānaṁtaraṁ śuddhācamanīyaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      }
+     ]
+    },
+    {
+     "id": "mantrapushpam_chamaram",
+     "n": 16,
+     "title": "Mantrapuṣpam, cāmaram",
+     "instruction": "Offer flowers with the mantrapushpam, then fan with the chamaram.",
+     "pages": "98-99, 130-140",
+     "items": [
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "suvarṇadivya maṁtrapuṣpaṁ samarpayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "mantrapushpam",
+       "title": "Mantrapuṣpam",
+       "long_only": false
+      },
+      {
+       "type": "offering",
+       "formula": true,
+       "lines": [
+        "cāmaraṁ vījayāmi ||"
+       ],
+       "text_id": null,
+       "title": null,
+       "long_only": false
+      },
+      {
+       "type": "text",
+       "formula": false,
+       "lines": [],
+       "text_id": "ramayana_chamaram",
+       "title": "Cāmara ślōkas (Rāmāyaṇa)",
+       "long_only": false
+      }
+     ]
+    }
+   ],
+   "closing": [
+    "samasta parivāra samētāya",
+    "sarvadivyamaṁgaḷa vigrahāya",
+    "śrīmatē nārāyaṇāya namaḥ |",
+    "sarvōpacārān samarpayāmi ||",
+    "viśrāṁtyāsanaṁ samarpayāmi ||"
+   ],
+   "ashtottarams": [
+    {
+     "id": "krishna_ashtottaram",
+     "title": "Śrī kṛṣṇa aṣṭōttaram"
+    },
+    {
+     "id": "lakshmi_ashtottaram",
+     "title": "Śrī lakṣmī aṣṭōttaram"
+    },
+    {
+     "id": "rama_ashtottaram",
+     "title": "Śrī rāma aṣṭōttaram"
+    },
+    {
+     "id": "goda_ashtottaram",
+     "title": "Śrī gōdā aṣṭōttaram"
+    },
+    {
+     "id": "ramanuja_ashtottaram",
+     "title": "Śrī rāmānuja aṣṭōttaram"
+    }
+   ]
+  },
+  "shuddhi": {
+   "steps": [
+    {
+     "lines": [
+      "apavitraḥ pavitrō vā sarvāvasthāṁgatō'pi vā |",
+      "yaḥ smarēt puṁḍarīkākṣaṁ sa bāhyābhyaṁtara śuciḥ ||"
+     ],
+     "instruction": "Sit comfortably facing east, hands folded, and recite:"
+    },
+    {
+     "lines": [
+      "ōṁ puṁḍarīkākṣāya namaḥ",
+      "ōṁ puṁḍarīkākṣāya namaḥ",
+      "ōṁ puṁḍarīkākṣāya namaḥ"
+     ],
+     "instruction": "Sprinkle water on your head with the right thumb while saying this, three times."
+    }
+   ]
+  }
+ }
+}
