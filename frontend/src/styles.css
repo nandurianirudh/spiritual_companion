@@ -555,16 +555,23 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind, html[lang="te"] .list-head
 .pd-rinse { fill: none; stroke: #3b7bb0; stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .pd-rinse-head { fill: #3b7bb0; }
 .pd-drop { fill: none; stroke: #3b7bb0; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.001 2; stroke-dashoffset: 0; opacity: 0; }
-.pd-anim .pd-pour { animation: pd-draw 1.2s 0.4s ease-in-out both; }
-.pd-anim .pd-pour + .pd-drop { animation: pd-drop 1.2s 0.4s linear both; }
-.pd-anim .pd-rinse { animation: pd-draw 0.9s 1.9s ease-in-out both; }
+.pd-anim .pd-pour { animation: pd-draw 0.8s 0.1s ease-in-out both; }
+/* Each spoon's drop (delay set inline: START + i * SPOON). */
+.pd-anim .pd-drop { animation: pd-drop 1.2s linear both; }
+.pd-anim .pd-rinse { animation: pd-draw 0.9s ease-in-out both; }
 .pd-v.src .pd-halo { animation: pd-glow 0.6s ease-out both; }
-.pd-v.rinse-to .pd-halo { animation: pd-glow 0.5s 2.4s ease-out both; }
-@keyframes pd-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.pd-counter rect { fill: var(--maroon); }
+.pd-count { fill: #fffaf2; font-size: 11.5px; font-weight: 700; opacity: 0; }
+.pd-count.last { opacity: 1; }
+.pd-anim .pd-count { animation: pd-count 1.3s linear both; }
+.pd-anim .pd-count.last { animation: pd-glow-in 0.1s linear both; }
+@keyframes pd-count { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pd-glow-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pd-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
 @keyframes pd-drop { 0% { opacity: 0; stroke-dashoffset: 0; } 10%, 90% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -1; } }
 @keyframes pd-glow { from { opacity: 0; } to { opacity: 0.25; } }
 @media (prefers-reduced-motion: reduce) {
-  .pd-anim .pd-pour, .pd-anim .pd-rinse, .pd-v .pd-halo { animation: none; }
+  .pd-anim .pd-pour, .pd-anim .pd-rinse, .pd-v .pd-halo, .pd-anim .pd-count { animation: none; }
   .pd-drop { display: none; }
 }
 .patra-mini { position: relative; background: var(--notice); border-radius: 14px; padding: 6px 6px 4px; margin: 6px 0 10px; }
@@ -581,6 +588,7 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind, html[lang="te"] .list-head
 }
 .offering.current .patra-chip { background: var(--surface); }
 .patra-rinse { color: var(--ink-soft); }
+.patra-times { background: var(--maroon); color: var(--accent-ink); border-radius: 6px; padding: 0 6px; font-weight: 700; }
 .patra-num {
   flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 999px;
   border: 2px solid var(--maroon); color: var(--maroon); background: var(--surface); font-size: 0.75rem; font-weight: 700;

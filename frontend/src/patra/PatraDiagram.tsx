@@ -1,7 +1,7 @@
 import type { Lang, PatraCount, Vessel } from "../api/client";
 import type { Seating } from "../profile/profile";
 import { t } from "../ui/i18n";
-import { GEOMETRY, type Move } from "./patra";
+import { GEOMETRY, type Move, SPOON, START } from "./patra";
 
 /**
  * Top-down picture of the pooja vessels (original SVG, user-approved layout).
@@ -104,7 +104,7 @@ export function PatraDiagram({
         .filter((v) => v.position !== "toward_lord")
         .map((v) => {
           const [x, y] = g.at[v.position as keyof typeof g.at];
-          const hi = move?.source === v.id || (!!rinse && v.id === "shuddhodakam");
+          const hi = move?.source === v.id;
           return (
             <g key={v.id} className={`pd-v ${hi ? "hi" : ""} ${move?.source === v.id ? "src" : ""} ${rinse && v.id === "shuddhodakam" ? "rinse-to" : ""}`}>
               {hi && <circle className="pd-halo" cx={x} cy={y} r={r + 8} />}
@@ -119,11 +119,38 @@ export function PatraDiagram({
             </g>
           );
         })}
-      {(pour || rinse) && (
+      {move && (pour || rinse) && (
         <g key={playKey} className="pd-anim">
           {pour && <path className="pd-pour" d={pour} pathLength={1} markerEnd="url(#pd-a)" />}
-          {pour && <path className="pd-drop" d={pour} pathLength={1} />}
-          {rinse && <path className="pd-rinse" d={rinse} pathLength={1} markerEnd="url(#pd-b)" />}
+          {pour &&
+            Array.from({ length: move.times }, (_, i) => (
+              <path key={i} className="pd-drop" d={pour} pathLength={1} style={{ animationDelay: `${START + i * SPOON}s` }} />
+            ))}
+          {rinse && (
+            <path
+              className="pd-rinse"
+              d={rinse}
+              pathLength={1}
+              markerEnd="url(#pd-b)"
+              style={{ animationDelay: `${START + move.times * SPOON}s` }}
+            />
+          )}
+          {/* Spoon counter: one label per spoon, each shown while its drop runs; the last stays. */}
+          <g className="pd-counter">
+            <rect x="6" y="6" width={te ? 104 : 96} height="24" rx="12" />
+            {Array.from({ length: move.times }, (_, i) => (
+              <text
+                key={i}
+                className={`pd-count ${i === move.times - 1 ? "last" : ""}`}
+                x={te ? 58 : 54}
+                y="22"
+                textAnchor="middle"
+                style={{ animationDelay: `${START + i * SPOON}s` }}
+              >
+                {te ? `ఉద్ధరిణి ${i + 1} / ${move.times}` : `spoon ${i + 1} of ${move.times}`}
+              </text>
+            ))}
+          </g>
         </g>
       )}
       {full ? (

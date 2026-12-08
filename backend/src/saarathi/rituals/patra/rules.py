@@ -26,6 +26,7 @@ def build_patra(*, count: int = 5, lang: str = "te") -> dict:
                 "position": pos,
                 "name": v["te"] if lang == "te" else te_to_iast(v["te"]),
                 "use": v["use_te"] if lang == "te" else v["use_en"],
+                "times": v.get("times"),
             }
         )
     return {"count": count, "vessels": vessels}
@@ -39,4 +40,4 @@ def patra_move(tag: str | tuple[str, str] | None) -> dict | None:
     source, target = (tag, "pratigraha") if isinstance(tag, str) else tag
     if source not in VESSELS or target not in ("pratigraha", "lord"):
         raise ValueError(f"bad patra tag {tag!r}")
-    return {"source": source, "target": target}
+    return {"source": source, "target": target, "times": VESSELS[source].get("times") or 1}

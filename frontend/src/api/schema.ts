@@ -460,6 +460,12 @@ export interface components {
              * @enum {string}
              */
             target: "pratigraha" | "lord";
+            /**
+             * Times
+             * @description Uddharini spoons: arghya 1, padya 2, achamaniya 3, snaniya 1.
+             * @default 1
+             */
+            times: number;
         };
         /** PatraResponse */
         PatraResponse: {
@@ -755,6 +761,11 @@ export interface components {
              * @description What it is for (Telugu, or English for `en`).
              */
             use: string;
+            /**
+             * Times
+             * @description Uddharini spoons per offering from this vessel.
+             */
+            times?: number | null;
         };
         /** ViniyogaLine */
         ViniyogaLine: {

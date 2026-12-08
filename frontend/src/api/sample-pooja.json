@@ -107,7 +107,8 @@
        "long_only": false,
        "patra": {
         "source": "padyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 2
        }
       }
      ]
@@ -130,7 +131,8 @@
        "long_only": false,
        "patra": {
         "source": "arghyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 1
        }
       }
      ]
@@ -153,7 +155,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -176,7 +179,8 @@
        "long_only": false,
        "patra": {
         "source": "snaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 1
        }
       },
       {
@@ -190,7 +194,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       },
       {
@@ -215,7 +220,8 @@
        "long_only": false,
        "patra": {
         "source": "snaniyam",
-        "target": "lord"
+        "target": "lord",
+        "times": 1
        }
       },
       {
@@ -274,7 +280,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -410,7 +417,8 @@
        "long_only": false,
        "patra": {
         "source": "padyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 2
        }
       },
       {
@@ -424,7 +432,8 @@
        "long_only": false,
        "patra": {
         "source": "arghyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 1
        }
       },
       {
@@ -438,7 +447,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -492,7 +502,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -537,7 +548,8 @@
        "long_only": false,
        "patra": {
         "source": "snaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 1
        }
       },
       {
@@ -551,7 +563,8 @@
        "long_only": false,
        "patra": {
         "source": "padyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 2
        }
       },
       {
@@ -565,7 +578,8 @@
        "long_only": false,
        "patra": {
         "source": "arghyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 1
        }
       },
       {
@@ -579,7 +593,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -614,7 +629,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       },
       {
@@ -648,7 +664,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -761,42 +778,48 @@
       "num": "1",
       "position": "near_right",
       "name": "అర్ఘ్యం",
-      "use": "హస్తములకు"
+      "use": "హస్తములకు",
+      "times": 1
      },
      {
       "id": "padyam",
       "num": "2",
       "position": "near_left",
       "name": "పాద్యం",
-      "use": "పాదములకు"
+      "use": "పాదములకు",
+      "times": 2
      },
      {
       "id": "achamaniyam",
       "num": "3",
       "position": "far_left",
       "name": "ఆచమనీయం",
-      "use": "ఆచమనమునకు"
+      "use": "ఆచమనమునకు",
+      "times": 3
      },
      {
       "id": "snaniyam",
       "num": "4",
       "position": "far_right",
       "name": "స్నానీయం",
-      "use": "స్నానం, మధుపర్కం, పానీయం"
+      "use": "స్నానం, మధుపర్కం, పానీయం",
+      "times": 1
      },
      {
       "id": "shuddhodakam",
       "num": "5",
       "position": "centre",
       "name": "శుద్ధోదకం",
-      "use": "ఉద్ధరిణి శుద్ధి చేయుటకు"
+      "use": "ఉద్ధరిణి శుద్ధి చేయుటకు",
+      "times": null
      },
      {
       "id": "pratigraha",
       "num": "P",
       "position": "toward_lord",
       "name": "ప్రతిగ్రహ పాత్ర",
-      "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం"
+      "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం",
+      "times": null
      }
     ]
    },
@@ -808,14 +831,16 @@
       "num": "1",
       "position": "near_right",
       "name": "పూజా జలం",
-      "use": "అన్ని ఉపచారములకు"
+      "use": "అన్ని ఉపచారములకు",
+      "times": null
      },
      {
       "id": "pratigraha",
       "num": "2",
       "position": "toward_lord",
       "name": "ప్రతిగ్రహ పాత్ర",
-      "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం"
+      "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం",
+      "times": null
      }
     ]
    }
@@ -929,7 +954,8 @@
        "long_only": false,
        "patra": {
         "source": "padyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 2
        }
       }
      ]
@@ -952,7 +978,8 @@
        "long_only": false,
        "patra": {
         "source": "arghyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 1
        }
       }
      ]
@@ -975,7 +1002,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -998,7 +1026,8 @@
        "long_only": false,
        "patra": {
         "source": "snaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 1
        }
       },
       {
@@ -1012,7 +1041,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       },
       {
@@ -1037,7 +1067,8 @@
        "long_only": false,
        "patra": {
         "source": "snaniyam",
-        "target": "lord"
+        "target": "lord",
+        "times": 1
        }
       },
       {
@@ -1096,7 +1127,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -1232,7 +1264,8 @@
        "long_only": false,
        "patra": {
         "source": "padyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 2
        }
       },
       {
@@ -1246,7 +1279,8 @@
        "long_only": false,
        "patra": {
         "source": "arghyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 1
        }
       },
       {
@@ -1260,7 +1294,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -1314,7 +1349,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -1359,7 +1395,8 @@
        "long_only": false,
        "patra": {
         "source": "snaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 1
        }
       },
       {
@@ -1373,7 +1410,8 @@
        "long_only": false,
        "patra": {
         "source": "padyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 2
        }
       },
       {
@@ -1387,7 +1425,8 @@
        "long_only": false,
        "patra": {
         "source": "arghyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 1
        }
       },
       {
@@ -1401,7 +1440,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -1436,7 +1476,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       },
       {
@@ -1470,7 +1511,8 @@
        "long_only": false,
        "patra": {
         "source": "achamaniyam",
-        "target": "pratigraha"
+        "target": "pratigraha",
+        "times": 3
        }
       }
      ]
@@ -1583,42 +1625,48 @@
       "num": "1",
       "position": "near_right",
       "name": "arghyaṁ",
-      "use": "for the hands"
+      "use": "for the hands",
+      "times": 1
      },
      {
       "id": "padyam",
       "num": "2",
       "position": "near_left",
       "name": "pādyaṁ",
-      "use": "for the feet"
+      "use": "for the feet",
+      "times": 2
      },
      {
       "id": "achamaniyam",
       "num": "3",
       "position": "far_left",
       "name": "ācamanīyaṁ",
-      "use": "to sip"
+      "use": "to sip",
+      "times": 3
      },
      {
       "id": "snaniyam",
       "num": "4",
       "position": "far_right",
       "name": "snānīyaṁ",
-      "use": "bath, madhuparkam, drinking water"
+      "use": "bath, madhuparkam, drinking water",
+      "times": 1
      },
      {
       "id": "shuddhodakam",
       "num": "5",
       "position": "centre",
       "name": "śuddhōdakaṁ",
-      "use": "to rinse the uddharini"
+      "use": "to rinse the uddharini",
+      "times": null
      },
      {
       "id": "pratigraha",
       "num": "P",
       "position": "toward_lord",
       "name": "pratigraha pātra",
-      "use": "pour each offering here; this is the theertham"
+      "use": "pour each offering here; this is the theertham",
+      "times": null
      }
     ]
    },
@@ -1630,14 +1678,16 @@
       "num": "1",
       "position": "near_right",
       "name": "pūjā jalaṁ",
-      "use": "for every offering"
+      "use": "for every offering",
+      "times": null
      },
      {
       "id": "pratigraha",
       "num": "2",
       "position": "toward_lord",
       "name": "pratigraha pātra",
-      "use": "pour each offering here; this is the theertham"
+      "use": "pour each offering here; this is the theertham",
+      "times": null
      }
     ]
    }

@@ -21,12 +21,16 @@ from __future__ import annotations
 
 COUNTS = (5, 2)
 
-# id -> Telugu name, English use, Telugu use
+# id -> uddharini spoons per offering (`times`, offering vessels only), Telugu
+# name, uses. Spoons: arghya 1, padya 2, achamaniya 3 (ramanuja.org bhakti
+# dec98/0158; Oppiliappan jan05 msg00066; counts vary by tradition). Snaniya = 1
+# and shuddhachamaniyam = achamaniya (3): user decisions 2026-12-08.
 VESSELS: dict[str, dict] = {
-    "arghyam": {"te": "అర్ఘ్యం", "use_te": "హస్తములకు", "use_en": "for the hands"},
-    "padyam": {"te": "పాద్యం", "use_te": "పాదములకు", "use_en": "for the feet"},
-    "achamaniyam": {"te": "ఆచమనీయం", "use_te": "ఆచమనమునకు", "use_en": "to sip"},
+    "arghyam": {"times": 1, "te": "అర్ఘ్యం", "use_te": "హస్తములకు", "use_en": "for the hands"},
+    "padyam": {"times": 2, "te": "పాద్యం", "use_te": "పాదములకు", "use_en": "for the feet"},
+    "achamaniyam": {"times": 3, "te": "ఆచమనీయం", "use_te": "ఆచమనమునకు", "use_en": "to sip"},
     "snaniyam": {
+        "times": 1,
         "te": "స్నానీయం",
         "use_te": "స్నానం, మధుపర్కం, పానీయం",
         "use_en": "bath, madhuparkam, drinking water",

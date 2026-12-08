@@ -7,14 +7,26 @@ export interface Move {
   target: "pratigraha" | "lord";
   /** 5 patras: rinse the uddharini in shuddhodakam after pouring (not after abhishekam). */
   rinse: boolean;
+  /** Uddharini spoons: arghya 1, padya 2, achamaniya (and shuddhachamaniya) 3, snaniya 1. */
+  times: number;
 }
 
 /** The API tags the 5-patra vessel; with 2 patras every offering comes from pooja_jalam. */
 export function moveFor(tag: PatraMove | null | undefined, count: PatraCount): Move | null {
   if (!tag) return null;
-  if (count === 2) return { source: "pooja_jalam", target: tag.target, rinse: false };
-  return { source: tag.source, target: tag.target, rinse: tag.target === "pratigraha" };
+  const times = tag.times ?? 1;
+  if (count === 2) return { source: "pooja_jalam", target: tag.target, rinse: false, times };
+  return { source: tag.source, target: tag.target, rinse: tag.target === "pratigraha", times };
 }
+
+/** "2 ఉద్ధరిణులు" / "2 spoons". */
+export function spoons(n: number, te: boolean): string {
+  return te ? `${n} ${n === 1 ? "ఉద్ధరిణి" : "ఉద్ధరిణులు"}` : `${n} ${n === 1 ? "spoon" : "spoons"}`;
+}
+
+/** Each spoon's drop takes SPOON seconds, starting at START; the rinse follows the last. */
+export const START = 0.3;
+export const SPOON = 1.3;
 
 /** Indexes of the card's items that move water, in order. */
 export function waterItems(items: UpacharaItem[]): number[] {

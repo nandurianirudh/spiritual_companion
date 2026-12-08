@@ -4,14 +4,14 @@ import { moveFor, waterItems } from "./patra";
 
 describe("moveFor", () => {
   it("5 patras: the tagged vessel to the pratigraha, then rinse", () => {
-    expect(moveFor({ source: "padyam", target: "pratigraha" }, 5)).toEqual({ source: "padyam", target: "pratigraha", rinse: true });
+    expect(moveFor({ source: "padyam", target: "pratigraha", times: 2 }, 5)).toEqual({ source: "padyam", target: "pratigraha", rinse: true, times: 2 });
   });
   it("abhishekam goes onto the Lord with no rinse", () => {
-    expect(moveFor({ source: "snaniyam", target: "lord" }, 5)).toEqual({ source: "snaniyam", target: "lord", rinse: false });
+    expect(moveFor({ source: "snaniyam", target: "lord", times: 1 }, 5)).toEqual({ source: "snaniyam", target: "lord", rinse: false, times: 1 });
   });
   it("2 patras: always from pooja water, never a rinse", () => {
-    expect(moveFor({ source: "arghyam", target: "pratigraha" }, 2)).toEqual({ source: "pooja_jalam", target: "pratigraha", rinse: false });
-    expect(moveFor({ source: "snaniyam", target: "lord" }, 2)?.target).toBe("lord");
+    expect(moveFor({ source: "achamaniyam", target: "pratigraha", times: 3 }, 2)).toEqual({ source: "pooja_jalam", target: "pratigraha", rinse: false, times: 3 });
+    expect(moveFor({ source: "snaniyam", target: "lord", times: 1 }, 2)?.target).toBe("lord");
   });
   it("no tag, no move", () => {
     expect(moveFor(null, 5)).toBeNull();

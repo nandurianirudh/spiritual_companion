@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { fetchPatra, type Lang, type PatraCount, type PatraResponse } from "../api/client";
 import { useProfile } from "../profile/profile";
 import { t } from "../ui/i18n";
+import { spoons } from "./patra";
 import { PatraDiagram } from "./PatraDiagram";
 
 /** Load the layout for `count` in `lang` (cached in the client). */
@@ -74,6 +75,12 @@ export function PatraSetup({ lang }: { lang: Lang }) {
                 <span className="patra-num">{v.num}</span>
                 <span>
                   <b>{v.name}</b> · {v.use}
+                  {v.times ? (
+                    <>
+                      {" · "}
+                      <b>{spoons(v.times, lang === "te")}</b>
+                    </>
+                  ) : null}
                 </span>
               </li>
             ))}

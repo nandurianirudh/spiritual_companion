@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from "react";
 import type { Lang, Length, PatraCount, Upachara, UpacharaItem, Vessel } from "../api/client";
-import { moveFor, waterItems, type Move } from "../patra/patra";
+import { moveFor, spoons, waterItems, type Move } from "../patra/patra";
 import { PatraDiagram } from "../patra/PatraDiagram";
 import { usePatra } from "../patra/PatraSetup";
 import type { Seating } from "../profile/profile";
@@ -29,12 +29,13 @@ function PatraChip({ move, vessels, lang, onPlay }: { move: Move; vessels: Vesse
     <button
       type="button"
       className="patra-chip"
+      title={spoons(move.times, lang === "te")}
       onClick={(e) => {
         e.stopPropagation();
         onPlay();
       }} lang={lang === "te" ? "te" : undefined}>
       <span className="patra-num">{v?.num}</span>
-      {v?.name} → {to}
+      {v?.name} <span className="patra-times">× {move.times}</span> → {to}
       {move.rinse && <span className="patra-rinse"> · {t(lang, "rinseIn")}</span>}
     </button>
   );

@@ -226,7 +226,9 @@ pratigraha, our adaptation). `GET /v1/patra?count=5|2`. Water offerings in
 abhishekam; madhuparkam = snaniya per granthams.koyil.org); `/v1/upacharas` returns it as
 `patra`. The pooja's first step is `patra` (`src/patra/PatraSetup.tsx`). On cards,
 `src/patra/PatraDiagram.tsx` draws the plate (seating: facing the Lord | Lord on your left)
-and plays take → pour → rinse in CSS (static under reduced motion); `moveFor()` maps a tag
+and plays take → pour (once per uddharini spoon: arghya 1, padya 2, achamaniya and
+shuddhachamaniya 3, snaniya 1, with a k/N counter) → rinse in CSS (static under reduced
+motion); `moveFor()` maps a tag
 to the 2-patra set. Profile: `patras`, `seating`, `patraGuide` (also chosen on the start screen).
 
 ### Bilingual (te/en) convention — applies to every future ritual-text feature

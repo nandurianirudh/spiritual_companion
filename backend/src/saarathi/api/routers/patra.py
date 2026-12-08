@@ -17,6 +17,7 @@ class Vessel(BaseModel):
     position: Literal["near_right", "near_left", "far_left", "far_right", "centre", "toward_lord"]
     name: str
     use: str = Field(description="What it is for (Telugu, or English for `en`).")
+    times: int | None = Field(None, description="Uddharini spoons per offering from this vessel.")
 
 
 class PatraResponse(BaseModel):
