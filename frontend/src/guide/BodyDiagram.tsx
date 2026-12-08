@@ -8,7 +8,7 @@ export type Side = "right" | "left" | null | undefined;
 
 const CX = 100;
 const POINTS: Record<BodyPart, { y: number; dx: number }> = {
-  head: { y: 22, dx: 0 },
+  head: { y: 28, dx: 0 },
   eye: { y: 64, dx: 15 },
   ear: { y: 74, dx: 41 },
   nose: { y: 80, dx: 0 },
@@ -51,12 +51,15 @@ export function BodyDiagram({ part, side, label }: { part?: BodyPart | null; sid
           {/* seat */}
           <rect x="44" y="246" width="112" height="14" rx="7" className="soft" />
         </g>
-        {/* Urdhva pundram (Tirumala style): white namam with red srichurnam in the middle */}
+        {/* hairline, so the forehead reads clearly */}
+        <path d="M70 50 Q100 22 130 50" className="outline-soft" fill="none" />
+        {/* Urdhva pundram (Tirumala style): white Y-shaped namam from the nose bridge up to the
+            hairline, with a red srichurnam line in the middle. Kept within the forehead. */}
         <path
-          d="M89 24 V53 Q89 65 100 65 Q111 65 111 53 V24 H105 V52 Q105 59 100 59 Q95 59 95 52 V24 Z"
+          d="M84.5 41.5 L90.5 40.5 Q91.5 50 100 55 Q108.5 50 109.5 40.5 L115.5 41.5 Q114.5 55 102.2 60.5 L101.6 68 L98.4 68 L97.8 60.5 Q85.5 55 84.5 41.5 Z"
           className="namam"
         />
-        <path d="M100 27 V57" className="srichurnam" />
+        <path d="M100 40 V55" className="srichurnam" />
         {faint.map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r="2.5" className="dot" />
         ))}

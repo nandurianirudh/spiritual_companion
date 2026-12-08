@@ -317,8 +317,9 @@ select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
 .body-diagram figcaption, .hand-pose figcaption, .nose figcaption { font-size: 0.75rem; color: var(--ink-soft); text-align: center; }
 .outline path, .outline ellipse, .outline rect { stroke: var(--ink-soft); stroke-width: 1.6; }
 .outline .soft { stroke: var(--line); }
+.outline-soft { stroke: var(--line); stroke-width: 1.4; stroke-linecap: round; }
 .namam { fill: #ffffff; stroke: var(--ink-soft); stroke-width: 1; }
-.srichurnam { stroke: #d32f2f; stroke-width: 3.5; stroke-linecap: round; fill: none; }
+.srichurnam { stroke: #d32f2f; stroke-width: 3; stroke-linecap: round; fill: none; }
 .dot { fill: var(--line); }
 .hotspot .core { fill: var(--saffron); }
 .hotspot .pulse { fill: var(--saffron); opacity: 0.25; transform-box: fill-box; transform-origin: center; animation: glow 1.6s ease-in-out infinite; }
