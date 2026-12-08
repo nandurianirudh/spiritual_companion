@@ -50,6 +50,12 @@ export function SankalpamScreen() {
     return () => ctrl.abort();
   }, [query]);
 
+  // Purpose applies at once (like the script toggle), so the closing changes without a separate tap.
+  const setPurpose = (purpose: Purpose) => {
+    setDraft((d) => ({ ...d, purpose }));
+    setQuery((q) => ({ ...q, purpose }));
+  };
+
   const setLang = (lang: Lang) => {
     setDraft((d) => ({ ...d, lang }));
     setQuery((q) => ({ ...q, lang }));
@@ -126,7 +132,7 @@ export function SankalpamScreen() {
           <select
             id="purpose"
             value={draft.purpose}
-            onChange={(e) => setDraft((d) => ({ ...d, purpose: e.target.value as Purpose }))}
+            onChange={(e) => setPurpose(e.target.value as Purpose)}
           >
             {PURPOSES.map((p) => (
               <option key={p.id} value={p.id}>
