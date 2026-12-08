@@ -6,8 +6,9 @@ import { SankalpamScreen } from "../sankalpam/SankalpamScreen";
 import { STEP_TITLES, StepView } from "../steps/StepView";
 import { t } from "../ui/i18n";
 
-const ITEMS = ["shuddhi", "achamanam", "pranayamam", "sankalpam", "pravara"] as const;
+const ITEMS = ["patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "pravara"] as const;
 const BLURBS: Record<(typeof ITEMS)[number], { en: string; te: string }> = {
+  patra: { en: "Where to place the pooja vessels: 5 or 2 patras.", te: "పూజా పాత్రల అమరిక: 5 లేదా 2 పాత్రలు." },
   shuddhi: { en: "Purifying with Pundarikaksha's name before pooja.", te: "పూజకు ముందు ప్రోక్షణ." },
   achamanam: { en: "Sipping water with Vishnu's names, touching face and body.", te: "విష్ణు నామాలతో జలపానం, అంగస్పర్శ." },
   pranayamam: { en: "Breath control with the Gayatri.", te: "గాయత్రితో ప్రాణాయామం." },

@@ -1,5 +1,6 @@
 import type { Lang, Length } from "../api/client";
 import { useProfile } from "../profile/profile";
+import { PatraChoices } from "../patra/PatraSetup";
 import { t } from "../ui/i18n";
 
 /** "Before you begin": recitation length (saved as the default) and the ashtottaram for pushpa pooja. */
@@ -32,6 +33,7 @@ export function BeforeBegin({ lang, ashtottarams }: { lang: Lang; ashtottarams: 
         </select>
         <p className="hint">{t(lang, "ashtottaramHint")}</p>
       </div>
+      <PatraChoices lang={lang} />
     </div>
   );
 }

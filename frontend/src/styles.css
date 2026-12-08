@@ -527,3 +527,77 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind, html[lang="te"] .list-head
 .ra-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 0.95rem; font-weight: 400; color: var(--ink); }
 .ra-switch input { width: 22px; min-height: 22px; accent-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .ra-progress i { transition: none; } }
+
+/* ---- Patra (vessel) guide ---------------------------------------------- */
+.pd { display: block; width: 100%; height: auto; font-family: var(--font-ui); }
+.pd-full { max-width: 420px; margin: 8px auto; }
+.pd-lord { fill: var(--maroon); }
+.pd-lord.hi { stroke: var(--saffron); stroke-width: 3; }
+.pd-lord-t, .pd-lord-s { fill: #fffaf2; font-size: 13px; }
+.pd-prati { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.pd-prati.hi { stroke: var(--saffron); stroke-width: 2.6; }
+.pd-prati-t { fill: var(--ink-soft); font-size: 10px; }
+.pd-plate { fill: #e9d3b0; stroke: #c9a46e; stroke-width: 1.6; }
+.pd-cup { fill: #fff; stroke: #7a2e1d; stroke-width: 2.4; }
+.pd-water { fill: #cfe3f2; }
+.pd-num { fill: #7a2e1d; font-size: 11px; font-weight: 700; }
+.pd-name { fill: #3b1d14; font-size: 10px; }
+.pd-v.hi .pd-cup { stroke: var(--saffron); stroke-width: 3.2; }
+.pd-halo { fill: var(--saffron); opacity: 0.25; }
+.pd-small, .pd-you-t { fill: var(--ink-soft); font-size: 10px; }
+.pd-you-t { fill: var(--ink); font-size: 11.5px; }
+.pd-person { fill: var(--ink); }
+.pd-kalasham { fill: #d9a441; }
+.pd-ach { fill: var(--surface); stroke: var(--saffron); stroke-width: 2.4; }
+.pd-ach-t { fill: var(--saffron); font-size: 10px; font-weight: 700; }
+.pd-pour { fill: none; stroke: var(--saffron); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.pd-pour-head { fill: var(--saffron); }
+.pd-rinse { fill: none; stroke: #3b7bb0; stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.pd-rinse-head { fill: #3b7bb0; }
+.pd-drop { fill: none; stroke: #3b7bb0; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.001 2; stroke-dashoffset: 0; opacity: 0; }
+.pd-anim .pd-pour { animation: pd-draw 0.8s 0.1s ease-in-out both; }
+/* Each spoon's drop (delay set inline: START + i * SPOON). */
+.pd-anim .pd-drop { animation: pd-drop 1.2s linear both; }
+.pd-rinse { opacity: 0; }
+.pd-rinse.last { opacity: 1; }
+.pd-anim .pd-rinse { animation: pd-rinse 1s ease-in-out both; }
+.pd-anim .pd-rinse.last { animation: pd-draw 0.9s ease-in-out both; }
+@keyframes pd-rinse { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.pd-v.src .pd-halo { animation: pd-glow 0.6s ease-out both; }
+.pd-counter rect { fill: var(--maroon); }
+.pd-count { fill: #fffaf2; font-size: 11.5px; font-weight: 700; opacity: 0; }
+.pd-count.last { opacity: 1; }
+.pd-anim .pd-count { animation: pd-count 1.3s linear both; }
+.pd-anim .pd-count.last { animation: pd-glow-in 0.1s linear both; }
+@keyframes pd-count { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pd-glow-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pd-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes pd-drop { 0% { opacity: 0; stroke-dashoffset: 0; } 10%, 90% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -1; } }
+@keyframes pd-glow { from { opacity: 0; } to { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) {
+  .pd-anim .pd-pour, .pd-anim .pd-rinse, .pd-v .pd-halo, .pd-anim .pd-count { animation: none; }
+  .pd-anim .pd-rinse.last { stroke-dashoffset: 0; }
+  .pd-drop { display: none; }
+}
+.patra-mini { position: relative; background: var(--notice); border-radius: 14px; padding: 6px 6px 4px; margin: 6px 0 10px; }
+.patra-replay {
+  position: absolute; right: 8px; top: 8px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--accent); border-radius: 999px; padding: 3px 10px; font: 600 0.8rem var(--font-ui); cursor: pointer;
+}
+.offering.water { border: 1px solid transparent; border-radius: 12px; padding: 4px 8px; margin: 0 -8px; cursor: pointer; }
+.offering.current { border-color: var(--saffron); background: var(--notice); }
+.patra-chip {
+  justify-self: start; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  border: 0; border-radius: 999px; background: var(--notice); color: var(--ink); padding: 3px 12px 3px 4px;
+  font: 0.85rem var(--font-ui); cursor: pointer; text-align: left;
+}
+.offering.current .patra-chip { background: var(--surface); }
+.patra-rinse { color: var(--ink-soft); }
+.patra-times { background: var(--maroon); color: var(--accent-ink); border-radius: 6px; padding: 0 6px; font-weight: 700; }
+.patra-num {
+  flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 999px;
+  border: 2px solid var(--maroon); color: var(--maroon); background: var(--surface); font-size: 0.75rem; font-weight: 700;
+}
+.patra-setup .form { margin-bottom: 4px; }
+.patra-legend { list-style: none; padding: 0; margin: 6px 0 12px; display: grid; gap: 8px; }
+.patra-legend li { display: flex; gap: 10px; align-items: center; }

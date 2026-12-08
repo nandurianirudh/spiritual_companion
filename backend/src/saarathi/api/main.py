@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from saarathi.api.routers import (
     achamanam,
+    patra,
     practices,
     pranayamam,
     pravara,
@@ -53,5 +54,5 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-for _module in (sankalpam, pravara, achamanam, pranayamam, practices, shuddhi, upacharas, texts):
+for _module in (sankalpam, pravara, achamanam, pranayamam, practices, shuddhi, upacharas, texts, patra):
     app.include_router(_module.router, prefix=API_PREFIX)

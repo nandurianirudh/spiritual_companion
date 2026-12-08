@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchGotras, type Gotra, type Lang } from "../api/client";
 import { PLACES } from "../sankalpam/places";
-import { type Length, type Profile, useProfile } from "./profile";
+import { type Length, type Profile, type Seating, useProfile } from "./profile";
 
 const OTHER = "__other__";
 
@@ -10,8 +10,8 @@ export function ProfileScreen() {
   const [draft, setDraft] = useState<Profile>(saved);
   // The header pills save straight to the profile; keep the form in step with them.
   useEffect(() => {
-    setDraft((d) => ({ ...d, lang: saved.lang, length: saved.length, theme: saved.theme }));
-  }, [saved.lang, saved.length, saved.theme]);
+    setDraft((d) => ({ ...d, lang: saved.lang, length: saved.length, theme: saved.theme, patras: saved.patras, seating: saved.seating }));
+  }, [saved.lang, saved.length, saved.theme, saved.patras, saved.seating]);
   const [done, setDone] = useState(false);
   const [gotras, setGotras] = useState<Gotra[]>([]);
   useEffect(() => {
@@ -103,6 +103,29 @@ export function ProfileScreen() {
             <option value="long">Long (full text)</option>
           </select>
           <p className="hint">Default for mangalam, mantrapushpam and other recitations. Also on the header pill.</p>
+        </div>
+        <div className="field">
+          <label htmlFor="p-patras">Pooja vessels (patras)</label>
+          <select id="p-patras" value={draft.patras} onChange={(e) => set({ patras: e.target.value === "2" ? 2 : 5 })}>
+            <option value="5">5 patras + pratigraha</option>
+            <option value="2">2 patras (pooja water + pratigraha)</option>
+          </select>
+          <p className="hint">Also chosen at the start of the pooja.</p>
+        </div>
+        <div className="field">
+          <label htmlFor="p-seating">Seating</label>
+          <select id="p-seating" value={draft.seating} onChange={(e) => set({ seating: e.target.value as Seating })}>
+            <option value="facing">Facing the Lord</option>
+            <option value="left">Lord on your left</option>
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="p-guide">Patra guide (animation)</label>
+          <select id="p-guide" value={draft.patraGuide ? "on" : "off"} onChange={(e) => set({ patraGuide: e.target.value === "on" })}>
+            <option value="on">On</option>
+            <option value="off">Off</option>
+          </select>
+          <p className="hint">Shows which vessel each offering uses on the pooja cards.</p>
         </div>
         <button type="submit" className="primary">
           Save

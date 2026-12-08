@@ -186,8 +186,32 @@ export type UpacharaItem = components["schemas"]["UpacharaItem"];
 export type TextInfo = components["schemas"]["TextInfo"];
 export type TextResponse = components["schemas"]["TextResponse"];
 export type Length = "short" | "long";
+export type PatraResponse = components["schemas"]["PatraResponse"];
+export type Vessel = components["schemas"]["Vessel"];
+export type PatraMove = components["schemas"]["PatraMove"];
+export type PatraCount = 5 | 2;
 
-const POOJA_SAMPLES = poojaSample as unknown as Record<Lang, { upacharas: UpacharasResponse; shuddhi: ShuddhiResponse }>;
+const POOJA_SAMPLES = poojaSample as unknown as Record<
+  Lang,
+  { upacharas: UpacharasResponse; shuddhi: ShuddhiResponse; patra: Record<"5" | "2", PatraResponse> }
+>;
+
+const patraCache = new Map<string, Promise<PatraResponse>>();
+
+/** Vessel layout for the pooja setup step (5 or 2 patras); falls back to the bundled copy. */
+export function fetchPatra(count: PatraCount, lang: Lang, fetchImpl: typeof fetch = fetch): Promise<PatraResponse> {
+  const sample = POOJA_SAMPLES[lang].patra[String(count) as "5" | "2"];
+  if (FORCE_SAMPLE) return Promise.resolve(sample);
+  const key = `${count}|${lang}`;
+  const hit = patraCache.get(key);
+  if (hit) return hit;
+  const p = getJson(`/v1/patra?lang=${lang}&count=${count}`, fetchImpl).then((r) => {
+    const body = r.ok ? (r.body as PatraResponse) : undefined;
+    return body && Array.isArray(body.vessels) ? body : sample;
+  });
+  patraCache.set(key, p);
+  return p;
+}
 
 /** The 16 upacharas; falls back to the bundled copy so the pooja flow always renders. */
 export async function fetchUpacharas(lang: Lang, fetchImpl: typeof fetch = fetch): Promise<UpacharasResponse> {

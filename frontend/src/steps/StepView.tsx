@@ -1,11 +1,13 @@
 import type { Lang, Purpose } from "../api/client";
 import { AchamanamGuide } from "../guide/AchamanamGuide";
 import { PranayamamGuide } from "../guide/PranayamamGuide";
+import { PatraSetup } from "../patra/PatraSetup";
 import { PravaraView } from "./PravaraView";
 import { SankalpamStep } from "./SankalpamStep";
 import { ShuddhiView } from "./ShuddhiView";
 
 export const STEP_TITLES: Record<string, { en: string; te: string }> = {
+  patra: { en: "Vessel setup", te: "పాత్రల అమరిక" },
   shuddhi: { en: "Shuddhi", te: "శుద్ధి" },
   achamanam: { en: "Achamanam", te: "ఆచమనం" },
   pranayamam: { en: "Pranayamam", te: "ప్రాణాయామం" },
@@ -15,6 +17,8 @@ export const STEP_TITLES: Record<string, { en: string; te: string }> = {
 
 export function StepView({ step, lang, purpose }: { step: string; lang: Lang; purpose: Purpose }) {
   switch (step) {
+    case "patra":
+      return <PatraSetup lang={lang} />;
     case "shuddhi":
       return <ShuddhiView lang={lang} />;
     case "achamanam":

@@ -11,6 +11,12 @@ from saarathi.rituals.upacharas.rules import build_upacharas
 router = APIRouter()
 
 
+class PatraMove(BaseModel):
+    source: str = Field(description="5-patra vessel id (`/v1/patra`); with 2 patras it is always pooja_jalam.")
+    target: Literal["pratigraha", "lord"] = Field(description="lord = abhishekam.")
+    times: int = Field(1, description="Uddharini spoons: padya 1, arghya 2, achamaniya 3, snaniya 1.")
+
+
 class UpacharaItem(BaseModel):
     type: Literal["offering", "text", "ashtottaram"]
     formula: bool = Field(False, description="offering: shown after the common formula lines.")
@@ -18,6 +24,7 @@ class UpacharaItem(BaseModel):
     text_id: str | None = Field(None, description="text: id for `/v1/texts/{id}`.")
     title: str | None = None
     long_only: bool = Field(False, description="text/ashtottaram: recited in Long mode only.")
+    patra: PatraMove | None = Field(None, description="offering: water moved, for the patra guide.")
 
 
 class Upachara(BaseModel):

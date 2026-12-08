@@ -208,6 +208,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/patra": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the panchapatra (vessel) layout for pooja
+         * @description 5 vessels + pratigraha, or 2 (pooja water + pratigraha). Positions are relative to the performer. Sri Vaishnava thiruvaradhanam sources; pending priest review.
+         */
+        get: operations["patra_v1_patra_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -426,6 +446,33 @@ export interface components {
             transitions: {
                 [key: string]: components["schemas"]["Transition"];
             };
+        };
+        /** PatraMove */
+        PatraMove: {
+            /**
+             * Source
+             * @description 5-patra vessel id (`/v1/patra`); with 2 patras it is always pooja_jalam.
+             */
+            source: string;
+            /**
+             * Target
+             * @description lord = abhishekam.
+             * @enum {string}
+             */
+            target: "pratigraha" | "lord";
+            /**
+             * Times
+             * @description Uddharini spoons: padya 1, arghya 2, achamaniya 3, snaniya 1.
+             * @default 1
+             */
+            times: number;
+        };
+        /** PatraResponse */
+        PatraResponse: {
+            /** Count */
+            count: number;
+            /** Vessels */
+            vessels: components["schemas"]["Vessel"][];
         };
         /** Practice */
         Practice: {
@@ -660,6 +707,8 @@ export interface components {
              * @default false
              */
             long_only: boolean;
+            /** @description offering: water moved, for the patra guide. */
+            patra?: components["schemas"]["PatraMove"] | null;
         };
         /** UpacharasResponse */
         UpacharasResponse: {
@@ -690,6 +739,33 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** Vessel */
+        Vessel: {
+            /** Id */
+            id: string;
+            /**
+             * Num
+             * @description Number shown on the vessel (P = pratigraha in the 5 set).
+             */
+            num: string;
+            /**
+             * Position
+             * @enum {string}
+             */
+            position: "near_right" | "near_left" | "far_left" | "far_right" | "centre" | "toward_lord";
+            /** Name */
+            name: string;
+            /**
+             * Use
+             * @description What it is for (Telugu, or English for `en`).
+             */
+            use: string;
+            /**
+             * Times
+             * @description Uddharini spoons per offering from this vessel.
+             */
+            times?: number | null;
         };
         /** ViniyogaLine */
         ViniyogaLine: {
@@ -1055,6 +1131,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TextResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patra_v1_patra_get: {
+        parameters: {
+            query?: {
+                /** @description 5 or 2. */
+                count?: number;
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatraResponse"];
                 };
             };
             /** @description Validation Error */

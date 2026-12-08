@@ -97,6 +97,9 @@ export function PracticeFlow({ id }: { id: string }) {
         ashtottaram={profile.ashtottaram}
         ashtottaramTitle={ups.ashtottarams.find((a) => a.id === profile.ashtottaram)?.title ?? profile.ashtottaram}
         onReading={setReading}
+        patras={profile.patras}
+        seating={profile.seating}
+        patraGuide={profile.patraGuide}
       />
     );
   } else if (slot.kind === "step") {
