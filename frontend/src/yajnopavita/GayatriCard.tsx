@@ -12,7 +12,7 @@ export function JapaCounter({ total, lang }: { total: number; lang: Lang }) {
   const c = 2 * Math.PI * r;
   const done = n >= total;
   return (
-    <div className="japa">
+    <div className="japa" data-noswipe="">
       <button
         type="button"
         className={`japa-ring ${done ? "done" : ""}`}

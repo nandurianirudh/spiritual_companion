@@ -212,9 +212,11 @@ an offering line (with or without the common formula) or a text id;
 `GET /v1/upacharas`. `rituals/shuddhi/` is the prokshana verse from
 book_Books_sandhyavandhanam (same te/en exception as Achamanam: English
 instructions). The pooja practice's steps end in `upacharas`, which the UI
-expands into 16 cards (`src/pooja/`). Recitations open in a full-screen
-read-along (`ReadAlong` in `src/pooja/TextReader.tsx`: scroll, Skip/Next/Done, jump
-list, text size, wake lock). In Short mode the సమస్త పరివార… formula shows only on
+expands into 16 cards (`src/pooja/`). Recitations sit on the card in a scrolling box
+(`RecitationBox` in `src/pooja/TextReader.tsx`); ⤢ grows it into the full-screen
+read-along (`ReadAlong`: scroll, Skip/Next/Done, jump list, text size, wake lock) and ⤡
+shrinks it back, carrying the verse both ways. Texts reach both as `ReadText`
+(`src/pooja/recite.ts`). In Short mode the సమస్త పరివార… formula shows only on
 card 1's first offering and on the last card (`showFormula` in `src/pooja/flow.ts`);
 Long shows it before every offering, as the book does. Never add a text that isn't in the
 user's books without showing it to them first. All of it is pending priest review.
@@ -253,6 +255,7 @@ exception as Achamanam: English instructions. Pending priest review.
 typed from page images) for `pratah|madhyahnika|sayam`; `GET /v1/sandhya?time&lang&length`
 returns ordered steps. A step either carries its own `lines` or a `ref` to an existing
 card (achamanam, pranayamam, gayatri, pravara) with `lines`/`after` around it. The
+upasthanam's long hymn is in `hymn` (verses, one rik each), shown in the recitation box. The
 chaturtha arghya is `conditional="late"` (UI decides from `late_after` + sunrise/sunset,
 book Q40). Lines flagged `review` are web-sourced viniyogas (noon/evening), not in the
 book. Short vs Long only changes the pranayamam-before-japa and ashtakshari counts
@@ -317,6 +320,8 @@ via `src/profile/profile.ts`; never sent anywhere except as Sankalpam/Pravara
 params). `src/ui/AppHeader.tsx` is on every screen (⌂ to Today, light/dark, తె/En,
 Short/Long pills saved in Profile); UI labels come from `src/ui/i18n.ts`.
 A new practice is a row in `rituals/practices/data.py`; a new step is
-a backend endpoint plus a case in `StepView`.
+a backend endpoint plus a case in `StepView`. Every flow moves card to card by buttons,
+swipe and ← / → (`src/ui/swipe.ts`); mark anything a sideways drag must not trigger
+(counters, the breath ring) `data-noswipe`, and an inner swiper `data-swipe-owner`.
 Run from `frontend/`: `npm install`, `npm run dev` (proxies `/v1` to :8000),
 `npm test`, `npm run typecheck`, `npm run build`.

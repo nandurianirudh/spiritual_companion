@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import type { SandhyaLine } from "../api/client";
+import samples from "../api/sample-sandhya.json";
+import { firstVisible, fromHymn, fromTextResponse, startPlace } from "./recite";
+
+const line = (kind: string, text: string, extra: Partial<SandhyaLine> = {}): SandhyaLine => ({
+  kind,
+  text,
+  body_part: null,
+  direction: null,
+  direction_label: null,
+  diagram: null,
+  review: false,
+  ...extra,
+});
+
+describe("recitation texts", () => {
+  it("turns hymn instructions into notes on the verse they lead into", () => {
+    const t = fromHymn("H", [
+      [line("mantra", "viniyoga", { review: true })],
+      [line("instruction", "look at the sun", { diagram: "sun_mudra" }), line("mantra", "a"), line("mantra", "b")],
+    ]);
+    expect(t.verses[0]).toEqual({ lines: ["viniyoga"], review: true });
+    expect(t.verses[1]).toEqual({ lines: ["a", "b"], notes: [{ text: "look at the sun", diagram: "sun_mudra" }] });
+  });
+
+  it("keeps the noon sun mudra with the last rik of the real upasthanam", () => {
+    const noon = (samples as any).te.madhyahnika.steps.find((s: any) => s.id === "upasthanam");
+    const t = fromHymn("H", noon.hymn);
+    expect(t.verses).toHaveLength(7);
+    expect(t.verses.at(-1)!.notes?.[0]?.diagram).toBe("sun_mudra");
+    expect(t.verses.at(-1)!.lines[0]).toContain("య ఉదగా");
+  });
+
+  it("wraps API texts verse by verse", () => {
+    const t = fromTextResponse({ id: "x", title: "X", kind: "stotra", source: "p.1", has_short: false, length: "long", verses: [["a"], ["b", "c"]] });
+    expect(t.verses).toEqual([{ lines: ["a"] }, { lines: ["b", "c"] }]);
+  });
+
+  it("opens the reader at the verse showing at the top of the box", () => {
+    const bottoms = [100, 220, 340, 460];
+    expect(firstVisible(bottoms, 0)).toBe(0);
+    expect(firstVisible(bottoms, 150)).toBe(1);
+    expect(firstVisible(bottoms, 335)).toBe(3);
+    expect(firstVisible(bottoms, 9999)).toBe(3);
+    expect(startPlace(2)).toEqual({ text: 0, verse: 0, status: ["todo", "todo"] });
+  });
+});

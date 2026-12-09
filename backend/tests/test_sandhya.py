@@ -7,6 +7,10 @@ client = TestClient(app)
 TIMES = ("pratah", "madhyahnika", "sayam")
 
 
+def step(d, sid):
+    return next(x for x in d["steps"] if x["id"] == sid)
+
+
 def _ids(d):
     return [s["id"] for s in d["steps"]]
 
@@ -30,16 +34,18 @@ def test_time_variants():
     assert "అగ్నిశ్చ" in step(s, "prashana")["lines"][2]["text"]
     assert [step(d, "arghya")["facing"] for d in (p, m, s)] == ["east", "east", "west"]
     assert [step(d, "japa")["posture"] for d in (p, m, s)] == ["stand", "stand", "sit"]
-    assert "మిత్రస్య" in str(step(p, "upasthanam")["lines"])
-    assert "ఆసత్యేన" in str(step(m, "upasthanam")["lines"])
-    assert "ఇమం మే వరుణ" in str(step(s, "upasthanam")["lines"])
+    assert "మిత్రస్య" in str(step(p, "upasthanam")["hymn"])
+    assert "ఆసత్యేన" in str(step(m, "upasthanam")["hymn"])
+    assert "ఇమం మే వరుణ" in str(step(s, "upasthanam")["hymn"])
     dirs = [x["direction"] for x in step(s, "dig_namaskaram")["lines"] if x["direction"]]
     assert dirs[:4] == ["west", "north", "east", "south"]
 
 
 def test_review_flags_only_on_web_sourced_viniyoga():
     for t, n in (("pratah", 0), ("madhyahnika", 2), ("sayam", 2)):
-        flagged = [x for st in build_sandhya(t)["steps"] for x in st["lines"] if x["review"]]
+        steps = build_sandhya(t)["steps"]
+        lines = [x for st in steps for x in st["lines"]] + [x for st in steps for v in st["hymn"] for x in v]
+        flagged = [x for x in lines if x["review"]]
         assert len(flagged) == n
 
 
@@ -80,3 +86,18 @@ def test_practice_row():
     ps = client.get("/v1/practices", params={"lang": "te"}).json()["practices"]
     s = next(p for p in ps if p["id"] == "sandhyavandanam")
     assert s["steps"] == ["shuddhi", "achamanam", "pranayamam", "sankalpam", "sandhya"]
+
+
+def test_upasthanam_hymn_is_verses_after_the_lead_in():
+    for t, riks in (("pratah", 3), ("madhyahnika", 6), ("sayam", 5)):
+        st = step(build_sandhya(t), "upasthanam")
+        # Lead-in stays on the card: sankalpa line, the stand instruction, ఉత్తమే శిఖరే.
+        assert "ఉత్తమే శిఖరే" in str(st["lines"])
+        assert "ఋషిః" not in str(st["lines"])
+        # Hymn: viniyoga, then one verse per rik.
+        assert "ఋషిః" in st["hymn"][0][0]["text"]
+        assert len(st["hymn"]) == 1 + riks
+    noon = step(build_sandhya("madhyahnika"), "upasthanam")
+    last = noon["hymn"][-1]
+    assert last[0]["kind"] == "instruction" and last[0]["diagram"] == "sun_mudra"
+    assert all(st["hymn"] == [] for st in build_sandhya("pratah")["steps"] if st["id"] != "upasthanam")

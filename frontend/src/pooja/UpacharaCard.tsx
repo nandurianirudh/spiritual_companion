@@ -6,7 +6,7 @@ import { usePatra } from "../patra/PatraSetup";
 import type { Seating } from "../profile/profile";
 import { countOf, t } from "../ui/i18n";
 import { glue, includedByDefault, runs, selectedTexts, showFormula } from "./flow";
-import { ReadAlong } from "./TextReader";
+import { RecitationBox, useReadTexts } from "./TextReader";
 
 function LengthPill({ lang, length, onChange }: { lang: Lang; length: Length; onChange: (l: Length) => void }) {
   return (
@@ -86,10 +86,14 @@ function Offering({
   );
 }
 
+function Recitations({ ids, lang, length, heading, onReading }: { ids: string[]; lang: Lang; length: Length; heading: string; onReading: (r: boolean) => void }) {
+  return <RecitationBox texts={useReadTexts(ids, lang, length)} lang={lang} heading={heading} onReading={onReading} />;
+}
+
 /**
  * One of the 16 upacharas: the book's offerings in order (formula in muted
- * text, offering line in bold), with recitations as tick-box rows and a
- * verse-by-verse reader. The Short | Long pill changes only this card.
+ * text, offering line in bold), with recitations as tick-box rows and the
+ * ticked texts in a recitation box that expands into the read-along reader. The Short | Long pill changes only this card.
  */
 export function UpacharaCard({
   up,
@@ -121,7 +125,6 @@ export function UpacharaCard({
   patraGuide: boolean;
 }) {
   const [ticks, setTicks] = useState<Record<number, boolean>>({});
-  const [reading, setReading] = useState<number | null>(null);
   const hasTexts = up.items.some((i) => i.type !== "offering");
   const tl = lang === "te" ? "te" : undefined;
   const water = patraGuide ? waterItems(up.items) : [];
@@ -134,10 +137,6 @@ export function UpacharaCard({
     setPlayKey((k) => k + 1);
   };
   const curMove = curIndex === undefined ? null : moveFor(up.items[curIndex]?.patra, patras);
-  const read = (r: number | null) => {
-    setReading(r);
-    onReading(r !== null);
-  };
 
   return (
     <div className="upachara">
@@ -198,10 +197,7 @@ export function UpacharaCard({
                 );
               })}
             </ul>
-            <button type="button" className="secondary begin" disabled={ids.length === 0} onClick={() => read(ri)}>
-              {t(lang, "beginRecitation")} ›
-            </button>
-            {reading === ri && <ReadAlong ids={ids} lang={lang} length={length} heading={up.title} onClose={() => read(null)} />}
+            {ids.length > 0 && <Recitations ids={ids} lang={lang} length={length} heading={up.title} onReading={onReading} />}
           </section>
         );
       })}

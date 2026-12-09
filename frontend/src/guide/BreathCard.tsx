@@ -41,7 +41,7 @@ export function BreathCard({ phases, lang }: { phases: Phases; lang: Lang }) {
 
   return (
     <div className="breath">
-      <div className="breath-top">
+      <div className="breath-top" data-noswipe="">
         <svg viewBox="0 0 140 140" className="ring" role="img" aria-label={phase ? PHASE_LABELS[phase].verb : "Ready"}>
           <circle cx="70" cy="70" r={R} className="ring-track" />
           <circle

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   fetchPractices,
   fetchSandhya,
@@ -22,6 +22,7 @@ import { SandhyaCard } from "../sandhya/SandhyaCard";
 import { isLate, timeOf, visibleSteps } from "../sandhya/sandhya";
 import { STEP_TITLES, StepView } from "../steps/StepView";
 import { t } from "../ui/i18n";
+import { type Dir, useSwipe } from "../ui/swipe";
 import { DharanaBefore } from "../yajnopavita/DharanaBefore";
 import { PURPOSE_LABELS, sandhyaForTime } from "./sandhya";
 
@@ -39,6 +40,34 @@ export function PracticeFlow({ id }: { id: string }) {
   // Chaturtha arghya: from the clock vs today's sunrise/sunset (book Q40); the toggle overrides.
   const [lateByClock, setLateByClock] = useState(false);
   const [lateOverride, setLateOverride] = useState<boolean | null>(null);
+  // Swipe and ← / → move between cards in every practice (user decision 2026-12-09); the
+  // buttons stay. `nav` holds the current card's moves so the hooks below (which must run
+  // before the loading returns) always see this render's values.
+  const nav = useRef<{ can: (d: Dir) => boolean; go: (d: Dir) => void }>({ can: () => false, go: () => {} });
+  const [hint, setHint] = useState(showSwipeHint);
+  const swipe = useSwipe({
+    onSwipe: (d) => {
+      nav.current.go(d);
+      if (hint) setHint(hideSwipeHint());
+    },
+    can: (d) => nav.current.can(d),
+    disabled: reading,
+    follow: true,
+  });
+  const enter = swipe.enter;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      const el = e.target as HTMLElement | null;
+      if (!d || reading || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (el?.closest?.("input, select, textarea, [contenteditable=true]")) return;
+      if (!nav.current.can(d)) return;
+      nav.current.go(d);
+      enter(d);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [reading, enter]);
 
   useEffect(() => {
     let live = true;
@@ -130,6 +159,8 @@ export function PracticeFlow({ id }: { id: string }) {
     window.scrollTo(0, 0);
   };
   const tl = lang === "te" ? "te" : undefined;
+  const first = hasMain ? -1 : 0;
+  nav.current = { can: (d) => (d === 1 ? !last : i > first), go: (d) => go(i + d) };
 
   let body;
   if (!slot) {
@@ -163,6 +194,7 @@ export function PracticeFlow({ id }: { id: string }) {
         late={late}
         onLate={slot.step.id === "arghya" ? setLateOverride : undefined}
         lateNote={sd?.late_note}
+        onReading={setReading}
       />
     );
   } else if (slot.kind === "step") {
@@ -215,7 +247,7 @@ export function PracticeFlow({ id }: { id: string }) {
         </ol>
       )}
 
-      <section className="card result">
+      <section className="card result swipe" {...swipe.handlers} style={swipe.style}>
         {practice.purposes.length > 1 && purpose && slot?.kind === "step" && slot.step === "sankalpam" && (
           <div className="result-head">
             <select aria-label="Which sandhya" className="compact" value={purpose} onChange={(e) => setPurpose(e.target.value as Purpose)}>
@@ -230,9 +262,14 @@ export function PracticeFlow({ id }: { id: string }) {
         {body}
       </section>
 
+      {hint && !reading && slot && (
+        <p className="swipe-hint" lang={tl}>
+          {t(lang, "swipeHint")}
+        </p>
+      )}
       {!reading && (
         <div className="flow-nav" lang={tl}>
-          <button type="button" className="secondary" disabled={i <= (hasMain ? -1 : 0)} onClick={() => go(i - 1)}>
+          <button type="button" className="secondary" disabled={i <= first} onClick={() => go(i - 1)}>
             {t(lang, "back")}
           </button>
           {last ? (
@@ -263,4 +300,24 @@ function sandhyaGroups(slots: Slot[], lang: Lang) {
     { count: n("gayatri"), label: t(lang, "gayatriPart") },
     { count: n("upasthanam"), label: t(lang, "upasthanamPart") },
   ];
+}
+
+const HINT_KEY = "saarathi.swipeHint";
+
+/** The one-time "swipe to move" hint: touch screens only, until the first swipe. */
+function showSwipeHint(): boolean {
+  try {
+    return !!window.matchMedia?.("(pointer: coarse)").matches && localStorage.getItem(HINT_KEY) !== "seen";
+  } catch {
+    return false;
+  }
+}
+
+function hideSwipeHint(): false {
+  try {
+    localStorage.setItem(HINT_KEY, "seen");
+  } catch {
+    /* storage blocked: hide for this visit only */
+  }
+  return false;
 }

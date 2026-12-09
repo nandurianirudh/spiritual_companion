@@ -1,6 +1,11 @@
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { useSwipe } from "../ui/swipe";
 
-/** One card at a time with a dot strip, Prev/Next and swipe. */
+/**
+ * One card at a time with a dot strip, Prev/Next and swipe. While it can still
+ * move in the swiped direction the deck keeps the swipe; at its first / last
+ * step the swipe passes on to the practice flow (`data-swipe-*`).
+ */
 export function Deck({
   count,
   index,
@@ -14,25 +19,27 @@ export function Deck({
   children: ReactNode;
   label: string;
 }) {
-  const startX = useRef<number | null>(null);
   const go = (i: number) => onIndex(Math.max(0, Math.min(count - 1, i)));
+  const { handlers } = useSwipe({
+    onSwipe: (d) => go(index + d),
+    can: (d) => index + d >= 0 && index + d < count,
+  });
   return (
     <div
       className="deck"
       role="group"
       aria-roledescription="carousel"
       aria-label={label}
-      onTouchStart={(e) => (startX.current = e.touches[0]?.clientX ?? null)}
-      onTouchEnd={(e) => {
-        const x0 = startX.current;
-        const x1 = e.changedTouches[0]?.clientX;
-        startX.current = null;
-        if (x0 == null || x1 == null || Math.abs(x1 - x0) < 40) return;
-        go(index + (x1 < x0 ? 1 : -1));
-      }}
+      data-swipe-owner=""
+      data-swipe-prev={index > 0}
+      data-swipe-next={index < count - 1}
+      {...handlers}
       onKeyDown={(e) => {
-        if (e.key === "ArrowRight") go(index + 1);
-        if (e.key === "ArrowLeft") go(index - 1);
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        const next = index + d;
+        if (!d || next < 0 || next >= count) return; // at the ends the flow's arrow keys take over
+        e.stopPropagation();
+        go(next);
       }}
     >
       <ol className="dots" aria-hidden="true">

@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fetchText, type Lang, type Length, type TextResponse } from "../api/client";
 import { countOf, t } from "../ui/i18n";
+import { SandhyaDiagram, isDiagram } from "../sandhya/SandhyaDiagram";
+import { reducedMotion } from "../ui/swipe";
 import { glue } from "./flow";
+import { firstVisible, fromTextResponse, startPlace, type ReadPlace, type ReadText, type ReadVerse, type Status } from "./recite";
 import { SIZES, useReaderPrefs } from "./readerPrefs";
 
 /** Loads texts in order; undefined while loading, null entries for texts that failed. */
@@ -56,7 +59,38 @@ function useWakeLock(on: boolean) {
   }, [on]);
 }
 
-type Status = "todo" | "done" | "skipped";
+
+/** One verse of the box / reader: its stage directions (and diagram), its lines, a review tag. */
+function VerseBody({ v, lang }: { v: ReadVerse; lang: Lang }) {
+  const tl = lang === "te" ? "te" : undefined;
+  return (
+    <>
+      {v.notes?.map((n, i) => (
+        <span key={i} className="ra-note">
+          {isDiagram(n.diagram) && <SandhyaDiagram id={n.diagram} lang={lang} />}
+          <span className="instruction" lang={tl}>
+            {n.text}
+          </span>
+        </span>
+      ))}
+      <Verse lines={v.lines} lang={lang} />
+      {v.review && (
+        <span className="not-in-book" lang={tl}>
+          {t(lang, "forReview")}
+        </span>
+      )}
+    </>
+  );
+}
+
+/** Clip-path from a box on the card to the whole screen. */
+function growFrames(r: DOMRect): Keyframe[] {
+  const W = window.innerWidth;
+  const H = window.innerHeight;
+  const inset = (a: number, b: number, c: number, d: number, round: number) =>
+    `inset(${Math.max(0, a)}px ${Math.max(0, b)}px ${Math.max(0, c)}px ${Math.max(0, d)}px round ${round}px)`;
+  return [{ clipPath: inset(r.top, W - r.right, H - r.bottom, r.left, 14) }, { clipPath: inset(0, 0, 0, 0, 0) }];
+}
 
 /**
  * Full-screen read-along (user-approved mockups A + B): the current text
@@ -64,49 +98,82 @@ type Status = "todo" | "done" | "skipped";
  * jump. Skip moves to the next text, Done closes. Tapping the title opens a
  * jump list with every text's status, per-text Skip, "finish all", text size
  * and keep-screen-on.
+ *
+ * Opened from a recitation box (`anchor`), it grows out of that box and ⤡
+ * shrinks it back into it; `start` / `onClose(place)` carry the reading place
+ * both ways.
  */
 export function ReadAlong({
-  ids,
+  texts,
   lang,
-  length,
   heading,
   onClose,
+  onPlace,
+  start,
+  anchor,
 }: {
-  ids: string[];
+  texts: (ReadText | null)[];
   lang: Lang;
-  length: Length;
   heading: string;
-  onClose: () => void;
+  onClose: (place: ReadPlace) => void;
+  /** Called as closing starts, so the box can scroll to the place before it is revealed. */
+  onPlace?: (place: ReadPlace) => void;
+  start?: ReadPlace;
+  /** The box this reader grows from and shrinks back into. */
+  anchor?: () => DOMRect | null;
 }) {
-  const texts = useTexts(ids, lang, length);
+  const n = texts.length;
   const [prefs, setPrefs] = useReaderPrefs();
-  const [ti, setTi] = useState(0);
-  const [vi, setVi] = useState(0);
-  const [status, setStatus] = useState<Status[]>(() => ids.map(() => "todo"));
+  const [ti, setTi] = useState(start?.text ?? 0);
+  const [vi, setVi] = useState(start?.verse ?? 0);
+  const [status, setStatus] = useState<Status[]>(() => start?.status ?? startPlace(n).status);
   const [sheet, setSheet] = useState(false);
   const verseRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const root = useRef<HTMLDivElement | null>(null);
+  const closing = useRef(false);
   useWakeLock(prefs.awake);
 
+  const close = (place: ReadPlace) => {
+    if (closing.current) return;
+    closing.current = true;
+    onPlace?.(place);
+    const r = anchor?.();
+    const el = root.current;
+    if (!r || !el || reducedMotion() || !el.animate) return onClose(place);
+    el.animate(growFrames(r).reverse(), { duration: 280, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" })
+      .finished.then(() => onClose(place))
+      .catch(() => onClose(place));
+  };
+  const here = (st = status): ReadPlace => ({ text: ti, verse: vi, status: st });
+
+  useLayoutEffect(() => {
+    const r = anchor?.();
+    const el = root.current;
+    if (r && el?.animate && !reducedMotion()) el.animate(growFrames(r), { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const closeRef = useRef<() => void>(() => {});
+  closeRef.current = () => close(here());
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [onClose]);
+  }, []);
 
   useEffect(() => {
     verseRefs.current[vi]?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [ti, vi]);
 
-  const cur = texts?.[ti];
+  const cur = texts[ti];
   const verses = cur?.verses ?? [];
   const mark = (i: number, s: Status) => setStatus((x) => x.map((v, j) => (j === i ? s : v)));
   const nextTodo = (from: number, st = status) => {
-    for (let j = from + 1; j < ids.length; j++) if (st[j] === "todo") return j;
+    for (let j = from + 1; j < n; j++) if (st[j] === "todo") return j;
     return -1;
   };
   const openText = (j: number) => {
@@ -118,7 +185,7 @@ export function ReadAlong({
     const st = status.map((v, j) => (j === ti ? s : v));
     setStatus(st);
     const j = nextTodo(ti, st);
-    if (j < 0) onClose();
+    if (j < 0) close({ text: ti, verse: vi, status: st });
     else openText(j);
   };
   const next = () => (vi < verses.length - 1 ? setVi(vi + 1) : leaveText("done"));
@@ -138,20 +205,34 @@ export function ReadAlong({
   );
 
   return (
-    <div className="readalong" role="dialog" aria-modal="true" aria-label={cur?.title ?? heading} style={{ ["--read-size" as string]: `${SIZES[prefs.size]}rem` }}>
+    <div
+      ref={root}
+      className="readalong"
+      role="dialog"
+      aria-modal="true"
+      aria-label={cur?.title ?? heading}
+      data-noswipe=""
+      style={{ ["--read-size" as string]: `${SIZES[prefs.size]}rem` }}
+    >
       <div className="ra-top">
-        <button type="button" className="home" onClick={onClose} aria-label={t(lang, "done")}>
-          ✕
+        <button
+          type="button"
+          className="home"
+          onClick={() => close(here())}
+          aria-label={anchor ? t(lang, "shrink") : t(lang, "done")}
+          title={anchor ? t(lang, "shrink") : undefined}
+        >
+          {anchor ? "⤡" : "✕"}
         </button>
         <button type="button" className="ra-title" onClick={() => setSheet(true)} aria-haspopup="dialog">
           <small lang={tl}>
-            {heading} · {countOf(lang, ti + 1, ids.length)}
+            {heading} · {countOf(lang, ti + 1, n)}
           </small>
-          <b lang={tl}>{cur?.title ?? (texts ? ids[ti] : "…")} ▾</b>
+          <b lang={tl}>{cur?.title ?? "…"} ▾</b>
         </button>
         {sizer}
       </div>
-      {ids.length > 1 && texts && (
+      {n > 1 && (
         <div className="ra-chips">
           {texts.map((x, j) => (
             <button
@@ -163,21 +244,14 @@ export function ReadAlong({
               lang={tl}
             >
               {status[j] === "done" ? "✓ " : status[j] === "skipped" ? "⏭ " : ""}
-              {x?.title ?? ids[j]}
+              {x?.title ?? "…"}
             </button>
           ))}
         </div>
       )}
 
       <div className="ra-scroll">
-        {texts === undefined && (
-          <div className="skeleton" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-        )}
-        {texts && !cur && (
+        {!cur && (
           <p className="notice error" role="alert" lang={tl}>
             {t(lang, "couldntLoad")}
           </p>
@@ -194,10 +268,10 @@ export function ReadAlong({
             aria-current={j === vi ? "true" : undefined}
           >
             <span className="n">{j + 1}</span>
-            <Verse lines={v} lang={lang} />
+            <VerseBody v={v} lang={lang} />
           </button>
         ))}
-        {cur && <p className="hint ra-source">{cur.source}</p>}
+        {cur?.source && <p className="hint ra-source">{cur.source}</p>}
       </div>
 
       <div className="ra-bar">
@@ -211,7 +285,7 @@ export function ReadAlong({
           <button type="button" className="primary" onClick={next}>
             {!lastVerse ? `${t(lang, "nextVerse")} ↓` : moreTexts ? `${t(lang, "nextText")} ›` : `${t(lang, "finishRecitation")} ✓`}
           </button>
-          <button type="button" className="secondary" onClick={onClose}>
+          <button type="button" className="secondary" onClick={() => close(here())}>
             {t(lang, "done")} ✓
           </button>
         </div>
@@ -225,11 +299,11 @@ export function ReadAlong({
               {heading} · {t(lang, "recited")}
             </p>
             <ul className="ra-list">
-              {(texts ?? []).map((x, j) => (
+              {texts.map((x, j) => (
                 <li key={j} className={j === ti ? "cur" : undefined}>
                   <button type="button" className="ra-item" onClick={() => openText(j)}>
                     <span aria-hidden="true">{j === ti ? "▶" : status[j] === "done" ? "✓" : status[j] === "skipped" ? "⏭" : "○"}</span>
-                    <b lang={tl}>{x?.title ?? ids[j]}</b>
+                    <b lang={tl}>{x?.title ?? "…"}</b>
                     <small>{j === ti ? `${vi + 1} / ${verses.length}` : (x?.verses.length ?? "")}</small>
                   </button>
                   {status[j] === "todo" && (
@@ -248,11 +322,128 @@ export function ReadAlong({
               <span lang={tl}>{t(lang, "textSize")}</span>
               {sizer}
             </div>
-            <button type="button" className="primary" onClick={onClose} lang={tl}>
+            <button type="button" className="primary" onClick={() => close(here())} lang={tl}>
               {t(lang, "finishAll")}
             </button>
           </div>
         </div>
+      )}
+    </div>
+  );
+}
+
+/** Loads recitation texts by id for the box / reader. */
+export function useReadTexts(ids: string[], lang: Lang, length: Length): (ReadText | null)[] | undefined {
+  const texts = useTexts(ids, lang, length);
+  return texts?.map((x) => (x ? fromTextResponse(x) : null));
+}
+
+/**
+ * A recitation on its card (user-approved 2026-12-09): the texts in a box
+ * that scrolls on its own; ⤢ grows the box into the full-screen reader at the
+ * verse you were on, and ⤡ there shrinks it back, scrolled to where you
+ * stopped (that verse stays highlighted).
+ */
+export function RecitationBox({
+  texts,
+  lang,
+  heading,
+  onReading,
+}: {
+  texts: (ReadText | null)[] | undefined;
+  lang: Lang;
+  heading: string;
+  onReading?: (reading: boolean) => void;
+}) {
+  const box = useRef<HTMLDivElement | null>(null);
+  const scroller = useRef<HTMLDivElement | null>(null);
+  const [open, setOpen] = useState(false);
+  const [place, setPlace] = useState<ReadPlace | null>(null);
+  const [start, setStart] = useState<ReadPlace | null>(null);
+  const tl = lang === "te" ? "te" : undefined;
+  const key = (texts ?? []).map((x) => x?.title ?? "").join("|");
+  // A different selection of texts (ticks, Short/Long, script) starts afresh.
+  useEffect(() => setPlace(null), [key]);
+
+  const verseEls = () => Array.from(scroller.current?.querySelectorAll<HTMLElement>("[data-t]") ?? []);
+  const scrollTo = (p: ReadPlace) => {
+    const sc = scroller.current;
+    const el = verseEls().find((e) => Number(e.dataset.t) === p.text && Number(e.dataset.v) === p.verse);
+    if (sc && el) sc.scrollTop = el.offsetTop - sc.offsetTop - 6;
+  };
+  const expand = () => {
+    const sc = scroller.current;
+    const els = verseEls();
+    if (!sc || !texts) return;
+    const i = firstVisible(
+      els.map((e) => e.offsetTop - sc.offsetTop + e.offsetHeight),
+      sc.scrollTop,
+    );
+    const el = els[i];
+    const at = el ? { text: Number(el.dataset.t), verse: Number(el.dataset.v) } : { text: 0, verse: 0 };
+    setStart({ ...at, status: place?.status ?? startPlace(texts.length).status });
+    setOpen(true);
+    onReading?.(true);
+  };
+  const shrink = (p: ReadPlace) => {
+    setPlace(p);
+    setOpen(false);
+    onReading?.(false);
+  };
+  useLayoutEffect(() => {
+    if (place) scrollTo(place);
+  }, [place]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (texts === undefined)
+    return (
+      <div className="skeleton" aria-hidden="true">
+        <span />
+        <span />
+      </div>
+    );
+  const many = texts.length > 1;
+  return (
+    <div className="recite-box" ref={box}>
+      <div className="rb-head">
+        <span className="rb-hint" lang={tl}>
+          {t(lang, "scrollToRead")}
+        </span>
+        <button type="button" className="rb-expand" onClick={expand} lang={tl}>
+          <span aria-hidden="true">⤢</span> {t(lang, "fullScreen")}
+        </button>
+      </div>
+      <div className="rb-scroll" ref={scroller} tabIndex={0} aria-label={heading}>
+        {texts.map((x, ti) =>
+          x ? (
+            <div key={ti} className="rb-text">
+              {many && (
+                <p className="rb-title" lang={tl}>
+                  {x.title}
+                </p>
+              )}
+              {x.verses.map((v, vi) => (
+                <div
+                  key={vi}
+                  data-t={ti}
+                  data-v={vi}
+                  className={`rb-verse ${place && place.text === ti && place.verse === vi ? "cur" : ""}`}
+                >
+                  <span className="n">{vi + 1}</span>
+                  <div>
+                    <VerseBody v={v} lang={lang} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p key={ti} className="notice error" role="alert" lang={tl}>
+              {t(lang, "couldntLoad")}
+            </p>
+          ),
+        )}
+      </div>
+      {open && start && (
+        <ReadAlong texts={texts} lang={lang} heading={heading} start={start} anchor={() => box.current?.getBoundingClientRect() ?? null} onPlace={setPlace} onClose={shrink} />
       )}
     </div>
   );

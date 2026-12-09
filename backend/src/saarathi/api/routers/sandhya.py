@@ -38,6 +38,9 @@ class SandhyaStep(BaseModel):
     breath_only: bool = Field(description="Pranayamam without its own viniyoga lines.")
     lines: list[SandhyaLine] = Field(description="Shown before the ref card / the step's text.")
     after: list[SandhyaLine]
+    hymn: list[list[SandhyaLine]] = Field(
+        description="Long recitation as verses (upasthanam), shown after `lines` in the recitation box / reader."
+    )
     mantra: list[SandhyaLine] = Field(description="The mantra repeated `count` times (arghya, japa).")
     ashtakshari: Ashtakshari | None
 
