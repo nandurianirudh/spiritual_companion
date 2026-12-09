@@ -14,17 +14,12 @@ export function AboutScreen() {
   return (
     <main className="screen flow about">
       <header className="flow-head">
-        <a className="back" href={href.profile} aria-label={t(lang, "profile")}>
+        <a className="back" href={href.profile} aria-label={t(lang, "back")}>
           ‹
         </a>
-        <div>
-          <p className="eyebrow" lang={tl}>
-            {t(lang, "profile")}
-          </p>
-          <h1 className="flow-title" lang={tl}>
-            {a.title}
-          </h1>
-        </div>
+        <h1 className="flow-title" lang={tl}>
+          {a.title}
+        </h1>
       </header>
       {a.sections.map((s) => (
         <section key={s.heading} className="about-section" lang={tl}>
