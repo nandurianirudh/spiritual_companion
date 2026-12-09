@@ -256,7 +256,8 @@ card (achamanam, pranayamam, gayatri, pravara) with `lines`/`after` around it. T
 chaturtha arghya is `conditional="late"` (UI decides from `late_after` + sunrise/sunset,
 book Q40). Lines flagged `review` are web-sourced viniyogas (noon/evening), not in the
 book. Short vs Long only changes the pranayamam-before-japa and ashtakshari counts
-(3 vs 11). Decisions and status: `documents/BACKLOG.md`. Same te/en exception as Achamanam.
+(3 vs 11). A step's `diagram` (and the noon line's `sun_mudra`) is drawn by
+`src/sandhya/SandhyaDiagram.tsx` (first draft, user-approved). Decisions and status: `documents/BACKLOG.md`. Same te/en exception as Achamanam.
 
 ### Bilingual (te/en) convention — applies to every future ritual-text feature
 

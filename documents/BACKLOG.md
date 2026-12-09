@@ -20,7 +20,8 @@ All 12 open questions are answered; build started 2026-12-09.
 - [x] PR 1 (backend): `rituals/sandhya/`, `GET /v1/sandhya?time&lang&length`, pravara "దాస శర్మాహం" (Q8).
 - [x] PR 2 (frontend, same PR as backend): practice row → `sandhya` step, step cards with posture/facing badges, Gayatri count chooser (10/11/28/108/1008, remembered), ashtakshari counter, chaturtha arghya from the clock + toggle, progress bar split Preparation | Gayatri | Upasthanam.
 - [ ] Later: open long hymns (upasthanam) in the read-along reader.
-- [ ] PR 3 (diagrams, PNGs approved first): sprinkle, palm, arghya, compass, sun mudra, avahana mudra.
+- [x] Diagrams (same PR; v2 approved as a first draft 2026-12-09, with the app's Thenkalai namam): sprinkle, palm, arghya, compass (starts at the first direction, west in the evening), sun mudra, avahana mudra. `src/sandhya/SandhyaDiagram.tsx`.
+- [ ] Later: polish the diagrams (user may supply AI-generated images; prompts in project files `sandhya/diagram-prompts.md`).
 
 Decisions (user, 2026-12-09):
 - Q1: pranayamam before japa is ×11 in Long and ×3 in Short.

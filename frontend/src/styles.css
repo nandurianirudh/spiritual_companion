@@ -651,3 +651,8 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind, html[lang="te"] .list-head
 .sd-counts { justify-self: center; }
 .sd-late { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; color: var(--ink-soft); }
 .sd-late input { width: 20px; height: 20px; min-height: 0; flex: none; margin: 0; }
+.sd-diagram { margin: 0; background: #fffdf8; border: 1px solid var(--line); border-radius: 14px; padding: 8px 4px; }
+.sd-diagram svg { display: block; width: 100%; height: auto; max-height: 240px; }
+.sd-diagram .lbl { font: 600 15px var(--font-ui); fill: #7a2a1d; }
+.sd-diagram .lbl.faint { fill: #9a8775; }
+.sd-diagram .lbl.sun { fill: #c26a12; }

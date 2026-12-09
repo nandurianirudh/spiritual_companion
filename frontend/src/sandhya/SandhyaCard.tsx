@@ -7,6 +7,7 @@ import { PravaraView } from "../steps/PravaraView";
 import { t } from "../ui/i18n";
 import { JapaCounter } from "../yajnopavita/GayatriCard";
 import { JAPA_COUNTS } from "./sandhya";
+import { SandhyaDiagram, isDiagram } from "./SandhyaDiagram";
 
 const PLACE: Record<string, { te: string; en: string }> = {
   head: { te: "శిరస్సు", en: "head" },
@@ -33,9 +34,12 @@ export function SandhyaLines({ lines, lang }: { lines: SandhyaLine[]; lang: Lang
     <div className="sd-lines">
       {lines.map((l, i) =>
         l.kind === "instruction" ? (
-          <p key={i} className="instruction" lang={tl}>
-            {l.text}
-          </p>
+          <div key={i} className="sd-lines">
+            {isDiagram(l.diagram) && <SandhyaDiagram id={l.diagram} lang={lang} />}
+            <p className="instruction" lang={tl}>
+              {l.text}
+            </p>
+          </div>
         ) : (
           <p key={i} className={`sd-mantra verse-${lang}${l.review ? " review" : ""}`}>
             {l.direction_label && (
@@ -171,6 +175,9 @@ export function SandhyaCard({
         </span>
         <span className="book-tag">{t(lang, "book")}</span>
       </div>
+      {isDiagram(step.diagram) && (
+        <SandhyaDiagram id={step.diagram} lang={lang} start={step.lines.find((l) => l.direction)?.direction} />
+      )}
       <SandhyaLines lines={step.lines} lang={lang} />
       {body}
       <SandhyaLines lines={step.after} lang={lang} />
