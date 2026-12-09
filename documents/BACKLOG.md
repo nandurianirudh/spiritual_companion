@@ -141,6 +141,7 @@ recitation box, key frames and GIFs).
 - [x] The progress bar's opening part is పూర్వాంగం · Purvangam (was సిద్ధత · Preparation),
   in every practice. Not "Building blocks": in Sandhya it also covers marjanam, arghya, tarpanam.
 - [x] `LICENSE`: all rights reserved, no open-source license; README says so.
+- [x] Library texts open as plain text; ▶ Start read-along opens the pooja reader (highlight, Previous / Next with verse count, Done back to the text). The place is kept per text, script and length on the device ("Continue read-along at verse 4", or from verse 1); finishing forgets it. Not automatic (user, 2026-12-09).
 - [ ] Next commit: About page (user sends the "Why" wording), first-visit intro line on
   Today, footer "© 2026 Nanduri V P S Anirudh · About · GitHub". Mockups proposed
   in project files `library/C1-home-intro-footer.png`, `library/C2-about.png`.
