@@ -720,6 +720,11 @@ export interface components {
             /** After */
             after: components["schemas"]["SandhyaLine"][];
             /**
+             * Hymn
+             * @description Long recitation as verses (upasthanam), shown after `lines` in the recitation box / reader.
+             */
+            hymn: components["schemas"]["SandhyaLine"][][];
+            /**
              * Mantra
              * @description The mantra repeated `count` times (arghya, japa).
              */

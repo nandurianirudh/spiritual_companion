@@ -1,7 +1,9 @@
 """Sandhyavandanam main part as an ordered list of steps for the guided UI.
 
 `ref` steps reuse an existing card (achamanam, pranayamam, gayatri, pravara);
-`lines` are shown before it and `after` lines after it. Steps with
+`lines` are shown before it and `after` lines after it. `hymn` (upasthanam
+only) is a long recitation as verses, which the UI shows in its recitation
+box / read-along reader after `lines`. Steps with
 `conditional="late"` (the chaturtha arghya) show only once the main time has
 passed; the UI decides that from `late_after` and the day's sunrise/sunset.
 """
@@ -49,7 +51,7 @@ def _line(raw: dict, lang: str) -> dict:
     return out
 
 
-def _step(sid: str, segment: str, lang: str, *, lines=(), after=(), **kw) -> dict:
+def _step(sid: str, segment: str, lang: str, *, lines=(), after=(), hymn=(), **kw) -> dict:
     te, en = d.TITLES[sid.split("_", 1)[0] if sid.startswith(("achamanam_", "pranayamam_", "pravara_")) else sid]
     return {
         "id": sid,
@@ -64,6 +66,7 @@ def _step(sid: str, segment: str, lang: str, *, lines=(), after=(), **kw) -> dic
         "breath_only": kw.get("breath_only", False),
         "lines": [_line(x, lang) for x in lines],
         "after": [_line(x, lang) for x in after],
+        "hymn": [[_line(x, lang) for x in verse] for verse in hymn],
         "mantra": [_line(d.M(x), lang) for x in kw.get("mantra", ())],
         "ashtakshari": kw.get("ashtakshari"),
     }
@@ -128,7 +131,7 @@ def build_sandhya(time: str = "pratah", *, lang: str = "te", length: str = "long
         _step("pranayamam_3", G, lang, ref="pranayamam", posture="sit"),
         _step(
             "upasthanam", U, lang,
-            lines=[upasthanam_sankalpa, *d.UPASTHANAM_HEAD, *d.UPASTHANAM[t]], posture="stand",
+            lines=[upasthanam_sankalpa, *d.UPASTHANAM_HEAD], hymn=d.UPASTHANAM[t], posture="stand",
         ),
         _step("dig_devata", U, lang, lines=d.DIG_DEVATA, diagram="compass"),
         _step("pravara_1", U, lang, ref="pravara", lines=[d.PRAVARA_HOW]),

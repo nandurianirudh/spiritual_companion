@@ -19,7 +19,7 @@ All 12 open questions are answered; build started 2026-12-09.
 
 - [x] PR 1 (backend): `rituals/sandhya/`, `GET /v1/sandhya?time&lang&length`, pravara "దాస శర్మాహం" (Q8).
 - [x] PR 2 (frontend, same PR as backend): practice row → `sandhya` step, step cards with posture/facing badges, Gayatri count chooser (10/11/28/108/1008, remembered), ashtakshari counter, chaturtha arghya from the clock + toggle, progress bar split Preparation | Gayatri | Upasthanam.
-- [ ] Later: open long hymns (upasthanam) in the read-along reader.
+- [x] Upasthanam hymn in a recitation box on its card, expanding into the read-along reader (see "Swipe and recitation box" below).
 - [x] Diagrams (same PR; v2 approved as a first draft 2026-12-09, with the app's Thenkalai namam): sprinkle, palm, arghya, compass (starts at the first direction, west in the evening), sun mudra, avahana mudra. `src/sandhya/SandhyaDiagram.tsx`.
 - [ ] Later: polish the diagrams (user may supply AI-generated images; prompts in project files `sandhya/diagram-prompts.md`).
 
@@ -51,10 +51,30 @@ Sri Vaishnava Brahmanas, agreeing for noon:
 - Noon upasthanam (ఆసత్యేన, 6 riks): హిరణ్యస్తూప ఋషిః, త్రిష్టుప్ / గాయత్రీ / జగతీ / ఉష్ణిక్ ఛందాంసి, సవితా దేవతా, మాధ్యాహ్నిక సంధ్యోపస్థానే వినియోగః
 - Evening upasthanam (ఇమం మే వరుణ): దేవరాత ఋషిః, గాయత్రీ జగతీ త్రిష్టుభః ఛందాంసి, సవితా దేవతా (expected వరుణ; check), ఉపస్థానే వినియోగః
 
-## Next: swipe between pooja upachara cards (approved, not built)
+## Done: swipe between cards and the recitation box (approved 2026-12-09)
 
-Swipe left/right moves between the 16 upachara cards in `src/pooja/`.
-The buttons stay. Reuse the swipe handling already in `src/guide/Deck.tsx`.
+Mockups: project files `swipe-upasthanam/` (1-2 now vs proposed, 4-6 the
+recitation box, key frames and GIFs).
+
+- [x] **Swipe is the standard in every practice flow** (Sandhyavandanam,
+  Yajnopavita, pooja), as well as the buttons, which stay. Swipe left = next,
+  right = back; the card follows the finger and the next one slides in. Only a
+  mostly sideways drag counts. No swipe past the last card (Done stays a tap).
+  ← / → keys on a computer. No slide with reduced motion. One-time
+  "swipe to move" hint on touch screens. Code: `src/ui/swipe.ts`.
+- [x] Swipe guards: never starts on a japa / round counter or the breath ring
+  (`data-noswipe`; a count would be lost on leaving the card); off while the
+  reader is open. The Achamanam / Pranayamam decks keep the swipe for their own
+  steps and pass it to the flow at their first / last step.
+- [x] **Recitations sit on the card** in a box that scrolls on its own (about 3
+  verses). ⤢ grows it into the full-screen read-along reader (~0.3 s), ⤡
+  shrinks it back. The reader opens at the verse showing in the box; the box
+  comes back scrolled to (and highlighting) the verse reached. Used by the
+  upasthanam hymn and every pooja recitation. The pooja tick list stays; the
+  box replaces "Begin recitation". Rejected: a Reader | On card toggle.
+- [x] Backend: `/v1/sandhya` steps carry `hymn` (verses of lines); the
+  upasthanam's viniyoga and riks moved there, one rik per verse. The noon
+  sun-mudra instruction and drawing travel with the last rik into the reader.
 
 ## Later
 

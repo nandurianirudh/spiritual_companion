@@ -3,6 +3,8 @@ import type { Lang, SandhyaLine, SandhyaStep } from "../api/client";
 import { AchamanamGuide } from "../guide/AchamanamGuide";
 import { PranayamamGuide } from "../guide/PranayamamGuide";
 import { glue } from "../pooja/flow";
+import { fromHymn } from "../pooja/recite";
+import { RecitationBox } from "../pooja/TextReader";
 import { PravaraView } from "../steps/PravaraView";
 import { t } from "../ui/i18n";
 import { JapaCounter } from "../yajnopavita/GayatriCard";
@@ -78,13 +80,14 @@ function Mantra({ lines, lang }: { lines: SandhyaLine[]; lang: Lang }) {
   );
 }
 
-/** One Sandhyavandanam step: badges, its lines, the reused card it points to, then its closing lines. */
+/** One Sandhyavandanam step: badges, its lines, its hymn (recitation box), the reused card it points to, then its closing lines. */
 export function SandhyaCard({
   step,
   lang,
   late,
   onLate,
   lateNote,
+  onReading,
 }: {
   step: SandhyaStep;
   lang: Lang;
@@ -92,6 +95,8 @@ export function SandhyaCard({
   late?: boolean;
   onLate?: (late: boolean) => void;
   lateNote?: string;
+  /** The hymn's reader is open (the flow hides its buttons). */
+  onReading?: (reading: boolean) => void;
 }) {
   const tl = lang === "te" ? "te" : undefined;
   const [japa, setJapa] = useState(() => loadJapaCount(step.count));
@@ -179,6 +184,14 @@ export function SandhyaCard({
         <SandhyaDiagram id={step.diagram} lang={lang} start={step.lines.find((l) => l.direction)?.direction} />
       )}
       <SandhyaLines lines={step.lines} lang={lang} />
+      {step.hymn.length > 0 && (
+        <section className="recite">
+          <p className="step-kind">
+            {t(lang, "recited")} · {t(lang, "upasthanamHymn")}
+          </p>
+          <RecitationBox texts={[fromHymn(t(lang, "upasthanamHymn"), step.hymn)]} lang={lang} heading={step.title} onReading={onReading} />
+        </section>
+      )}
       {body}
       <SandhyaLines lines={step.after} lang={lang} />
       {onLate && (
