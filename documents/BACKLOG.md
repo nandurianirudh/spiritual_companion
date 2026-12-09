@@ -49,7 +49,7 @@ Sri Vaishnava Brahmanas, agreeing for noon:
 ## Next: swipe between pooja upachara cards (approved, not built)
 
 Swipe left/right moves between the 16 upachara cards in `src/pooja/`.
-The Next/Back buttons stay.
+The buttons stay. Reuse the swipe handling already in `src/guide/Deck.tsx`.
 
 ## Later
 
