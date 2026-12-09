@@ -3,7 +3,7 @@
 The working to-do list, kept here so it survives lost chat or session memory.
 Update it in the same PR as any decision or item it records.
 
-## Next: full Sandhyavandanam flow (planned, not built)
+## Next: full Sandhyavandanam flow (in progress)
 
 Plan doc: https://claude.ai/artifact/XDkUzQiEBP6SKdxbt6eLf9. The source is
 `book_Books_sandhyavandhanam.pdf`, printed pp.3-24, plus the Q&A section
@@ -15,7 +15,11 @@ Shape: practice = shuddhi → achamanam → pranayamam → sankalpam → `sandhy
 `sandhya` expands in the UI into book steps 6-24 for the chosen time
 (pratah / madhyahnika / sayam), served by `/v1/sandhya`. It ships as 3 PRs:
 backend texts, then text cards, then diagrams once their PNGs are approved.
-All 12 open questions are answered. The build waits for the user's go.
+All 12 open questions are answered; build started 2026-12-09.
+
+- [x] PR 1 (backend): `rituals/sandhya/`, `GET /v1/sandhya?time&lang&length`, pravara "దాస శర్మాహం" (Q8).
+- [ ] PR 2 (frontend): practice row → `sandhya` step, text cards, badges, count chooser, reader, progress segments; regenerate `schema.ts`.
+- [ ] PR 3 (diagrams, PNGs approved first): sprinkle, palm, arghya, compass, sun mudra, avahana mudra.
 
 Decisions (user, 2026-12-09):
 - Q1: pranayamam before japa is ×11 in Long and ×3 in Short.
@@ -31,8 +35,7 @@ Decisions (user, 2026-12-09):
 - Q7: the morning prashana viniyoga stays as the book prints it. Noon and
   evening prashana and upasthanam viniyoga lines are added from web
   sources, marked FOR REVIEW (see below).
-- Q8: abhivadanam reads "… దాస శర్మాహం" everywhere pravara is shown. The app
-  currently says "శర్మాహం".
+- Q8: abhivadanam reads "… దాస శర్మాహం" everywhere pravara is shown (done in PR 1).
 - Q9: pravara is said twice, as printed (after the dig devata namaskaram and
   after surya vandanam).
 - Q10: Short differs from Long only in the Q1/Q2 counts.

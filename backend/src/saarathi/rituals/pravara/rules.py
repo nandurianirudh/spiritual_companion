@@ -17,7 +17,7 @@ from saarathi.rituals.pravara.template import PRAVARA_TEMPLATES
 # per lang — the "en" side is IAST/ASCII romanization, not a translation.
 DEFAULT_SUTRA = {"te": "ఆపస్తంభ", "en": "Apastamba"}
 DEFAULT_SHAKHA = {"te": "కృష్ణయజుః", "en": "Krishna Yajuh"}
-DEFAULT_NAME = {"te": "కృష్ణమాచార్య దాస", "en": "Krishnamacharya Dasa"}
+DEFAULT_NAME = {"te": "కృష్ణమాచార్య", "en": "Krishnamacharya"}
 
 
 def build_pravara(

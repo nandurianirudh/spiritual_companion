@@ -13,7 +13,7 @@ PRAVARA_TEMPLATE = (
     "{rishis} {descriptor} ప్రవరాన్విత "
     "{gotra} గోత్రః "
     "{sutra} సూత్రః {shakha} శాఖాధ్యయీ "
-    "{name} శర్మాహం అస్మి భో అభివాదయే॥"
+    "{name} దాస శర్మాహం అస్మి భో అభివాదయే॥"
 )
 
 # Same wording as PRAVARA_TEMPLATE above, IAST-romanized — not a translation,
@@ -24,7 +24,7 @@ PRAVARA_TEMPLATE_EN = (
     "{rishis} {descriptor} pravarānvita "
     "{gotra} gōtraḥ "
     "{sutra} sūtraḥ {shakha} śākhādhyayī "
-    "{name} śarmāhaṁ asmi bhō abhivādayē॥"
+    "{name} dāsa śarmāhaṁ asmi bhō abhivādayē॥"
 )
 
 # One template per supported `lang` value — mirrors

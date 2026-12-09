@@ -247,6 +247,17 @@ then `remove_old` (no visarjana mantra: the book says it isn't shishtachara).
 Thread count is `profile.threads` (1|2|3), chosen on the start screen. Same te/en
 exception as Achamanam: English instructions. Pending priest review.
 
+### Sandhyavandanam main part
+
+`rituals/sandhya/` holds book steps 6-24 (marjanam … samarpanam, printed pp.9-25,
+typed from page images) for `pratah|madhyahnika|sayam`; `GET /v1/sandhya?time&lang&length`
+returns ordered steps. A step either carries its own `lines` or a `ref` to an existing
+card (achamanam, pranayamam, gayatri, pravara) with `lines`/`after` around it. The
+chaturtha arghya is `conditional="late"` (UI decides from `late_after` + sunrise/sunset,
+book Q40). Lines flagged `review` are web-sourced viniyogas (noon/evening), not in the
+book. Short vs Long only changes the pranayamam-before-japa and ashtakshari counts
+(3 vs 11). Decisions and status: `documents/BACKLOG.md`. Same te/en exception as Achamanam.
+
 ### Bilingual (te/en) convention — applies to every future ritual-text feature
 
 Every ritual-text feature ships bilingual from the start, following the
