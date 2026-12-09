@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from saarathi.api.cache import CacheControlMiddleware
 from saarathi.api.routers import (
     achamanam,
     patra,
@@ -45,6 +46,9 @@ app.add_middleware(
     allow_methods=["GET"],
     allow_headers=["*"],
 )
+# Cache-Control per route (see api/cache.py): book texts cached at the CDN, errors and
+# personal routes never.
+app.add_middleware(CacheControlMiddleware)
 
 
 class HealthResponse(BaseModel):

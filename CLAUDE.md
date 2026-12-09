@@ -297,7 +297,9 @@ New ritual = new `rituals/<name>/` + new `api/routers/<name>.py` + one line in `
 `api/` is a thin FastAPI wrapper — routes live at `/v1/<ritual>` (plus unversioned
 `/health`) and call the same `get_panchangam`/`build_*` functions `cli.py` uses.
 Don't duplicate pipeline logic into `api/`; add it to `panchangam`/`rituals`
-and both entry points pick it up. CORS allows the Vite dev origin by default;
+and both entry points pick it up. `api/cache.py` sets Cache-Control: book-text
+routes are CDN-cached for a day (purged on deploy), while `/v1/sankalpam`, `/v1/pravara` and
+every error are `no-store`. Add a new static route to its `CACHEABLE` pattern. CORS allows the Vite dev origin by default;
 set `SAARATHI_CORS_ORIGINS` (comma-separated) for deployed web origins.
 `Dockerfile` builds the image with `uv` (two-stage `uv sync` so dependency
 layers cache independently of source changes) and runs

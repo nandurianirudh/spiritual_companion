@@ -51,6 +51,23 @@ Sri Vaishnava Brahmanas, agreeing for noon:
 - Noon upasthanam (ఆసత్యేన, 6 riks): హిరణ్యస్తూప ఋషిః, త్రిష్టుప్ / గాయత్రీ / జగతీ / ఉష్ణిక్ ఛందాంసి, సవితా దేవతా, మాధ్యాహ్నిక సంధ్యోపస్థానే వినియోగః
 - Evening upasthanam (ఇమం మే వరుణ): దేవరాత ఋషిః, గాయత్రీ జగతీ త్రిష్టుభః ఛందాంసి, సవితా దేవతా (expected వరుణ; check), ఉపస్థానే వినియోగః
 
+## Code, API, security and UX review (2026-12-09)
+
+Report: https://claude.ai/artifact/QiQ5D7EiZ4SR247cuZqa7b (read-only review of
+96f2dba by four reviewers). Decision: keep one Vercel project with Services; no
+split into two projects for now. Fixes go one at a time, each in its own PR.
+
+- [x] **API caching** (user decision 2026-12-09): Vercel CDN only, via
+  `Cache-Control` set in `api/cache.py`; no Redis. Book-text routes get
+  `public, max-age=0, s-maxage=86400, stale-while-revalidate=86400`; Vercel
+  purges the CDN on every deploy, so a text change is never served stale.
+  `/v1/sankalpam` (provider, clock, place, name) and `/v1/pravara` (name and
+  gotra in the URL) are `no-store`. Every error (4xx/5xx) is `no-store`.
+  Check in production with `curl -sI`: `x-vercel-cache` goes MISS, then HIT.
+  A HIT never reaches the function, so it doesn't appear in function logs.
+- [ ] Next from the report, in the order the user picks: Sankalpam input
+  checks + rate limit, CI, UX fixes, provider tests, i18n + PWA.
+
 ## Done: swipe between cards and the recitation box (approved 2026-12-09)
 
 Mockups: project files `swipe-upasthanam/` (1-2 now vs proposed, 4-6 the
