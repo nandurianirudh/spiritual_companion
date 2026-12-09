@@ -492,7 +492,12 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind, html[lang="te"] .list-head
 .ra-note svg { max-width: 260px; }
 
 /* ---- Swipe between cards ---- */
-/* No will-change / resting transform here: either would trap the fixed reader inside the card. */
+/* No will-change / resting transform here: either would trap the fixed reader inside the card.
+   A card dragged right must not widen the page (the whole screen would pan with it), and the
+   browser must leave sideways drags to us: clip (not hidden, which would break the sticky
+   buttons) and pan-y. */
+.flow { overflow-x: clip; }
+.card.swipe { touch-action: pan-y pinch-zoom; }
 .swipe-hint { font-family: var(--font-verse); justify-self: center; margin: -4px 0 0; padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); font-size: 0.85rem; }
 
 /* ---- Full-screen read-along (mockups A + B) ---- */
