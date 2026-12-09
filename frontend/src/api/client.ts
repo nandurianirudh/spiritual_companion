@@ -12,6 +12,7 @@
  * The Sankalpam never falls back to a sample: the UI offers Retry or blanks.
  */
 import { markLive, markOffline, whenReconnected } from "./offline";
+import { getCached, putCached, ritualInstant, validUntil } from "./panchangamCache";
 import type { components } from "./schema";
 import gotrasSample from "./sample-gotras.json";
 import practicesSample from "./sample-practices.json";
@@ -125,6 +126,7 @@ function cachedGet<T>(path: string, isValid: (b: unknown) => b is T, sample: () 
 export function clearCache() {
   memo.clear();
   panchangamMemo.clear();
+  sankalpamMemo.clear();
 }
 whenReconnected(clearCache);
 
@@ -188,25 +190,57 @@ export type SankalpamResult = { kind: "live"; data: SankalpamResponse } | { kind
 
 const isSankalpam = (b: unknown): b is SankalpamResponse => has<SankalpamResponse>("sankalpam", "string")(b) && isObj((b as SankalpamResponse).panchangam);
 
+/**
+ * Sankalpams already built this session, reused while their Panchangam is still right
+ * (same window as panchangamCache.ts). Memory only: the text can carry the name and
+ * gotra, so it is never written to storage.
+ */
+const sankalpamMemo = new Map<string, { from: number; until: number; data: SankalpamResponse }>();
+
+function sankalpamKey(q: SankalpamQuery): string {
+  const u = new URL(buildSankalpamUrl(q, "http://x"));
+  u.searchParams.delete("time");
+  return u.search;
+}
+
 export async function fetchSankalpam(q: SankalpamQuery, opts: Opts = {}): Promise<SankalpamResult> {
   if (FORCE_SAMPLE) return { kind: "sample", data: sampleSankalpam(q.lang) };
+  const key = sankalpamKey(q);
+  const hit = sankalpamMemo.get(key);
+  if (hit) {
+    const offset = /([+-]\d{2}:\d{2}|Z)$/.exec(hit.data.panchangam.sunrise)?.[1] ?? "Z";
+    const at = ritualInstant(q.date, q.time, offset);
+    if (at >= hit.from && at < hit.until) return { kind: "live", data: hit.data };
+  }
   const r = await request(buildSankalpamUrl(q, ""), isSankalpam, opts);
-  return r.kind === "ok" ? { kind: "live", data: r.data } : r;
+  if (r.kind !== "ok") return r;
+  const p = r.data.panchangam;
+  putCached(q, p); // the flow's sunrise/sunset check reuses it instead of asking again
+  const offset = /([+-]\d{2}:\d{2}|Z)$/.exec(p.sunrise)?.[1] ?? "Z";
+  const from = ritualInstant(q.date, q.time, offset);
+  if (Number.isFinite(from)) sankalpamMemo.set(key, { from, until: validUntil(p, from), data: r.data });
+  return { kind: "live", data: r.data };
 }
 
 
 /**
- * Today's Panchangam (sunrise/sunset) for a place, shared by every card of a flow that
- * asks for the same date/place/minute. Null if it can't be fetched (the UI then keeps
- * its clock-only default).
+ * Today's Panchangam (sunrise/sunset) for a place. Served from the phone-side cache
+ * (panchangamCache.ts) while still valid, else fetched once and shared by every card
+ * that asks for the same date/place/minute. Null if it can't be fetched (the UI then
+ * keeps its clock-only default).
  */
 export function fetchPanchangam(q: PlaceQuery, fetchImpl?: typeof fetch): Promise<Panchangam | null> {
   if (FORCE_SAMPLE) return Promise.resolve(sampleSankalpam(q.lang).panchangam);
+  const saved = getCached(q);
+  if (saved) return Promise.resolve(saved);
   const path = `/v1/panchangam?${placeParams(q)}`;
   const hit = panchangamMemo.get(path);
   if (hit) return hit;
   const real = request(path, (b): b is PanchangamResponse => isObj(b) && isObj(b.panchangam), { fetchImpl }).then((r) => {
-    if (r.kind === "ok") return r.data.panchangam;
+    if (r.kind === "ok") {
+      putCached(q, r.data.panchangam);
+      return r.data.panchangam;
+    }
     panchangamMemo.delete(path);
     return null;
   });

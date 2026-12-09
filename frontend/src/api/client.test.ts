@@ -187,3 +187,27 @@ describe("back online", () => {
     expect(calls).toBe(2);
   });
 });
+
+describe("sankalpam reuse", () => {
+  it("asks once while the panchangam is still valid, again after it changes", async () => {
+    let calls = 0;
+    const body = {
+      sankalpam: "x",
+      panchangam: {
+        sunrise: "2026-08-29T06:03:05+05:30",
+        transitions: { yoga: { name: "a", end_time: "2026-08-29T06:35:47+05:30", next_name: "b" } },
+      },
+    };
+    const f: typeof fetch = async (...a) => {
+      calls++;
+      return respond(200, body)(...a);
+    };
+    await fetchSankalpam({ ...q, time: "06:10" }, { fetchImpl: f });
+    await fetchSankalpam({ ...q, time: "06:20" }, { fetchImpl: f });
+    expect(calls).toBe(1);
+    await fetchSankalpam({ ...q, time: "06:40" }, { fetchImpl: f });
+    expect(calls).toBe(2);
+    await fetchSankalpam({ ...q, time: "06:20", name: "x" }, { fetchImpl: f });
+    expect(calls).toBe(3); // a different name is a different text
+  });
+});

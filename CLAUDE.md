@@ -327,7 +327,10 @@ a fallback (bundled sample) never is, and `src/api/offline.ts` drives the header
 Offline badge. The Sankalpam never falls back to a sample: the UI offers Retry or
 Continue with blanks (`SankalpamFailure.tsx`). `public/sw.js` is a hand-written
 service worker: book texts are saved on the device after first use; `/v1/sankalpam`,
-`/v1/panchangam` and `/v1/pravara` are never saved.
+`/v1/panchangam` and `/v1/pravara` are never saved. Instead, `src/api/panchangamCache.ts` keeps live Panchangam
+answers in localStorage, keyed by script/date/place (never name or gotra), valid until
+1 minute before the first anga end or the next sunrise; `fetchSankalpam` reuses a built
+text in memory for the same window. Errors and samples are never cached.
 App shell: hash routes (`src/nav/route.ts`) with three bottom tabs: Today
 (practice cards from `GET /v1/practices`, each a guided flow of step ids in
 `src/practices/PracticeFlow.tsx`), Library (each step alone, `src/steps/StepView.tsx`

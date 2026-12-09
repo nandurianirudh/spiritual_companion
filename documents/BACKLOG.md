@@ -94,6 +94,12 @@ https://claude.ai/artifact/TAYEDdvYgaDoFRoZ9FdyWc).
   react-hooks with no disabled effects; PracticeFlow data in hooks; samples
   lazy-loaded; Docker removed; Dependabot; `.env*`/`.vercel/` ignored.
   Not doing: splitting `styles.css`, Vercel Runtime Cache, build-time JSON.
+- [x] **Panchangam cache on the phone** (user decision 2026-12-09): a live answer is
+  reused for the same date and place (lat/lng at 2 decimals, never name or gotra)
+  until 1 minute before the first tithi/nakshatra/yoga/karana end or the next
+  sunrise; then fetched fresh. Errors and the sample are never cached. Panchangam
+  is kept in localStorage (`src/api/panchangamCache.ts`); a built Sankalpam text
+  is reused in memory only, for the same window.
 - [ ] **Outside the repo, ask first:** Vercel WAF rate limit on `/v1/sankalpam`
   (about 30/min per IP, start in Log mode); GitHub secret scanning, push
   protection and branch protection on `main` (require CI).
