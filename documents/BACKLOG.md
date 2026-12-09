@@ -35,7 +35,7 @@ Decisions (user, 2026-12-09):
 - Q9: pravara is said twice, as printed (after the dig devata namaskaram and
   after surya vandanam).
 - Q10: Short differs from Long only in the Q1/Q2 counts.
-- Q12 (Vedic svara marks): still open.
+- Q12: Vedic svara marks are skipped for now, to be added later across all texts.
 
 Viniyoga lines to add, FOR REVIEW. They are not in the book. Source:
 Narayana Yati, Sandhyavandana Bhashyam (vishvasa.github.io), with Rangachari,
