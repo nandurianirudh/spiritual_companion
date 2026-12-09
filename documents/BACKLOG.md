@@ -15,6 +15,7 @@ Shape: practice = shuddhi → achamanam → pranayamam → sankalpam → `sandhy
 `sandhya` expands in the UI into book steps 6-24 for the chosen time
 (pratah / madhyahnika / sayam), served by `/v1/sandhya`. It ships as 3 PRs:
 backend texts, then text cards, then diagrams once their PNGs are approved.
+All 12 open questions are answered. The build waits for the user's go.
 
 Decisions (user, 2026-12-09):
 - Q1: pranayamam before japa is ×11 in Long and ×3 in Short.
@@ -44,6 +45,11 @@ Sri Vaishnava Brahmanas, agreeing for noon:
 - Evening prashana (అగ్నిశ్చ): సూర్య ఋషిః, గాయత్రీ ఛందః, అగ్నిర్దేవతా, అపాం ప్రాశనే వినియోగః
 - Noon upasthanam (ఆసత్యేన, 6 riks): హిరణ్యస్తూప ఋషిః, త్రిష్టుప్ / గాయత్రీ / జగతీ / ఉష్ణిక్ ఛందాంసి, సవితా దేవతా, మాధ్యాహ్నిక సంధ్యోపస్థానే వినియోగః
 - Evening upasthanam (ఇమం మే వరుణ): దేవరాత ఋషిః, గాయత్రీ జగతీ త్రిష్టుభః ఛందాంసి, సవితా దేవతా (expected వరుణ; check), ఉపస్థానే వినియోగః
+
+## Next: swipe between pooja upachara cards (approved, not built)
+
+Swipe left/right moves between the 16 upachara cards in `src/pooja/`.
+The Next/Back buttons stay.
 
 ## Later
 
