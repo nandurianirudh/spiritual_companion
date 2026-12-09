@@ -5,6 +5,8 @@ import { useProfile } from "../profile/profile";
 import { SankalpamScreen } from "../sankalpam/SankalpamScreen";
 import { STEP_TITLES, StepView } from "../steps/StepView";
 import { t } from "../ui/i18n";
+import { useTitle } from "../ui/useTitle";
+import { Loading } from "../ui/Loading";
 
 const ITEMS = ["patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "pravara"] as const;
 const BLURBS: Record<(typeof ITEMS)[number], { en: string; te: string }> = {
@@ -20,6 +22,7 @@ export function LibraryScreen({ step }: { step?: string }) {
   const [profile] = useProfile();
   const { lang } = profile;
   const tl = lang === "te" ? "te" : undefined;
+  useTitle(step && step in STEP_TITLES ? STEP_TITLES[step]![lang] : step === "sankalpam" ? null : t(lang, "library"));
   const [texts, setTexts] = useState<TextInfo[] | null | undefined>(undefined);
   useEffect(() => {
     if (step) return;
@@ -59,7 +62,7 @@ export function LibraryScreen({ step }: { step?: string }) {
   return (
     <main className="screen">
       <header className="hero">
-        <p className="eyebrow">{t(lang, "library")}</p>
+        <p className="eyebrow" lang={tl}>{t(lang, "library")}</p>
         <h1 lang={tl}>{lang === "te" ? "విభాగాలు, పాఠాలు" : "Steps and texts"}</h1>
         <p className="lede" lang={tl}>
           {lang === "te" ? "ప్రతి భాగం విడిగా, త్వరగా చూసుకోవడానికి." : "Each part on its own, for quick practice or lookup."}
@@ -89,10 +92,7 @@ export function LibraryScreen({ step }: { step?: string }) {
         {t(lang, "texts")}
       </h2>
       {texts === undefined && (
-        <div className="skeleton" aria-hidden="true">
-          <span />
-          <span />
-        </div>
+        <Loading lang={lang} lines={2} />
       )}
       {texts === null && (
         <p className="notice" lang={tl}>

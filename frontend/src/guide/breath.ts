@@ -10,8 +10,8 @@ export function ringTarget(phase: Phase | null): number {
   return phase === "puraka" || phase === "kumbhaka" ? 1 : 0;
 }
 
-export const PHASE_LABELS: Record<Phase, { en: string; te: string; verb: string }> = {
-  puraka: { en: "Pūraka", te: "పూరకం", verb: "Breathe in" },
-  kumbhaka: { en: "Kumbhaka", te: "కుంభకం", verb: "Hold" },
-  rechaka: { en: "Rēcaka", te: "రేచకం", verb: "Breathe out" },
+export const PHASE_LABELS: Record<Phase, { en: string; te: string; verb: string; verbTe: string }> = {
+  puraka: { en: "Pūraka", te: "పూరకం", verb: "Breathe in", verbTe: "శ్వాస లోపలికి" },
+  kumbhaka: { en: "Kumbhaka", te: "కుంభకం", verb: "Hold", verbTe: "నిలపండి" },
+  rechaka: { en: "Rēcaka", te: "రేచకం", verb: "Breathe out", verbTe: "శ్వాస బయటికి" },
 };

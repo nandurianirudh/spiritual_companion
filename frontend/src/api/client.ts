@@ -224,6 +224,11 @@ export function fetchPractices(lang: Lang, fetchImpl?: typeof fetch): Promise<Pr
   );
 }
 
+/** A practice's title from the bundled list, for the heading while the live one loads. */
+export function practiceTitle(id: string, lang: Lang): string | null {
+  return PRACTICE_SAMPLES[lang].practices.find((p) => p.id === id)?.title ?? null;
+}
+
 export type PravaraResult = { kind: "ok"; text: string } | ApiFailure;
 
 export async function fetchPravara(q: { lang: Lang; gotra: string; name?: string }, fetchImpl?: typeof fetch): Promise<PravaraResult> {

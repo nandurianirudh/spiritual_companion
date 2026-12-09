@@ -50,7 +50,7 @@ export function ViniyogaTouches({ lines, lang }: { lines: Line[]; lang: Lang }) 
         {TOUCH[c.part]?.[lang]}
       </p>
       <div className="guide-art">
-        <BodyDiagram part={c.part as BodyPart} label={c.part} />
+        <BodyDiagram part={c.part as BodyPart} label={c.part} lang={lang} />
       </div>
     </Deck>
   );

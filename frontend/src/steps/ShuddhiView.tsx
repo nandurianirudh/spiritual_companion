@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchShuddhi, type Lang, type ShuddhiResponse } from "../api/client";
 import { glue } from "../pooja/flow";
+import { Loading } from "../ui/Loading";
 
 /** Shuddhi (prokshana): the verse, then ఓం పుండరీకాక్షాయ నమః three times while sprinkling water. */
 export function ShuddhiView({ lang }: { lang: Lang }) {
@@ -12,7 +13,7 @@ export function ShuddhiView({ lang }: { lang: Lang }) {
       live = false;
     };
   }, [lang]);
-  if (!data || data.lang !== lang) return <div className="skeleton" aria-hidden="true"><span /><span /></div>;
+  if (!data || data.lang !== lang) return <Loading lang={lang} lines={2} />;
   const tl = lang === "te" ? "te" : undefined;
   return (
     <div className="deck">

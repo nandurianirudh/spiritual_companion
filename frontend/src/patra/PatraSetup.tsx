@@ -4,6 +4,7 @@ import { useProfile } from "../profile/profile";
 import { t } from "../ui/i18n";
 import { spoons } from "./patra";
 import { PatraDiagram } from "./PatraDiagram";
+import { Loading } from "../ui/Loading";
 
 /** Load the layout for `count` in `lang` (cached in the client). */
 export function usePatra(count: PatraCount, lang: Lang): PatraResponse | null {
@@ -87,10 +88,7 @@ export function PatraSetup({ lang }: { lang: Lang }) {
           </ol>
         </>
       ) : (
-        <div className="skeleton" aria-hidden="true">
-          <span />
-          <span />
-        </div>
+        <Loading lang={lang} lines={2} />
       )}
       <p className="instruction">{t(lang, "theertham")}</p>
       <p className="hint">{t(lang, "patraSource")}</p>

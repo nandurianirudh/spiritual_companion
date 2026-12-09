@@ -8,10 +8,10 @@ export function sandhyaForTime(hhmm: string): Purpose {
   return "sandhya_sayam";
 }
 
-export const PURPOSE_LABELS: Record<Purpose, string> = {
-  sandhya_pratah: "Morning (prātaḥ)",
-  sandhya_madhyahnika: "Midday (mādhyāhnika)",
-  sandhya_sayam: "Evening (sāyaṁ)",
-  yajnopavita: "Yajnopavita dharana",
-  pooja: "Shodashopachara pooja",
+export const PURPOSE_LABELS: Record<Purpose, { en: string; te: string }> = {
+  sandhya_pratah: { en: "Morning (prātaḥ)", te: "ప్రాతః సంధ్య" },
+  sandhya_madhyahnika: { en: "Midday (mādhyāhnika)", te: "మాధ్యాహ్నికం" },
+  sandhya_sayam: { en: "Evening (sāyaṁ)", te: "సాయం సంధ్య" },
+  yajnopavita: { en: "Yajnopavita dharana", te: "యజ్ఞోపవీత ధారణ" },
+  pooja: { en: "Shodashopachara pooja", te: "షోడశోపచార పూజ" },
 };

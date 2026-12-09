@@ -4,6 +4,8 @@ import { BodyDiagram, type BodyPart } from "./BodyDiagram";
 import { BreathCard } from "./BreathCard";
 import { Deck } from "./Deck";
 import { HandPose } from "./HandPose";
+import { t, tx } from "../ui/i18n";
+import { Loading } from "../ui/Loading";
 import { useGuide } from "./useGuide";
 
 const TOUCH_EN: Record<string, string> = { head: "Touch the head", nose: "Touch the nose", heart: "Touch the heart", seat: "Touch the seat" };
@@ -14,13 +16,13 @@ export function PranayamamGuide({ lang, breathOnly = false }: { lang: Lang; brea
   const { data, retry } = useGuide("pranayamam", lang);
   const [index, setIndex] = useState(0);
 
-  if (data === undefined) return <div className="skeleton" aria-hidden="true"><span /><span /><span /></div>;
+  if (data === undefined) return <Loading lang={lang} lines={3} />;
   if (data === null || !data.steps)
     return (
-      <p className="notice error" role="alert">
-        Couldn't load Pranayamam.{" "}
+      <p className="notice error" role="alert" lang={lang === "te" ? "te" : undefined}>
+        {tx(lang, "ప్రాణాయామం లోడ్ కాలేదు.", "Couldn't load Pranayamam.")}{" "}
         <button type="button" className="link" onClick={retry}>
-          Try again
+          {t(lang, "retry")}
         </button>
       </p>
     );
@@ -44,14 +46,14 @@ export function PranayamamGuide({ lang, breathOnly = false }: { lang: Lang; brea
           {v.body_part ? (lang === "te" ? TOUCH_TE[v.body_part] : TOUCH_EN[v.body_part]) : lang === "te" ? "" : "No touch"}
         </p>
         <div className="guide-art">
-          <BodyDiagram part={(v.body_part as BodyPart | null) ?? null} label={v.body_part ?? "No touch"} />
+          <BodyDiagram part={(v.body_part as BodyPart | null) ?? null} label={v.body_part ?? tx(lang, "స్పర్శ లేదు", "No touch")} lang={lang} />
         </div>
       </>
     );
   } else if (i === viniyoga.length) {
     card = (
       <>
-        <p className="step-kind">Hand position</p>
+        <p className="step-kind" lang={tlang}>{tx(lang, "చేతి ముద్ర", "Hand position")}</p>
         <p className="instruction" lang={tlang}>
           {mudra}
         </p>
@@ -63,14 +65,14 @@ export function PranayamamGuide({ lang, breathOnly = false }: { lang: Lang; brea
   } else {
     card = (
       <>
-        <p className="step-kind">Breath · one round</p>
+        <p className="step-kind" lang={tlang}>{tx(lang, "శ్వాస · ఒక ఆవృత్తి", "Breath · one round")}</p>
         <BreathCard phases={phases} lang={lang} />
       </>
     );
   }
 
   return (
-    <Deck count={count} index={i} onIndex={setIndex} label="Pranayamam steps">
+    <Deck count={count} index={i} onIndex={setIndex} label={tx(lang, "ప్రాణాయామ క్రమం", "Pranayamam steps")}>
       {card}
     </Deck>
   );

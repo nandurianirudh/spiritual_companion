@@ -3,6 +3,7 @@ import { fetchPravara, type Lang, type PravaraResult } from "../api/client";
 import { href } from "../nav/route";
 import { useProfile } from "../profile/profile";
 import { failureText, t } from "../ui/i18n";
+import { Loading } from "../ui/Loading";
 
 export function PravaraView({ lang }: { lang: Lang }) {
   const [profile] = useProfile();
@@ -26,7 +27,7 @@ export function PravaraView({ lang }: { lang: Lang }) {
         {t(lang, "addGotra")} <a href={href.profile}>{t(lang, "profile")}</a> {t(lang, "addGotraEnd")}
       </p>
     );
-  if (!result) return <div className="skeleton" aria-hidden="true"><span /><span /></div>;
+  if (!result) return <Loading lang={lang} lines={2} />;
   if (result.kind !== "ok")
     return (
       <p className="notice error" role="alert">

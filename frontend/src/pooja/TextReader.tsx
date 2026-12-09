@@ -8,6 +8,7 @@ import { useDialog } from "../ui/useDialog";
 import { glue } from "./flow";
 import { firstVisible, fromTextResponse, startPlace, type ReadPlace, type ReadText, type ReadVerse, type Status } from "./recite";
 import { SIZES, useReaderPrefs } from "./readerPrefs";
+import { Loading } from "../ui/Loading";
 
 /** Loads texts in order; undefined while loading, null entries for texts that failed. */
 export function useTexts(ids: string[], lang: Lang, length: Length): (TextResponse | null)[] | undefined {
@@ -392,10 +393,7 @@ export function RecitationBox({
 
   if (texts === undefined)
     return (
-      <div className="skeleton" aria-hidden="true">
-        <span />
-        <span />
-      </div>
+      <Loading lang={lang} lines={2} />
     );
   const many = texts.length > 1;
   return (

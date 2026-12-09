@@ -6,6 +6,7 @@ import { nowIn } from "../sankalpam/places";
 import { SankalpamFailure } from "../sankalpam/SankalpamFailure";
 import { SankalpamText } from "../sankalpam/SankalpamText";
 import { t } from "../ui/i18n";
+import { Loading } from "../ui/Loading";
 
 /** Sankalpam for right now, at the profile's place, for the practice's purpose. */
 export function SankalpamStep({ purpose, lang }: { purpose: Purpose; lang: Lang }) {
@@ -47,7 +48,7 @@ export function SankalpamStep({ purpose, lang }: { purpose: Purpose; lang: Lang 
         </p>
       )}
       {!result ? (
-        <div className="skeleton" aria-hidden="true"><span /><span /><span /><span /></div>
+        <Loading lang={lang} lines={4} />
       ) : result.kind === "live" || result.kind === "sample" ? (
         <SankalpamText text={result.data.sankalpam} slots={result.data.slots ?? {}} lang={lang} />
       ) : (

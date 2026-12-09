@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Lang, Length, Purpose } from "../api/client";
+import { practiceTitle, type Lang, type Length, type Purpose } from "../api/client";
 import { href } from "../nav/route";
 import { BeforeBegin } from "../pooja/BeforeBegin";
 import { buildSlots, loadPlace, MAIN_STEPS, savePlace, sections, YAJNOPAVITA_STEP, type Slot } from "../pooja/flow";
@@ -10,6 +10,7 @@ import { SandhyaCard } from "../sandhya/SandhyaCard";
 import { visibleSteps } from "../sandhya/sandhya";
 import { STEP_TITLES, StepView } from "../steps/StepView";
 import { countOf, t } from "../ui/i18n";
+import { Loading } from "../ui/Loading";
 import { useSwipe } from "../ui/swipe";
 import { useTitle } from "../ui/useTitle";
 import { DharanaBefore } from "../yajnopavita/DharanaBefore";
@@ -72,11 +73,15 @@ export function PracticeFlow({ id }: { id: string }) {
 
   if (loading)
     return (
-      <main className="screen" aria-busy="true">
-        <div className="skeleton" aria-hidden="true">
-          <span />
-          <span />
-        </div>
+      <main className="screen flow">
+        <header className="flow-head">
+          <div>
+            <h1 className="flow-title" lang={lang === "te" ? "te" : undefined}>
+              {practice?.title ?? practiceTitle(id, lang) ?? "…"}
+            </h1>
+          </div>
+        </header>
+        <Loading lang={lang} />
       </main>
     );
   if (practice === null)
@@ -200,7 +205,7 @@ export function PracticeFlow({ id }: { id: string }) {
             <select aria-label={lang === "te" ? "ఏ సంధ్య" : "Which sandhya"} className="compact" value={purpose} onChange={(e) => setPurpose(e.target.value as Purpose)}>
               {(practice.purposes as Purpose[]).map((p) => (
                 <option key={p} value={p}>
-                  {PURPOSE_LABELS[p]}
+                  {PURPOSE_LABELS[p][lang]}
                 </option>
               ))}
             </select>

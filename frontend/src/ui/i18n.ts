@@ -167,3 +167,8 @@ export function failureText(
   if (f.kind === "unavailable") return t(lang, "unavailable");
   return t(lang, (f.param && PARAM_LABEL[f.param]) || "badInput");
 }
+
+/** One-off label in both scripts, for strings used in a single component. */
+export function tx(lang: Lang, te: string, en: string): string {
+  return lang === "te" ? te : en;
+}
