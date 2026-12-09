@@ -338,7 +338,7 @@ App shell: hash routes (`src/nav/route.ts`) with three bottom tabs: Today
 maps step id -> component; listed in named groups by `src/library/groups.ts`: మూల విధులు ·
 Building blocks, then recitations by kind, each row tagged with the practices that use it; a text opens plain, ▶ starts `ReadAlong` in `standalone` mode, place kept by `src/library/readPlace.ts`), Profile (name, gotra, place, script, theme, Short/Long length, ashtottaram in localStorage
 via `src/profile/profile.ts`; never sent anywhere except as Sankalpam/Pravara
-params). `src/ui/AppHeader.tsx` is on every screen (⌂ to Today, light/dark, తె/En,
+params; Profile links to About, `#/profile/about`, whose wording in `src/about/content.ts` is the user's own: don't change it without them). `src/ui/Footer.tsx` (© + About + LinkedIn, never GitHub) sits on Today and About. `src/ui/AppHeader.tsx` is on every screen (⌂ to Today, light/dark, తె/En,
 Short/Long pills saved in Profile); UI labels come from `src/ui/i18n.ts`.
 A new practice is a row in `rituals/practices/data.py`; a new step is
 a backend endpoint plus a case in `StepView`. Every flow moves card to card by buttons,

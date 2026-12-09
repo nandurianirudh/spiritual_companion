@@ -7,6 +7,17 @@ import { nowIn } from "../sankalpam/places";
 import { t, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
 import { useTitle } from "../ui/useTitle";
+import { INTRO } from "../about/content";
+import { Footer } from "../ui/Footer";
+
+const INTRO_KEY = "saarathi.intro.v1";
+const introSeen = () => {
+  try {
+    return localStorage.getItem(INTRO_KEY) === "dismissed";
+  } catch {
+    return false;
+  }
+};
 import { useReconnects } from "../api/offline";
 
 export function TodayScreen() {
@@ -17,6 +28,15 @@ export function TodayScreen() {
   const { lang } = profile;
   const tl = lang === "te" ? "te" : undefined;
   const net = useReconnects();
+  const [intro, setIntro] = useState(() => !introSeen());
+  const dismissIntro = () => {
+    setIntro(false);
+    try {
+      localStorage.setItem(INTRO_KEY, "dismissed");
+    } catch {
+      // Storage off: it shows again next visit.
+    }
+  };
   useTitle(t(lang, "today"));
   const day = new Intl.DateTimeFormat(lang === "te" ? "te-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: place.tz }).format(new Date());
 
@@ -39,6 +59,21 @@ export function TodayScreen() {
           {day} · {place.city} · <time dateTime={`${date}T${time}`}>{time}</time>
         </p>
       </header>
+
+      {intro && (
+        <div className="intro" lang={tl}>
+          <p>
+            <b>{INTRO[lang].lead}</b>
+            {INTRO[lang].rest}{" "}
+            <a className="link" href={href.about}>
+              {INTRO[lang].more} ›
+            </a>
+          </p>
+          <button type="button" className="intro-x" onClick={dismissIntro} aria-label={tx(lang, "మూసివేయి", "Dismiss")}>
+            ×
+          </button>
+        </div>
+      )}
 
       {!profile.name && (
         <a className="card notice-card" href={href.profile} lang={tl}>
@@ -65,6 +100,7 @@ export function TodayScreen() {
         ))}
       </ul>
       {!practices && <Loading lang={lang} lines={3} />}
+      <Footer lang={lang} />
     </main>
   );
 }

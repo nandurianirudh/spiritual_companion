@@ -1,3 +1,4 @@
+import { AboutScreen } from "./about/AboutScreen";
 import { LibraryScreen } from "./library/LibraryScreen";
 import { TextView } from "./library/TextView";
 import { useRoute } from "./nav/route";
@@ -17,7 +18,7 @@ export function App() {
         {route.tab === "today" && ("practice" in route ? <PracticeFlow key={route.practice} id={route.practice} /> : <TodayScreen />)}
         {route.tab === "library" &&
           ("text" in route ? <TextView key={route.text} id={route.text} /> : <LibraryScreen key={route.step ?? ""} step={route.step} />)}
-        {route.tab === "profile" && <ProfileScreen />}
+        {route.tab === "profile" && ("about" in route && route.about ? <AboutScreen /> : <ProfileScreen />)}
       </ErrorBoundary>
       <TabBar active={route.tab} />
     </div>

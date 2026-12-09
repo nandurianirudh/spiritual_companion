@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchGotras, type Gotra, type Lang } from "../api/client";
+import { href } from "../nav/route";
 import { PLACES } from "../sankalpam/places";
 import { tx } from "../ui/i18n";
 import { useTitle } from "../ui/useTitle";
@@ -154,6 +155,11 @@ export function ProfileScreen() {
           </p>
         )}
       </form>
+      <a className="card practice-card" href={href.about} lang={tl}>
+        <span className="practice-title">{L("ఈ యాప్ గురించి", "About Saarathi")}</span>
+        <span className="practice-meta">{L("సారథి ఎందుకు, ఎవరు చేశారు", "Why it was made, and by whom")}</span>
+        <span className="chev" aria-hidden="true">›</span>
+      </a>
       <p className="footer" lang={tl}>{L("బ్రౌజర్ డేటా తుడిచినా, ఫోన్ మార్చినా ఈ వివరాలు పోతాయి.", "Clearing your browser data or switching phones removes the profile.")}</p>
     </main>
   );
