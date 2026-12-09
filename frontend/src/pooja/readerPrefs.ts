@@ -25,7 +25,7 @@ let rawCache: string | null | undefined;
 let cache = DEFAULT;
 
 function read(): ReaderPrefs {
-  let raw: string | null = null;
+  let raw: string | null;
   try {
     raw = localStorage.getItem(KEY);
   } catch {

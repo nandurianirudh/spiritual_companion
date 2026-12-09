@@ -1,14 +1,13 @@
 import { fetchYajnopavita, type Lang } from "../api/client";
 import { useLangData } from "./useData";
+import { Loading } from "../ui/Loading";
 
 /** Remove the old thread. No visarjana mantra: the book (p.45) says it isn't shishtachara. */
 export function RemoveOldCard({ lang }: { lang: Lang }) {
   const d = useLangData(lang, fetchYajnopavita);
   if (!d)
     return (
-      <div className="skeleton" aria-hidden="true">
-        <span />
-      </div>
+      <Loading lang={lang} lines={1} />
     );
   return (
     <div className="dharana" lang={lang === "te" ? "te" : undefined}>

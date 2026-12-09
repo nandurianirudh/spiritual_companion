@@ -85,7 +85,7 @@ def test_bad_purpose_raises():
 
 
 def test_api_purpose_and_slots(monkeypatch):
-    from saarathi.api.routers import sankalpam as route
+    from saarathi.api import place as route
 
     monkeypatch.setattr(route, "get_panchangam", lambda *a, lang="te", **k: pan(lang))
     client = TestClient(app)

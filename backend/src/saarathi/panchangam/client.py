@@ -61,13 +61,21 @@ general, but there is no endpoint that exposes a full transition list.
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date as date_cls
 from datetime import datetime, timedelta
 from functools import lru_cache
+from typing import Any
 from zoneinfo import ZoneInfo
 
 import httpx
 
+from saarathi.panchangam.inputs import (
+    validate_coords,
+    validate_date,
+    validate_time,
+    validate_tz,
+)
 from saarathi.panchangam.schema import Location, Panchangam, Transition
 
 BASE_URL = "https://telugupanchangam.app/api/panchangam"
@@ -79,31 +87,48 @@ HEADERS = {
     "Accept": "application/json",
 }
 
+# One shared client keeps connections alive across the 3 day-fetches and
+# across requests on a warm instance. Short timeouts: a slow provider should
+# fail fast rather than hold a function for 30 s.
+TIMEOUT = httpx.Timeout(8.0, connect=3.0)
+RETRIES = 1  # one more try on a network error or a 5xx
+
+_client = httpx.Client(headers=HEADERS, timeout=TIMEOUT, transport=httpx.HTTPTransport(retries=RETRIES))
+_pool = ThreadPoolExecutor(max_workers=3, thread_name_prefix="panchangam")
+
+
+def _get(params: dict[str, Any]) -> dict[str, Any]:
+    """GET the provider; retry once on a 5xx (the transport retries connect errors)."""
+    for attempt in range(RETRIES + 1):
+        response = _client.get(BASE_URL, params=params)
+        if response.status_code < 500 or attempt == RETRIES:
+            break
+    response.raise_for_status()
+    data: dict[str, Any] = response.json()
+    return data
+
 
 @lru_cache(maxsize=512)
-def _fetch_day(date: str, lat: float, lng: float, tz: str, lang: str) -> dict:
+def _fetch_day(date: str, lat: float, lng: float, tz: str, lang: str) -> dict[str, Any]:
     """Cached single-day fetch. A given (date, lat, lng, tz, lang) is
     deterministic and never changes, so caching for the life of the
     process is safe. Callers must treat the returned dict as read-only —
     it's the same cached object handed to every caller."""
-    params = {"date": date, "lat": lat, "lng": lng, "tz": tz, "lang": lang}
-    response = httpx.get(BASE_URL, params=params, headers=HEADERS, timeout=10.0)
-    response.raise_for_status()
-    return response.json()
+    return _get({"date": date, "lat": lat, "lng": lng, "tz": tz, "lang": lang})
 
 
 def fetch_with_transitions(
     date: str, lat: float, lng: float, tz: str = "Asia/Kolkata", lang: str = "te"
-) -> dict:
+) -> dict[str, Any]:
     """Fetch `date` plus the adjacent dates, and merge each anga's
     predecessor/successor onto `date`'s payload (prevNakshatra/
     nextNakshatra, etc. — tithi's nextTithi already comes from the
     provider, so it only gains a matching prevTithi). Returns a new dict;
-    the cached originals from `_fetch_day` are never mutated."""
+    the cached originals from `_fetch_day` are never mutated. The three
+    days are fetched in parallel."""
     d = date_cls.fromisoformat(date)
-    yesterday_raw = _fetch_day((d - timedelta(days=1)).isoformat(), lat, lng, tz, lang)
-    today_raw = _fetch_day(date, lat, lng, tz, lang)
-    tomorrow_raw = _fetch_day((d + timedelta(days=1)).isoformat(), lat, lng, tz, lang)
+    days = [(d - timedelta(days=1)).isoformat(), date, (d + timedelta(days=1)).isoformat()]
+    yesterday_raw, today_raw, tomorrow_raw = _pool.map(lambda day: _fetch_day(day, lat, lng, tz, lang), days)
 
     today_data = today_raw["data"]
     yesterday_data = yesterday_raw["data"]
@@ -130,7 +155,9 @@ def fetch_with_transitions(
     return {**today_raw, "data": data}
 
 
-def _effective(section: dict, prev_key: str, next_key: str, ritual_dt: datetime | None) -> dict:
+def _effective(
+    section: dict[str, Any], prev_key: str, next_key: str, ritual_dt: datetime | None
+) -> dict[str, Any]:
     """Return whichever of section/prev/next is valid at `ritual_dt`:
     prev if ritual_dt is before prev's own endsAt (ritual is early enough
     that the previous transition hasn't happened yet), next if ritual_dt
@@ -140,18 +167,20 @@ def _effective(section: dict, prev_key: str, next_key: str, ritual_dt: datetime 
 
     prev_section = section.get(prev_key)
     prev_ends_at = prev_section.get("endsAt") if prev_section else None
-    if prev_ends_at and ritual_dt < datetime.fromisoformat(prev_ends_at):
-        return prev_section
+    if prev_section and prev_ends_at and ritual_dt < datetime.fromisoformat(prev_ends_at):
+        result: dict[str, Any] = prev_section
+        return result
 
     ends_at = section.get("endsAt")
     next_section = section.get(next_key)
     if ends_at and next_section and datetime.fromisoformat(ends_at) < ritual_dt:
-        return next_section
+        result = next_section
+        return result
 
     return section
 
 
-def _resolve_ritual_dt(raw: dict, *, date: str, tz: str, ritual_time: str | None) -> datetime:
+def _resolve_ritual_dt(raw: dict[str, Any], *, date: str, tz: str, ritual_time: str | None) -> datetime:
     """`ritual_time` ("HH:MM") applied to `date`, in the response's UTC
     offset. Defaults to the current time-of-day in `tz`, applied to
     `date` — i.e. "what would this Sankalpam be if performed at this
@@ -163,7 +192,7 @@ def _resolve_ritual_dt(raw: dict, *, date: str, tz: str, ritual_time: str | None
 
 
 def normalize(
-    raw: dict,
+    raw: dict[str, Any],
     *,
     city: str,
     lat: float,
@@ -176,10 +205,10 @@ def normalize(
     resolved for `ritual_dt` if given (see module docstring)."""
     data = raw["data"]
 
-    def _name(section: dict) -> str:
-        return section.get(lang, section.get("en", ""))
+    def _name(section: dict[str, Any]) -> str:
+        return str(section.get(lang, section.get("en", "")))
 
-    def _transition(section: dict, next_key: str | None = None) -> Transition:
+    def _transition(section: dict[str, Any], next_key: str | None = None) -> Transition:
         next_name = None
         if next_key and section.get(next_key):
             next_name = _name(section[next_key])
@@ -234,7 +263,14 @@ def get_panchangam(
 ) -> Panchangam:
     """Fetch and normalize Panchangam for `date`, resolved for the anga
     valid at `ritual_time` ("HH:MM", 24h; defaults to the current time in
-    `tz`). See module docstring for the transition-resolution rules."""
+    `tz`). See module docstring for the transition-resolution rules.
+
+    Inputs are checked first (`inputs.py`; InputError on a bad value) and
+    lat/lng are rounded to ~1 km, so nothing malformed reaches the provider."""
+    validate_date(date)
+    validate_time(ritual_time)
+    validate_tz(tz)
+    lat, lng = validate_coords(lat, lng)
     raw = fetch_with_transitions(date, lat, lng, tz=tz, lang=lang)
     ritual_dt = _resolve_ritual_dt(raw, date=date, tz=tz, ritual_time=ritual_time)
     return normalize(raw, city=city, lat=lat, lng=lng, tz=tz, lang=lang, ritual_dt=ritual_dt)

@@ -10,12 +10,15 @@ from saarathi.rituals.shuddhi.data import (
     VERSE,
     VERSE_INSTRUCTION,
 )
+from saarathi.rituals.shuddhi.models import Shuddhi, ShuddhiStep
 
 
-def build_shuddhi(*, lang: str = "te") -> list[dict]:
+def build_shuddhi(*, lang: str = "te") -> Shuddhi:
     validate_lang(lang)
     script = (lambda s: s) if lang == "te" else te_to_iast
-    return [
-        {"lines": [script(v) for v in VERSE], "instruction": VERSE_INSTRUCTION[lang]},
-        {"lines": [script(MANTRA)] * 3, "instruction": MANTRA_INSTRUCTION[lang]},
-    ]
+    return Shuddhi(
+        steps=[
+            ShuddhiStep(lines=[script(v) for v in VERSE], instruction=VERSE_INSTRUCTION[lang]),
+            ShuddhiStep(lines=[script(MANTRA)] * 3, instruction=MANTRA_INSTRUCTION[lang]),
+        ]
+    )

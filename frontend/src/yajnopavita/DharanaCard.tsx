@@ -5,16 +5,14 @@ import holdImg from "./hold.webp";
 import { ViniyogaTouches } from "./ViniyogaTouches";
 import { useLangData } from "./useData";
 import { WearDiagram } from "./WearDiagram";
+import { Loading } from "../ui/Loading";
 
 /** One thread: (2nd/3rd: its line), rishi/chandas/devata with touches, how to hold, mantra, how it sits. */
 export function DharanaCard({ lang, thread, threads }: { lang: Lang; thread: number; threads: number }) {
   const d = useLangData(lang, fetchYajnopavita);
   if (!d)
     return (
-      <div className="skeleton" aria-hidden="true">
-        <span />
-        <span />
-      </div>
+      <Loading lang={lang} lines={2} />
     );
   const tl = lang === "te" ? "te" : undefined;
   const vl = lang === "te" ? "te" : "sa-Latn";

@@ -1,34 +1,34 @@
 import { useEffect, useState } from "react";
-import { fetchTexts, type TextInfo } from "../api/client";
+import { fetchPractices, fetchTexts, fetchUpacharas, type Practice, type TextInfo, type UpacharasResponse } from "../api/client";
+import { BLOCKS, BLOCKS_NOTE, GROUP_TITLES, libraryGroups, type Block, type Group } from "./groups";
 import { href } from "../nav/route";
 import { useProfile } from "../profile/profile";
 import { SankalpamScreen } from "../sankalpam/SankalpamScreen";
 import { STEP_TITLES, StepView } from "../steps/StepView";
 import { t } from "../ui/i18n";
-
-const ITEMS = ["patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "pravara"] as const;
-const BLURBS: Record<(typeof ITEMS)[number], { en: string; te: string }> = {
-  patra: { en: "Where to place the pooja vessels: 5 or 2 patras.", te: "పూజా పాత్రల అమరిక: 5 లేదా 2 పాత్రలు." },
-  shuddhi: { en: "Purifying with Pundarikaksha's name before pooja.", te: "పూజకు ముందు ప్రోక్షణ." },
-  achamanam: { en: "Sipping water with Vishnu's names, touching face and body.", te: "విష్ణు నామాలతో జలపానం, అంగస్పర్శ." },
-  pranayamam: { en: "Breath control with the Gayatri.", te: "గాయత్రితో ప్రాణాయామం." },
-  sankalpam: { en: "The resolve, for any date, time, place and purpose.", te: "ఏ తేదీ, సమయం, ప్రదేశానికైనా సంకల్పం." },
-  pravara: { en: "Your lineage, from your gotra.", te: "మీ గోత్ర ప్రవర." },
-};
+import { useTitle } from "../ui/useTitle";
+import { Loading } from "../ui/Loading";
+import { useReconnects } from "../api/offline";
 
 export function LibraryScreen({ step }: { step?: string }) {
   const [profile] = useProfile();
   const { lang } = profile;
   const tl = lang === "te" ? "te" : undefined;
+  useTitle(step && step in STEP_TITLES ? STEP_TITLES[step]![lang] : step === "sankalpam" ? null : t(lang, "library"));
   const [texts, setTexts] = useState<TextInfo[] | null | undefined>(undefined);
+  const [practices, setPractices] = useState<Practice[]>([]);
+  const [ups, setUps] = useState<UpacharasResponse | null>(null);
+  const net = useReconnects();
   useEffect(() => {
     if (step) return;
     let live = true;
     fetchTexts(lang).then((x) => live && setTexts(x));
+    fetchPractices(lang).then((x) => live && setPractices(x));
+    fetchUpacharas(lang).then((x) => live && setUps(x));
     return () => {
       live = false;
     };
-  }, [lang, step]);
+  }, [lang, step, net]);
 
   if (step === "sankalpam") return <SankalpamScreen />;
 
@@ -56,68 +56,56 @@ export function LibraryScreen({ step }: { step?: string }) {
     );
   }
 
+  const blockTitles = Object.fromEntries(BLOCKS.map((b) => [b, STEP_TITLES[b]![lang]])) as Record<Block, string>;
+  const groups = libraryGroups(lang, blockTitles, practices, texts ?? null, ups);
+  const href_ = (g: Group, id: string) => (g.id === "blocks" ? href.library(id) : href.libraryText(id));
+
   return (
     <main className="screen">
       <header className="hero">
-        <p className="eyebrow">{t(lang, "library")}</p>
-        <h1 lang={tl}>{lang === "te" ? "విభాగాలు, పాఠాలు" : "Steps and texts"}</h1>
+        <p className="eyebrow" lang={tl}>{t(lang, "library")}</p>
+        <h1 lang={tl}>{t(lang, "library")}</h1>
         <p className="lede" lang={tl}>
-          {lang === "te" ? "ప్రతి భాగం విడిగా, త్వరగా చూసుకోవడానికి." : "Each part on its own, for quick practice or lookup."}
+          {lang === "te" ? "ప్రతి భాగం, ప్రతి పాఠం విడిగా." : "Every part and recitation on its own."}
         </p>
       </header>
-      <h2 className="list-head" lang={tl}>
-        {t(lang, "steps")}
-      </h2>
-      <ul className="practice-list">
-        {ITEMS.map((s) => (
-          <li key={s}>
-            <a className="card practice-card" href={href.library(s)}>
-              <span className="practice-title" lang={tl}>
-                {STEP_TITLES[s]![lang]}
-              </span>
-              <span className="practice-meta" lang={tl}>
-                {BLURBS[s][lang]}
-              </span>
-              <span className="chev" aria-hidden="true">
-                ›
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <h2 className="list-head" lang={tl}>
-        {t(lang, "texts")}
-      </h2>
-      {texts === undefined && (
-        <div className="skeleton" aria-hidden="true">
-          <span />
-          <span />
-        </div>
-      )}
+      {groups.map((g) => (
+        <section key={g.id} className="lib-group" aria-labelledby={`lib-${g.id}`}>
+          <h2 className="lib-head" id={`lib-${g.id}`} lang={tl}>
+            <span>{GROUP_TITLES[g.id][lang]}</span>
+            {g.id === "blocks" && <small>{BLOCKS_NOTE[lang]}</small>}
+          </h2>
+          <ul className="lib-list">
+            {g.rows.map((r) => (
+              <li key={r.id}>
+                <a className="lib-row" href={href_(g, r.id)}>
+                  <span className="lib-title" lang={tl}>
+                    {r.title}
+                  </span>
+                  {(r.tags.length > 0 || r.where) && (
+                    <span className="lib-meta" lang={tl}>
+                      {r.tags.map((tag) => (
+                        <span key={tag} className="lib-tag">
+                          {tag}
+                        </span>
+                      ))}
+                      {r.where && <span>{r.where}</span>}
+                    </span>
+                  )}
+                  <span className="chev" aria-hidden="true">
+                    ›
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {texts === undefined && <Loading lang={lang} lines={2} />}
       {texts === null && (
         <p className="notice" lang={tl}>
           {t(lang, "couldntLoad")}
         </p>
-      )}
-      {texts && (
-        <ul className="practice-list">
-          {texts.map((x) => (
-            <li key={x.id}>
-              <a className="card practice-card" href={href.libraryText(x.id)}>
-                <span className="practice-title" lang={tl}>
-                  {x.title}
-                </span>
-                <span className="practice-meta">
-                  {x.source}
-                  {x.has_short && ` · ${t(lang, "short")} / ${t(lang, "long")}`}
-                </span>
-                <span className="chev" aria-hidden="true">
-                  ›
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
       )}
     </main>
   );

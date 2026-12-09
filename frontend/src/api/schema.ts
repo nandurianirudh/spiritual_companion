@@ -26,9 +26,29 @@ export interface paths {
         };
         /**
          * Generate a Sankalpam for a date, location, and ritual time
-         * @description Resolves the Panchangam (samvatsara/masa/tithi/nakshatra/yoga/karana/...) for the given date and location, at the given ritual time, and fills the fixed Sankalpam template with those values. Tithi/nakshatra/yoga/karana are each independently checked against the ritual time — see the field docs on `time` for details.
+         * @description Resolves the Panchangam (samvatsara/masa/tithi/nakshatra/yoga/karana/...) for the given date and location, at the given ritual time, and fills the fixed Sankalpam template with those values. Tithi/nakshatra/yoga/karana are each independently checked against the ritual time — see the field docs on `time` for details. Never cached; lat/lng are rounded to ~1 km before the provider is called.
          */
-        get: operations["sankalpam_v1_sankalpam_get"];
+        get: operations["sankalpam"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/panchangam": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the Panchangam (incl. sunrise/sunset) for a date, place and time
+         * @description Same inputs and resolution as `/v1/sankalpam`, without the text. Never cached.
+         */
+        get: operations["panchangam"];
         put?: never;
         post?: never;
         delete?: never;
@@ -48,7 +68,7 @@ export interface paths {
          * Generate a Pravara/Abhivadana for a gotra
          * @description Looks up the pravara rishis for the given gotra and fills the fixed Pravara/Abhivadana template with them plus sutra/shakha/name. Known gotras (Telugu or English spelling accepted): ['ఆత్రేయ', 'కాశ్యప', 'కౌండిన్య', 'కౌశిక', 'భరద్వాజ', 'విశ్వామిత్ర', 'శ్రీవత్స'].
          */
-        get: operations["pravara_v1_pravara_get"];
+        get: operations["pravara"];
         put?: never;
         post?: never;
         delete?: never;
@@ -65,7 +85,7 @@ export interface paths {
             cookie?: never;
         };
         /** Gotras the app has pravara data for */
-        get: operations["gotras_v1_gotras_get"];
+        get: operations["gotras"];
         put?: never;
         post?: never;
         delete?: never;
@@ -85,7 +105,7 @@ export interface paths {
          * Get the fixed Achamanam text
          * @description Returns the fixed Achamanam wording (source: book_Books_sandhyavandhanam.pdf pp.4-6) — no dynamic slots, nothing varies by request other than `lang`. `en` has mantra lines IAST-romanized and instruction lines translated to English.
          */
-        get: operations["achamanam_v1_achamanam_get"];
+        get: operations["achamanam"];
         put?: never;
         post?: never;
         delete?: never;
@@ -105,7 +125,7 @@ export interface paths {
          * Get the fixed Pranayamam text
          * @description Returns the fixed Pranayamam wording (source: book_Books_sandhyavandhanam.pdf pp.6-7) — no dynamic slots, nothing varies by request other than `lang`. `en` has mantra lines IAST-romanized and instruction lines translated to English.
          */
-        get: operations["pranayamam_v1_pranayamam_get"];
+        get: operations["pranayamam"];
         put?: never;
         post?: never;
         delete?: never;
@@ -122,7 +142,7 @@ export interface paths {
             cookie?: never;
         };
         /** List practices and their steps */
-        get: operations["practices_v1_practices_get"];
+        get: operations["practices"];
         put?: never;
         post?: never;
         delete?: never;
@@ -142,7 +162,7 @@ export interface paths {
          * Get the Shuddhi (prokshana) steps
          * @description అపవిత్రః పవిత్రో వా... then ఓం పుండరీకాక్షాయ నమః ×3 (book_Books_sandhyavandhanam.pdf, ప్రోక్షణ).
          */
-        get: operations["shuddhi_v1_shuddhi_get"];
+        get: operations["shuddhi"];
         put?: never;
         post?: never;
         delete?: never;
@@ -162,7 +182,7 @@ export interface paths {
          * Get the 16 upacharas of Shodasopachara pooja
          * @description Nityanusthanam pp.82-99, grouped into the customary 16. Recitations are referenced by text id; fetch them from `/v1/texts/{id}`.
          */
-        get: operations["upacharas_v1_upacharas_get"];
+        get: operations["upacharas"];
         put?: never;
         post?: never;
         delete?: never;
@@ -179,7 +199,7 @@ export interface paths {
             cookie?: never;
         };
         /** List recitation texts (suktams, stotras, songs) */
-        get: operations["texts_v1_texts_get"];
+        get: operations["texts"];
         put?: never;
         post?: never;
         delete?: never;
@@ -199,7 +219,7 @@ export interface paths {
          * Get one recitation text
          * @description Telugu, or IAST for `lang=en` (transliteration, not translation). `length=short` gives the customary short form where one exists, else the full text.
          */
-        get: operations["text_v1_texts__text_id__get"];
+        get: operations["text"];
         put?: never;
         post?: never;
         delete?: never;
@@ -219,7 +239,7 @@ export interface paths {
          * Get the panchapatra (vessel) layout for pooja
          * @description 5 vessels + pratigraha, or 2 (pooja water + pratigraha). Positions are relative to the performer. Sri Vaishnava thiruvaradhanam sources; pending priest review.
          */
-        get: operations["patra_v1_patra_get"];
+        get: operations["patra"];
         put?: never;
         post?: never;
         delete?: never;
@@ -239,7 +259,7 @@ export interface paths {
          * Get the Yajnopavita dharana texts
          * @description Book_Books_sandhyavandhanam.pdf pp.38-45, plus user-approved additions (see rituals/yajnopavita/data.py).
          */
-        get: operations["yajnopavita_v1_yajnopavita_get"];
+        get: operations["yajnopavita"];
         put?: never;
         post?: never;
         delete?: never;
@@ -259,7 +279,7 @@ export interface paths {
          * Get the Gayatri japa
          * @description Book_Books_sandhyavandhanam.pdf pp.15-16.
          */
-        get: operations["gayatri_v1_gayatri_get"];
+        get: operations["gayatri"];
         put?: never;
         post?: never;
         delete?: never;
@@ -279,7 +299,7 @@ export interface paths {
          * Get the Sandhyavandanam steps after the Sankalpam
          * @description Book_Books_sandhyavandhanam.pdf pp.9-25 for pratah, madhyahnika or sayam. Lines with `review` are not in the book (see rituals/sandhya/data.py).
          */
-        get: operations["sandhya_v1_sandhya_get"];
+        get: operations["sandhya"];
         put?: never;
         post?: never;
         delete?: never;
@@ -292,8 +312,8 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** AchamanamResponse */
-        AchamanamResponse: {
+        /** Achamanam */
+        Achamanam: {
             /**
              * Achamanam
              * @description Fixed Achamanam text, in the language requested via `lang`.
@@ -302,7 +322,6 @@ export interface components {
             /**
              * Steps
              * @description The same text as guided steps (3 sips, 13 touches).
-             * @default []
              */
             steps: components["schemas"]["AchamanamStep"][];
         };
@@ -319,9 +338,9 @@ export interface components {
             instruction: string;
             /**
              * Body Part
-             * @description lips | eye | nostril | ear | shoulder | navel | heart | head
+             * @enum {string}
              */
-            body_part: string;
+            body_part: "lips" | "eye" | "nostril" | "ear" | "shoulder" | "navel" | "heart" | "head" | "nose" | "seat";
             /**
              * Side
              * @description The practitioner's own side, if any.
@@ -329,9 +348,9 @@ export interface components {
             side: ("right" | "left") | null;
             /**
              * Fingers
-             * @description gokarna | index_thumb | ring_thumb | little_thumb | all5 | palm
+             * @enum {string}
              */
-            fingers: string;
+            fingers: "gokarna" | "index_thumb" | "ring_thumb" | "little_thumb" | "all5" | "palm";
         };
         /** Ashtakshari */
         Ashtakshari: {
@@ -350,7 +369,7 @@ export interface components {
              */
             phase: "puraka" | "kumbhaka" | "rechaka";
             /** Open Nostril */
-            open_nostril: ("left" | "right") | null;
+            open_nostril: ("right" | "left") | null;
             /** Instruction */
             instruction: string;
             /** Lines */
@@ -371,8 +390,30 @@ export interface components {
              */
             needs_review: boolean;
         };
-        /** GayatriResponse */
-        GayatriResponse: {
+        /** ErrorBody */
+        ErrorBody: {
+            /**
+             * Code
+             * @description invalid_param | not_found | rate_limited | provider_unavailable | internal
+             */
+            code: string;
+            /**
+             * Message
+             * @description Plain-English explanation; the UI shows its own localized text.
+             */
+            message: string;
+            /**
+             * Param
+             * @description The query/path parameter at fault, for 400s.
+             */
+            param?: string | null;
+        };
+        /** ErrorResponse */
+        ErrorResponse: {
+            error: components["schemas"]["ErrorBody"];
+        };
+        /** Gayatri */
+        Gayatri: {
             /** Mantra */
             mantra: string[];
             /**
@@ -414,15 +455,10 @@ export interface components {
              */
             rishis: number;
         };
-        /** GotrasResponse */
-        GotrasResponse: {
+        /** Gotras */
+        Gotras: {
             /** Gotras */
             gotras: components["schemas"]["Gotra"][];
-        };
-        /** HTTPValidationError */
-        HTTPValidationError: {
-            /** Detail */
-            detail?: components["schemas"]["ValidationError"][];
         };
         /** HealthResponse */
         HealthResponse: {
@@ -431,6 +467,16 @@ export interface components {
              * @example ok
              */
             status: string;
+            /**
+             * Version
+             * @description Backend package version.
+             */
+            version: string;
+            /**
+             * Commit
+             * @description Git commit of this deploy (Vercel), if known.
+             */
+            commit: string | null;
         };
         /** Location */
         Location: {
@@ -542,6 +588,27 @@ export interface components {
                 [key: string]: components["schemas"]["Transition"];
             };
         };
+        /** PanchangamResponse */
+        PanchangamResponse: {
+            panchangam: components["schemas"]["Panchangam"];
+            /**
+             * Location Default
+             * @description True if no lat/lng was sent and Hyderabad was used.
+             */
+            location_default: boolean;
+        };
+        /** Patra */
+        Patra: {
+            count: components["schemas"]["PatraCount"];
+            /** Vessels */
+            vessels: components["schemas"]["Vessel"][];
+        };
+        /**
+         * PatraCount
+         * @description How many water vessels: the full 5 (+ pratigraha) or the 2-vessel adaptation.
+         * @enum {integer}
+         */
+        PatraCount: 5 | 2;
         /** PatraMove */
         PatraMove: {
             /**
@@ -562,13 +629,6 @@ export interface components {
              */
             times: number;
         };
-        /** PatraResponse */
-        PatraResponse: {
-            /** Count */
-            count: number;
-            /** Vessels */
-            vessels: components["schemas"]["Vessel"][];
-        };
         /** Practice */
         Practice: {
             /** Id */
@@ -587,22 +647,22 @@ export interface components {
              * Purposes
              * @description Sankalpam `purpose` values this practice uses; first is the default.
              */
-            purposes: string[];
+            purposes: ("sandhya_pratah" | "sandhya_madhyahnika" | "sandhya_sayam" | "yajnopavita" | "pooja")[];
         };
-        /** PracticesResponse */
-        PracticesResponse: {
+        /** Practices */
+        Practices: {
             /** Practices */
             practices: components["schemas"]["Practice"][];
         };
-        /** PranayamamResponse */
-        PranayamamResponse: {
+        /** Pranayamam */
+        Pranayamam: {
             /**
              * Pranayamam
              * @description Fixed Pranayamam text, in the language requested via `lang`.
              */
             pranayamam: string;
             /** @description The same text as guided steps. */
-            steps?: components["schemas"]["PranayamamSteps"] | null;
+            steps: components["schemas"]["PranayamamSteps"];
         };
         /** PranayamamSteps */
         PranayamamSteps: {
@@ -613,61 +673,66 @@ export interface components {
             /** Phases */
             phases: components["schemas"]["BreathPhase"][];
         };
-        /** PravaraResponse */
-        PravaraResponse: {
+        /** Pravara */
+        Pravara: {
             /**
              * Pravara
-             * @description Filled Pravara/Abhivadana text.
+             * @description Filled Pravara/Abhivadana text, in the language requested via `lang`.
              */
             pravara: string;
+        };
+        /** Sandhya */
+        Sandhya: {
+            /**
+             * Time
+             * @enum {string}
+             */
+            time: "pratah" | "madhyahnika" | "sayam";
+            /**
+             * Length
+             * @enum {string}
+             */
+            length: "short" | "long";
+            /**
+             * Late After
+             * @description Book Q40.
+             * @enum {string}
+             */
+            late_after: "sunrise" | "madhyahna_end" | "sunset";
+            /** Late Note */
+            late_note: string;
+            /** Steps */
+            steps: components["schemas"]["SandhyaStep"][];
         };
         /** SandhyaLine */
         SandhyaLine: {
             /**
              * Kind
              * @description mantra (recited) | instruction (stage direction).
+             * @enum {string}
              */
-            kind: string;
+            kind: "mantra" | "instruction";
             /** Text */
             text: string;
             /**
              * Body Part
-             * @description head | nose | heart: touch while saying it.
+             * @description Touch while saying it.
              */
-            body_part: string | null;
-            /**
-             * Direction
-             * @description east | south | west | north | up | down | sky | earth.
-             */
-            direction: string | null;
+            body_part: ("lips" | "eye" | "nostril" | "ear" | "shoulder" | "navel" | "heart" | "head" | "nose" | "seat") | null;
+            /** Direction */
+            direction: ("east" | "south" | "west" | "north" | "up" | "down" | "sky" | "earth") | null;
             /** Direction Label */
             direction_label: string | null;
             /**
              * Diagram
-             * @description Diagram id shown beside this line (e.g. sun_mudra).
+             * @description Diagram shown beside this line (e.g. sun_mudra).
              */
-            diagram: string | null;
+            diagram: ("sprinkle" | "palm" | "arghya" | "compass" | "avahana" | "sun_mudra") | null;
             /**
              * Review
              * @description Not in the book (web-sourced), pending priest review.
              */
             review: boolean;
-        };
-        /** SandhyaResponse */
-        SandhyaResponse: {
-            /** Time */
-            time: string;
-            /** Length */
-            length: string;
-            /**
-             * Late After
-             * @description sunrise | madhyahna_end | sunset (book Q40).
-             */
-            late_after: string;
-            /** Late Note */
-            late_note: string;
-            /** Steps */
-            steps: components["schemas"]["SandhyaStep"][];
         };
         /** SandhyaStep */
         SandhyaStep: {
@@ -677,24 +742,19 @@ export interface components {
             title: string;
             /**
              * Segment
-             * @description preparation | gayatri | upasthanam (progress bar).
+             * @description Progress-bar group.
+             * @enum {string}
              */
-            segment: string;
+            segment: "preparation" | "gayatri" | "upasthanam";
             /**
              * Ref
-             * @description Existing card to show: achamanam | pranayamam | gayatri | pravara.
+             * @description Existing card to show.
              */
-            ref: string | null;
-            /**
-             * Posture
-             * @description sit | stand.
-             */
-            posture: string | null;
-            /**
-             * Facing
-             * @description east | west.
-             */
-            facing: string | null;
+            ref: ("achamanam" | "pranayamam" | "gayatri" | "pravara") | null;
+            /** Posture */
+            posture: ("sit" | "stand") | null;
+            /** Facing */
+            facing: ("east" | "west") | null;
             /**
              * Count
              * @description Repetitions (arghya 3, pranayamam before japa, Gayatri japa).
@@ -704,9 +764,9 @@ export interface components {
              * Conditional
              * @description late: only once the main time has passed.
              */
-            conditional: string | null;
+            conditional: "late" | null;
             /** Diagram */
-            diagram: string | null;
+            diagram: ("sprinkle" | "palm" | "arghya" | "compass" | "avahana" | "sun_mudra") | null;
             /**
              * Breath Only
              * @description Pranayamam without its own viniyoga lines.
@@ -741,17 +801,21 @@ export interface components {
             /**
              * Slots
              * @description The exact strings filled into the text, keyed by slot (the 8 Panchangam slots, plus name/gotra when used). Use these, not `panchangam`, to highlight the text.
-             * @default {}
              */
-            slots: {
+            slots?: {
                 [key: string]: string;
             };
-            desha?: components["schemas"]["Desha"] | null;
+            desha: components["schemas"]["Desha"];
+            /**
+             * Location Default
+             * @description True if no lat/lng was sent and Hyderabad was used.
+             */
+            location_default: boolean;
             /** @description Canonical Panchangam values the Sankalpam was resolved against, including each anga's transition time and next value. */
             panchangam: components["schemas"]["Panchangam"];
         };
-        /** ShuddhiResponse */
-        ShuddhiResponse: {
+        /** Shuddhi */
+        Shuddhi: {
             /** Steps */
             steps: components["schemas"]["ShuddhiStep"][];
         };
@@ -768,40 +832,8 @@ export interface components {
              */
             instruction: string;
         };
-        /** TextInfo */
-        TextInfo: {
-            /** Id */
-            id: string;
-            /**
-             * Title
-             * @description Display name, in `lang`.
-             */
-            title: string;
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "vedic" | "stotra" | "song";
-            /**
-             * Source
-             * @description Book and page(s) the text is typed from.
-             */
-            source: string;
-            /**
-             * Has Short
-             * @description True if `length=short` gives a shorter version.
-             */
-            has_short: boolean;
-        };
-        /** TextRef */
-        TextRef: {
-            /** Id */
-            id: string;
-            /** Title */
-            title: string;
-        };
-        /** TextResponse */
-        TextResponse: {
+        /** Text */
+        Text: {
             /** Id */
             id: string;
             /**
@@ -835,8 +867,40 @@ export interface components {
              */
             verses: string[][];
         };
-        /** TextsResponse */
-        TextsResponse: {
+        /** TextInfo */
+        TextInfo: {
+            /** Id */
+            id: string;
+            /**
+             * Title
+             * @description Display name, in `lang`.
+             */
+            title: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "vedic" | "stotra" | "song";
+            /**
+             * Source
+             * @description Book and page(s) the text is typed from.
+             */
+            source: string;
+            /**
+             * Has Short
+             * @description True if `length=short` gives a shorter version.
+             */
+            has_short: boolean;
+        };
+        /** TextRef */
+        TextRef: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+        };
+        /** Texts */
+        Texts: {
             /** Texts */
             texts: components["schemas"]["TextInfo"][];
         };
@@ -853,9 +917,9 @@ export interface components {
             mantra: string;
             /**
              * Body Part
-             * @description head | nose | heart, or none.
+             * @description Where to touch while saying it, if anywhere.
              */
-            body_part: string | null;
+            body_part: ("lips" | "eye" | "nostril" | "ear" | "shoulder" | "navel" | "heart" | "head" | "nose" | "seat") | null;
         };
         /** Transition */
         Transition: {
@@ -932,8 +996,8 @@ export interface components {
             /** @description offering: water moved, for the patra guide. */
             patra?: components["schemas"]["PatraMove"] | null;
         };
-        /** UpacharasResponse */
-        UpacharasResponse: {
+        /** Upacharas */
+        Upacharas: {
             /**
              * Formula
              * @description సమస్త పరివార సమేతాయ ... shown before each formula offering.
@@ -948,19 +1012,6 @@ export interface components {
              * @description Choices for the ashtottaram in Pushpam.
              */
             ashtottarams: components["schemas"]["TextRef"][];
-        };
-        /** ValidationError */
-        ValidationError: {
-            /** Location */
-            loc: (string | number)[];
-            /** Message */
-            msg: string;
-            /** Error Type */
-            type: string;
-            /** Input */
-            input?: unknown;
-            /** Context */
-            ctx?: Record<string, never>;
         };
         /** Vessel */
         Vessel: {
@@ -995,12 +1046,12 @@ export interface components {
             mantra: string;
             /**
              * Body Part
-             * @description head | nose | heart | seat, or none.
+             * @description Where to touch while saying it, if anywhere.
              */
-            body_part: string | null;
+            body_part: ("lips" | "eye" | "nostril" | "ear" | "shoulder" | "navel" | "heart" | "head" | "nose" | "seat") | null;
         };
-        /** YajnopavitaResponse */
-        YajnopavitaResponse: {
+        /** Yajnopavita */
+        Yajnopavita: {
             /** Viniyoga */
             viniyoga: components["schemas"]["TouchLine"][];
             /** Viniyoga Instruction */
@@ -1064,29 +1115,29 @@ export interface operations {
             };
         };
     };
-    sankalpam_v1_sankalpam_get: {
+    sankalpam: {
         parameters: {
             query?: {
-                /** @description Ritual date, ISO format (YYYY-MM-DD). Defaults to today's date in `tz` if omitted. */
-                date?: string | null;
-                /** @description Latitude of the ritual location, decimal degrees. Defaults to Hyderabad. */
-                lat?: number;
-                /** @description Longitude of the ritual location, decimal degrees. Defaults to Hyderabad. */
-                lng?: number;
-                /** @description Display label only — not sent to the Panchangam provider, has no effect on the computed values. */
-                city?: string;
-                /** @description IANA timezone of the ritual location. Also used to compute the default `time` (current clock time) when `time` is omitted. */
-                tz?: string;
-                /** @description Practice the Sankalpam is for; sets the closing clause. One of: sandhya_pratah, sandhya_madhyahnika, sandhya_sayam, yajnopavita, pooja. */
-                purpose?: string;
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: "te" | "en";
+                /** @description Practice the Sankalpam is for; sets the closing clause. */
+                purpose?: "sandhya_pratah" | "sandhya_madhyahnika" | "sandhya_sayam" | "yajnopavita" | "pooja";
                 /** @description Performer's name (yajnopavita/pooja only), in `lang`'s script. */
                 name?: string;
                 /** @description Performer's gotra (yajnopavita/pooja only). */
                 gotra?: string;
-                /** @description Ritual time, 24h `HH:MM`. Determines which side of each anga's transition (tithi/nakshatra/yoga/karana) is used — e.g. a nakshatra that changes mid-morning shows differently before vs. after that instant. Defaults to the current time in `tz` if omitted. */
+                /** @description Ritual date, YYYY-MM-DD (1950-2100). Defaults to today's date in `tz`. */
+                date?: string | null;
+                /** @description Latitude, decimal degrees. Omit both lat and lng for Hyderabad. */
+                lat?: number | null;
+                /** @description Longitude, decimal degrees. Omit both lat and lng for Hyderabad. */
+                lng?: number | null;
+                /** @description Display label only; not sent to the provider. */
+                city?: string | null;
+                /** @description IANA timezone of the place; also gives the default date and time. */
+                tz?: string;
+                /** @description Ritual time, 24h `HH:MM`. Decides which side of each anga's transition (tithi/nakshatra/yoga/karana) applies. Defaults to the current time in `tz`. */
                 time?: string | null;
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
             };
             header?: never;
             path?: never;
@@ -1103,30 +1154,43 @@ export interface operations {
                     "application/json": components["schemas"]["SankalpamResponse"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Panchangam provider unavailable */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    pravara_v1_pravara_get: {
+    panchangam: {
         parameters: {
-            query: {
-                /** @description Gotra name, Telugu or English spelling. One of: ['ఆత్రేయ', 'కాశ్యప', 'కౌండిన్య', 'కౌశిక', 'భరద్వాజ', 'విశ్వామిత్ర', 'శ్రీవత్స']. */
-                gotra: string;
-                /** @description Sutra (e.g. Apastamba). Defaults to the source example's, in `lang`. */
-                sutra?: string | null;
-                /** @description Vedic shakha (e.g. Krishna Yajus). Defaults to the source example's, in `lang`. */
-                shakha?: string | null;
-                /** @description Person's name, as it appears before 'దాస శర్మాహం'/'dāsa śarmāhaṁ'. Defaults to the source example's, in `lang`. */
-                name?: string | null;
+            query?: {
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                lang?: "te" | "en";
+                /** @description Ritual date, YYYY-MM-DD (1950-2100). Defaults to today's date in `tz`. */
+                date?: string | null;
+                /** @description Latitude, decimal degrees. Omit both lat and lng for Hyderabad. */
+                lat?: number | null;
+                /** @description Longitude, decimal degrees. Omit both lat and lng for Hyderabad. */
+                lng?: number | null;
+                /** @description Display label only; not sent to the provider. */
+                city?: string | null;
+                /** @description IANA timezone of the place; also gives the default date and time. */
+                tz?: string;
+                /** @description Ritual time, 24h `HH:MM`. Decides which side of each anga's transition (tithi/nakshatra/yoga/karana) applies. Defaults to the current time in `tz`. */
+                time?: string | null;
             };
             header?: never;
             path?: never;
@@ -1140,21 +1204,70 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PravaraResponse"];
+                    "application/json": components["schemas"]["PanchangamResponse"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Panchangam provider unavailable */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    gotras_v1_gotras_get: {
+    pravara: {
+        parameters: {
+            query: {
+                /** @description Gotra name, Telugu or English spelling. One of: ['ఆత్రేయ', 'కాశ్యప', 'కౌండిన్య', 'కౌశిక', 'భరద్వాజ', 'విశ్వామిత్ర', 'శ్రీవత్స']. */
+                gotra: string;
+                /** @description Sutra (e.g. Apastamba). Defaults to the source example's, in `lang`. */
+                sutra?: string | null;
+                /** @description Vedic shakha (e.g. Krishna Yajus). Defaults to the source example's, in `lang`. */
+                shakha?: string | null;
+                /** @description Person's name, as it appears before 'దాస శర్మాహం'/'dāsa śarmāhaṁ'. Defaults to the source example's, in `lang`. */
+                name?: string | null;
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: "te" | "en";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pravara"];
+                };
+            };
+            /** @description Bad input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    gotras: {
         parameters: {
             query?: never;
             header?: never;
@@ -1169,16 +1282,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GotrasResponse"];
+                    "application/json": components["schemas"]["Gotras"];
+                };
+            };
+            /** @description Bad input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    achamanam_v1_achamanam_get: {
+    achamanam: {
         parameters: {
             query?: {
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                lang?: "te" | "en";
             };
             header?: never;
             path?: never;
@@ -1192,25 +1314,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AchamanamResponse"];
+                    "application/json": components["schemas"]["Achamanam"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    pranayamam_v1_pranayamam_get: {
+    pranayamam: {
         parameters: {
             query?: {
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                lang?: "te" | "en";
             };
             header?: never;
             path?: never;
@@ -1224,25 +1346,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PranayamamResponse"];
+                    "application/json": components["schemas"]["Pranayamam"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    practices_v1_practices_get: {
+    practices: {
         parameters: {
             query?: {
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                lang?: "te" | "en";
             };
             header?: never;
             path?: never;
@@ -1256,25 +1378,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PracticesResponse"];
+                    "application/json": components["schemas"]["Practices"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    shuddhi_v1_shuddhi_get: {
+    shuddhi: {
         parameters: {
             query?: {
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                lang?: "te" | "en";
             };
             header?: never;
             path?: never;
@@ -1288,25 +1410,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ShuddhiResponse"];
+                    "application/json": components["schemas"]["Shuddhi"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    upacharas_v1_upacharas_get: {
+    upacharas: {
         parameters: {
             query?: {
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                lang?: "te" | "en";
             };
             header?: never;
             path?: never;
@@ -1320,25 +1442,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UpacharasResponse"];
+                    "application/json": components["schemas"]["Upacharas"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    texts_v1_texts_get: {
+    texts: {
         parameters: {
             query?: {
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                lang?: "te" | "en";
             };
             header?: never;
             path?: never;
@@ -1352,27 +1474,27 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TextsResponse"];
+                    "application/json": components["schemas"]["Texts"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    text_v1_texts__text_id__get: {
+    text: {
         parameters: {
             query?: {
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: "te" | "en";
                 /** @description `short` or `long`. */
-                length?: string;
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                length?: "short" | "long";
             };
             header?: never;
             path: {
@@ -1388,27 +1510,36 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TextResponse"];
+                    "application/json": components["schemas"]["Text"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unknown id */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    patra_v1_patra_get: {
+    patra: {
         parameters: {
             query?: {
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: "te" | "en";
                 /** @description 5 or 2. */
-                count?: number;
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                count?: components["schemas"]["PatraCount"];
             };
             header?: never;
             path?: never;
@@ -1422,25 +1553,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PatraResponse"];
+                    "application/json": components["schemas"]["Patra"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    yajnopavita_v1_yajnopavita_get: {
+    yajnopavita: {
         parameters: {
             query?: {
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                lang?: "te" | "en";
             };
             header?: never;
             path?: never;
@@ -1454,25 +1585,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["YajnopavitaResponse"];
+                    "application/json": components["schemas"]["Yajnopavita"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    gayatri_v1_gayatri_get: {
+    gayatri: {
         parameters: {
             query?: {
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                lang?: "te" | "en";
             };
             header?: never;
             path?: never;
@@ -1486,29 +1617,29 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["GayatriResponse"];
+                    "application/json": components["schemas"]["Gayatri"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
     };
-    sandhya_v1_sandhya_get: {
+    sandhya: {
         parameters: {
             query?: {
-                /** @description pratah | madhyahnika | sayam. */
-                time?: string;
-                /** @description short | long. */
-                length?: string;
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
-                lang?: string;
+                lang?: "te" | "en";
+                /** @description Which sandhya. */
+                time?: "pratah" | "madhyahnika" | "sayam";
+                /** @description `short` or `long`. */
+                length?: "short" | "long";
             };
             header?: never;
             path?: never;
@@ -1522,16 +1653,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SandhyaResponse"];
+                    "application/json": components["schemas"]["Sandhya"];
                 };
             };
-            /** @description Validation Error */
-            422: {
+            /** @description Bad input */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

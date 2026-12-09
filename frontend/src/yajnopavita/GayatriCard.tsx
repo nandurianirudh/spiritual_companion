@@ -4,6 +4,7 @@ import { glue } from "../pooja/flow";
 import { t } from "../ui/i18n";
 import { TouchLines } from "./TouchLines";
 import { useLangData } from "./useData";
+import { Loading } from "../ui/Loading";
 
 /** Ring that fills as you tap once per recitation. */
 export function JapaCounter({ total, lang }: { total: number; lang: Lang }) {
@@ -58,10 +59,7 @@ export function GayatriCard({ lang, length, thread, threads }: { lang: Lang; len
   const g = useLangData(lang, fetchGayatri);
   if (!g)
     return (
-      <div className="skeleton" aria-hidden="true">
-        <span />
-        <span />
-      </div>
+      <Loading lang={lang} lines={2} />
     );
   const tl = lang === "te" ? "te" : undefined;
   const vl = lang === "te" ? "te" : "sa-Latn";

@@ -1,18 +1,19 @@
 import { useState } from "react";
 import type { Lang } from "../api/client";
+import { tx } from "../ui/i18n";
 import { segmentSankalpam, type Slot } from "./highlight";
 
-const SLOT_LABELS: Record<Slot, string> = {
-  samvatsara: "Year (samvatsara)",
-  ayana: "Half-year (ayana)",
-  ritu: "Season (ritu)",
-  masa: "Month (masa)",
-  paksha: "Fortnight (paksha)",
-  tithi: "Lunar day (tithi)",
-  vara: "Weekday (vara)",
-  nakshatra: "Star (nakshatra)",
-  gotra: "Your gotra",
-  name: "Your name",
+const SLOT_LABELS: Record<Slot, { en: string; te: string }> = {
+  samvatsara: { en: "Year (samvatsara)", te: "సంవత్సరం" },
+  ayana: { en: "Half-year (ayana)", te: "అయనం" },
+  ritu: { en: "Season (ritu)", te: "ఋతువు" },
+  masa: { en: "Month (masa)", te: "మాసం" },
+  paksha: { en: "Fortnight (paksha)", te: "పక్షం" },
+  tithi: { en: "Lunar day (tithi)", te: "తిథి" },
+  vara: { en: "Weekday (vara)", te: "వారం" },
+  nakshatra: { en: "Star (nakshatra)", te: "నక్షత్రం" },
+  gotra: { en: "Your gotra", te: "మీ గోత్రం" },
+  name: { en: "Your name", te: "మీ పేరు" },
 };
 
 export function SankalpamText({
@@ -41,7 +42,7 @@ export function SankalpamText({
       <blockquote lang={lang === "te" ? "te" : "sa-Latn"} className={`verse verse-${lang}`}>
         {segmentSankalpam(text, slots).map((s, i) =>
           s.slot ? (
-            <mark key={i} title={SLOT_LABELS[s.slot]}>
+            <mark key={i} title={SLOT_LABELS[s.slot][lang]}>
               {s.text}
             </mark>
           ) : (
@@ -49,12 +50,20 @@ export function SankalpamText({
           ),
         )}
       </blockquote>
-      <figcaption>
+      <figcaption lang={lang === "te" ? "te" : undefined}>
         <span className="legend">
-          <mark>Highlighted</mark> words change with the Panchangam or your profile.
+          {lang === "te" ? (
+            <>
+              <mark>గుర్తించిన</mark> పదాలు పంచాంగం లేదా మీ వివరాలతో మారుతాయి.
+            </>
+          ) : (
+            <>
+              <mark>Highlighted</mark> words change with the Panchangam or your profile.
+            </>
+          )}
         </span>
         <button type="button" className="secondary" onClick={copy}>
-          {copied ? "Copied" : "Copy text"}
+          {copied ? tx(lang, "కాపీ అయింది", "Copied") : tx(lang, "కాపీ చేయి", "Copy text")}
         </button>
       </figcaption>
     </figure>

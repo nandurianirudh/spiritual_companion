@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
-import { fetchSankalpam, type Lang, type Purpose, type SankalpamQuery, type SankalpamResult } from "../api/client";
+import { checkPlace, fetchSankalpam, type Lang, type Purpose, type SankalpamQuery, type SankalpamResult } from "../api/client";
+import { useReconnects } from "../api/offline";
 import { href } from "../nav/route";
 import { placeOf, useProfile, type Profile } from "../profile/profile";
 import { PanchangamDetails } from "./PanchangamDetails";
 import { PLACES, nowIn, type Place } from "./places";
+import { SankalpamFailure } from "./SankalpamFailure";
 import { SankalpamText } from "./SankalpamText";
+import { failureText, t, tx } from "../ui/i18n";
+import { useTitle } from "../ui/useTitle";
+import { Loading } from "../ui/Loading";
 
 const HERE_ID = "here";
 
-const PURPOSES: { id: Purpose; label: string }[] = [
-  { id: "sandhya_pratah", label: "Sandhyavandanam: morning (prātaḥ)" },
-  { id: "sandhya_madhyahnika", label: "Sandhyavandanam: midday (mādhyāhnika)" },
-  { id: "sandhya_sayam", label: "Sandhyavandanam: evening (sāyaṁ)" },
-  { id: "yajnopavita", label: "Yajnopavita dharana" },
-  { id: "pooja", label: "Shodashopachara pooja" },
+const PURPOSES: { id: Purpose; label: string; te: string }[] = [
+  { id: "sandhya_pratah", label: "Sandhyavandanam: morning (prātaḥ)", te: "ప్రాతః సంధ్యావందనం" },
+  { id: "sandhya_madhyahnika", label: "Sandhyavandanam: midday (mādhyāhnika)", te: "మాధ్యాహ్నిక సంధ్యావందనం" },
+  { id: "sandhya_sayam", label: "Sandhyavandanam: evening (sāyaṁ)", te: "సాయం సంధ్యావందనం" },
+  { id: "yajnopavita", label: "Yajnopavita dharana", te: "యజ్ఞోపవీత ధారణ" },
+  { id: "pooja", label: "Shodashopachara pooja", te: "షోడశోపచార పూజ" },
 ];
 
 function initialQuery(profile: Profile): SankalpamQuery {
@@ -34,6 +39,12 @@ export function SankalpamScreen() {
   const [query, setQuery] = useState<SankalpamQuery>(draft);
   const [result, setResult] = useState<SankalpamResult | null>(null);
   const [loading, setLoading] = useState(true);
+  const [blanks, setBlanks] = useState(false);
+  // The field a 400 (or the same check before sending) blames, shown under that field.
+  const [badField, setBadField] = useState<string | null>(null);
+  const lang = profile.lang;
+  const tl = lang === "te" ? "te" : undefined;
+  useTitle(tx(lang, "సంకల్పం", "Sankalpam"));
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -42,12 +53,21 @@ export function SankalpamScreen() {
       .then((r) => {
         setResult(r);
         setLoading(false);
+        setBadField(r.kind === "invalid" ? r.param : null);
+        if (r.kind === "live") setBlanks(false);
       })
       .catch(() => {
         /* aborted by a newer request */
       });
     return () => ctrl.abort();
   }, [query]);
+
+  const retry = () => setQuery((q) => ({ ...q }));
+  // Connection back: fetch the same query again (replaces a failure card or blanks).
+  const net = useReconnects();
+  useEffect(() => {
+    if (net) setQuery((q) => ({ ...q }));
+  }, [net]);
 
   // Purpose applies at once (like the script toggle), so the closing changes without a separate tap.
   const setPurpose = (purpose: Purpose) => {
@@ -78,7 +98,7 @@ export function SankalpamScreen() {
 
   const locate = () => {
     if (!("geolocation" in navigator)) {
-      setGeoError("Location isn't available in this browser.");
+      setGeoError(tx(lang, "ఈ బ్రౌజర్‌లో స్థానం అందుబాటులో లేదు.", "Location isn't available in this browser."));
       return;
     }
     setLocating(true);
@@ -87,7 +107,7 @@ export function SankalpamScreen() {
       (pos) => {
         const p: Place = {
           id: HERE_ID,
-          city: "My location",
+          city: tx(lang, "నా స్థానం", "My location"),
           lat: pos.coords.latitude,
           lng: pos.coords.longitude,
           tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -98,7 +118,7 @@ export function SankalpamScreen() {
         setLocating(false);
       },
       () => {
-        setGeoError("Couldn't get your location. Pick a city instead.");
+        setGeoError(tx(lang, "మీ స్థానం తెలియలేదు. ఒక నగరం ఎంచుకోండి.", "Couldn't get your location. Pick a city instead."));
         setLocating(false);
       },
       { maximumAge: 10 * 60_000, timeout: 15_000 },
@@ -109,27 +129,42 @@ export function SankalpamScreen() {
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const bad = checkPlace(draft);
+    setBadField(bad);
+    if (bad) return;
     setQuery({ ...draft });
   };
 
-  const showing = result && result.kind !== "error" ? result.data : null;
+  const showing = result && (result.kind === "live" || result.kind === "sample") ? result.data : null;
+  const fieldError = (param: string) =>
+    badField === param ? (
+      <p className="hint error" id={`${param}-error`} role="alert">
+        {failureText(lang, { kind: "invalid", param })}
+      </p>
+    ) : null;
+  const invalidAttrs = (param: string) =>
+    badField === param ? { "aria-invalid": true, "aria-describedby": `${param}-error` } : {};
 
   return (
     <main className="screen">
       <header className="hero">
-        <a className="back floating" href={href.library()} aria-label="Back to Library">‹</a>
-        <p className="eyebrow">Library</p>
+        <a className="back floating" href={href.library()} aria-label={`${t(lang, "back")}: ${t(lang, "library")}`}>‹</a>
+        <p className="eyebrow" lang={tl}>{t(lang, "library")}</p>
         <h1>
           Sankalpam <span lang="te">సంకల్పం</span>
         </h1>
-        <p className="lede">
-          The opening resolve of the ritual, filled in with the exact Panchangam for your date, time and place.
+        <p className="lede" lang={tl}>
+          {tx(
+            lang,
+            "కర్మ ప్రారంభంలో చెప్పే సంకల్పం, మీ తేదీ, సమయం, ప్రదేశానికి సరైన పంచాంగంతో.",
+            "The opening resolve of the ritual, filled in with the exact Panchangam for your date, time and place.",
+          )}
         </p>
       </header>
 
-      <form className="card form" onSubmit={onSubmit} aria-label="Ritual details">
+      <form className="card form" onSubmit={onSubmit} aria-label={tx(lang, "కర్మ వివరాలు", "Ritual details")} lang={tl} noValidate>
         <div className="field">
-          <label htmlFor="purpose">For</label>
+          <label htmlFor="purpose">{tx(lang, "దేనికి", "For")}</label>
           <select
             id="purpose"
             value={draft.purpose}
@@ -137,28 +172,31 @@ export function SankalpamScreen() {
           >
             {PURPOSES.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.label}
+                {lang === "te" ? p.te : p.label}
               </option>
             ))}
           </select>
         </div>
         {draft.purpose && !draft.purpose.startsWith("sandhya") && (
           <p className="hint">
-            {profile.name && profile.gotra ? `Name and gotra from your profile: ${profile.name}, ${profile.gotra}. ` : "No name or gotra yet; they show as blanks. "}
-            <a href={href.profile}>Edit profile</a>
+            {profile.name && profile.gotra
+              ? tx(lang, `మీ వివరాల నుండి పేరు, గోత్రం: ${profile.name}, ${profile.gotra}. `, `Name and gotra from your profile: ${profile.name}, ${profile.gotra}. `)
+              : tx(lang, "పేరు, గోత్రం ఇంకా ఇవ్వలేదు; ఖాళీలుగా వస్తాయి. ", "No name or gotra yet; they show as blanks. ")}
+            <a href={href.profile}>{tx(lang, "వివరాలు మార్చండి", "Edit profile")}</a>
           </p>
         )}
         <div className="field">
-          <label htmlFor="place">Place</label>
-          <select id="place" value={placeId} onChange={(e) => onPlaceChange(e.target.value)}>
-            {here && <option value={HERE_ID}>My location ({here.tz})</option>}
+          <label htmlFor="place">{tx(lang, "ప్రదేశం", "Place")}</label>
+          <select id="place" value={placeId} onChange={(e) => onPlaceChange(e.target.value)} {...invalidAttrs(badField === "lng" || badField === "tz" ? badField : "lat")}>
+            {here && <option value={HERE_ID}>{tx(lang, "నా స్థానం", "My location")} ({here.tz})</option>}
             {PLACES.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.city}
               </option>
             ))}
-            {!here && <option value={HERE_ID}>{locating ? "Locating…" : "Use my location"}</option>}
+            {!here && <option value={HERE_ID}>{locating ? tx(lang, "వెతుకుతున్నాం…", "Locating…") : tx(lang, "నా స్థానం వాడు", "Use my location")}</option>}
           </select>
+          {fieldError("lat") ?? fieldError("lng") ?? fieldError("tz")}
           {geoError && (
             <p className="hint error" role="alert">
               {geoError}
@@ -167,81 +205,106 @@ export function SankalpamScreen() {
         </div>
         <div className="row">
           <div className="field">
-            <label htmlFor="date">Date</label>
+            <label htmlFor="date">{tx(lang, "తేదీ", "Date")}</label>
             <input
               id="date"
               type="date"
               required
+              min="1950-01-01"
+              max="2100-12-31"
               value={draft.date}
               onChange={(e) => setDraft((d) => ({ ...d, date: e.target.value }))}
+              {...invalidAttrs("date")}
             />
+            {fieldError("date")}
           </div>
           <div className="field">
-            <label htmlFor="time">Ritual time</label>
+            <label htmlFor="time">{tx(lang, "కర్మ సమయం", "Ritual time")}</label>
             <input
               id="time"
               type="time"
               required
               value={draft.time}
               onChange={(e) => setDraft((d) => ({ ...d, time: e.target.value }))}
+              {...invalidAttrs("time")}
             />
+            {fieldError("time")}
           </div>
         </div>
         <p className="hint">
-          Time matters: tithi and nakshatra can change mid-day. Times are local to {draft.city} ({draft.tz}).{" "}
+          {tx(
+            lang,
+            `సమయం ముఖ్యం: తిథి, నక్షత్రం రోజు మధ్యలో మారవచ్చు. సమయాలు ${draft.city} (${draft.tz}) ప్రకారం.`,
+            `Time matters: tithi and nakshatra can change mid-day. Times are local to ${draft.city} (${draft.tz}).`,
+          )}{" "}
           <button type="button" className="link" onClick={useNow}>
-            Use current time
+            {tx(lang, "ఇప్పటి సమయం", "Use current time")}
           </button>
         </p>
         <button type="submit" className="primary" disabled={loading}>
-          {loading ? "Generating…" : "Generate Sankalpam"}
+          {loading ? tx(lang, "తయారవుతోంది…", "Generating…") : tx(lang, "సంకల్పం చూపు", "Generate Sankalpam")}
         </button>
       </form>
 
       <section className="card result" aria-live="polite" aria-busy={loading}>
         <div className="result-head">
-          <h2>Your Sankalpam</h2>
+          <h2 lang={tl}>{tx(lang, "మీ సంకల్పం", "Your Sankalpam")}</h2>
         </div>
 
         {result?.kind === "sample" && (
           <p className="notice" role="status">
-            <strong>Showing a sample.</strong> {result.reason} This is the Sankalpam for 29 Aug 2026, 06:00,
-            Hyderabad, not your selection.
+            {tx(
+              lang,
+              "నమూనా: ఇది 29 ఆగస్టు 2026, 06:00, హైదరాబాద్ సంకల్పం, మీ ఎంపిక కాదు.",
+              "Sample: this is the Sankalpam for 29 Aug 2026, 06:00, Hyderabad, not your selection.",
+            )}
           </p>
         )}
-        {result?.kind === "error" && (
+        {result && !loading && (result.kind === "rate_limited" || result.kind === "unavailable") && (
+          <SankalpamFailure
+            failure={result}
+            lang={lang}
+            purpose={query.purpose ?? "sandhya_pratah"}
+            blanks={blanks}
+            onRetry={retry}
+            onBlanks={() => setBlanks(true)}
+          />
+        )}
+        {result?.kind === "invalid" && !loading && (
           <p className="notice error" role="alert">
-            {result.message}
+            {failureText(lang, result)}
           </p>
         )}
+        {showing?.location_default && <p className="hint">{t(lang, "defaultPlace")}</p>}
 
         {loading && !showing ? (
-          <div className="skeleton" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
+          <Loading lang={lang} lines={4} />
         ) : (
           showing && (
             <div className={loading ? "stale" : undefined}>
               <SankalpamText text={showing.sankalpam} slots={showing.slots ?? {}} lang={query.lang} />
               {showing.desha && (
                 <p className="hint">
-                  Place line: {showing.desha.region_id === "default" ? "book's wording (no curated place nearby)" : showing.desha.label}
-                  {showing.desha.needs_review && " · awaiting priest check"}
+                  {tx(lang, "ప్రదేశ వాక్యం: ", "Place line: ")}
+                  {showing.desha.region_id === "default"
+                    ? tx(lang, "పుస్తకంలోని పదాలు (దగ్గరలో నమోదైన ప్రదేశం లేదు)", "book's wording (no curated place nearby)")
+                    : showing.desha.label}
+                  {showing.desha.needs_review && tx(lang, " · పండితుల పరిశీలన కావాలి", " · awaiting priest check")}
                 </p>
               )}
-              <PanchangamDetails p={showing.panchangam} />
+              <PanchangamDetails p={showing.panchangam} lang={lang} />
             </div>
           )
         )}
       </section>
 
       <footer className="footer">
-        <p>
-          Ritual wording is transcribed from <em>Sandhyavandanam</em> (Krishna Yajurveda) and has not yet been
-          verified by a priest. Panchangam data from TeluguPanchangam.app.
+        <p lang={tl}>
+          {tx(
+            lang,
+            "పాఠం సంధ్యావందనం (కృష్ణ యజుర్వేదం) పుస్తకం నుండి; పండితుల పరిశీలన ఇంకా కాలేదు. పంచాంగం: TeluguPanchangam.app.",
+            "Ritual wording is transcribed from Sandhyavandanam (Krishna Yajurveda) and has not yet been verified by a priest. Panchangam data from TeluguPanchangam.app.",
+          )}
         </p>
       </footer>
     </main>

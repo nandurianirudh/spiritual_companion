@@ -6,3 +6,9 @@ __pycache__/
 node_modules/
 dist/
 *.tsbuildinfo
+.env
+.env.*
+!.env.example
+.vercel/
+.mypy_cache/
+.ruff_cache/

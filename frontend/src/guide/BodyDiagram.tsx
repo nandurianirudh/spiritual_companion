@@ -1,3 +1,6 @@
+import type { Lang } from "../api/client";
+import { tx } from "../ui/i18n";
+
 /**
  * Original line drawing of a face and torso, drawn as in a mirror: the
  * practitioner's right side is on the screen's right. The active touch point
@@ -26,14 +29,14 @@ export function pointFor(part: BodyPart, side: Side): { x: number; y: number } {
   return { x: CX + (p.dx ? sign * p.dx : 0), y: p.y };
 }
 
-export function BodyDiagram({ part, side, label }: { part?: BodyPart | null; side?: Side; label?: string }) {
+export function BodyDiagram({ part, side, label, lang = "en" }: { part?: BodyPart | null; side?: Side; label?: string; lang?: Lang }) {
   const active = part ? pointFor(part, side) : null;
   const faint = (Object.keys(POINTS) as BodyPart[]).flatMap((k) =>
     POINTS[k].dx ? [pointFor(k, "right"), pointFor(k, "left")] : [pointFor(k, null)],
   );
   return (
     <figure className="body-diagram">
-      <svg viewBox="0 0 200 270" role="img" aria-label={label ?? "Body diagram"}>
+      <svg viewBox="0 0 200 270" role="img" aria-label={label ?? tx(lang, "శరీర చిత్రం", "Body diagram")}>
         <g className="outline" fill="none" strokeLinecap="round" strokeLinejoin="round">
           {/* head, ears */}
           <ellipse cx="100" cy="72" rx="36" ry="46" />
@@ -64,13 +67,13 @@ export function BodyDiagram({ part, side, label }: { part?: BodyPart | null; sid
             <circle cx={active.x} cy={active.y} r="7" className="core" />
             {side && (
               <text x={active.x + (side === "left" ? -20 : 20)} y={active.y + 5} textAnchor="middle" className="side">
-                {side === "left" ? "L" : "R"}
+                {side === "left" ? tx(lang, "ఎ", "L") : tx(lang, "కు", "R")}
               </text>
             )}
           </g>
         )}
       </svg>
-      <figcaption>Shown as in a mirror: your right is on the right.</figcaption>
+      <figcaption lang={lang === "te" ? "te" : undefined}>{tx(lang, "అద్దంలో లాగా: మీ కుడి, కుడివైపే.", "Shown as in a mirror: your right is on the right.")}</figcaption>
     </figure>
   );
 }

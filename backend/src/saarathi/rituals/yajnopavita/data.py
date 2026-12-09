@@ -48,7 +48,8 @@ THREAD_LINES = {
     3: "ఉత్తరీయార్థం తృతీయ యజ్ఞోపవీత ధారణం కరిష్యే ॥",
 }
 
-TEXT = {
+# Per item, per lang: one string, or a list of lines.
+TEXT: dict[str, dict[str, str | list[str]]] = {
     "viniyoga": {
         "te": "ఋషి, ఛందస్సు, దేవతలను చెప్పుచు ఆయా స్థానములను స్పృశించవలెను.",
         "en": "Say the rishi, metre and deity, touching each place as you say it.",

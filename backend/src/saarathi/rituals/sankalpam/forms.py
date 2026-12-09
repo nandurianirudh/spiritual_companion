@@ -74,7 +74,7 @@ def ayana_form(value: str, lang: str) -> str:
 def masa_form(value: str) -> str:
     v = _strip(value, "మాసం", "మాసము", "masam", "masa")
     # Telugu nominative "శ్రావణం" -> stem "శ్రావణ" before "మాసే".
-    return v[:-1] if v.endswith("ం") else v
+    return v.removesuffix("ం")
 
 
 def slot_forms(p: Panchangam, lang: str) -> dict[str, str]:

@@ -7,7 +7,12 @@ from dataclasses import dataclass, field
 from saarathi.core.lang import validate_lang
 from saarathi.panchangam.schema import Panchangam
 from saarathi.rituals.pravara.data import GOTRA_NAMES, resolve_gotra
-from saarathi.rituals.sankalpam.desha import DEFAULT, Region, desha_forms, nearest_region
+from saarathi.rituals.sankalpam.desha import (
+    DEFAULT,
+    Region,
+    desha_forms,
+    nearest_region,
+)
 from saarathi.rituals.sankalpam.forms import slot_forms
 from saarathi.rituals.sankalpam.purpose import closing, uses_name, validate_purpose
 from saarathi.rituals.sankalpam.template import SANKALPAM_TEMPLATES, SLOT_FIELDS

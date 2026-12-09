@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import { href } from "../nav/route";
+import { useOffline } from "../api/offline";
 import { type Profile, useProfile } from "../profile/profile";
 import { t } from "./i18n";
+import { useLengthPillShown } from "./lengthPill";
 
 function prefersDark(): boolean {
   return typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches;
@@ -12,14 +13,17 @@ export function effectiveTheme(p: Profile): "light" | "dark" {
 }
 
 /**
- * The header on every screen: ⌂ (to Today, which keeps a flow's place) and
- * three pills saved in Profile: light/dark, తె/En, Short/Long.
+ * Applies theme and script to the page, and shows only what matters on this
+ * screen: the Short/Long pill where a screen asks for it (`useLengthPill`), and
+ * an "Offline" badge while texts come from the copy saved on this device. Theme
+ * and script are chosen in You > Settings; the tab bar does the navigation.
  */
 export function AppHeader() {
   const [profile, save] = useProfile();
   const set = (patch: Partial<Profile>) => save({ ...profile, ...patch });
-  const theme = effectiveTheme(profile);
   const { lang } = profile;
+  const offline = useOffline();
+  const showLength = useLengthPillShown();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -28,39 +32,26 @@ export function AppHeader() {
     root.lang = lang === "te" ? "te" : "en";
   }, [profile.theme, lang]);
 
+  if (!showLength && !offline) return null;
   return (
     <header className="topbar">
-      <a className="home" href={href.today} aria-label={t(lang, "home")}>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path d="M4 11 12 4l8 7M6 9.5V20h4.5v-5h3v5H18V9.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </a>
-      <div className="pills">
-        <div className="pill" role="group" aria-label="Theme">
-          <button type="button" aria-pressed={theme === "light"} aria-label={t(lang, "light")} onClick={() => set({ theme: "light" })}>
-            ☀
-          </button>
-          <button type="button" aria-pressed={theme === "dark"} aria-label={t(lang, "dark")} onClick={() => set({ theme: "dark" })}>
-            ☾
-          </button>
+      {showLength && (
+        <div className="pills">
+          <div className="pill" role="group" aria-label={t(lang, "recitationLength")}>
+            <button type="button" aria-pressed={profile.length === "short"} onClick={() => set({ length: "short" })}>
+              {t(lang, "short")}
+            </button>
+            <button type="button" aria-pressed={profile.length === "long"} onClick={() => set({ length: "long" })}>
+              {t(lang, "long")}
+            </button>
+          </div>
         </div>
-        <div className="pill" role="group" aria-label="Script">
-          <button type="button" aria-pressed={lang === "te"} lang="te" onClick={() => set({ lang: "te" })}>
-            తె
-          </button>
-          <button type="button" aria-pressed={lang === "en"} onClick={() => set({ lang: "en" })}>
-            En
-          </button>
-        </div>
-        <div className="pill" role="group" aria-label="Recitation length">
-          <button type="button" aria-pressed={profile.length === "short"} onClick={() => set({ length: "short" })}>
-            {t(lang, "short")}
-          </button>
-          <button type="button" aria-pressed={profile.length === "long"} onClick={() => set({ length: "long" })}>
-            {t(lang, "long")}
-          </button>
-        </div>
-      </div>
+      )}
+      {offline && (
+        <p className="offline-strip" role="status" lang={lang === "te" ? "te" : undefined}>
+          <span className="offline-badge">{t(lang, "offline")}</span> {t(lang, "offlineHint")}
+        </p>
+      )}
     </header>
   );
 }

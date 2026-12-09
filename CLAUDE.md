@@ -11,7 +11,8 @@ it before making architectural changes. `Sandhyavandanam.pdf` is the source
 ritual text the Sankalpam wording/slots are transcribed from.
 
 All code lives under `backend/` and `frontend/`. The repo root holds only these source docs,
-this file, and `vercel.json` — keep it that way; don't scatter code at the root.
+this file, `LICENSE` (all rights reserved; no open-source license, user decision
+2026-12-09) and `vercel.json` — keep it that way; don't scatter code at the root.
 
 `vercel.json` is the one deliberate exception: it deploys both apps as one
 Vercel project using Vercel Services. `/v1/*`, `/health`, `/docs` and
@@ -20,8 +21,8 @@ Vercel project using Vercel Services. `/v1/*`, `/health`, `/docs` and
 resolves entrypoints to files and doesn't know the src/ layout; also set under
 `[tool.vercel]` in `pyproject.toml`); every
 other path goes to the Vite site in `frontend/`. Same origin, so no CORS or
-`VITE_API_URL` is needed in that deployment. The `Dockerfile` is unrelated to
-Vercel and stays for local runs and other container hosts.
+`VITE_API_URL` is needed in that deployment. There is no Docker setup (removed
+2026-12-09 by user decision); run locally with uv and npm.
 
 `documents/BACKLOG.md` is the to-do list, the planned work and the user's
 decisions. Read it before starting a feature, and update it when a decision
@@ -48,7 +49,8 @@ uv run pytest -q                     # run tests
 uv run pytest tests/test_sankalpam.py::test_build_sankalpam_fills_all_slots  # single test
 uv run saarathi --date 2026-08-29 --lat 17.385 --lng 78.486 --city Hyderabad --time 06:00  # run CLI
 uv run uvicorn saarathi.api:app --reload  # run the FastAPI service locally
-docker compose up --build            # run it in Docker (localhost:8000)
+uv run ruff check src tests scripts  # lint
+uv run mypy                          # types
 ```
 
 Live-API regression tests (hit the real TeluguPanchangam.app endpoint, skipped by default):
@@ -292,16 +294,24 @@ backend/tests/
 ```
 New ritual = new `rituals/<name>/` + new `api/routers/<name>.py` + one line in `api/main.py`.
 
-### API / Docker
+### API
 
 `api/` is a thin FastAPI wrapper — routes live at `/v1/<ritual>` (plus unversioned
 `/health`) and call the same `get_panchangam`/`build_*` functions `cli.py` uses.
 Don't duplicate pipeline logic into `api/`; add it to `panchangam`/`rituals`
-and both entry points pick it up. CORS allows the Vite dev origin by default;
+and both entry points pick it up. `api/cache.py` sets Cache-Control: book-text
+routes are CDN-cached for a day (purged on deploy), while `/v1/sankalpam`, `/v1/pravara` and
+every error are `no-store`. Add a new static route to its `CACHEABLE` pattern. CORS allows the Vite dev origin by default;
 set `SAARATHI_CORS_ORIGINS` (comma-separated) for deployed web origins.
-`Dockerfile` builds the image with `uv` (two-stage `uv sync` so dependency
-layers cache independently of source changes) and runs
-`uvicorn saarathi.api:app`; `docker-compose.yml` exposes port 8000.
+
+Inputs are checked before any provider call (`panchangam/inputs.py`, raising
+`InputError(param, message)`; `api/place.py` is the shared place dependency).
+Every error has one shape, `{"error": {"code", "message", "param"}}` (`api/errors.py`):
+400 for bad input (FastAPI's 422 is turned into 400 and removed from the schema),
+404 for an unknown text id, 502 when the provider fails. Every route returns a
+Pydantic model (`rituals/*/models.py`); closed sets (lang, length, purpose, sandhya
+time, patra count) are Literal/enum types so they show in `schema.ts`.
+`GET /v1/panchangam` returns the Panchangam alone (sunrise/sunset for the flow).
 
 ### Frontend (`frontend/`)
 
@@ -309,19 +319,39 @@ React + Vite + TypeScript (see `frontend/README.md` for commands). It
 consumes `/v1/*` only and never reimplements Panchangam/ritual logic.
 `src/api/client.ts` is the single API module; `src/api/schema.ts` is generated
 from the backend's OpenAPI schema (`npm run gen:api`) — regenerate it when a
-response model changes. If the backend is unreachable the UI shows a bundled
-sample (`src/api/sample-sankalpam.json`, real `build_sankalpam` output) with a
-visible banner; a 400 is shown as an input error, never replaced by the sample.
+response model changes. The bundled `src/api/sample-*.json` are generated from
+recorded provider fixtures (`npm run gen:samples`, i.e. `backend/scripts/gen_samples.py`);
+CI fails if either is out of date. Every call goes through `request()`, which returns
+`ok` / `invalid` (400, with the param) / `rate_limited` (429) / `unavailable`.
+Book texts use `cachedGet`: a live or device-saved answer is kept for the session,
+a fallback (bundled sample) never is, and `src/api/offline.ts` drives the header's
+Offline badge. The Sankalpam never falls back to a sample: the UI offers Retry or
+Continue with blanks (`SankalpamFailure.tsx`). `public/sw.js` is a hand-written
+service worker: book texts are saved on the device after first use; `/v1/sankalpam`,
+`/v1/panchangam` and `/v1/pravara` are never saved. Instead, `src/api/panchangamCache.ts` keeps live Panchangam
+answers in localStorage, keyed by script/date/place (never name or gotra), valid until
+1 minute before the first anga end or the next sunrise; `fetchSankalpam` reuses a built
+text in memory for the same window. Errors and samples are never cached.
 App shell: hash routes (`src/nav/route.ts`) with three bottom tabs: Today
 (practice cards from `GET /v1/practices`, each a guided flow of step ids in
 `src/practices/PracticeFlow.tsx`), Library (each step alone, `src/steps/StepView.tsx`
-maps step id -> component), Profile (name, gotra, place, script, theme, Short/Long length, ashtottaram in localStorage
+maps step id -> component; listed in named groups by `src/library/groups.ts`: మూల విధులు ·
+Building blocks, then recitations by kind, each row tagged with the practices that use it; a text opens plain, ▶ starts `ReadAlong` in `standalone` mode, place kept by `src/library/readPlace.ts`), You · మీరు (route `#/profile`, `src/profile/ProfileScreen.tsx`: collapsible Profile = name, gotra, place, saved with a button, and Settings = script, theme, default Short/Long, vessels, seating, patra guide, threads, ashtottaram, saved on tap; all in localStorage
 via `src/profile/profile.ts`; never sent anywhere except as Sankalpam/Pravara
-params). `src/ui/AppHeader.tsx` is on every screen (⌂ to Today, light/dark, తె/En,
-Short/Long pills saved in Profile); UI labels come from `src/ui/i18n.ts`.
+params; Profile links to About, `#/profile/about`, whose wording in `src/about/content.ts` is the user's own: don't change it without them). `src/ui/Footer.tsx` (© + About + LinkedIn, never GitHub) sits on Today and About. `src/ui/AppHeader.tsx` applies theme and script and shows nothing but the
+Short/Long pill, only where a screen asks for it with `useLengthPill` (`src/ui/lengthPill.ts`:
+practice flows, and a Library text with `has_short`), plus the Offline strip; never put theme/script
+pills back in the header (user decision 2026-12-09). UI labels come from `src/ui/i18n.ts`.
 A new practice is a row in `rituals/practices/data.py`; a new step is
 a backend endpoint plus a case in `StepView`. Every flow moves card to card by buttons,
 swipe and ← / → (`src/ui/swipe.ts`); mark anything a sideways drag must not trigger
 (counters, the breath ring) `data-noswipe`, and an inner swiper `data-swipe-owner`.
+The progress bar only shows progress; tapping it opens the step list sheet
+(`src/ui/Sheet.tsx`). Modals use `src/ui/useDialog.ts` (focus in, Tab trapped, Esc
+closes the innermost, focus back to the opener). UI strings come from `i18n.ts`
+(`t()` for shared labels, `tx(lang, te, en)` for one-offs); nothing user-visible
+stays English in Telugu mode. Tap targets are at least 44px.
 Run from `frontend/`: `npm install`, `npm run dev` (proxies `/v1` to :8000),
-`npm test`, `npm run typecheck`, `npm run build`.
+`npm test`, `npm run typecheck`, `npm run lint`, `npm run build`. ESLint enforces the
+react-hooks rules: don't disable `exhaustive-deps`. CI (`.github/workflows/ci.yml`)
+runs all of these plus the backend's pytest, ruff and mypy.

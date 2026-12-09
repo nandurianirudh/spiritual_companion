@@ -3,6 +3,10 @@
 Personal spiritual companion app. MVP: Sankalpam generator driven by
 Telugu Panchangam data. See `CLAUDE.md` for commands and architecture.
 
+**Copyright © 2026 Nanduri V P S Anirudh. All rights reserved.** The code is
+public to read, but it is not open source: no reuse without written permission.
+See [LICENSE](LICENSE).
+
 ## Running it
 
 All commands run from `backend/`. Requires [uv](https://docs.astral.sh/uv/)
@@ -155,15 +159,6 @@ and thumb") are actual English translation, not transliteration — the
 one deliberate exception to the te/en convention every other endpoint
 follows (see `CLAUDE.md`).
 
-### 5. Run with Docker
-
-```
-docker compose up --build
-```
-Output (actual run): image builds, then `Container backend-saarathi-1  Started`.
-Same `curl` command as above works against `http://localhost:8000` once it's up.
-Stop with `docker compose down`.
-
 ## Files
 
 ```
@@ -205,9 +200,6 @@ backend/                                 uv-managed Python 3.13 package
 pyproject.toml                           Package config + dependencies
                                           (managed via `uv`, not pip).
 uv.lock                                  Locked dependency versions.
-Dockerfile                               uv-based image; runs uvicorn.
-docker-compose.yml                       `docker compose up` -> localhost:8000.
-.dockerignore                            Keeps .venv/tests out of the image.
 
 src/saarathi/
   cli.py                                 Typer CLI entry point

@@ -1,23 +1,31 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fetchText, type Lang, type Length, type TextResponse } from "../api/client";
-import { countOf, t } from "../ui/i18n";
+import { countOf, t, tx } from "../ui/i18n";
 import { SandhyaDiagram, isDiagram } from "../sandhya/SandhyaDiagram";
+import { Sheet } from "../ui/Sheet";
 import { reducedMotion } from "../ui/swipe";
+import { useDialog } from "../ui/useDialog";
 import { glue } from "./flow";
 import { firstVisible, fromTextResponse, startPlace, type ReadPlace, type ReadText, type ReadVerse, type Status } from "./recite";
 import { SIZES, useReaderPrefs } from "./readerPrefs";
+import { Loading } from "../ui/Loading";
+import { useReconnects } from "../api/offline";
 
 /** Loads texts in order; undefined while loading, null entries for texts that failed. */
 export function useTexts(ids: string[], lang: Lang, length: Length): (TextResponse | null)[] | undefined {
-  const key = `${ids.join(",")}|${lang}|${length}`;
+  // Keyed by the ids' contents, not the array's identity (callers build a new array each render).
+  const idsKey = ids.join(",");
+  const key = `${idsKey}|${lang}|${length}`;
   const [texts, setTexts] = useState<{ key: string; list: (TextResponse | null)[] } | undefined>();
+  const net = useReconnects();
   useEffect(() => {
     let live = true;
-    Promise.all(ids.map((id) => fetchText(id, lang, length))).then((list) => live && setTexts({ key, list }));
+    const list = idsKey ? idsKey.split(",") : [];
+    Promise.all(list.map((id) => fetchText(id, lang, length))).then((got) => live && setTexts({ key, list: got }));
     return () => {
       live = false;
     };
-  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [idsKey, key, lang, length, net]);
   return texts?.key === key ? texts.list : undefined;
 }
 
@@ -102,6 +110,10 @@ function growFrames(r: DOMRect): Keyframe[] {
  * Opened from a recitation box (`anchor`), it grows out of that box and ⤡
  * shrinks it back into it; `start` / `onClose(place)` carry the reading place
  * both ways.
+ *
+ * `standalone` (a Library text on its own, user-approved 2026-12-09): one text,
+ * Previous instead of Skip, a verse count on Next, "Start over" when resuming,
+ * and `onVerse` reports every move so the place can be saved.
  */
 export function ReadAlong({
   texts,
@@ -111,6 +123,8 @@ export function ReadAlong({
   onPlace,
   start,
   anchor,
+  standalone = false,
+  onVerse,
 }: {
   texts: (ReadText | null)[];
   lang: Lang;
@@ -121,6 +135,8 @@ export function ReadAlong({
   start?: ReadPlace;
   /** The box this reader grows from and shrinks back into. */
   anchor?: () => DOMRect | null;
+  standalone?: boolean;
+  onVerse?: (verse: number) => void;
 }) {
   const n = texts.length;
   const [prefs, setPrefs] = useReaderPrefs();
@@ -146,28 +162,28 @@ export function ReadAlong({
   };
   const here = (st = status): ReadPlace => ({ text: ti, verse: vi, status: st });
 
+  // Grow out of the box once, on open (the anchor at that moment).
+  const openedFrom = useRef(anchor);
   useLayoutEffect(() => {
-    const r = anchor?.();
+    const r = openedFrom.current?.();
     const el = root.current;
     if (r && el?.animate && !reducedMotion()) el.animate(growFrames(r), { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
-  const closeRef = useRef<() => void>(() => {});
-  closeRef.current = () => close(here());
+  // Focus moves in and is trapped; Esc closes (the jump list first); focus returns to ⤢.
+  useDialog(root, () => close(here()));
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
-    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
     };
   }, []);
 
   useEffect(() => {
     verseRefs.current[vi]?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [ti, vi]);
+  useEffect(() => onVerse?.(vi), [vi, onVerse]);
 
   const cur = texts[ti];
   const verses = cur?.verses ?? [];
@@ -225,9 +241,7 @@ export function ReadAlong({
           {anchor ? "⤡" : "✕"}
         </button>
         <button type="button" className="ra-title" onClick={() => setSheet(true)} aria-haspopup="dialog">
-          <small lang={tl}>
-            {heading} · {countOf(lang, ti + 1, n)}
-          </small>
+          <small lang={tl}>{standalone ? heading : `${heading} · ${countOf(lang, ti + 1, n)}`}</small>
           <b lang={tl}>{cur?.title ?? "…"} ▾</b>
         </button>
         {sizer}
@@ -250,6 +264,14 @@ export function ReadAlong({
         </div>
       )}
 
+      {standalone && (start?.verse ?? 0) > 0 && (
+        <div className="ra-resume" lang={tl}>
+          <span>{tx(lang, `${start!.verse + 1}వ శ్లోకం నుండి కొనసాగుతోంది`, `Picking up at verse ${start!.verse + 1}`)}</span>
+          <button type="button" className="secondary small" onClick={() => setVi(0)}>
+            {t(lang, "startOver")}
+          </button>
+        </div>
+      )}
       <div className="ra-scroll">
         {!cur && (
           <p className="notice error" role="alert" lang={tl}>
@@ -279,11 +301,18 @@ export function ReadAlong({
           <i style={{ width: `${verses.length ? ((vi + 1) / verses.length) * 100 : 0}%` }} />
         </div>
         <div className="ra-btns" lang={tl}>
-          <button type="button" className="secondary" onClick={() => leaveText("skipped")}>
-            {t(lang, "skip")} ⏭
-          </button>
+          {standalone ? (
+            <button type="button" className="secondary" onClick={() => setVi(Math.max(0, vi - 1))} disabled={vi === 0}>
+              ↑ {t(lang, "prevVerse")}
+            </button>
+          ) : (
+            <button type="button" className="secondary" onClick={() => leaveText("skipped")}>
+              {t(lang, "skip")} ⏭
+            </button>
+          )}
           <button type="button" className="primary" onClick={next}>
             {!lastVerse ? `${t(lang, "nextVerse")} ↓` : moreTexts ? `${t(lang, "nextText")} ›` : `${t(lang, "finishRecitation")} ✓`}
+            {standalone && verses.length > 0 && <small className="ra-count">{countOf(lang, vi + 1, verses.length)}</small>}
           </button>
           <button type="button" className="secondary" onClick={() => close(here())}>
             {t(lang, "done")} ✓
@@ -292,9 +321,7 @@ export function ReadAlong({
       </div>
 
       {sheet && (
-        <div className="ra-sheet-wrap" onClick={() => setSheet(false)}>
-          <div className="ra-sheet" role="dialog" aria-label={heading} onClick={(e) => e.stopPropagation()}>
-            <div className="grab" aria-hidden="true" />
+        <Sheet label={heading} onClose={() => setSheet(false)} closeLabel={t(lang, "close")}>
             <p className="step-kind" lang={tl}>
               {heading} · {t(lang, "recited")}
             </p>
@@ -325,8 +352,7 @@ export function ReadAlong({
             <button type="button" className="primary" onClick={() => close(here())} lang={tl}>
               {t(lang, "finishAll")}
             </button>
-          </div>
-        </div>
+        </Sheet>
       )}
     </div>
   );
@@ -366,11 +392,6 @@ export function RecitationBox({
   useEffect(() => setPlace(null), [key]);
 
   const verseEls = () => Array.from(scroller.current?.querySelectorAll<HTMLElement>("[data-t]") ?? []);
-  const scrollTo = (p: ReadPlace) => {
-    const sc = scroller.current;
-    const el = verseEls().find((e) => Number(e.dataset.t) === p.text && Number(e.dataset.v) === p.verse);
-    if (sc && el) sc.scrollTop = el.offsetTop - sc.offsetTop - 6;
-  };
   const expand = () => {
     const sc = scroller.current;
     const els = verseEls();
@@ -390,16 +411,17 @@ export function RecitationBox({
     setOpen(false);
     onReading?.(false);
   };
+  // Back from the reader: scroll the box to where reading stopped.
   useLayoutEffect(() => {
-    if (place) scrollTo(place);
-  }, [place]); // eslint-disable-line react-hooks/exhaustive-deps
+    const sc = scroller.current;
+    if (!place || !sc) return;
+    const el = sc.querySelector<HTMLElement>(`[data-t="${place.text}"][data-v="${place.verse}"]`);
+    if (el) sc.scrollTop = el.offsetTop - sc.offsetTop - 6;
+  }, [place]);
 
   if (texts === undefined)
     return (
-      <div className="skeleton" aria-hidden="true">
-        <span />
-        <span />
-      </div>
+      <Loading lang={lang} lines={2} />
     );
   const many = texts.length > 1;
   return (

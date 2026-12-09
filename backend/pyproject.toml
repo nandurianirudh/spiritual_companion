@@ -1,7 +1,7 @@
 [project]
 name = "saarathi"
 version = "0.1.0"
-description = "Add your description here"
+description = "Saarathi: guided Telugu daily practices (Sankalpam from live Panchangam, Sandhyavandanam, pooja) as an API and CLI"
 readme = "README.md"
 authors = [
     { name = "Nanduri Anirudh", email = "63451312+nandurianirudh@users.noreply.github.com" }
@@ -26,10 +26,37 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "mypy>=2.4.1",
     "pytest>=9.1.1",
     "respx>=0.23.1",
+    "ruff>=0.17.6",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "FURB"]
+# B008: FastAPI's Query()/Depends() defaults are the documented idiom.
+ignore = ["B008", "E501"]  # long lines are ritual text; let the formatter decide
+
+[tool.mypy]
+python_version = "3.13"
+packages = ["saarathi"]
+mypy_path = "src"
+warn_unused_ignores = true
+warn_redundant_casts = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["indic_transliteration.*"]
+ignore_missing_imports = true
 
 # Vercel runs the FastAPI app from here (see the repo-root vercel.json).
 [tool.vercel]
 entrypoint = "vercel_app:app"
+
+[tool.ruff.lint.per-file-ignores]
+# M()/I() (mantra/instruction line) read like the book's own markup.
+"src/saarathi/rituals/sandhya/data.py" = ["E741", "E743"]
