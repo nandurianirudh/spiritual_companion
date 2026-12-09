@@ -6,6 +6,7 @@ import { buildSlots, loadPlace, MAIN_STEPS, savePlace, sections, YAJNOPAVITA_STE
 import { SegmentBar } from "../pooja/SegmentBar";
 import { UpacharaCard } from "../pooja/UpacharaCard";
 import { placeOf, useProfile } from "../profile/profile";
+import { useLengthPill } from "../ui/lengthPill";
 import { SandhyaCard } from "../sandhya/SandhyaCard";
 import { visibleSteps } from "../sandhya/sandhya";
 import { STEP_TITLES, StepView } from "../steps/StepView";
@@ -20,6 +21,7 @@ import { hasSandhyaStep, usePractice, useSandhya } from "./usePracticeData";
 
 export function PracticeFlow({ id }: { id: string }) {
   const [profile] = useProfile();
+  useLengthPill(true); // every practice changes with Short/Long (counts, formula, Gayatri touches)
   const { lang } = profile;
   const place = placeOf(profile);
   const { practice, ups, purpose, setPurpose, hasUpacharas } = usePractice(id, lang, place.tz);

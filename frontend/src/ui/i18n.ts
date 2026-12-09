@@ -2,10 +2,12 @@
 import type { Lang } from "../api/client";
 
 const L = {
-  home: { te: "హోమ్", en: "Home" },
   today: { te: "ఈరోజు", en: "Today" },
   library: { te: "గ్రంథాలయం", en: "Library" },
   profile: { te: "వివరాలు", en: "Profile" },
+  you: { te: "మీరు", en: "You" },
+  settings: { te: "అమరికలు", en: "Settings" },
+  recitationLength: { te: "పాఠం నిడివి", en: "Recitation length" },
   back: { te: "వెనుకకు", en: "Back" },
   next: { te: "తరువాత", en: "Next" },
   done: { te: "ముగించు", en: "Done" },

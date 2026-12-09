@@ -381,14 +381,14 @@ select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
 .tag { flex: none; font: 600 0.65rem/1.6 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; padding: 0 6px; border-radius: 4px; background: var(--line); color: var(--ink); }
 .tag.chant { justify-self: start; background: var(--saffron-ink); color: var(--surface); }
 
-/* ---- Header on every screen: home + theme / script / length pills ---- */
+/* ---- Header: only the Short/Long pill (where it matters) and the offline strip ---- */
 .topbar {
   max-width: 720px;
   margin: 0 auto;
   padding: max(10px, env(safe-area-inset-top)) 16px 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 8px;
 }
 .topbar + .screen { padding-top: 8px; }
@@ -772,3 +772,40 @@ select.compact { min-height: 44px; }
 .about-section p { margin: 0 0 10px; line-height: 1.65; }
 .site-foot { display: grid; justify-items: center; gap: 2px; padding: 12px 0 4px; font-size: 0.8rem; color: var(--ink-soft); }
 .site-foot .link { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---- You tab: collapsible Profile / Settings, segmented choices ---- */
+.card.acc { padding: 0; overflow: hidden; }
+.acc-h {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+}
+.acc-h > span:first-child { display: grid; gap: 2px; }
+.acc-h b { font-size: 1.05rem; }
+.acc-h small { color: var(--ink-soft); font-size: 0.82rem; }
+.acc-caret { color: var(--accent); font-size: 1.2rem; flex: none; }
+.acc-b { display: grid; gap: 14px; padding: 14px 18px 18px; border-top: 1px solid var(--line); }
+.acc-b[hidden] { display: none; }
+.acc-sub { margin: 4px 0 -6px; font: 700 0.72rem var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.choice-label { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+.choice { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.choice button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+.choice button + button { border-inline-start: 1px solid var(--line); }
+.choice button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }

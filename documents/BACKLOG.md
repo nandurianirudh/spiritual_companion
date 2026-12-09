@@ -144,6 +144,18 @@ recitation box, key frames and GIFs).
 - [x] Library texts open as plain text; ▶ Start read-along opens the pooja reader (highlight, Previous / Next with verse count, Done back to the text). The place is kept per text, script and length on the device ("Continue read-along at verse 4", or from verse 1); finishing forgets it. Not automatic (user, 2026-12-09).
 - [x] About page (Profile → About, `#/profile/about`; text in `src/about/content.ts`, user-approved v5: About Saarathi, Why I built it, About the creator; Telugu side fully in Telugu script), a first-visit intro line on Today (× hides it for good), and a footer "© 2026 Nanduri V P S Anirudh · About · LinkedIn" on Today and About. Contact is LinkedIn only, never GitHub (user, 2026-12-09).
 
+## Done: You tab and a quieter header (decided 2026-12-09)
+
+- The third tab is **You · మీరు** with two collapsible sections, one open at a time:
+  Profile (name, gotra, place; Save button) and Settings (script, theme, default
+  Short/Long, vessels, seating, patra guide, threads, ashtottaram; saved on tap).
+  About is a row underneath. Mockup: project files menu/3-you-tab.png.
+- The header no longer has ⌂ or the theme and script pills; the tab bar navigates.
+  The Short/Long pill shows only where it changes something: inside a practice flow,
+  and on a Library text that has a short version (today: mangalam, mantrapushpam).
+  Hidden on Today, Library list, building blocks, single-version texts, You, About.
+  This replaces the earlier "toggles on every screen" decision.
+
 ## Later
 
 - **Ashaucha mode:** stop after arghya, with no japa or upasthanam (book Q18).

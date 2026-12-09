@@ -17,7 +17,7 @@ export function TabBar({ active }: { active: Tab }) {
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <path d={tab.icon} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span lang={lang === "te" ? "te" : undefined}>{t(lang, tab.id)}</span>
+          <span lang={lang === "te" ? "te" : undefined}>{t(lang, tab.id === "profile" ? "you" : tab.id)}</span>
         </a>
       ))}
     </nav>

@@ -336,10 +336,12 @@ App shell: hash routes (`src/nav/route.ts`) with three bottom tabs: Today
 (practice cards from `GET /v1/practices`, each a guided flow of step ids in
 `src/practices/PracticeFlow.tsx`), Library (each step alone, `src/steps/StepView.tsx`
 maps step id -> component; listed in named groups by `src/library/groups.ts`: మూల విధులు ·
-Building blocks, then recitations by kind, each row tagged with the practices that use it; a text opens plain, ▶ starts `ReadAlong` in `standalone` mode, place kept by `src/library/readPlace.ts`), Profile (name, gotra, place, script, theme, Short/Long length, ashtottaram in localStorage
+Building blocks, then recitations by kind, each row tagged with the practices that use it; a text opens plain, ▶ starts `ReadAlong` in `standalone` mode, place kept by `src/library/readPlace.ts`), You · మీరు (route `#/profile`, `src/profile/ProfileScreen.tsx`: collapsible Profile = name, gotra, place, saved with a button, and Settings = script, theme, default Short/Long, vessels, seating, patra guide, threads, ashtottaram, saved on tap; all in localStorage
 via `src/profile/profile.ts`; never sent anywhere except as Sankalpam/Pravara
-params; Profile links to About, `#/profile/about`, whose wording in `src/about/content.ts` is the user's own: don't change it without them). `src/ui/Footer.tsx` (© + About + LinkedIn, never GitHub) sits on Today and About. `src/ui/AppHeader.tsx` is on every screen (⌂ to Today, light/dark, తె/En,
-Short/Long pills saved in Profile); UI labels come from `src/ui/i18n.ts`.
+params; Profile links to About, `#/profile/about`, whose wording in `src/about/content.ts` is the user's own: don't change it without them). `src/ui/Footer.tsx` (© + About + LinkedIn, never GitHub) sits on Today and About. `src/ui/AppHeader.tsx` applies theme and script and shows nothing but the
+Short/Long pill, only where a screen asks for it with `useLengthPill` (`src/ui/lengthPill.ts`:
+practice flows, and a Library text with `has_short`), plus the Offline strip; never put theme/script
+pills back in the header (user decision 2026-12-09). UI labels come from `src/ui/i18n.ts`.
 A new practice is a row in `rituals/practices/data.py`; a new step is
 a backend endpoint plus a case in `StepView`. Every flow moves card to card by buttons,
 swipe and ← / → (`src/ui/swipe.ts`); mark anything a sideways drag must not trigger

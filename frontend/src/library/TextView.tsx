@@ -6,10 +6,12 @@ import { getPlace, setPlace } from "./readPlace";
 import { useProfile } from "../profile/profile";
 import { t, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
+import { useLengthPill } from "../ui/lengthPill";
 import { useTitle } from "../ui/useTitle";
 
 /**
- * One recitation text on its own (Library), Short or Long per the header pill.
+ * One recitation text on its own (Library), Short or Long per the header pill
+ * (shown only when the text has a short version).
  * It opens as plain text; ▶ starts the read-along reader (user-approved
  * 2026-12-09), which resumes where you stopped and forgets that once finished.
  */
@@ -20,6 +22,7 @@ export function TextView({ id }: { id: string }) {
   const text = texts?.[0];
   const tl = lang === "te" ? "te" : undefined;
   useTitle(text?.title ?? t(lang, "texts"));
+  useLengthPill(!!text?.has_short); // a text with one version has nothing to switch
   const [reading, setReading] = useState<number | null>(null);
   const [saved, setSaved] = useState(() => getPlace(id, lang, length));
   const save = useCallback((verse: number) => setPlace(id, lang, length, verse), [id, lang, length]);
