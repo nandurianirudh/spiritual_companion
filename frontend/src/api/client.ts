@@ -280,3 +280,31 @@ export function fetchYajnopavita(lang: Lang, fetchImpl: typeof fetch = fetch): P
 export function fetchGayatri(lang: Lang, fetchImpl: typeof fetch = fetch): Promise<GayatriResponse> {
   return cachedWithSample(`/v1/gayatri?lang=${lang}`, (b) => Array.isArray(b?.mantra), YAJNOPAVITA_SAMPLES[lang].gayatri, fetchImpl);
 }
+
+// ---- Sandhyavandanam main part ------------------------------------------------
+
+export type SandhyaResponse = components["schemas"]["SandhyaResponse"];
+export type SandhyaStep = components["schemas"]["SandhyaStep"];
+export type SandhyaLine = components["schemas"]["SandhyaLine"];
+export type SandhyaTime = "pratah" | "madhyahnika" | "sayam";
+
+const sandhyaCache = new Map<string, Promise<SandhyaResponse>>();
+
+/**
+ * Book steps 6-24 for one sandhya (book pp.9-25), cached per (time, lang, length).
+ * Falls back to the bundled Long copy (loaded on demand: it's large) if the backend is down.
+ */
+export function fetchSandhya(time: SandhyaTime, lang: Lang, length: Length, fetchImpl: typeof fetch = fetch): Promise<SandhyaResponse> {
+  const path = `/v1/sandhya?time=${time}&lang=${lang}&length=${length}`;
+  const hit = sandhyaCache.get(path);
+  if (hit) return hit;
+  const sample = () =>
+    import("./sample-sandhya.json").then((m) => (m.default as unknown as Record<Lang, Record<SandhyaTime, SandhyaResponse>>)[lang][time]);
+  const p = FORCE_SAMPLE
+    ? sample()
+    : getJson(path, fetchImpl).then((r) =>
+        r.ok && Array.isArray((r.body as SandhyaResponse)?.steps) ? (r.body as SandhyaResponse) : sample(),
+      );
+  sandhyaCache.set(path, p);
+  return p;
+}

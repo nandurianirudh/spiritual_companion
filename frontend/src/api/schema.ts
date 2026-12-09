@@ -268,6 +268,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/sandhya": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the Sandhyavandanam steps after the Sankalpam
+         * @description Book_Books_sandhyavandhanam.pdf pp.9-25 for pratah, madhyahnika or sayam. Lines with `review` are not in the book (see rituals/sandhya/data.py).
+         */
+        get: operations["sandhya_v1_sandhya_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -312,6 +332,15 @@ export interface components {
              * @description gokarna | index_thumb | ring_thumb | little_thumb | all5 | palm
              */
             fingers: string;
+        };
+        /** Ashtakshari */
+        Ashtakshari: {
+            /** Mantra */
+            mantra: string;
+            /** Count */
+            count: number;
+            /** Note */
+            note: string;
         };
         /** BreathPhase */
         BreathPhase: {
@@ -591,6 +620,111 @@ export interface components {
              * @description Filled Pravara/Abhivadana text.
              */
             pravara: string;
+        };
+        /** SandhyaLine */
+        SandhyaLine: {
+            /**
+             * Kind
+             * @description mantra (recited) | instruction (stage direction).
+             */
+            kind: string;
+            /** Text */
+            text: string;
+            /**
+             * Body Part
+             * @description head | nose | heart: touch while saying it.
+             */
+            body_part: string | null;
+            /**
+             * Direction
+             * @description east | south | west | north | up | down | sky | earth.
+             */
+            direction: string | null;
+            /** Direction Label */
+            direction_label: string | null;
+            /**
+             * Diagram
+             * @description Diagram id shown beside this line (e.g. sun_mudra).
+             */
+            diagram: string | null;
+            /**
+             * Review
+             * @description Not in the book (web-sourced), pending priest review.
+             */
+            review: boolean;
+        };
+        /** SandhyaResponse */
+        SandhyaResponse: {
+            /** Time */
+            time: string;
+            /** Length */
+            length: string;
+            /**
+             * Late After
+             * @description sunrise | madhyahna_end | sunset (book Q40).
+             */
+            late_after: string;
+            /** Late Note */
+            late_note: string;
+            /** Steps */
+            steps: components["schemas"]["SandhyaStep"][];
+        };
+        /** SandhyaStep */
+        SandhyaStep: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * Segment
+             * @description preparation | gayatri | upasthanam (progress bar).
+             */
+            segment: string;
+            /**
+             * Ref
+             * @description Existing card to show: achamanam | pranayamam | gayatri | pravara.
+             */
+            ref: string | null;
+            /**
+             * Posture
+             * @description sit | stand.
+             */
+            posture: string | null;
+            /**
+             * Facing
+             * @description east | west.
+             */
+            facing: string | null;
+            /**
+             * Count
+             * @description Repetitions (arghya 3, pranayamam before japa, Gayatri japa).
+             */
+            count: number;
+            /**
+             * Conditional
+             * @description late: only once the main time has passed.
+             */
+            conditional: string | null;
+            /** Diagram */
+            diagram: string | null;
+            /**
+             * Breath Only
+             * @description Pranayamam without its own viniyoga lines.
+             */
+            breath_only: boolean;
+            /**
+             * Lines
+             * @description Shown before the ref card / the step's text.
+             */
+            lines: components["schemas"]["SandhyaLine"][];
+            /** After */
+            after: components["schemas"]["SandhyaLine"][];
+            /**
+             * Mantra
+             * @description The mantra repeated `count` times (arghya, japa).
+             */
+            mantra: components["schemas"]["SandhyaLine"][];
+            ashtakshari: components["schemas"]["Ashtakshari"] | null;
         };
         /** SankalpamResponse */
         SankalpamResponse: {
@@ -984,7 +1118,7 @@ export interface operations {
                 sutra?: string | null;
                 /** @description Vedic shakha (e.g. Krishna Yajus). Defaults to the source example's, in `lang`. */
                 shakha?: string | null;
-                /** @description Person's name, as it appears before 'శర్మాహం'/'śarmāhaṁ'. Defaults to the source example's, in `lang`. */
+                /** @description Person's name, as it appears before 'దాస శర్మాహం'/'dāsa śarmāhaṁ'. Defaults to the source example's, in `lang`. */
                 name?: string | null;
                 /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
                 lang?: string;
@@ -1348,6 +1482,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GayatriResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sandhya_v1_sandhya_get: {
+        parameters: {
+            query?: {
+                /** @description pratah | madhyahnika | sayam. */
+                time?: string;
+                /** @description short | long. */
+                length?: string;
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SandhyaResponse"];
                 };
             };
             /** @description Validation Error */

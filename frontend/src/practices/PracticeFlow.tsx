@@ -1,12 +1,25 @@
 import { useEffect, useState } from "react";
-import { fetchPractices, fetchUpacharas, type Length, type Practice, type Purpose, type UpacharasResponse } from "../api/client";
+import {
+  fetchPractices,
+  fetchSandhya,
+  fetchSankalpam,
+  fetchUpacharas,
+  type Lang,
+  type Length,
+  type Practice,
+  type Purpose,
+  type SandhyaResponse,
+  type UpacharasResponse,
+} from "../api/client";
 import { href } from "../nav/route";
 import { BeforeBegin } from "../pooja/BeforeBegin";
-import { buildSlots, loadPlace, MAIN_STEPS, savePlace, sections, UPACHARAS_STEP, YAJNOPAVITA_STEP, type Slot } from "../pooja/flow";
+import { buildSlots, loadPlace, MAIN_STEPS, SANDHYA_STEP, savePlace, sections, UPACHARAS_STEP, YAJNOPAVITA_STEP, type Slot } from "../pooja/flow";
 import { SegmentBar } from "../pooja/SegmentBar";
 import { UpacharaCard } from "../pooja/UpacharaCard";
 import { placeOf, useProfile } from "../profile/profile";
 import { nowIn } from "../sankalpam/places";
+import { SandhyaCard } from "../sandhya/SandhyaCard";
+import { isLate, timeOf, visibleSteps } from "../sandhya/sandhya";
 import { STEP_TITLES, StepView } from "../steps/StepView";
 import { t } from "../ui/i18n";
 import { DharanaBefore } from "../yajnopavita/DharanaBefore";
@@ -22,6 +35,10 @@ export function PracticeFlow({ id }: { id: string }) {
   const [purpose, setPurpose] = useState<Purpose | null>(null);
   const [cardLength, setCardLength] = useState<Record<number, Length>>({});
   const [reading, setReading] = useState(false);
+  const [sd, setSd] = useState<SandhyaResponse | null>(null);
+  // Chaturtha arghya: from the clock vs today's sunrise/sunset (book Q40); the toggle overrides.
+  const [lateByClock, setLateByClock] = useState(false);
+  const [lateOverride, setLateOverride] = useState<boolean | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -41,6 +58,32 @@ export function PracticeFlow({ id }: { id: string }) {
     };
   }, [id, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const hasSandhya = !!practice?.steps.includes(SANDHYA_STEP);
+  useEffect(() => {
+    if (!hasSandhya || !purpose) return;
+    let live = true;
+    setSd(null);
+    fetchSandhya(timeOf(purpose), lang, profile.length).then((r) => live && setSd(r));
+    return () => {
+      live = false;
+    };
+  }, [hasSandhya, purpose, lang, profile.length]);
+  const place = placeOf(profile);
+  useEffect(() => {
+    if (!hasSandhya || !purpose || !sd) return;
+    const ctrl = new AbortController();
+    const { date, time } = nowIn(place.tz);
+    fetchSankalpam({ lang, purpose, date, time, city: place.city, lat: place.lat, lng: place.lng, tz: place.tz }, { signal: ctrl.signal })
+      .then((r) => {
+        if (r.kind !== "live") return;
+        const { sunrise, sunset } = r.data.panchangam;
+        setLateByClock(isLate(sd.late_after, Date.now(), Date.parse(sunrise), Date.parse(sunset)));
+      })
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, [hasSandhya, purpose, sd, place.tz, place.city, place.lat, place.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+  const late = lateOverride ?? lateByClock;
+
   const hasUpacharas = !!practice?.steps.includes(UPACHARAS_STEP);
   const isDharana = !!practice?.steps.includes(YAJNOPAVITA_STEP);
   // Practices with a main (maroon) part get the two-colour bar and a "Before you begin" screen.
@@ -49,7 +92,7 @@ export function PracticeFlow({ id }: { id: string }) {
     if (practice && !hasMain && index < 0) setIndex(0);
   }, [practice, hasMain, index]);
 
-  if (practice === undefined || (hasUpacharas && !ups))
+  if (practice === undefined || (hasUpacharas && !ups) || (hasSandhya && purpose && !sd))
     return (
       <main className="screen">
         <div className="skeleton" aria-hidden="true">
@@ -67,10 +110,11 @@ export function PracticeFlow({ id }: { id: string }) {
       </main>
     );
 
-  const slots: Slot[] = buildSlots(practice.steps, ups?.upacharas.length ?? 0, profile.threads);
+  const slots: Slot[] = buildSlots(practice.steps, ups?.upacharas.length ?? 0, profile.threads, sd ? visibleSteps(sd.steps, late) : []);
   const { prep, main } = sections(slots);
   const titleOf = (s: Slot) => {
     if (s.kind === "upachara") return ups?.upacharas[s.n - 1]?.title ?? String(s.n);
+    if (s.kind === "sandhya") return s.step.title;
     const base = STEP_TITLES[s.step]?.[lang] ?? s.step;
     // Dharana slots name their thread when there's more than one: "ధారణం 2".
     return s.thread && profile.threads > 1 && s.step === "dharana" ? `${base} ${s.thread}` : base;
@@ -110,6 +154,17 @@ export function PracticeFlow({ id }: { id: string }) {
         patraGuide={profile.patraGuide}
       />
     );
+  } else if (slot.kind === "sandhya") {
+    body = (
+      <SandhyaCard
+        key={slot.step.id}
+        step={slot.step}
+        lang={lang}
+        late={late}
+        onLate={slot.step.id === "arghya" ? setLateOverride : undefined}
+        lateNote={sd?.late_note}
+      />
+    );
   } else if (slot.kind === "step") {
     body = purpose && (
       <StepView
@@ -146,6 +201,7 @@ export function PracticeFlow({ id }: { id: string }) {
           lang={lang}
           titles={titles}
           mainLabel={isDharana ? t(lang, "dharana") : undefined}
+          groups={hasSandhya ? sandhyaGroups(slots, lang) : undefined}
         />
       ) : (
         <ol className="progress" aria-label={`${i + 1} / ${slots.length}`}>
@@ -198,4 +254,13 @@ export function PracticeFlow({ id }: { id: string }) {
       )}
     </main>
   );
+}
+
+/** Sandhyavandanam's maroon part, split into its Gayatri and upasthanam groups. */
+function sandhyaGroups(slots: Slot[], lang: Lang) {
+  const n = (seg: string) => slots.filter((s) => s.kind === "sandhya" && s.step.segment === seg).length;
+  return [
+    { count: n("gayatri"), label: t(lang, "gayatriPart") },
+    { count: n("upasthanam"), label: t(lang, "upasthanamPart") },
+  ];
 }

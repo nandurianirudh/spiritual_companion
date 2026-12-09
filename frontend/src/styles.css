@@ -641,3 +641,13 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind, html[lang="te"] .list-head
 .hold-fig img { width: 100%; height: auto; border-radius: 10px; display: block; }
 .hold-fig figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; font-weight: 700; color: var(--maroon); }
 .hold-tag { flex: 1; } .hold-tag.right { text-align: right; }
+
+/* ---- Sandhyavandanam step cards ---- */
+.sd-lines { display: grid; gap: 6px; }
+.sd-mantra { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-family: var(--font-verse); font-size: 1.1rem; line-height: 1.7; }
+.sd-mantra.verse-en { font-family: var(--font-ui); }
+.sd-mantra.review { border-left: 3px dashed var(--line); padding-left: 8px; }
+.sd-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.sd-counts { justify-self: center; }
+.sd-late { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; color: var(--ink-soft); }
+.sd-late input { width: 20px; height: 20px; min-height: 0; flex: none; margin: 0; }

@@ -5,9 +5,11 @@
         "id": "sandhyavandanam",
         "title": "సంధ్యావందనం",
         "steps": [
+          "shuddhi",
           "achamanam",
           "pranayamam",
-          "sankalpam"
+          "sankalpam",
+          "sandhya"
         ],
         "purposes": [
           "sandhya_pratah",
@@ -51,9 +53,11 @@
         "id": "sandhyavandanam",
         "title": "Sandhyavandanam",
         "steps": [
+          "shuddhi",
           "achamanam",
           "pranayamam",
-          "sankalpam"
+          "sankalpam",
+          "sandhya"
         ],
         "purposes": [
           "sandhya_pratah",

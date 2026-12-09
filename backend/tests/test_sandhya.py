@@ -74,3 +74,9 @@ def test_pravara_says_dasa_sharmaham_once():
     assert te.endswith("కృష్ణమాచార్య దాస శర్మాహం అస్మి భో అభివాదయే॥")
     assert te.count("దాస") == 1
     assert "anirudh dāsa śarmāhaṁ" in build_pravara("Kaushika", name="anirudh", lang="en")
+
+
+def test_practice_row():
+    ps = client.get("/v1/practices", params={"lang": "te"}).json()["practices"]
+    s = next(p for p in ps if p["id"] == "sandhyavandanam")
+    assert s["steps"] == ["shuddhi", "achamanam", "pranayamam", "sankalpam", "sandhya"]

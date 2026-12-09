@@ -18,7 +18,8 @@ backend texts, then text cards, then diagrams once their PNGs are approved.
 All 12 open questions are answered; build started 2026-12-09.
 
 - [x] PR 1 (backend): `rituals/sandhya/`, `GET /v1/sandhya?time&lang&length`, pravara "దాస శర్మాహం" (Q8).
-- [ ] PR 2 (frontend): practice row → `sandhya` step, text cards, badges, count chooser, reader, progress segments; regenerate `schema.ts`.
+- [x] PR 2 (frontend, same PR as backend): practice row → `sandhya` step, step cards with posture/facing badges, Gayatri count chooser (10/11/28/108/1008, remembered), ashtakshari counter, chaturtha arghya from the clock + toggle, progress bar split Preparation | Gayatri | Upasthanam.
+- [ ] Later: open long hymns (upasthanam) in the read-along reader.
 - [ ] PR 3 (diagrams, PNGs approved first): sprinkle, palm, arghya, compass, sun mudra, avahana mudra.
 
 Decisions (user, 2026-12-09):

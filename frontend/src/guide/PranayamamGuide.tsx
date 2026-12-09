@@ -9,7 +9,8 @@ import { useGuide } from "./useGuide";
 const TOUCH_EN: Record<string, string> = { head: "Touch the head", nose: "Touch the nose", heart: "Touch the heart", seat: "Touch the seat" };
 const TOUCH_TE: Record<string, string> = { head: "శిరస్సును స్పృశిస్తూ", nose: "నాసికను స్పృశిస్తూ", heart: "హృదయమును స్పృశిస్తూ", seat: "ఆసనమును స్పృశిస్తూ" };
 
-export function PranayamamGuide({ lang }: { lang: Lang }) {
+/** `breathOnly`: skip the viniyoga cards (Sandhyavandanam says its own viniyoga before the japa pranayamams). */
+export function PranayamamGuide({ lang, breathOnly = false }: { lang: Lang; breathOnly?: boolean }) {
   const { data, retry } = useGuide("pranayamam", lang);
   const [index, setIndex] = useState(0);
 
@@ -24,7 +25,8 @@ export function PranayamamGuide({ lang }: { lang: Lang }) {
       </p>
     );
 
-  const { viniyoga, mudra, phases } = data.steps;
+  const { mudra, phases } = data.steps;
+  const viniyoga = breathOnly ? [] : data.steps.viniyoga;
   const count = viniyoga.length + 2;
   const i = Math.min(index, count - 1);
   const tlang = lang === "te" ? "te" : undefined;
