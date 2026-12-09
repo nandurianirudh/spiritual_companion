@@ -7,13 +7,15 @@ step id it knows. Step ids map 1:1 to `/v1/<step>` endpoints.
 
 from __future__ import annotations
 
-STEPS = ("patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas", "yajnopavita")
+STEPS = ("patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas", "yajnopavita", "sandhya")
 
 PRACTICES: tuple[dict, ...] = (
     {
         "id": "sandhyavandanam",
         "title": {"te": "సంధ్యావందనం", "en": "Sandhyavandanam"},
-        "steps": ["achamanam", "pranayamam", "sankalpam"],
+        # Book steps 1-5 (prokshana..sankalpam), then "sandhya", which the UI expands
+        # into book steps 6-24 for the chosen time (`/v1/sandhya`).
+        "steps": ["shuddhi", "achamanam", "pranayamam", "sankalpam", "sandhya"],
         "purposes": ["sandhya_pratah", "sandhya_madhyahnika", "sandhya_sayam"],
     },
     {

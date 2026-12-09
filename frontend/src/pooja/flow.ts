@@ -4,17 +4,23 @@
  * upachara (maroon). The progress bar, Next/Back and "keep my place" all
  * work on slot indexes.
  */
-import type { Length, UpacharaItem } from "../api/client";
+import type { Length, SandhyaStep, UpacharaItem } from "../api/client";
 
-export type Slot = { kind: "step"; step: string; main?: boolean; thread?: number } | { kind: "upachara"; n: number };
+export type Slot =
+  | { kind: "step"; step: string; main?: boolean; thread?: number }
+  | { kind: "upachara"; n: number }
+  /** One Sandhyavandanam step (book steps 6-24); `step` is from `/v1/sandhya`. */
+  | { kind: "sandhya"; step: SandhyaStep; main: boolean };
 
 export const UPACHARAS_STEP = "upacharas";
 /** Expands per thread into dharana -> achamanam -> Gayatri, then removing the old thread. */
 export const YAJNOPAVITA_STEP = "yajnopavita";
 /** Practice steps that expand into the maroon (main) part of the progress bar. */
-export const MAIN_STEPS = [UPACHARAS_STEP, YAJNOPAVITA_STEP];
+/** Expands into the Sandhyavandanam steps after the Sankalpam (`/v1/sandhya`). */
+export const SANDHYA_STEP = "sandhya";
+export const MAIN_STEPS = [UPACHARAS_STEP, YAJNOPAVITA_STEP, SANDHYA_STEP];
 
-export function buildSlots(steps: string[], upacharaCount: number, threads = 1): Slot[] {
+export function buildSlots(steps: string[], upacharaCount: number, threads = 1, sandhya: SandhyaStep[] = []): Slot[] {
   const slots: Slot[] = [];
   for (const s of steps) {
     if (s === UPACHARAS_STEP) for (let n = 1; n <= upacharaCount; n++) slots.push({ kind: "upachara", n });
@@ -22,6 +28,9 @@ export function buildSlots(steps: string[], upacharaCount: number, threads = 1):
       for (let thread = 1; thread <= threads; thread++)
         for (const step of ["dharana", "achamanam", "gayatri"]) slots.push({ kind: "step", step, main: true, thread });
       slots.push({ kind: "step", step: "remove_old", main: true });
+    } else if (s === SANDHYA_STEP) {
+      // Its own preparation steps stay saffron; Gayatri and upasthanam are the main part.
+      for (const step of sandhya) slots.push({ kind: "sandhya", step, main: step.segment !== "preparation" });
     } else slots.push({ kind: "step", step: s });
   }
   return slots;

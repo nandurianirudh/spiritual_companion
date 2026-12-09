@@ -16,6 +16,7 @@ from saarathi.api.routers import (
     practices,
     pranayamam,
     pravara,
+    sandhya,
     sankalpam,
     shuddhi,
     texts,
@@ -55,5 +56,5 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-for _module in (sankalpam, pravara, achamanam, pranayamam, practices, shuddhi, upacharas, texts, patra, yajnopavita):
+for _module in (sankalpam, pravara, achamanam, pranayamam, practices, shuddhi, upacharas, texts, patra, yajnopavita, sandhya):
     app.include_router(_module.router, prefix=API_PREFIX)

@@ -59,7 +59,7 @@ describe("formula and line glue", () => {
 describe("dharana slots", () => {
   it("expands yajnopavita per thread, then removing the old one", () => {
     const slots = buildSlots(["achamanam", "pranayamam", "sankalpam", "yajnopavita"], 0, 2);
-    expect(slots.map((s) => (s.kind === "step" ? `${s.step}${s.thread ?? ""}` : s.n))).toEqual([
+    expect(slots.map((s) => (s.kind === "step" ? `${s.step}${s.thread ?? ""}` : s.kind === "upachara" ? s.n : s.step.id))).toEqual([
       "achamanam", "pranayamam", "sankalpam",
       "dharana1", "achamanam1", "gayatri1",
       "dharana2", "achamanam2", "gayatri2",

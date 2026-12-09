@@ -43,7 +43,7 @@ def pravara(
     ),
     name: str | None = Query(
         None,
-        description="Person's name, as it appears before 'శర్మాహం'/'śarmāhaṁ'. "
+        description="Person's name, as it appears before 'దాస శర్మాహం'/'dāsa śarmāhaṁ'. "
         "Defaults to the source example's, in `lang`.",
         examples=[DEFAULT_NAME["te"]],
     ),

@@ -23,6 +23,10 @@ other path goes to the Vite site in `frontend/`. Same origin, so no CORS or
 `VITE_API_URL` is needed in that deployment. The `Dockerfile` is unrelated to
 Vercel and stays for local runs and other container hosts.
 
+`documents/BACKLOG.md` is the to-do list, the planned work and the user's
+decisions. Read it before starting a feature, and update it when a decision
+or item changes.
+
 `documents/` holds the other source PDFs, including
 `book_Books_sandhyavandhanam.pdf` — a separate print edition (Jeeyar
 Educational Trust, 2001) that backs Achamanam/Pranayamam (see below).
@@ -242,6 +246,18 @@ line, achamanam + Gayatri ×11 after each thread, how to hold) and `rituals/gaya
 then `remove_old` (no visarjana mantra: the book says it isn't shishtachara).
 Thread count is `profile.threads` (1|2|3), chosen on the start screen. Same te/en
 exception as Achamanam: English instructions. Pending priest review.
+
+### Sandhyavandanam main part
+
+`rituals/sandhya/` holds book steps 6-24 (marjanam … samarpanam, printed pp.9-25,
+typed from page images) for `pratah|madhyahnika|sayam`; `GET /v1/sandhya?time&lang&length`
+returns ordered steps. A step either carries its own `lines` or a `ref` to an existing
+card (achamanam, pranayamam, gayatri, pravara) with `lines`/`after` around it. The
+chaturtha arghya is `conditional="late"` (UI decides from `late_after` + sunrise/sunset,
+book Q40). Lines flagged `review` are web-sourced viniyogas (noon/evening), not in the
+book. Short vs Long only changes the pranayamam-before-japa and ashtakshari counts
+(3 vs 11). A step's `diagram` (and the noon line's `sun_mudra`) is drawn by
+`src/sandhya/SandhyaDiagram.tsx` (first draft, user-approved). Decisions and status: `documents/BACKLOG.md`. Same te/en exception as Achamanam.
 
 ### Bilingual (te/en) convention — applies to every future ritual-text feature
 
