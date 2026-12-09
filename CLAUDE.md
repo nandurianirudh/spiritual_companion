@@ -11,7 +11,8 @@ it before making architectural changes. `Sandhyavandanam.pdf` is the source
 ritual text the Sankalpam wording/slots are transcribed from.
 
 All code lives under `backend/` and `frontend/`. The repo root holds only these source docs,
-this file, and `vercel.json` — keep it that way; don't scatter code at the root.
+this file, `LICENSE` (all rights reserved; no open-source license, user decision
+2026-12-09) and `vercel.json` — keep it that way; don't scatter code at the root.
 
 `vercel.json` is the one deliberate exception: it deploys both apps as one
 Vercel project using Vercel Services. `/v1/*`, `/health`, `/docs` and
@@ -334,7 +335,8 @@ text in memory for the same window. Errors and samples are never cached.
 App shell: hash routes (`src/nav/route.ts`) with three bottom tabs: Today
 (practice cards from `GET /v1/practices`, each a guided flow of step ids in
 `src/practices/PracticeFlow.tsx`), Library (each step alone, `src/steps/StepView.tsx`
-maps step id -> component), Profile (name, gotra, place, script, theme, Short/Long length, ashtottaram in localStorage
+maps step id -> component; listed in named groups by `src/library/groups.ts`: మూల విధులు ·
+Building blocks, then recitations by kind, each row tagged with the practices that use it), Profile (name, gotra, place, script, theme, Short/Long length, ashtottaram in localStorage
 via `src/profile/profile.ts`; never sent anywhere except as Sankalpam/Pravara
 params). `src/ui/AppHeader.tsx` is on every screen (⌂ to Today, light/dark, తె/En,
 Short/Long pills saved in Profile); UI labels come from `src/ui/i18n.ts`.

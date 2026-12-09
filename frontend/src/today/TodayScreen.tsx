@@ -56,9 +56,7 @@ export function TodayScreen() {
                 {p.id === "sandhyavandanam"
                   ? `${tx(lang, "ఇప్పుడు", "Now")}: ${PURPOSE_LABELS[sandhyaForTime(time)][lang]}`
                   : p.steps.includes("upacharas")
-                    ? profile.lang === "te"
-                      ? "సిద్ధత 4 + ఉపచారాలు 16"
-                      : "4 preparation steps + 16 upacharas"
+                    ? tx(lang, `పూర్వాంగం ${p.steps.length - 1} + ఉపచారాలు 16`, `Purvangam ${p.steps.length - 1} + 16 upacharas`)
                     : tx(lang, `${p.steps.length} అడుగులు`, `${p.steps.length} steps`)}
               </span>
               <span className="chev" aria-hidden="true">›</span>

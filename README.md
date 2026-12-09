@@ -3,6 +3,10 @@
 Personal spiritual companion app. MVP: Sankalpam generator driven by
 Telugu Panchangam data. See `CLAUDE.md` for commands and architecture.
 
+**Copyright © 2026 Nanduri V P S Anirudh. All rights reserved.** The code is
+public to read, but it is not open source: no reuse without written permission.
+See [LICENSE](LICENSE).
+
 ## Running it
 
 All commands run from `backend/`. Requires [uv](https://docs.astral.sh/uv/)

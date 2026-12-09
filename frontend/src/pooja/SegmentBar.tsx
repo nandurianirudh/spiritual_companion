@@ -4,7 +4,7 @@ import { countOf, t } from "../ui/i18n";
 import { Sheet } from "../ui/Sheet";
 
 /**
- * Two-colour progress bar (user-approved): saffron segments for preparation,
+ * Two-colour progress bar (user-approved): saffron segments for the purvangam (opening part),
  * a gap, then maroon segments for the main part. Ring = current, solid = done,
  * pale = upcoming. The main part can be split into labelled groups
  * (Sandhyavandanam: Gayatri | Upasthanam), each after its own gap.

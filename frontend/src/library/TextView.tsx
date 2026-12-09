@@ -21,7 +21,7 @@ export function TextView({ id }: { id: string }) {
         </a>
         <div>
           <p className="eyebrow" lang={tl}>
-            {t(lang, "library")} · {t(lang, "texts")}
+            {t(lang, "library")}
           </p>
           <h1 className="flow-title" lang={tl}>
             {text?.title ?? (texts === undefined ? "…" : id)}

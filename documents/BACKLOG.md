@@ -129,6 +129,22 @@ recitation box, key frames and GIFs).
   upasthanam's viniyoga and riks moved there, one rik per verse. The noon
   sun-mudra instruction and drawing travel with the last rik into the reader.
 
+## Done: Library groups and the Purvangam label (decided 2026-12-09)
+
+- [x] Library lists named groups instead of "Steps / Texts": మూల విధులు · Building blocks
+  (shuddhi, achamanam, pranayamam, sankalpam, pravara, vessel setup), then
+  వేద సూక్తాలు · Vedic hymns, అష్టోత్తర శతనామావళులు · Ashtottarams, శ్లోకాలు · Shlokas,
+  కీర్తనలు · Songs. Each row is tagged with the practices that use it; pooja
+  recitations also say which upachara recites them. Rejected names: Preparation,
+  a three-way split (Purification / Your sankalpam & pravara / Pooja setup), Rites,
+  Karmangas.
+- [x] The progress bar's opening part is పూర్వాంగం · Purvangam (was సిద్ధత · Preparation),
+  in every practice. Not "Building blocks": in Sandhya it also covers marjanam, arghya, tarpanam.
+- [x] `LICENSE`: all rights reserved, no open-source license; README says so.
+- [ ] Next commit: About page (user sends the "Why" wording), first-visit intro line on
+  Today, footer "© 2026 Nanduri V P S Anirudh · About · GitHub". Mockups proposed
+  in project files `library/C1-home-intro-footer.png`, `library/C2-about.png`.
+
 ## Later
 
 - **Ashaucha mode:** stop after arghya, with no japa or upasthanam (book Q18).
