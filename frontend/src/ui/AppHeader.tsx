@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useOffline } from "../api/offline";
 import { href } from "../nav/route";
 import { type Profile, useProfile } from "../profile/profile";
 import { t } from "./i18n";
@@ -13,13 +14,15 @@ export function effectiveTheme(p: Profile): "light" | "dark" {
 
 /**
  * The header on every screen: ⌂ (to Today, which keeps a flow's place) and
- * three pills saved in Profile: light/dark, తె/En, Short/Long.
+ * three pills saved in Profile: light/dark, తె/En, Short/Long. An "Offline" badge
+ * shows while texts come from the copy saved on this device.
  */
 export function AppHeader() {
   const [profile, save] = useProfile();
   const set = (patch: Partial<Profile>) => save({ ...profile, ...patch });
   const theme = effectiveTheme(profile);
   const { lang } = profile;
+  const offline = useOffline();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -35,6 +38,12 @@ export function AppHeader() {
           <path d="M4 11 12 4l8 7M6 9.5V20h4.5v-5h3v5H18V9.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </a>
+      {offline && (
+        <span className="offline-badge" role="status" title={t(lang, "offlineHint")}>
+          {t(lang, "offline")}
+          <span className="sr-only">: {t(lang, "offlineHint")}</span>
+        </span>
+      )}
       <div className="pills">
         <div className="pill" role="group" aria-label="Theme">
           <button type="button" aria-pressed={theme === "light"} aria-label={t(lang, "light")} onClick={() => set({ theme: "light" })}>

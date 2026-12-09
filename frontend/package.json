@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "gen:api": "node scripts/gen-api.mjs"
+    "gen:api": "node scripts/gen-api.mjs",
+    "gen:samples": "uv run --project ../backend python ../backend/scripts/gen_samples.py"
   },
   "dependencies": {
     "@fontsource/noto-serif-telugu": "^5.3.1",

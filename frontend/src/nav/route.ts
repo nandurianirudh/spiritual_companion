@@ -10,6 +10,14 @@ export type Route =
 
 /** Hash routes keep the app a static site: #/today, #/practice/<id>, #/library[/<step>], #/library/text/<id>, #/profile. */
 export function parseRoute(hash: string): Route {
+  try {
+    return parse(hash);
+  } catch {
+    return { tab: "today" }; // a malformed link (bad %-escape) opens Today, never a blank screen
+  }
+}
+
+function parse(hash: string): Route {
   const [a, b, c] = hash.replace(/^#\/?/, "").split("/");
   if (a === "practice" && b) return { tab: "today", practice: decodeURIComponent(b) };
   if (a === "library" && b === "text" && c) return { tab: "library", text: decodeURIComponent(c) };

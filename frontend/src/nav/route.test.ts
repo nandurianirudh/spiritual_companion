@@ -11,6 +11,7 @@ describe("parseRoute", () => {
     ["#/library/text/mangalam", { tab: "library", text: "mangalam" }],
     ["#/profile", { tab: "profile" }],
     ["#/junk", { tab: "today" }],
+    ["#/practice/%E0%A4", { tab: "today" }],
   ])("%s", (hash, route) => expect(parseRoute(hash)).toEqual(route));
 
   it("round-trips hrefs", () => {

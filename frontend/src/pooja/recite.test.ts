@@ -3,7 +3,7 @@ import type { SandhyaLine } from "../api/client";
 import samples from "../api/sample-sandhya.json";
 import { firstVisible, fromHymn, fromTextResponse, startPlace } from "./recite";
 
-const line = (kind: string, text: string, extra: Partial<SandhyaLine> = {}): SandhyaLine => ({
+const line = (kind: SandhyaLine["kind"], text: string, extra: Partial<SandhyaLine> = {}): SandhyaLine => ({
   kind,
   text,
   body_part: null,

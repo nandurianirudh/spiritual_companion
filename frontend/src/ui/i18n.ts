@@ -50,6 +50,10 @@ const L = {
     te: "సంక్షిప్తం: మంగళం 12 శ్లోకాలు, మంత్రపుష్పం రాజాధిరాజాయ నుండి. పూర్తి: లాలి, నారాయణోపనిషత్తు, అష్టోత్తరం కూడా.",
     en: "Short: 12 mangalam verses, mantrapushpam from rajadhirajaya. Long adds lali, Narayanopanishat and an ashtottaram.",
   },
+  sandhyaModeHint: {
+    te: "సంక్షిప్తం: జపానికి ముందు 3 ప్రాణాయామాలు, అష్టాక్షరి 3 సార్లు. పూర్తి: 11 సార్లు.",
+    en: "Short: 3 pranayamas before japa and the ashtakshari 3 times. Long: 11 of each.",
+  },
   ashtottaram: { te: "పుష్ప పూజకు అష్టోత్తరం", en: "Ashtottaram for pushpa pooja" },
   ashtottaramHint: { te: "పూర్తి పాఠంలో మాత్రమే.", en: "Recited in Long mode only." },
   recited: { te: "ఇక్కడ పఠించేవి", en: "Recited here" },
@@ -100,6 +104,37 @@ const L = {
     te: "శ్రీవైష్ణవ తిరువారాధన క్రమం ఆధారంగా; పండితుల పరిశీలన కావాలి.",
     en: "From Sri Vaishnava thiruvaradhanam write-ups; pending priest review.",
   },
+  // Errors (user decision 2026-12-09: non-technical, both scripts, never block a flow)
+  rateLimited: { te: "చాలా అభ్యర్థనలు వచ్చాయి. ఒక నిమిషం తరువాత మళ్ళీ ప్రయత్నించండి.", en: "Too many requests. Try again in a minute." },
+  unavailable: { te: "సర్వర్ అందుబాటులో లేదు. కొంచెం సేపటి తరువాత ప్రయత్నించండి.", en: "The service isn't reachable right now. Try again shortly." },
+  noPanchangam: { te: "ఈరోజు పంచాంగం తీసుకురాలేకపోయాం.", en: "Couldn't fetch today's panchangam." },
+  noPanchangamHint: {
+    te: "మళ్ళీ ప్రయత్నించండి, లేదా ఖాళీలతో కొనసాగి తిథి మొదలైనవి మీరే చెప్పండి.",
+    en: "Try again, or continue with blanks and say the tithi and the rest yourself.",
+  },
+  continueBlanks: { te: "ఖాళీలతో కొనసాగు", en: "Continue with blanks" },
+  blanksNote: { te: "పంచాంగం లేకుండా: ____ చోట్ల మీరే చెప్పండి.", en: "Without the panchangam: fill each ____ yourself." },
+  offline: { te: "ఆఫ్‌లైన్", en: "Offline" },
+  offlineHint: { te: "ఈ పరికరంలో దాచిన పాఠం చూపుతున్నాం.", en: "Showing the copy saved on this device." },
+  badLat: { te: "అక్షాంశం -90 నుండి 90 మధ్య ఉండాలి.", en: "Latitude must be between -90 and 90." },
+  badLng: { te: "రేఖాంశం -180 నుండి 180 మధ్య ఉండాలి.", en: "Longitude must be between -180 and 180." },
+  badDate: { te: "1950 నుండి 2100 మధ్య సరైన తేదీ ఇవ్వండి.", en: "Pick a real date between 1950 and 2100." },
+  badTime: { te: "సమయం గంటలు:నిమిషాలు (HH:MM) లో ఇవ్వండి.", en: "Enter the time as hours:minutes." },
+  badTz: { te: "ఈ ప్రదేశపు సమయ మండలం తెలియలేదు. మరో ప్రదేశం ఎంచుకోండి.", en: "This place's time zone isn't known. Pick another place." },
+  badName: { te: "పేరు చాలా పొడవుగా ఉంది.", en: "That name is too long." },
+  badGotra: { te: "ఈ గోత్రం జాబితాలో లేదు. వివరాలలో ఎంచుకోండి.", en: "That gotra isn't in the list. Pick one in Profile." },
+  badInput: { te: "ఇచ్చిన వివరాలలో పొరపాటు ఉంది.", en: "Something in these details isn't right." },
+  addNameGotra: { te: "ఖాళీలు నింపడానికి పేరు, గోత్రం", en: "Add your name and gotra in" },
+  addNameGotraEnd: { te: "లో ఇవ్వండి.", en: "to fill the blanks." },
+  addGotra: { te: "మీ ప్రవర కోసం గోత్రం", en: "Add your gotra in" },
+  addGotraEnd: { te: "లో ఇవ్వండి.", en: "to see your pravara." },
+  forPlaceNow: { te: "ఇప్పటి సమయానికి,", en: "For now, at" },
+  changePlace: { te: "ప్రదేశం మార్చడానికి:", en: "Change the place in" },
+  close: { te: "మూసివేయి", en: "Close" },
+  stepList: { te: "అడుగులు", en: "Steps" },
+  openSteps: { te: "అడుగుల జాబితా తెరువు", en: "Open the step list" },
+  stepOf: { te: "అడుగు", en: "Step" },
+  defaultPlace: { te: "ప్రదేశం ఇవ్వలేదు కాబట్టి హైదరాబాద్ ప్రకారం.", en: "No place given, so this is for Hyderabad." },
 } as const;
 
 export type LabelKey = keyof typeof L;
@@ -111,4 +146,24 @@ export function t(lang: Lang, key: LabelKey): string {
 /** "3 / 16" in Telugu, "3 of 16" in English. */
 export function countOf(lang: Lang, i: number, n: number): string {
   return lang === "te" ? `${i} / ${n}` : `${i} of ${n}`;
+}
+
+const PARAM_LABEL: Partial<Record<string, LabelKey>> = {
+  lat: "badLat",
+  lng: "badLng",
+  date: "badDate",
+  time: "badTime",
+  tz: "badTz",
+  name: "badName",
+  gotra: "badGotra",
+};
+
+/** A failed API call in words for the user (no codes, no jargon). */
+export function failureText(
+  lang: Lang,
+  f: { kind: "invalid"; param: string | null } | { kind: "rate_limited" } | { kind: "unavailable" },
+): string {
+  if (f.kind === "rate_limited") return t(lang, "rateLimited");
+  if (f.kind === "unavailable") return t(lang, "unavailable");
+  return t(lang, (f.param && PARAM_LABEL[f.param]) || "badInput");
 }

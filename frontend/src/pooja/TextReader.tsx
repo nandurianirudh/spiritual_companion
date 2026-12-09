@@ -2,7 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fetchText, type Lang, type Length, type TextResponse } from "../api/client";
 import { countOf, t } from "../ui/i18n";
 import { SandhyaDiagram, isDiagram } from "../sandhya/SandhyaDiagram";
+import { Sheet } from "../ui/Sheet";
 import { reducedMotion } from "../ui/swipe";
+import { useDialog } from "../ui/useDialog";
 import { glue } from "./flow";
 import { firstVisible, fromTextResponse, startPlace, type ReadPlace, type ReadText, type ReadVerse, type Status } from "./recite";
 import { SIZES, useReaderPrefs } from "./readerPrefs";
@@ -152,16 +154,13 @@ export function ReadAlong({
     if (r && el?.animate && !reducedMotion()) el.animate(growFrames(r), { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const closeRef = useRef<() => void>(() => {});
-  closeRef.current = () => close(here());
+  // Focus moves in and is trapped; Esc closes (the jump list first); focus returns to ⤢.
+  useDialog(root, () => close(here()));
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
-    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
     };
   }, []);
 
@@ -292,9 +291,7 @@ export function ReadAlong({
       </div>
 
       {sheet && (
-        <div className="ra-sheet-wrap" onClick={() => setSheet(false)}>
-          <div className="ra-sheet" role="dialog" aria-label={heading} onClick={(e) => e.stopPropagation()}>
-            <div className="grab" aria-hidden="true" />
+        <Sheet label={heading} onClose={() => setSheet(false)} closeLabel={t(lang, "close")}>
             <p className="step-kind" lang={tl}>
               {heading} · {t(lang, "recited")}
             </p>
@@ -325,8 +322,7 @@ export function ReadAlong({
             <button type="button" className="primary" onClick={() => close(here())} lang={tl}>
               {t(lang, "finishAll")}
             </button>
-          </div>
-        </div>
+        </Sheet>
       )}
     </div>
   );

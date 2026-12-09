@@ -16,12 +16,13 @@
       "label": "Hyderabad",
       "needs_review": false
     },
+    "location_default": false,
     "panchangam": {
       "date": "2026-08-29",
       "location": {
         "city": "Hyderabad",
-        "latitude": 17.385,
-        "longitude": 78.486,
+        "latitude": 17.39,
+        "longitude": 78.49,
         "timezone": "Asia/Kolkata"
       },
       "ritual_time": "06:00",
@@ -80,12 +81,13 @@
       "label": "Hyderabad",
       "needs_review": false
     },
+    "location_default": false,
     "panchangam": {
       "date": "2026-08-29",
       "location": {
         "city": "Hyderabad",
-        "latitude": 17.385,
-        "longitude": 78.486,
+        "latitude": 17.39,
+        "longitude": 78.49,
         "timezone": "Asia/Kolkata"
       },
       "ritual_time": "06:00",
@@ -125,6 +127,22 @@
           "next_name": "Garija"
         }
       }
+    }
+  },
+  "blanks": {
+    "te": {
+      "sandhya_pratah": "శ్రీ గోవింద! గోవింద! గోవింద! శ్రీ మహావిష్ణోరాజ్ఞయా ప్రవర్తమానస్య అద్య బ్రహ్మణః ద్వితీయ పరార్ధే శ్రీ శ్వేతవరాహ కల్పే వైవస్వత మన్వంతరే, కలియుగే, ప్రథమపాదే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోర్దక్షిణ దిగ్భాగే, శ్రీరంగస్య ఉత్తర దిక్ప్రదేశే, గంగాకావేర్యోర్మధ్యదేశే, భగవత్ భాగవతాచార్య సన్నిధౌ, అస్మిన్ వర్తమాన వ్యావహారిక చాంద్రమాన ప్రభవాది షష్టి సంవత్సరాణాం మధ్యే ____ సంవత్సరే ____ అయనే ____ ఋతౌ ____ మాసే ____ పక్షే ____ తిథౌ ____ వాసరే ____ నక్షత్రే శుభయోగే శుభకరణే ఏవంగుణ విశేషణ విశిష్టాయాం అస్యాం శుభ తిథౌ, భగవద్భాగవతాచార్య కైంకర్యరూపేణ ప్రాతః సంధ్యావందనం కరిష్యే.",
+      "sandhya_madhyahnika": "శ్రీ గోవింద! గోవింద! గోవింద! శ్రీ మహావిష్ణోరాజ్ఞయా ప్రవర్తమానస్య అద్య బ్రహ్మణః ద్వితీయ పరార్ధే శ్రీ శ్వేతవరాహ కల్పే వైవస్వత మన్వంతరే, కలియుగే, ప్రథమపాదే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోర్దక్షిణ దిగ్భాగే, శ్రీరంగస్య ఉత్తర దిక్ప్రదేశే, గంగాకావేర్యోర్మధ్యదేశే, భగవత్ భాగవతాచార్య సన్నిధౌ, అస్మిన్ వర్తమాన వ్యావహారిక చాంద్రమాన ప్రభవాది షష్టి సంవత్సరాణాం మధ్యే ____ సంవత్సరే ____ అయనే ____ ఋతౌ ____ మాసే ____ పక్షే ____ తిథౌ ____ వాసరే ____ నక్షత్రే శుభయోగే శుభకరణే ఏవంగుణ విశేషణ విశిష్టాయాం అస్యాం శుభ తిథౌ, భగవద్భాగవతాచార్య కైంకర్యరూపేణ మాధ్యాహ్నిక సంధ్యావందనం కరిష్యే.",
+      "sandhya_sayam": "శ్రీ గోవింద! గోవింద! గోవింద! శ్రీ మహావిష్ణోరాజ్ఞయా ప్రవర్తమానస్య అద్య బ్రహ్మణః ద్వితీయ పరార్ధే శ్రీ శ్వేతవరాహ కల్పే వైవస్వత మన్వంతరే, కలియుగే, ప్రథమపాదే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోర్దక్షిణ దిగ్భాగే, శ్రీరంగస్య ఉత్తర దిక్ప్రదేశే, గంగాకావేర్యోర్మధ్యదేశే, భగవత్ భాగవతాచార్య సన్నిధౌ, అస్మిన్ వర్తమాన వ్యావహారిక చాంద్రమాన ప్రభవాది షష్టి సంవత్సరాణాం మధ్యే ____ సంవత్సరే ____ అయనే ____ ఋతౌ ____ మాసే ____ పక్షే ____ తిథౌ ____ వాసరే ____ నక్షత్రే శుభయోగే శుభకరణే ఏవంగుణ విశేషణ విశిష్టాయాం అస్యాం శుభ తిథౌ, భగవద్భాగవతాచార్య కైంకర్యరూపేణ సాయం సంధ్యావందనం కరిష్యే.",
+      "yajnopavita": "శ్రీ గోవింద! గోవింద! గోవింద! శ్రీ మహావిష్ణోరాజ్ఞయా ప్రవర్తమానస్య అద్య బ్రహ్మణః ద్వితీయ పరార్ధే శ్రీ శ్వేతవరాహ కల్పే వైవస్వత మన్వంతరే, కలియుగే, ప్రథమపాదే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోర్దక్షిణ దిగ్భాగే, శ్రీరంగస్య ఉత్తర దిక్ప్రదేశే, గంగాకావేర్యోర్మధ్యదేశే, భగవత్ భాగవతాచార్య సన్నిధౌ, అస్మిన్ వర్తమాన వ్యావహారిక చాంద్రమాన ప్రభవాది షష్టి సంవత్సరాణాం మధ్యే ____ సంవత్సరే ____ అయనే ____ ఋతౌ ____ మాసే ____ పక్షే ____ తిథౌ ____ వాసరే ____ నక్షత్రే శుభయోగే శుభకరణే ఏవంగుణ విశేషణ విశిష్టాయాం అస్యాం శుభ తిథౌ, శ్రీమాన్ ____ గోత్రోద్భవస్య ____ నామధేయస్య, శ్రౌతస్మార్త విహిత నిత్యకర్మానుష్ఠాన యోగ్యతా సిద్ధ్యర్థం యజ్ఞోపవీత ధారణం కరిష్యే.",
+      "pooja": "శ్రీ గోవింద! గోవింద! గోవింద! శ్రీ మహావిష్ణోరాజ్ఞయా ప్రవర్తమానస్య అద్య బ్రహ్మణః ద్వితీయ పరార్ధే శ్రీ శ్వేతవరాహ కల్పే వైవస్వత మన్వంతరే, కలియుగే, ప్రథమపాదే, జంబూద్వీపే, భరతవర్షే, భరతఖండే, మేరోర్దక్షిణ దిగ్భాగే, శ్రీరంగస్య ఉత్తర దిక్ప్రదేశే, గంగాకావేర్యోర్మధ్యదేశే, భగవత్ భాగవతాచార్య సన్నిధౌ, అస్మిన్ వర్తమాన వ్యావహారిక చాంద్రమాన ప్రభవాది షష్టి సంవత్సరాణాం మధ్యే ____ సంవత్సరే ____ అయనే ____ ఋతౌ ____ మాసే ____ పక్షే ____ తిథౌ ____ వాసరే ____ నక్షత్రే శుభయోగే శుభకరణే ఏవంగుణ విశేషణ విశిష్టాయాం అస్యాం శుభ తిథౌ, శ్రీమాన్ ____ గోత్రోద్భవస్య ____ నామధేయస్య, మమ సహకుటుంబస్య క్షేమ స్థైర్య ధైర్య వీర్య విజయ అభయ ఆయురారోగ్య ఐశ్వర్యాభివృద్ధ్యర్థం, మనోవాంఛాఫల సిద్ధ్యర్థం, శ్రీమన్నారాయణ ప్రీత్యర్థం, యావచ్ఛక్తి ధ్యానావాహనాది షోడశోపచార పూజాం కరిష్యే."
+    },
+    "en": {
+      "sandhya_pratah": "śrī govinda! govinda! govinda! śrī mahāviṣṇōrājñayā pravartamānasya adya brahmaṇaḥ dvitīya parārdhe śrī śvētavarāha kalpē vaivasvata manvantarē, kaliyugē, prathamapādē, jambūdvīpē, bharatavarṣē, bharatakhaṇḍē, mērōrdakṣiṇa digbhāgē, śrīraṅgasya uttara dikpradēśē, gaṅgākāvēryōrmadhyadēśē, bhagavat bhāgavatācārya sannidhau, asmin vartamāna vyāvahārika cāndramāna prabhavādi ṣaṣṭi saṁvatsarāṇāṁ madhyē ____ saṁvatsarē ____ ayanē ____ ṛtau ____ māsē ____ pakṣē ____ tithau ____ vāsarē ____ nakṣatrē śubhayōgē śubhakaraṇē ēvaṁguṇa viśēṣaṇa viśiṣṭāyāṁ asyāṁ śubha tithau, bhagavadbhāgavatācārya kaiṅkaryarūpēṇa prātaḥ sandhyāvandanaṁ kariṣyē.",
+      "sandhya_madhyahnika": "śrī govinda! govinda! govinda! śrī mahāviṣṇōrājñayā pravartamānasya adya brahmaṇaḥ dvitīya parārdhe śrī śvētavarāha kalpē vaivasvata manvantarē, kaliyugē, prathamapādē, jambūdvīpē, bharatavarṣē, bharatakhaṇḍē, mērōrdakṣiṇa digbhāgē, śrīraṅgasya uttara dikpradēśē, gaṅgākāvēryōrmadhyadēśē, bhagavat bhāgavatācārya sannidhau, asmin vartamāna vyāvahārika cāndramāna prabhavādi ṣaṣṭi saṁvatsarāṇāṁ madhyē ____ saṁvatsarē ____ ayanē ____ ṛtau ____ māsē ____ pakṣē ____ tithau ____ vāsarē ____ nakṣatrē śubhayōgē śubhakaraṇē ēvaṁguṇa viśēṣaṇa viśiṣṭāyāṁ asyāṁ śubha tithau, bhagavadbhāgavatācārya kaiṅkaryarūpēṇa mādhyāhnika sandhyāvandanaṁ kariṣyē.",
+      "sandhya_sayam": "śrī govinda! govinda! govinda! śrī mahāviṣṇōrājñayā pravartamānasya adya brahmaṇaḥ dvitīya parārdhe śrī śvētavarāha kalpē vaivasvata manvantarē, kaliyugē, prathamapādē, jambūdvīpē, bharatavarṣē, bharatakhaṇḍē, mērōrdakṣiṇa digbhāgē, śrīraṅgasya uttara dikpradēśē, gaṅgākāvēryōrmadhyadēśē, bhagavat bhāgavatācārya sannidhau, asmin vartamāna vyāvahārika cāndramāna prabhavādi ṣaṣṭi saṁvatsarāṇāṁ madhyē ____ saṁvatsarē ____ ayanē ____ ṛtau ____ māsē ____ pakṣē ____ tithau ____ vāsarē ____ nakṣatrē śubhayōgē śubhakaraṇē ēvaṁguṇa viśēṣaṇa viśiṣṭāyāṁ asyāṁ śubha tithau, bhagavadbhāgavatācārya kaiṅkaryarūpēṇa sāyaṁ sandhyāvandanaṁ kariṣyē.",
+      "yajnopavita": "śrī govinda! govinda! govinda! śrī mahāviṣṇōrājñayā pravartamānasya adya brahmaṇaḥ dvitīya parārdhe śrī śvētavarāha kalpē vaivasvata manvantarē, kaliyugē, prathamapādē, jambūdvīpē, bharatavarṣē, bharatakhaṇḍē, mērōrdakṣiṇa digbhāgē, śrīraṅgasya uttara dikpradēśē, gaṅgākāvēryōrmadhyadēśē, bhagavat bhāgavatācārya sannidhau, asmin vartamāna vyāvahārika cāndramāna prabhavādi ṣaṣṭi saṁvatsarāṇāṁ madhyē ____ saṁvatsarē ____ ayanē ____ ṛtau ____ māsē ____ pakṣē ____ tithau ____ vāsarē ____ nakṣatrē śubhayōgē śubhakaraṇē ēvaṁguṇa viśēṣaṇa viśiṣṭāyāṁ asyāṁ śubha tithau, śrīmān ____ gōtrōdbhavasya ____ nāmadhēyasya, śrautasmārta vihita nityakarmānuṣṭhāna yōgyatā siddhyarthaṁ yajñōpavīta dhāraṇaṁ kariṣyē.",
+      "pooja": "śrī govinda! govinda! govinda! śrī mahāviṣṇōrājñayā pravartamānasya adya brahmaṇaḥ dvitīya parārdhe śrī śvētavarāha kalpē vaivasvata manvantarē, kaliyugē, prathamapādē, jambūdvīpē, bharatavarṣē, bharatakhaṇḍē, mērōrdakṣiṇa digbhāgē, śrīraṅgasya uttara dikpradēśē, gaṅgākāvēryōrmadhyadēśē, bhagavat bhāgavatācārya sannidhau, asmin vartamāna vyāvahārika cāndramāna prabhavādi ṣaṣṭi saṁvatsarāṇāṁ madhyē ____ saṁvatsarē ____ ayanē ____ ṛtau ____ māsē ____ pakṣē ____ tithau ____ vāsarē ____ nakṣatrē śubhayōgē śubhakaraṇē ēvaṁguṇa viśēṣaṇa viśiṣṭāyāṁ asyāṁ śubha tithau, śrīmān ____ gōtrōdbhavasya ____ nāmadhēyasya, mama sahakuṭumbasya kṣēma sthairya dhairya vīrya vijaya abhaya āyurārōgya aiśvaryābhivṛddhyarthaṁ, manōvāñchāphala siddhyarthaṁ, śrīmannārāyaṇa prītyarthaṁ, yāvacchakti dhyānāvāhanādi ṣōḍaśōpacāra pūjāṁ kariṣyē."
     }
   }
 }

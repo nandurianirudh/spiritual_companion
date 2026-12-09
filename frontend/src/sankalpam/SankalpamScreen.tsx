@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { fetchSankalpam, type Lang, type Purpose, type SankalpamQuery, type SankalpamResult } from "../api/client";
+import { checkPlace, fetchSankalpam, type Lang, type Purpose, type SankalpamQuery, type SankalpamResult } from "../api/client";
 import { href } from "../nav/route";
 import { placeOf, useProfile, type Profile } from "../profile/profile";
 import { PanchangamDetails } from "./PanchangamDetails";
 import { PLACES, nowIn, type Place } from "./places";
+import { SankalpamFailure } from "./SankalpamFailure";
 import { SankalpamText } from "./SankalpamText";
+import { failureText, t } from "../ui/i18n";
 
 const HERE_ID = "here";
 
@@ -34,6 +36,10 @@ export function SankalpamScreen() {
   const [query, setQuery] = useState<SankalpamQuery>(draft);
   const [result, setResult] = useState<SankalpamResult | null>(null);
   const [loading, setLoading] = useState(true);
+  const [blanks, setBlanks] = useState(false);
+  // The field a 400 (or the same check before sending) blames, shown under that field.
+  const [badField, setBadField] = useState<string | null>(null);
+  const lang = profile.lang;
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -42,12 +48,16 @@ export function SankalpamScreen() {
       .then((r) => {
         setResult(r);
         setLoading(false);
+        setBadField(r.kind === "invalid" ? r.param : null);
+        if (r.kind === "live") setBlanks(false);
       })
       .catch(() => {
         /* aborted by a newer request */
       });
     return () => ctrl.abort();
   }, [query]);
+
+  const retry = () => setQuery((q) => ({ ...q }));
 
   // Purpose applies at once (like the script toggle), so the closing changes without a separate tap.
   const setPurpose = (purpose: Purpose) => {
@@ -109,10 +119,21 @@ export function SankalpamScreen() {
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const bad = checkPlace(draft);
+    setBadField(bad);
+    if (bad) return;
     setQuery({ ...draft });
   };
 
-  const showing = result && result.kind !== "error" ? result.data : null;
+  const showing = result && (result.kind === "live" || result.kind === "sample") ? result.data : null;
+  const fieldError = (param: string) =>
+    badField === param ? (
+      <p className="hint error" id={`${param}-error`} role="alert">
+        {failureText(lang, { kind: "invalid", param })}
+      </p>
+    ) : null;
+  const invalidAttrs = (param: string) =>
+    badField === param ? { "aria-invalid": true, "aria-describedby": `${param}-error` } : {};
 
   return (
     <main className="screen">
@@ -150,7 +171,7 @@ export function SankalpamScreen() {
         )}
         <div className="field">
           <label htmlFor="place">Place</label>
-          <select id="place" value={placeId} onChange={(e) => onPlaceChange(e.target.value)}>
+          <select id="place" value={placeId} onChange={(e) => onPlaceChange(e.target.value)} {...invalidAttrs(badField === "lng" || badField === "tz" ? badField : "lat")}>
             {here && <option value={HERE_ID}>My location ({here.tz})</option>}
             {PLACES.map((p) => (
               <option key={p.id} value={p.id}>
@@ -159,6 +180,7 @@ export function SankalpamScreen() {
             ))}
             {!here && <option value={HERE_ID}>{locating ? "Locating…" : "Use my location"}</option>}
           </select>
+          {fieldError("lat") ?? fieldError("lng") ?? fieldError("tz")}
           {geoError && (
             <p className="hint error" role="alert">
               {geoError}
@@ -174,7 +196,9 @@ export function SankalpamScreen() {
               required
               value={draft.date}
               onChange={(e) => setDraft((d) => ({ ...d, date: e.target.value }))}
+              {...invalidAttrs("date")}
             />
+            {fieldError("date")}
           </div>
           <div className="field">
             <label htmlFor="time">Ritual time</label>
@@ -184,7 +208,9 @@ export function SankalpamScreen() {
               required
               value={draft.time}
               onChange={(e) => setDraft((d) => ({ ...d, time: e.target.value }))}
+              {...invalidAttrs("time")}
             />
+            {fieldError("time")}
           </div>
         </div>
         <p className="hint">
@@ -205,15 +231,26 @@ export function SankalpamScreen() {
 
         {result?.kind === "sample" && (
           <p className="notice" role="status">
-            <strong>Showing a sample.</strong> {result.reason} This is the Sankalpam for 29 Aug 2026, 06:00,
-            Hyderabad, not your selection.
+            <strong>Showing a sample.</strong> This is the Sankalpam for 29 Aug 2026, 06:00, Hyderabad, not your
+            selection.
           </p>
         )}
-        {result?.kind === "error" && (
+        {result && !loading && (result.kind === "rate_limited" || result.kind === "unavailable") && (
+          <SankalpamFailure
+            failure={result}
+            lang={lang}
+            purpose={query.purpose ?? "sandhya_pratah"}
+            blanks={blanks}
+            onRetry={retry}
+            onBlanks={() => setBlanks(true)}
+          />
+        )}
+        {result?.kind === "invalid" && !loading && (
           <p className="notice error" role="alert">
-            {result.message}
+            {failureText(lang, result)}
           </p>
         )}
+        {showing?.location_default && <p className="hint">{t(lang, "defaultPlace")}</p>}
 
         {loading && !showing ? (
           <div className="skeleton" aria-hidden="true">
