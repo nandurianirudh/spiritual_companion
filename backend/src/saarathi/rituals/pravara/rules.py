@@ -11,6 +11,7 @@ from saarathi.rituals.pravara.data import (
     GOTRA_PRAVARAS,
     resolve_gotra,
 )
+from saarathi.rituals.pravara.models import Gotra, Gotras
 from saarathi.rituals.pravara.template import PRAVARA_TEMPLATES
 
 # Defaults are the PDF's own worked example (Sandhyavandanam.pdf p.24-25),
@@ -46,4 +47,14 @@ def build_pravara(
         sutra=sutra if sutra is not None else DEFAULT_SUTRA[lang],
         shakha=shakha if shakha is not None else DEFAULT_SHAKHA[lang],
         name=name if name is not None else DEFAULT_NAME[lang],
+    )
+
+
+def list_gotras() -> Gotras:
+    """Gotras that have pravara data, for the Profile dropdown."""
+    return Gotras(
+        gotras=[
+            Gotra(id=key, te=names["te"], en=names["en"], rishis=len(GOTRA_PRAVARAS[key]["te"]))
+            for key, names in GOTRA_NAMES.items()
+        ]
     )

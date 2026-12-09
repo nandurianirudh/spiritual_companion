@@ -1,0 +1,68 @@
+{
+ "data": {
+  "date": "2026-08-28",
+  "samvatsaram": {
+   "te": "పరాభవ",
+   "en": "Parabhava",
+   "number": 40
+  },
+  "masa": {
+   "te": "శ్రావణం",
+   "en": "Shravana",
+   "number": 5,
+   "isAdhika": false
+  },
+  "paksha": {
+   "te": "కృష్ణ పక్షం",
+   "en": "Krishna Paksha",
+   "value": "krishna"
+  },
+  "ritu": {
+   "te": "శరద్ ఋతువు",
+   "en": "Sharada (Autumn)"
+  },
+  "ayana": {
+   "te": "దక్షిణాయనం",
+   "en": "Dakshinayana"
+  },
+  "tithi": {
+   "te": "పౌర్ణమి",
+   "en": "Purnima",
+   "number": 15,
+   "endsAt": "2026-08-28T11:20:00+05:30",
+   "nextTithi": {
+    "te": "పాడ్యమి",
+    "en": "Pratipada",
+    "number": 16
+   }
+  },
+  "nakshatra": {
+   "te": "శతభిష",
+   "en": "Shatabhisha",
+   "number": 24,
+   "pada": 4,
+   "endsAt": "2026-08-29T01:10:00+05:30"
+  },
+  "yoga": {
+   "te": "ధృతి",
+   "en": "Dhriti",
+   "number": 8,
+   "endsAt": "2026-08-28T08:00:00+05:30"
+  },
+  "karana": {
+   "te": "బవ",
+   "en": "Bava",
+   "number": 1,
+   "endsAt": "2026-08-28T11:20:00+05:30"
+  },
+  "vara": {
+   "te": "శుక్రవారం",
+   "en": "Friday",
+   "number": 6
+  },
+  "sunrise": "2026-08-28T06:02:58+05:30",
+  "sunset": "2026-08-28T18:35:01+05:30"
+ },
+ "source": "fixture",
+ "computedAt": "2026-08-01T00:00:00Z"
+}

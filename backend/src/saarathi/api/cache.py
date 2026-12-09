@@ -7,7 +7,7 @@ max-age=0 so a new deploy shows up on the next load.
 
 Never cached (no-store):
 - any error response (4xx/5xx), so a bad or failed answer is never replayed;
-- /v1/sankalpam: depends on the Panchangam provider, the clock, location, name and gotra;
+- /v1/sankalpam and /v1/panchangam: depend on the provider, the clock, location (and name, gotra);
 - /v1/pravara: its URL carries the person's name and gotra.
 Paths not listed here (/health, /docs, /openapi.json) keep the platform default.
 """
@@ -28,7 +28,7 @@ CACHEABLE = re.compile(
     r"|patra|yajnopavita|gayatri|sandhya)$"
 )
 # Personal or time-dependent: never stored by the CDN or the browser.
-PERSONAL = re.compile(r"^/v1/(sankalpam|pravara)$")
+PERSONAL = re.compile(r"^/v1/(sankalpam|panchangam|pravara)$")
 
 
 def cache_control_for(method: str, path: str, status: int) -> str | None:

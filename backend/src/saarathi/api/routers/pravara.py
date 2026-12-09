@@ -1,22 +1,25 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, Query
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Query
 
 from saarathi.api.deps import Lang
-from saarathi.rituals.pravara.data import GOTRA_NAMES, GOTRA_PRAVARAS
-from saarathi.rituals.pravara.rules import DEFAULT_NAME, DEFAULT_SHAKHA, DEFAULT_SUTRA, build_pravara
+from saarathi.api.errors import ERRORS_400, ApiError
+from saarathi.rituals.pravara.data import GOTRA_NAMES
+from saarathi.rituals.pravara.models import Gotras, Pravara
+from saarathi.rituals.pravara.rules import (
+    DEFAULT_NAME,
+    DEFAULT_SHAKHA,
+    DEFAULT_SUTRA,
+    build_pravara,
+    list_gotras,
+)
 
-router = APIRouter()
-
-
-class PravaraResponse(BaseModel):
-    pravara: str = Field(description="Filled Pravara/Abhivadana text.")
+router = APIRouter(tags=["Pravara"], responses=ERRORS_400)
 
 
 @router.get(
     "/pravara",
-    response_model=PravaraResponse,
+    response_model=Pravara,
     summary="Generate a Pravara/Abhivadana for a gotra",
     description=(
         "Looks up the pravara rishis for the given gotra and fills the fixed "
@@ -25,50 +28,39 @@ class PravaraResponse(BaseModel):
     ),
 )
 def pravara(
-    lang: Lang,
     gotra: str = Query(
         ...,
+        max_length=40,
         description=f"Gotra name, Telugu or English spelling. One of: {sorted(GOTRA_NAMES)}.",
         examples=["కౌశిక"],
     ),
     sutra: str | None = Query(
         None,
+        max_length=40,
         description="Sutra (e.g. Apastamba). Defaults to the source example's, in `lang`.",
         examples=[DEFAULT_SUTRA["te"]],
     ),
     shakha: str | None = Query(
         None,
+        max_length=40,
         description="Vedic shakha (e.g. Krishna Yajus). Defaults to the source example's, in `lang`.",
         examples=[DEFAULT_SHAKHA["te"]],
     ),
     name: str | None = Query(
         None,
+        max_length=80,
         description="Person's name, as it appears before 'దాస శర్మాహం'/'dāsa śarmāhaṁ'. "
         "Defaults to the source example's, in `lang`.",
         examples=[DEFAULT_NAME["te"]],
     ),
-) -> dict:
+    lang: Lang = "te",
+) -> Pravara:
     try:
-        return {"pravara": build_pravara(gotra, sutra=sutra, shakha=shakha, name=name, lang=lang)}
+        return Pravara(pravara=build_pravara(gotra, sutra=sutra, shakha=shakha, name=name, lang=lang))
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e)) from e
+        raise ApiError(400, str(e), param="gotra") from e
 
 
-class Gotra(BaseModel):
-    id: str = Field(description="Canonical (Telugu) key; also accepted as the `gotra` param anywhere.")
-    te: str
-    en: str
-    rishis: int = Field(description="Number of pravara rishis (3 = trayarsheya, 5 = pancharsheya).")
-
-
-class GotrasResponse(BaseModel):
-    gotras: list[Gotra]
-
-
-@router.get("/gotras", response_model=GotrasResponse, summary="Gotras the app has pravara data for")
-def gotras() -> dict:
-    return {
-        "gotras": [
-            {"id": key, **names, "rishis": len(GOTRA_PRAVARAS[key]["te"])} for key, names in GOTRA_NAMES.items()
-        ]
-    }
+@router.get("/gotras", response_model=Gotras, summary="Gotras the app has pravara data for")
+def gotras() -> Gotras:
+    return list_gotras()

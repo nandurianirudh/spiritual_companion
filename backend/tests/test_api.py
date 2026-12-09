@@ -6,7 +6,8 @@ client = TestClient(app)
 
 
 def test_health():
-    assert client.get("/health").json() == {"status": "ok"}
+    body = client.get("/health").json()
+    assert body["status"] == "ok" and body["version"]
 
 
 def test_fixed_text_routes_are_versioned_and_bilingual():
@@ -35,7 +36,7 @@ def test_cors_allows_dev_origin():
 def test_sankalpam_provider_failure_is_502(monkeypatch):
     import httpx
 
-    from saarathi.api.routers import sankalpam as route
+    from saarathi.api import place as route
 
     def boom(*a, **k):
         raise httpx.HTTPStatusError("403", request=httpx.Request("GET", "https://x"), response=httpx.Response(403))

@@ -3,7 +3,11 @@ from fastapi.testclient import TestClient
 
 from saarathi.api import app
 from saarathi.rituals.texts.data import ASHTOTTARAMS, TEXTS
-from saarathi.rituals.texts.rules import build_text
+from saarathi.rituals.texts.rules import build_text as _build_text
+
+
+def build_text(*a, **k):
+    return _build_text(*a, **k).model_dump()
 
 client = TestClient(app)
 

@@ -4,23 +4,18 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, Query
+from fastapi import Query
 
-from saarathi.core.lang import validate_lang
+from saarathi.core.lang import Lang as LangValue
+from saarathi.core.types import Length as LengthValue
 
-
-def _lang(
-    lang: str = Query(
-        "te",
+Lang = Annotated[
+    LangValue,
+    Query(
         description="Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording "
         "either way — not a translation, just a different script.",
         examples=["te"],
     ),
-) -> str:
-    try:
-        return validate_lang(lang)
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e)) from e
+]
 
-
-Lang = Annotated[str, Depends(_lang)]
+Length = Annotated[LengthValue, Query(description="`short` or `long`.", examples=["short"])]

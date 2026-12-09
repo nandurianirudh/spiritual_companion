@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-SUPPORTED_LANGS = ("te", "en")
+from typing import Literal, get_args
+
+Lang = Literal["te", "en"]
+SUPPORTED_LANGS: tuple[str, ...] = get_args(Lang)
 
 
 def validate_lang(lang: str) -> str:

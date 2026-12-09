@@ -1,43 +1,18 @@
 from __future__ import annotations
 
-from typing import Literal
-
 from fastapi import APIRouter
-from pydantic import BaseModel, Field
 
 from saarathi.api.deps import Lang
-from saarathi.rituals.pranayamam.rules import build_pranayamam
-from saarathi.rituals.pranayamam.steps import pranayamam_steps
+from saarathi.api.errors import ERRORS_400
+from saarathi.rituals.pranayamam.models import Pranayamam
+from saarathi.rituals.pranayamam.rules import build_pranayamam_guide
 
-router = APIRouter()
-
-
-class ViniyogaLine(BaseModel):
-    mantra: str
-    body_part: str | None = Field(description="head | nose | heart | seat, or none.")
-
-
-class BreathPhase(BaseModel):
-    phase: Literal["puraka", "kumbhaka", "rechaka"]
-    open_nostril: Literal["left", "right"] | None
-    instruction: str
-    lines: list[str]
-
-
-class PranayamamSteps(BaseModel):
-    viniyoga: list[ViniyogaLine]
-    mudra: str
-    phases: list[BreathPhase]
-
-
-class PranayamamResponse(BaseModel):
-    pranayamam: str = Field(description="Fixed Pranayamam text, in the language requested via `lang`.")
-    steps: PranayamamSteps | None = Field(default=None, description="The same text as guided steps.")
+router = APIRouter(tags=["Preparation"], responses=ERRORS_400)
 
 
 @router.get(
     "/pranayamam",
-    response_model=PranayamamResponse,
+    response_model=Pranayamam,
     summary="Get the fixed Pranayamam text",
     description=(
         "Returns the fixed Pranayamam wording (source: "
@@ -46,5 +21,5 @@ class PranayamamResponse(BaseModel):
         "IAST-romanized and instruction lines translated to English."
     ),
 )
-def pranayamam(lang: Lang) -> dict:
-    return {"pranayamam": build_pranayamam(lang=lang), "steps": pranayamam_steps(lang)}
+def pranayamam(lang: Lang = "te") -> Pranayamam:
+    return build_pranayamam_guide(lang=lang)

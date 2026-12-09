@@ -8,6 +8,10 @@ in each and which nostril is open.
 
 from __future__ import annotations
 
+from typing import TypedDict
+
+from saarathi.rituals.pranayamam.models import PranayamamSteps
+
 # (te, en, body_part or None)
 _VINIYOGA = (
     ("పృథివ్యాః మేరుః పృష్ఠ ఋషిః", "pṛthivyāḥ mēruḥ pṛṣṭha ṛṣiḥ", "head"),
@@ -25,7 +29,14 @@ _MUDRA = {
     "en": "Hold the nose with the right thumb and ring finger, folding the middle finger inward.",
 }
 
-_PHASES = (
+class _Phase(TypedDict):
+    phase: str
+    open_nostril: str | None
+    instruction: dict[str, str]
+    lines: dict[str, list[str]]
+
+
+_PHASES: tuple[_Phase, ...] = (
     {
         "phase": "puraka",
         "open_nostril": "left",
@@ -62,9 +73,9 @@ _PHASES = (
 )
 
 
-def pranayamam_steps(lang: str) -> dict:
+def pranayamam_steps(lang: str) -> PranayamamSteps:
     i = 0 if lang == "te" else 1
-    return {
+    return PranayamamSteps.model_validate({
         "viniyoga": [{"mantra": v[i], "body_part": v[2]} for v in _VINIYOGA],
         "mudra": _MUDRA[lang],
         "phases": [
@@ -76,4 +87,4 @@ def pranayamam_steps(lang: str) -> dict:
             }
             for p in _PHASES
         ],
-    }
+    })

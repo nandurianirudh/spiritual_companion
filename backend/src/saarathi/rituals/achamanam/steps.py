@@ -11,6 +11,8 @@ ring_thumb, little_thumb, all5, palm.
 
 from __future__ import annotations
 
+from saarathi.rituals.achamanam.models import AchamanamStep
+
 _SIPS = (
     ("ఓం అచ్యుతాయ నమః", "ōṁ acyutāya namaḥ"),
     ("ఓం అనంతాయ నమః", "ōṁ anantāya namaḥ"),
@@ -60,26 +62,28 @@ def _instruction(part: str, side: str | None, fingers: str, lang: str) -> str:
     return f"Touch the {where} with the {_FINGERS_EN[fingers]}."
 
 
-def achamanam_steps(lang: str) -> list[dict]:
+def achamanam_steps(lang: str) -> list[AchamanamStep]:
     i = 0 if lang == "te" else 1
     sip_note = (
         "అరచేతిని గోకర్ణాకృతిలో పెట్టి నీటిని త్రాగవలెను."
         if lang == "te"
         else "Cup the right palm like a cow's ear and sip the water."
     )
-    steps: list[dict] = [
-        {"kind": "sip", "mantra": m[i], "instruction": sip_note, "body_part": "lips", "side": None, "fingers": "gokarna"}
+    steps = [
+        AchamanamStep(kind="sip", mantra=m[i], instruction=sip_note, body_part="lips", side=None, fingers="gokarna")
         for m in _SIPS
     ]
     for te, en, part, side, fingers in _TOUCHES:
         steps.append(
-            {
-                "kind": "touch",
-                "mantra": (te, en)[i],
-                "instruction": _instruction(part, side, fingers, lang),
-                "body_part": part,
-                "side": side,
-                "fingers": fingers,
-            }
+            AchamanamStep.model_validate(
+                {
+                    "kind": "touch",
+                    "mantra": (te, en)[i],
+                    "instruction": _instruction(part, side, fingers, lang),
+                    "body_part": part,
+                    "side": side,
+                    "fingers": fingers,
+                }
+            )
         )
     return steps

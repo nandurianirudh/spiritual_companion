@@ -12,10 +12,11 @@ from __future__ import annotations
 
 from saarathi.core.lang import validate_lang
 from saarathi.core.translit import te_to_iast
+from saarathi.core.types import validate_length
 from saarathi.rituals.gayatri.data import AVAHANA as GAYATRI_TOUCHES
 from saarathi.rituals.sandhya import data as d
+from saarathi.rituals.sandhya.models import Sandhya
 
-LENGTHS = ("short", "long")
 # User decision Q1/Q2 (documents/BACKLOG.md): the only Short/Long difference.
 JAPA_PRANAYAMAM = {"short": 3, "long": 11}
 ASHTAKSHARI_COUNT = {"short": 3, "long": 11}
@@ -26,12 +27,6 @@ def validate_time(time: str) -> str:
     if time not in d.TIMES:
         raise ValueError(f"time must be one of {', '.join(d.TIMES)}; got {time!r}")
     return time
-
-
-def validate_length(length: str) -> str:
-    if length not in LENGTHS:
-        raise ValueError(f"length must be short or long; got {length!r}")
-    return length
 
 
 def _line(raw: dict, lang: str) -> dict:
@@ -72,7 +67,7 @@ def _step(sid: str, segment: str, lang: str, *, lines=(), after=(), hymn=(), **k
     }
 
 
-def build_sandhya(time: str = "pratah", *, lang: str = "te", length: str = "long") -> dict:
+def build_sandhya(time: str = "pratah", *, lang: str = "te", length: str = "long") -> Sandhya:
     validate_lang(lang)
     validate_time(time)
     validate_length(length)
@@ -141,10 +136,10 @@ def build_sandhya(time: str = "pratah", *, lang: str = "te", length: str = "long
         _step("achamanam_4", U, lang, ref="achamanam", posture="sit"),
         _step("samarpanam", U, lang, lines=d.SAMARPANAM),
     ]
-    return {
+    return Sandhya.model_validate({
         "time": t,
         "length": length,
         "late_after": d.LATE_AFTER[t],
         "late_note": d.LATE_NOTE[lang],
         "steps": steps,
-    }
+    })

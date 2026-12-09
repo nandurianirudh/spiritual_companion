@@ -11,7 +11,10 @@ Not priest-verified yet.
 
 from __future__ import annotations
 
-PURPOSES = ("sandhya_pratah", "sandhya_madhyahnika", "sandhya_sayam", "yajnopavita", "pooja")
+from typing import Literal, get_args
+
+Purpose = Literal["sandhya_pratah", "sandhya_madhyahnika", "sandhya_sayam", "yajnopavita", "pooja"]
+PURPOSES: tuple[str, ...] = get_args(Purpose)
 
 # Shown when the profile has no name/gotra yet, so the slot stays visible.
 BLANK = "____"

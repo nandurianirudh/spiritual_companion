@@ -7,9 +7,10 @@ from saarathi.core.translit import te_to_iast
 from saarathi.rituals.patra.rules import patra_move
 from saarathi.rituals.texts.data import ASHTOTTARAMS, TEXTS
 from saarathi.rituals.upacharas.data import CLOSING, FORMULA, UPACHARAS
+from saarathi.rituals.upacharas.models import Upacharas
 
 
-def _item(raw: tuple, lang: str) -> dict:
+def _item(raw: tuple, lang: str) -> dict[str, object]:
     script = (lambda s: s) if lang == "te" else te_to_iast
     kind = raw[0]
     if kind in ("offer", "line"):
@@ -24,10 +25,10 @@ def _item(raw: tuple, lang: str) -> dict:
     return {"type": "ashtottaram", "text_id": None, "title": "అష్టోత్తరం" if lang == "te" else "Aṣṭōttaram", "long_only": True}
 
 
-def build_upacharas(*, lang: str = "te") -> dict:
+def build_upacharas(*, lang: str = "te") -> Upacharas:
     validate_lang(lang)
     script = (lambda s: s) if lang == "te" else te_to_iast
-    return {
+    return Upacharas.model_validate({
         "formula": [script(x) for x in FORMULA],
         "upacharas": [
             {
@@ -42,4 +43,4 @@ def build_upacharas(*, lang: str = "te") -> dict:
         ],
         "closing": [script(x) for x in CLOSING],
         "ashtottarams": [{"id": a, "title": TEXTS[a]["title"][lang]} for a in ASHTOTTARAMS],
-    }
+    })

@@ -57,7 +57,7 @@ def test_personal_routes_are_never_cached():
 
 
 def test_sankalpam_is_never_cached(monkeypatch):
-    from saarathi.api.routers import sankalpam as route
+    from saarathi.api import place as route
 
     assert cache_control_for("GET", "/v1/sankalpam", 200) == NO_STORE
 

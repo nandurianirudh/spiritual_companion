@@ -1,14 +1,16 @@
 from __future__ import annotations
 
+import io
 import sys
 
 import typer
 
-if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
+if isinstance(sys.stdout, io.TextIOWrapper) and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8")
 
 from saarathi.core.lang import validate_lang
 from saarathi.panchangam.client import get_panchangam
+from saarathi.panchangam.inputs import InputError
 from saarathi.rituals.sankalpam.purpose import validate_purpose
 from saarathi.rituals.sankalpam.rules import build_sankalpam
 
@@ -39,7 +41,10 @@ def sankalpam(
         validate_purpose(purpose)
     except ValueError as e:
         raise typer.BadParameter(str(e)) from e
-    panchangam = get_panchangam(date, lat, lng, city=city, tz=tz, lang=lang, ritual_time=time)
+    try:
+        panchangam = get_panchangam(date, lat, lng, city=city, tz=tz, lang=lang, ritual_time=time)
+    except InputError as e:
+        raise typer.BadParameter(str(e), param_hint=f"--{e.param}") from e
     typer.echo(build_sankalpam(panchangam, lang=lang, purpose=purpose, name=name, gotra=gotra))
 
 

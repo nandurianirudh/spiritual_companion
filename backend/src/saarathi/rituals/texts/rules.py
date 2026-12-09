@@ -7,15 +7,14 @@ from functools import cache
 
 from saarathi.core.lang import validate_lang
 from saarathi.core.translit import te_to_iast
+from saarathi.core.types import validate_length
 from saarathi.rituals.texts.data import SOURCE, TEXTS
+from saarathi.rituals.texts.models import Text, TextInfo, Texts
 
-LENGTHS = ("short", "long")
 
+class UnknownTextError(LookupError):
+    """No text with this id."""
 
-def validate_length(length: str) -> str:
-    if length not in LENGTHS:
-        raise ValueError(f"Unsupported length {length!r}; must be one of {list(LENGTHS)}")
-    return length
 
 
 @cache
@@ -51,7 +50,7 @@ def has_short(text_id: str) -> bool:
     return len(short_v) < len(long_v)
 
 
-def _meta(text_id: str, lang: str) -> dict:
+def _meta(text_id: str, lang: str) -> dict[str, object]:
     t = TEXTS[text_id]
     return {
         "id": text_id,
@@ -62,19 +61,19 @@ def _meta(text_id: str, lang: str) -> dict:
     }
 
 
-def list_texts(*, lang: str = "te") -> list[dict]:
+def list_texts(*, lang: str = "te") -> Texts:
     validate_lang(lang)
-    return [_meta(tid, lang) for tid in TEXTS]
+    return Texts(texts=[TextInfo.model_validate(_meta(tid, lang)) for tid in TEXTS])
 
 
-def build_text(text_id: str, *, lang: str = "te", length: str = "long") -> dict:
-    """One text's verses. Raises KeyError for an unknown id, ValueError for bad lang/length."""
+def build_text(text_id: str, *, lang: str = "te", length: str = "long") -> Text:
+    """One text's verses. Raises UnknownTextError for an unknown id, ValueError for bad lang/length."""
     validate_lang(lang)
     validate_length(length)
     if text_id not in TEXTS:
-        raise KeyError(text_id)
+        raise UnknownTextError(text_id)
     long_v, short_v = _parsed(text_id)
     verses = short_v if length == "short" else long_v
     if lang == "en":
         verses = tuple(tuple(te_to_iast(ln) for ln in v) for v in verses)
-    return {**_meta(text_id, lang), "length": length, "verses": [list(v) for v in verses]}
+    return Text.model_validate({**_meta(text_id, lang), "length": length, "verses": [list(v) for v in verses]})
