@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Lang, PranayamamResponse } from "../api/client";
 import { tx } from "../ui/i18n";
 import { PHASE_LABELS, phaseSeconds, ringTarget, type Phase } from "./breath";
@@ -27,16 +27,17 @@ export function BreathCard({ phases, lang }: { phases: Phases; lang: Lang }) {
   const phase = (current?.phase ?? null) as Phase | null;
   const secs = phase ? phaseSeconds(phase, unit) : 0.4;
 
-  const advance = () => {
-    setAt((a) => (a >= phases.length ? -1 : a + 1));
+  const n = phases.length;
+  const advance = useCallback(() => {
+    setAt((a) => (a >= n ? -1 : a + 1));
     buzz();
-  };
+  }, [n]);
 
   useEffect(() => {
     if (!timed || at < 0 || at >= phases.length) return;
     const t = setTimeout(advance, secs * 1000);
     return () => clearTimeout(t);
-  }, [timed, at, secs]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [timed, at, secs, advance, phases.length]);
 
   const nostril = current ? current.open_nostril : undefined;
   const verb = (p: Phase) => (lang === "te" ? PHASE_LABELS[p].verbTe : PHASE_LABELS[p].verb);

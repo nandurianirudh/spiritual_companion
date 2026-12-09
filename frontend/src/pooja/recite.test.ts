@@ -25,7 +25,8 @@ describe("recitation texts", () => {
   });
 
   it("keeps the noon sun mudra with the last rik of the real upasthanam", () => {
-    const noon = (samples as any).te.madhyahnika.steps.find((s: any) => s.id === "upasthanam");
+    const all = samples as unknown as Record<string, Record<string, { steps: { id: string; hymn: SandhyaLine[][] }[] }>>;
+    const noon = all.te!.madhyahnika!.steps.find((s) => s.id === "upasthanam")!;
     const t = fromHymn("H", noon.hymn);
     expect(t.verses).toHaveLength(7);
     expect(t.verses.at(-1)!.notes?.[0]?.diagram).toBe("sun_mudra");

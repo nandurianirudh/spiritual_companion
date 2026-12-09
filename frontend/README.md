@@ -3,7 +3,7 @@
 React + Vite + TypeScript web app, mobile-first. Consumes the backend's
 `/v1/*` API only: no Panchangam or ritual logic lives here.
 
-Screens: **Sankalpam** (done). Pravara and Achamanam/Pranayamam are next.
+Screens: Today (guided practices), Library (each step and text alone), Profile.
 
 ## Run it
 
@@ -17,14 +17,17 @@ npm run dev        # http://localhost:5173, proxies /v1 to localhost:8000
 Start the backend alongside it (from `../backend`):
 `uv run uvicorn saarathi.api:app --reload`.
 
-If the backend isn't running, the screen still works: it shows a bundled
-sample Sankalpam with a clear "Showing a sample" banner.
+If the backend isn't running, book texts fall back to the bundled samples (with
+an Offline badge) and the Sankalpam shows "couldn't fetch today's panchangam"
+with Retry and Continue with blanks.
 
 ```
 npm test           # vitest unit tests
 npm run typecheck  # tsc
+npm run lint       # ESLint (react-hooks rules)
 npm run build      # production build to dist/
 npm run gen:api    # regenerate src/api/schema.ts from the backend's OpenAPI schema
+npm run gen:samples # regenerate src/api/sample-*.json from recorded provider fixtures
 ```
 
 Run `npm run gen:api` whenever a backend response model changes, so the UI's
@@ -32,13 +35,12 @@ types can't drift from the API.
 
 ## How it's built
 
-- `src/api/client.ts` is the only module that calls the backend. It returns
-  `live`, `sample` (backend unreachable, 5xx, timeout or bad response) or
-  `error` (a 400, meaning bad input, which is never hidden behind the sample).
-- `src/api/schema.ts` is generated; don't edit it by hand.
-- `src/api/sample-sankalpam.json` is the real `/v1/sankalpam` response for
-  2026-08-29 06:00 Hyderabad (live provider data), in both scripts.
-  Regenerate it if the template or provider mapping changes.
+- `src/api/client.ts` is the only module that calls the backend. Every call
+  returns `ok`, `invalid` (400, with the field), `rate_limited` (429) or
+  `unavailable` (5xx, offline, timeout, bad body).
+- `src/api/schema.ts` and `src/api/sample-*.json` are generated; don't edit
+  them by hand. CI checks they match the backend.
+- `public/sw.js` keeps book texts working offline; the Sankalpam is online only.
 - `src/sankalpam/` holds the screen, the highlighted text view and the
   Panchangam details grid. Highlighting only marks the 8 slot values the
   backend reports; it doesn't parse the ritual text.

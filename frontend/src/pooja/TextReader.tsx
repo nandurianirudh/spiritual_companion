@@ -12,15 +12,18 @@ import { Loading } from "../ui/Loading";
 
 /** Loads texts in order; undefined while loading, null entries for texts that failed. */
 export function useTexts(ids: string[], lang: Lang, length: Length): (TextResponse | null)[] | undefined {
-  const key = `${ids.join(",")}|${lang}|${length}`;
+  // Keyed by the ids' contents, not the array's identity (callers build a new array each render).
+  const idsKey = ids.join(",");
+  const key = `${idsKey}|${lang}|${length}`;
   const [texts, setTexts] = useState<{ key: string; list: (TextResponse | null)[] } | undefined>();
   useEffect(() => {
     let live = true;
-    Promise.all(ids.map((id) => fetchText(id, lang, length))).then((list) => live && setTexts({ key, list }));
+    const list = idsKey ? idsKey.split(",") : [];
+    Promise.all(list.map((id) => fetchText(id, lang, length))).then((got) => live && setTexts({ key, list: got }));
     return () => {
       live = false;
     };
-  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [idsKey, key, lang, length]);
   return texts?.key === key ? texts.list : undefined;
 }
 
@@ -149,11 +152,13 @@ export function ReadAlong({
   };
   const here = (st = status): ReadPlace => ({ text: ti, verse: vi, status: st });
 
+  // Grow out of the box once, on open (the anchor at that moment).
+  const openedFrom = useRef(anchor);
   useLayoutEffect(() => {
-    const r = anchor?.();
+    const r = openedFrom.current?.();
     const el = root.current;
     if (r && el?.animate && !reducedMotion()) el.animate(growFrames(r), { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   // Focus moves in and is trapped; Esc closes (the jump list first); focus returns to ⤢.
   useDialog(root, () => close(here()));
@@ -363,11 +368,6 @@ export function RecitationBox({
   useEffect(() => setPlace(null), [key]);
 
   const verseEls = () => Array.from(scroller.current?.querySelectorAll<HTMLElement>("[data-t]") ?? []);
-  const scrollTo = (p: ReadPlace) => {
-    const sc = scroller.current;
-    const el = verseEls().find((e) => Number(e.dataset.t) === p.text && Number(e.dataset.v) === p.verse);
-    if (sc && el) sc.scrollTop = el.offsetTop - sc.offsetTop - 6;
-  };
   const expand = () => {
     const sc = scroller.current;
     const els = verseEls();
@@ -387,9 +387,13 @@ export function RecitationBox({
     setOpen(false);
     onReading?.(false);
   };
+  // Back from the reader: scroll the box to where reading stopped.
   useLayoutEffect(() => {
-    if (place) scrollTo(place);
-  }, [place]); // eslint-disable-line react-hooks/exhaustive-deps
+    const sc = scroller.current;
+    if (!place || !sc) return;
+    const el = sc.querySelector<HTMLElement>(`[data-t="${place.text}"][data-v="${place.verse}"]`);
+    if (el) sc.scrollTop = el.offsetTop - sc.offsetTop - 6;
+  }, [place]);
 
   if (texts === undefined)
     return (
