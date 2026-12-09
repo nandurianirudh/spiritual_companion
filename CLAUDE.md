@@ -23,6 +23,10 @@ other path goes to the Vite site in `frontend/`. Same origin, so no CORS or
 `VITE_API_URL` is needed in that deployment. The `Dockerfile` is unrelated to
 Vercel and stays for local runs and other container hosts.
 
+`documents/BACKLOG.md` is the to-do list, the planned work and the user's
+decisions. Read it before starting a feature, and update it when a decision
+or item changes.
+
 `documents/` holds the other source PDFs, including
 `book_Books_sandhyavandhanam.pdf` — a separate print edition (Jeeyar
 Educational Trust, 2001) that backs Achamanam/Pranayamam (see below).

@@ -1,0 +1,77 @@
+# Backlog and decisions
+
+The working to-do list, kept here so it survives lost chat or session memory.
+Update it in the same PR as any decision or item it records.
+
+## Next: full Sandhyavandanam flow (planned, not built)
+
+Plan doc: https://claude.ai/artifact/XDkUzQiEBP6SKdxbt6eLf9. The source is
+`book_Books_sandhyavandhanam.pdf`, printed pp.3-24, plus the Q&A section
+(PDF page = printed page + 2). Check every text against the page images,
+because the `.md` garbles some lines: the dig devata last line is
+కామోఽకార్షీన్మన్యురకార్షీన్నమో నమః, and the PDF has దిశై where the `.md` has దిశాయై.
+
+Shape: practice = shuddhi → achamanam → pranayamam → sankalpam → `sandhya`.
+`sandhya` expands in the UI into book steps 6-24 for the chosen time
+(pratah / madhyahnika / sayam), served by `/v1/sandhya`. It ships as 3 PRs:
+backend texts, then text cards, then diagrams once their PNGs are approved.
+
+Decisions (user, 2026-12-09):
+- Q1: pranayamam before japa is ×11 in Long and ×3 in Short.
+- Q2: Gayatri japa defaults to 11. The ashtakshari is always on: ×11 in
+  Long, ×3 in Short. The card says other counts are fine.
+- Q3: japa hand position follows book Q43: navel in the morning, heart at
+  noon, nose in the evening.
+- Q4: the chaturtha (prayaschitta) arghya shows automatically from the clock
+  (sunrise/sunset), with a manual toggle.
+- Q5: atma pradakshina (అసావాదిత్యో బ్రహ్మ) happens every time, after the last
+  arghya, using the book's short words.
+- Q6: the evening prashana keeps the book's యద్రాత్రియా (no correction).
+- Q7: the morning prashana viniyoga stays as the book prints it. Noon and
+  evening prashana and upasthanam viniyoga lines are added from web
+  sources, marked FOR REVIEW (see below).
+- Q8: abhivadanam reads "… దాస శర్మాహం" everywhere pravara is shown. The app
+  currently says "శర్మాహం".
+- Q9: pravara is said twice, as printed (after the dig devata namaskaram and
+  after surya vandanam).
+- Q10: Short differs from Long only in the Q1/Q2 counts.
+- Q12 (Vedic svara marks): still open.
+
+Viniyoga lines to add, FOR REVIEW. They are not in the book. Source:
+Narayana Yati, Sandhyavandana Bhashyam (vishvasa.github.io), with Rangachari,
+Sri Vaishnava Brahmanas, agreeing for noon:
+- Noon prashana (ఆపః పునన్తు): ఆప ఋషిః, అనుష్టుప్ ఛందః, బ్రహ్మణస్పతిర్దేవతా, అపాం ప్రాశనే వినియోగః
+- Evening prashana (అగ్నిశ్చ): సూర్య ఋషిః, గాయత్రీ ఛందః, అగ్నిర్దేవతా, అపాం ప్రాశనే వినియోగః
+- Noon upasthanam (ఆసత్యేన, 6 riks): హిరణ్యస్తూప ఋషిః, త్రిష్టుప్ / గాయత్రీ / జగతీ / ఉష్ణిక్ ఛందాంసి, సవితా దేవతా, మాధ్యాహ్నిక సంధ్యోపస్థానే వినియోగః
+- Evening upasthanam (ఇమం మే వరుణ): దేవరాత ఋషిః, గాయత్రీ జగతీ త్రిష్టుభః ఛందాంసి, సవితా దేవతా (expected వరుణ; check), ఉపస్థానే వినియోగః
+
+## Later
+
+- **Ashaucha mode:** stop after arghya, with no japa or upasthanam (book Q18).
+- **Short Sandhyavandanam based on the core parts:** arghya, japa ×10 and
+  upasthanam (book Q19, Q36). Only if wanted; no source permits skipping
+  steps just to save time.
+- **Yajnopavita pratishtha:** consecrating new threads (book pp.43-44). త్రయంబకం
+  isn't in the book.
+- **Transliterating English names into Telugu** in Sankalpam and Pravara
+  (Azure Translator transliterate suggested).
+- **Customary Sanskrit tithi forms** (ప్రతిపత్ తిథౌ …). The book lists only
+  the Telugu names.
+- **Vedic svara marks** on recitation texts. The book prints them on the
+  upasthanam hymns.
+- **Yajnopavita holding-pose drawing:** show options as PNGs for approval
+  first.
+- **More places** in the desha table (`rituals/sankalpam/desha.py`).
+- **Profile sync across devices.** Today it is in localStorage only.
+- **Audio** for mantras, which needs a priest recording.
+
+## Priest review
+
+Everything ritual-text is unverified. Specifically:
+- Sankalpam, Pravara, Achamanam, Pranayamam, pooja, Yajnopavita and Gayatri
+  wording.
+- Vishvamitra pravara and Bharadwaja pravara (web-sourced).
+- Desha / place lines.
+- The noon and evening viniyoga lines above, especially the evening
+  upasthanam devata (సవితా vs వరుణ).
+- The evening prashana యద్రాత్రియా, which is kept as printed.
