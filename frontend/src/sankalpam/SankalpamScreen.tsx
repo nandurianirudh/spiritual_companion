@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { checkPlace, fetchSankalpam, type Lang, type Purpose, type SankalpamQuery, type SankalpamResult } from "../api/client";
+import { useReconnects } from "../api/offline";
 import { href } from "../nav/route";
 import { placeOf, useProfile, type Profile } from "../profile/profile";
 import { PanchangamDetails } from "./PanchangamDetails";
@@ -62,6 +63,11 @@ export function SankalpamScreen() {
   }, [query]);
 
   const retry = () => setQuery((q) => ({ ...q }));
+  // Connection back: fetch the same query again (replaces a failure card or blanks).
+  const net = useReconnects();
+  useEffect(() => {
+    if (net) setQuery((q) => ({ ...q }));
+  }, [net]);
 
   // Purpose applies at once (like the script toggle), so the closing changes without a separate tap.
   const setPurpose = (purpose: Purpose) => {
@@ -204,6 +210,8 @@ export function SankalpamScreen() {
               id="date"
               type="date"
               required
+              min="1950-01-01"
+              max="2100-12-31"
               value={draft.date}
               onChange={(e) => setDraft((d) => ({ ...d, date: e.target.value }))}
               {...invalidAttrs("date")}

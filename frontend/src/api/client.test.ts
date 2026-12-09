@@ -170,3 +170,20 @@ describe("fetchPanchangam", () => {
     expect(await fetchPanchangam({ ...q, date: "2026-08-30" }, down)).toBeNull();
   });
 });
+
+describe("back online", () => {
+  it("clears the saved answers and the Offline strip so screens refetch live", async () => {
+    const { reconnected } = await import("./offline");
+    let calls = 0;
+    const f: typeof fetch = async (...a) => {
+      calls++;
+      return respond(200, { gotras: [] }, { [OFFLINE_HEADER]: "1" })(...a);
+    };
+    await fetchGotras(f);
+    expect(isOffline()).toBe(true);
+    reconnected();
+    expect(isOffline()).toBe(false);
+    await fetchGotras(f);
+    expect(calls).toBe(2);
+  });
+});

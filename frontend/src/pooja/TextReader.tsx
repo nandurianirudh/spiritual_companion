@@ -9,6 +9,7 @@ import { glue } from "./flow";
 import { firstVisible, fromTextResponse, startPlace, type ReadPlace, type ReadText, type ReadVerse, type Status } from "./recite";
 import { SIZES, useReaderPrefs } from "./readerPrefs";
 import { Loading } from "../ui/Loading";
+import { useReconnects } from "../api/offline";
 
 /** Loads texts in order; undefined while loading, null entries for texts that failed. */
 export function useTexts(ids: string[], lang: Lang, length: Length): (TextResponse | null)[] | undefined {
@@ -16,6 +17,7 @@ export function useTexts(ids: string[], lang: Lang, length: Length): (TextRespon
   const idsKey = ids.join(",");
   const key = `${idsKey}|${lang}|${length}`;
   const [texts, setTexts] = useState<{ key: string; list: (TextResponse | null)[] } | undefined>();
+  const net = useReconnects();
   useEffect(() => {
     let live = true;
     const list = idsKey ? idsKey.split(",") : [];
@@ -23,7 +25,7 @@ export function useTexts(ids: string[], lang: Lang, length: Length): (TextRespon
     return () => {
       live = false;
     };
-  }, [idsKey, key, lang, length]);
+  }, [idsKey, key, lang, length, net]);
   return texts?.key === key ? texts.list : undefined;
 }
 

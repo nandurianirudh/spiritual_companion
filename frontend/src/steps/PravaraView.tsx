@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchPravara, type Lang, type PravaraResult } from "../api/client";
+import { useReconnects } from "../api/offline";
 import { href } from "../nav/route";
 import { useProfile } from "../profile/profile";
 import { failureText, t } from "../ui/i18n";
@@ -10,6 +11,7 @@ export function PravaraView({ lang }: { lang: Lang }) {
   const [result, setResult] = useState<PravaraResult | null>(null);
   const [attempt, setAttempt] = useState(0);
   const { gotra, name } = profile;
+  const net = useReconnects();
 
   useEffect(() => {
     if (!gotra) return;
@@ -19,7 +21,7 @@ export function PravaraView({ lang }: { lang: Lang }) {
       live = false;
       setResult(null);
     };
-  }, [lang, gotra, name, attempt]);
+  }, [lang, gotra, name, attempt, net]);
 
   if (!gotra)
     return (

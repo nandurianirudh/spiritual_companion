@@ -18,6 +18,7 @@ import { UPACHARAS_STEP, SANDHYA_STEP } from "../pooja/flow";
 import { nowIn, type Place } from "../sankalpam/places";
 import { isLate, timeOf } from "../sandhya/sandhya";
 import { sandhyaForTime } from "./sandhya";
+import { useReconnects } from "../api/offline";
 
 /**
  * The practice (undefined while loading, null if unknown), its upacharas when it has
@@ -27,6 +28,7 @@ export function usePractice(id: string, lang: Lang, tz: string) {
   const [practice, setPractice] = useState<Practice | null | undefined>(undefined);
   const [ups, setUps] = useState<UpacharasResponse | null>(null);
   const [purpose, setPurpose] = useState<Purpose | null>(null);
+  const net = useReconnects();
 
   useEffect(() => {
     let live = true;
@@ -34,7 +36,7 @@ export function usePractice(id: string, lang: Lang, tz: string) {
     return () => {
       live = false;
     };
-  }, [id, lang]);
+  }, [id, lang, net]);
 
   useEffect(() => {
     if (!practice || purpose) return;
@@ -51,7 +53,7 @@ export function usePractice(id: string, lang: Lang, tz: string) {
     return () => {
       live = false;
     };
-  }, [hasUpacharas, lang]);
+  }, [hasUpacharas, lang, net]);
 
   return { practice, ups, purpose, setPurpose, hasUpacharas };
 }
@@ -62,18 +64,21 @@ export function usePractice(id: string, lang: Lang, tz: string) {
  * Panchangam can't be fetched, "late" stays false and the toggle still works.
  */
 export function useSandhya(enabled: boolean, purpose: Purpose | null, lang: Lang, length: Length, place: Place) {
-  const [sd, setSd] = useState<SandhyaResponse | null>(null);
+  const key = `${purpose}|${lang}|${length}`;
+  // Keyed so a reconnect refetch swaps the steps in place without a loading flash.
+  const [got, setGot] = useState<{ key: string; sd: SandhyaResponse } | null>(null);
   const [lateByClock, setLateByClock] = useState(false);
+  const net = useReconnects();
 
   useEffect(() => {
     if (!enabled || !purpose) return;
     let live = true;
-    fetchSandhya(timeOf(purpose), lang, length).then((r) => live && setSd(r));
+    fetchSandhya(timeOf(purpose), lang, length).then((r) => live && setGot({ key, sd: r }));
     return () => {
       live = false;
-      setSd(null);
     };
-  }, [enabled, purpose, lang, length]);
+  }, [enabled, purpose, lang, length, key, net]);
+  const sd = got?.key === key ? got.sd : null;
 
   const lateAfter = sd?.late_after;
   useEffect(() => {

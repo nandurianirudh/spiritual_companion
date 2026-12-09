@@ -4,6 +4,7 @@ import { PLACES } from "../sankalpam/places";
 import { tx } from "../ui/i18n";
 import { useTitle } from "../ui/useTitle";
 import { type Length, type Profile, type Seating, type Threads, useProfile } from "./profile";
+import { useReconnects } from "../api/offline";
 
 const OTHER = "__other__";
 
@@ -20,9 +21,10 @@ export function ProfileScreen() {
   }, [saved.lang, saved.length, saved.theme, saved.patras, saved.seating, saved.threads]);
   const [done, setDone] = useState(false);
   const [gotras, setGotras] = useState<Gotra[]>([]);
+  const net = useReconnects();
   useEffect(() => {
     fetchGotras().then(setGotras);
-  }, []);
+  }, [net]);
   const known = gotras.find((g) => [g.en, g.te, g.id].some((n) => n.toLowerCase() === draft.gotra.trim().toLowerCase()));
   const [other, setOther] = useState(false);
   const gotraChoice = other || (draft.gotra && gotras.length > 0 && !known) ? OTHER : (known?.en ?? "");

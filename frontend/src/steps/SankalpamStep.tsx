@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchSankalpam, type Lang, type Purpose, type SankalpamResult } from "../api/client";
+import { useReconnects } from "../api/offline";
 import { placeOf, useProfile } from "../profile/profile";
 import { href } from "../nav/route";
 import { nowIn } from "../sankalpam/places";
@@ -17,6 +18,7 @@ export function SankalpamStep({ purpose, lang }: { purpose: Purpose; lang: Lang 
   const [blanks, setBlanks] = useState(false);
   const needsName = !purpose.startsWith("sandhya");
   const { name, gotra } = profile;
+  const net = useReconnects();
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -36,7 +38,7 @@ export function SankalpamStep({ purpose, lang }: { purpose: Purpose; lang: Lang 
       ctrl.abort();
       setResult(null);
     };
-  }, [lang, purpose, name, gotra, place, attempt]);
+  }, [lang, purpose, name, gotra, place, attempt, net]);
 
   const retry = () => setAttempt((n) => n + 1);
 

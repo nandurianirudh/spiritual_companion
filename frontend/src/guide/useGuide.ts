@@ -1,17 +1,27 @@
 import { useEffect, useState } from "react";
 import { fetchGuide, type AchamanamResponse, type Lang, type PranayamamResponse } from "../api/client";
+import { useReconnects } from "../api/offline";
 
 export function useGuide<T extends "achamanam" | "pranayamam">(step: T, lang: Lang) {
   type R = T extends "achamanam" ? AchamanamResponse : PranayamamResponse;
-  const [data, setData] = useState<R | null | undefined>(undefined);
+  const key = `${step}|${lang}`;
+  // Keyed so a reconnect refetch swaps the data in place without a loading flash.
+  const [got, setGot] = useState<{ key: string; data: R | null } | undefined>(undefined);
   const [attempt, setAttempt] = useState(0);
+  const net = useReconnects();
   useEffect(() => {
     let live = true;
-    setData(undefined);
-    fetchGuide(step, lang).then((d) => live && setData(d as R | null));
+    fetchGuide(step, lang).then((d) => live && setGot({ key, data: d as R | null }));
     return () => {
       live = false;
     };
-  }, [step, lang, attempt]);
-  return { data, retry: () => setAttempt((a) => a + 1) };
+  }, [step, lang, key, attempt, net]);
+  const data = got?.key === key ? got.data : undefined;
+  return {
+    data,
+    retry: () => {
+      setGot(undefined);
+      setAttempt((a) => a + 1);
+    },
+  };
 }

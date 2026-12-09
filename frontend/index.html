@@ -7,7 +7,8 @@
     <meta name="theme-color" content="#fbf6ee" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- use-credentials: Vercel preview deployments sit behind Vercel sign-in, and a manifest is fetched without cookies by default, so install failed there. -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Saarathi</title>
   </head>

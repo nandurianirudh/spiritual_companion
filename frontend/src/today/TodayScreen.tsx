@@ -7,6 +7,7 @@ import { nowIn } from "../sankalpam/places";
 import { t, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
 import { useTitle } from "../ui/useTitle";
+import { useReconnects } from "../api/offline";
 
 export function TodayScreen() {
   const [profile] = useProfile();
@@ -15,6 +16,7 @@ export function TodayScreen() {
   const { date, time } = nowIn(place.tz);
   const { lang } = profile;
   const tl = lang === "te" ? "te" : undefined;
+  const net = useReconnects();
   useTitle(t(lang, "today"));
   const day = new Intl.DateTimeFormat(lang === "te" ? "te-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: place.tz }).format(new Date());
 
@@ -24,7 +26,7 @@ export function TodayScreen() {
     return () => {
       live = false;
     };
-  }, [lang]);
+  }, [lang, net]);
 
   return (
     <main className="screen">

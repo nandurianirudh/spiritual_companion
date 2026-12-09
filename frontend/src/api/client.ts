@@ -11,7 +11,7 @@
  * or to the bundled sample, and the header shows an offline badge (`offline.ts`).
  * The Sankalpam never falls back to a sample: the UI offers Retry or blanks.
  */
-import { markLive, markOffline } from "./offline";
+import { markLive, markOffline, whenReconnected } from "./offline";
 import type { components } from "./schema";
 import gotrasSample from "./sample-gotras.json";
 import practicesSample from "./sample-practices.json";
@@ -121,11 +121,12 @@ function cachedGet<T>(path: string, isValid: (b: unknown) => b is T, sample: () 
   return p;
 }
 
-/** For tests: forget every cached answer. */
+/** Forget every cached answer (tests, and when the connection comes back so saved copies get replaced). */
 export function clearCache() {
   memo.clear();
   panchangamMemo.clear();
 }
+whenReconnected(clearCache);
 
 // ---- Sankalpam and Panchangam (live only, never cached here) ------------------------
 

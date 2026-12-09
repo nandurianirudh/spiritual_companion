@@ -7,6 +7,7 @@ import { STEP_TITLES, StepView } from "../steps/StepView";
 import { t } from "../ui/i18n";
 import { useTitle } from "../ui/useTitle";
 import { Loading } from "../ui/Loading";
+import { useReconnects } from "../api/offline";
 
 const ITEMS = ["patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "pravara"] as const;
 const BLURBS: Record<(typeof ITEMS)[number], { en: string; te: string }> = {
@@ -24,6 +25,7 @@ export function LibraryScreen({ step }: { step?: string }) {
   const tl = lang === "te" ? "te" : undefined;
   useTitle(step && step in STEP_TITLES ? STEP_TITLES[step]![lang] : step === "sankalpam" ? null : t(lang, "library"));
   const [texts, setTexts] = useState<TextInfo[] | null | undefined>(undefined);
+  const net = useReconnects();
   useEffect(() => {
     if (step) return;
     let live = true;
@@ -31,7 +33,7 @@ export function LibraryScreen({ step }: { step?: string }) {
     return () => {
       live = false;
     };
-  }, [lang, step]);
+  }, [lang, step, net]);
 
   if (step === "sankalpam") return <SankalpamScreen />;
 
