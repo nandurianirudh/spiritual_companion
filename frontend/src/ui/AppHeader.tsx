@@ -38,12 +38,6 @@ export function AppHeader() {
           <path d="M4 11 12 4l8 7M6 9.5V20h4.5v-5h3v5H18V9.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </a>
-      {offline && (
-        <span className="offline-badge" role="status" title={t(lang, "offlineHint")}>
-          {t(lang, "offline")}
-          <span className="sr-only">: {t(lang, "offlineHint")}</span>
-        </span>
-      )}
       <div className="pills">
         <div className="pill" role="group" aria-label="Theme">
           <button type="button" aria-pressed={theme === "light"} aria-label={t(lang, "light")} onClick={() => set({ theme: "light" })}>
@@ -70,6 +64,11 @@ export function AppHeader() {
           </button>
         </div>
       </div>
+      {offline && (
+        <p className="offline-strip" role="status" lang={lang === "te" ? "te" : undefined}>
+          <span className="offline-badge">{t(lang, "offline")}</span> {t(lang, "offlineHint")}
+        </p>
+      )}
     </header>
   );
 }

@@ -108,8 +108,9 @@ body {
 }
 
 .form { display: grid; gap: 14px; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.field { display: grid; gap: 6px; min-width: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.field input { min-width: 0; }
 label { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 
 input, select {
@@ -696,10 +697,11 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind, html[lang="te"] .list-head
 .sd-diagram .lbl.sun { fill: #c26a12; }
 
 /* Offline badge (texts from the copy saved on this device) */
+.topbar { flex-wrap: wrap; }
+.offline-strip { order: 10; flex-basis: 100%; margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
 .offline-badge {
-  margin-left: auto;
-  margin-right: 8px;
-  padding: 2px 10px;
+  display: inline-block;
+  padding: 1px 10px;
   border-radius: 999px;
   background: var(--notice);
   color: var(--ink);
@@ -707,7 +709,6 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind, html[lang="te"] .list-head
   font-size: 0.8rem;
   white-space: nowrap;
 }
-.offline-badge + .pills { margin-left: 0; }
 .sr-only {
   position: absolute;
   width: 1px;

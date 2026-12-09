@@ -138,7 +138,7 @@ function StepList({
                         {i < index ? "✓" : i === index ? "●" : ""}
                       </span>
                       <span>
-                        {i + 1}. {titles[i]}
+                        {k + 1}. {titles[i]}
                       </span>
                     </button>
                   </li>
