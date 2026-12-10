@@ -46,6 +46,7 @@ TEXTS: dict[str, dict] = {
         "pages": "25-27",
     },
     "sharanagati": {"title": {"te": "శరణాగతి", "en": "Śaraṇāgati"}, "kind": "stotra", "pages": "27"},
+    "varadobhava": {"title": {"te": "వరదోభవ", "en": "Varadōbhava"}, "kind": "song", "pages": "79-80"},
     "ramayana_chamaram": {
         "title": {"te": "చామర శ్లోకములు (రామాయణం)", "en": "Cāmara ślōkas (Rāmāyaṇa)"},
         "kind": "stotra",
