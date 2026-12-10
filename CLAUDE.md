@@ -199,7 +199,7 @@ exception without a reason as deliberate as this one.
 
 ### Shodasopachara pooja, recitation texts, Shuddhi
 
-Source: `documents/nityanusthanam_230312_184928.pdf` (Jeeyar trust
+Source: `documents/nityanusthanam_230312_184928.pdf` (Mumukshujana Mahapeetham
 Nityanusandhanam; PDF page == printed page; its text layer is garbage, so
 texts were typed from page images). `rituals/texts/corpus/<id>.py` holds one
 `TEXT` per recitation (suktams, mangalam, mantrapushpam, ashtottarams, songs);

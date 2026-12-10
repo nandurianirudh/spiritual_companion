@@ -1,4 +1,4 @@
-"""పురుష సూక్తము — Nityanusthanam (Jeeyar Educational Trust) appendix, pp.114-119.
+"""పురుష సూక్తము — Nityanusthanam (Mumukshujana Mahapeetham) appendix, pp.114-119.
 
 Typed from the page images (the PDF has no usable text layer). One block per
 rik as the book sets it; shanti opening and closing as printed. Vedic svara

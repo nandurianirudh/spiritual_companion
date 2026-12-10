@@ -156,8 +156,16 @@ recitation box, key frames and GIFs).
   Hidden on Today, Library list, building blocks, single-version texts, You, About.
   This replaces the earlier "toggles on every screen" decision.
 
+## Done: Nityanusandhanam source credit (fixed 2026-12-10)
+
+- [x] `nityanusthanam_230312_184928.pdf` is the Mumukshujana Mahapeetham
+  Nityanusandhanam, not a Jeeyar Educational Trust book (user correction).
+  Code docstrings, corpus README and CLAUDE.md now say so. JET remains the
+  publisher of `book_Books_sandhyavandhanam.pdf` only.
+
 ## Later
 
+- **Vercel Web Analytics** (parked 2026-12-10).
 - **Ashaucha mode:** stop after arghya, with no japa or upasthanam (book Q18).
 - **Short Sandhyavandanam based on the core parts:** arghya, japa ×10 and
   upasthanam (book Q19, Q36). Only if wanted; no source permits skipping

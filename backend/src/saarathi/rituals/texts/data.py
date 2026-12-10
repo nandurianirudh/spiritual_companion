@@ -1,6 +1,6 @@
 """Registry of recitation texts ("inserts") that practices attach to steps.
 
-Every text is typed from Nityanusthanam (Jeeyar Educational Trust;
+Every text is typed from Nityanusthanam (Mumukshujana Mahapeetham;
 documents/nityanusthanam_230312_184928.pdf, PDF page == printed page).
 Wording lives in `corpus/<id>.py`; see corpus/README.md for the format and
 the Short/Long markers. Not priest-verified; no Vedic svara marks yet.
