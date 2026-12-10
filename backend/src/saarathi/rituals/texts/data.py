@@ -58,6 +58,11 @@ TEXTS: dict[str, dict] = {
         "kind": "prayer",
         "pages": "3-6",
     },
+    "gayatri_dhyeya": {
+        "title": {"te": "ధ్యేయస్సదా · గాయత్రీ మంత్రము", "en": "Dhyēyassadā · Gāyatrī mantramu"},
+        "kind": "stotra",
+        "pages": "7",
+    },
     "ramayana_chamaram": {
         "title": {"te": "చామర శ్లోకములు (రామాయణం)", "en": "Cāmara ślōkas (Rāmāyaṇa)"},
         "kind": "stotra",

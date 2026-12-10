@@ -16,7 +16,7 @@ def test_texts_list_has_every_registered_text():
     body = client.get("/v1/texts", params={"lang": "te"}).json()
     assert [t["id"] for t in body["texts"]] == list(TEXTS)
     short = {t["id"] for t in body["texts"] if t["has_short"]}
-    assert short == {"mangalam", "mantrapushpam", "panchayudha"}
+    assert short == {"mangalam", "mantrapushpam", "panchayudha", "gayatri_dhyeya"}
 
 
 @pytest.mark.parametrize("text_id", list(TEXTS))

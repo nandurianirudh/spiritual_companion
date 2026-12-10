@@ -166,9 +166,12 @@ recitation box, key frames and GIFs).
   శరణాగతి (p.27). Panchayudha's Long version ends with శరణాగతి, as the user's
   family recites it; Short is the stotram alone.
 - [x] వరదోభవ (pp.79-80), Telugu Hanuman song, under Songs; typed as printed.
-- [ ] Next texts, one at a time, version to be picked by the user: సమష్టి ప్రార్థన morning/night (pp.3-6), Gayatri with ధ్యేయస్సదా
-  (p.7 or p.187), dhyana slokas (p.8, p.10 or pp.167-168), Gurustuti (pp.1-2,
-  p.9 or pp.169-170).
+- [x] సమష్టి ప్రార్థన, morning (pp.3-5) and night (p.6 + the shared ప్రార్థన),
+  in a new Library group ప్రార్థనలు · Prayers (text kind `prayer`).
+- [x] ధ్యేయస్సదా · గాయత్రీ మంత్రము (p.7): Short = Gayatri only, Long = from the
+  top (user, 2026-12-10).
+- [ ] Next texts, one at a time, version to be picked by the user: dhyana
+  slokas (p.8, p.10 or pp.167-168), Gurustuti (pp.1-2, p.9 or pp.169-170).
 
 ## Later
 
