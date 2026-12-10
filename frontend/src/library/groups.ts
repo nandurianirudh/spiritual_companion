@@ -23,7 +23,7 @@ const SHORT: Record<string, { te: string; en: string }> = {
   yajnopavita: { te: "యజ్ఞోపవీతం", en: "Yajnopavita" },
 };
 
-export type GroupId = "blocks" | "vedic" | "ashtottaram" | "shloka" | "song";
+export type GroupId = "blocks" | "vedic" | "ashtottaram" | "shloka" | "song" | "prayer";
 
 export const GROUP_TITLES: Record<GroupId, { te: string; en: string }> = {
   blocks: { te: "మూల విధులు", en: "Building blocks" },
@@ -31,6 +31,7 @@ export const GROUP_TITLES: Record<GroupId, { te: string; en: string }> = {
   ashtottaram: { te: "అష్టోత్తర శతనామావళులు", en: "Ashtottarams" },
   shloka: { te: "శ్లోకాలు", en: "Shlokas" },
   song: { te: "కీర్తనలు", en: "Songs" },
+  prayer: { te: "ప్రార్థనలు", en: "Prayers" },
 };
 
 export const BLOCKS_NOTE = { te: "ప్రతి కర్మలోని భాగాలు", en: "parts of every rite" };
@@ -87,8 +88,8 @@ export function libraryGroups(
   const where = recitedAt(ups, lang);
   const reciting = practices.filter((p) => p.steps.includes("upacharas"));
   const kindOf = (x: TextInfo): GroupId =>
-    x.kind === "vedic" ? "vedic" : x.kind === "song" ? "song" : ashtottarams.has(x.id) ? "ashtottaram" : "shloka";
-  const order: GroupId[] = ["vedic", "ashtottaram", "shloka", "song"];
+    x.kind === "vedic" ? "vedic" : x.kind === "song" ? "song" : x.kind === "prayer" ? "prayer" : ashtottarams.has(x.id) ? "ashtottaram" : "shloka";
+  const order: GroupId[] = ["vedic", "ashtottaram", "shloka", "song", "prayer"];
   const textGroups = order.map((id) => ({
     id,
     rows: (texts ?? [])

@@ -5,7 +5,8 @@ documents/nityanusthanam_230312_184928.pdf, PDF page == printed page).
 Wording lives in `corpus/<id>.py`; see corpus/README.md for the format and
 the Short/Long markers. Not priest-verified; no Vedic svara marks yet.
 
-kind: vedic (suktam/upanishad), stotra (shloka, ashtottaram), song (Telugu keertana).
+kind: vedic (suktam/upanishad), stotra (shloka, ashtottaram), song (Telugu keertana),
+prayer (Telugu prose prayer).
 """
 
 from __future__ import annotations
@@ -47,6 +48,16 @@ TEXTS: dict[str, dict] = {
     },
     "sharanagati": {"title": {"te": "శరణాగతి", "en": "Śaraṇāgati"}, "kind": "stotra", "pages": "27"},
     "varadobhava": {"title": {"te": "వరదోభవ", "en": "Varadōbhava"}, "kind": "song", "pages": "79-80"},
+    "samashti_prarthana_pratah": {
+        "title": {"te": "సమష్టి ప్రార్థన · ప్రాతఃకాలం", "en": "Samaṣṭi prārthana · Prātaḥkālam"},
+        "kind": "prayer",
+        "pages": "3-5",
+    },
+    "samashti_prarthana_ratri": {
+        "title": {"te": "సమష్టి ప్రార్థన · రాత్రి", "en": "Samaṣṭi prārthana · Rātri"},
+        "kind": "prayer",
+        "pages": "3-6",
+    },
     "ramayana_chamaram": {
         "title": {"te": "చామర శ్లోకములు (రామాయణం)", "en": "Cāmara ślōkas (Rāmāyaṇa)"},
         "kind": "stotra",
