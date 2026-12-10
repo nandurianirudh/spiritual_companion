@@ -40,6 +40,12 @@ TEXTS: dict[str, dict] = {
     },
     "mangalam": {"title": {"te": "మంగళం", "en": "Maṅgaḷam"}, "kind": "stotra", "pages": "93-98"},
     "mantrapushpam": {"title": {"te": "మంత్రపుష్పం", "en": "Mantrapuṣpam"}, "kind": "vedic", "pages": "130-140"},
+    "panchayudha": {
+        "title": {"te": "పంచాయుధ స్తోత్రము", "en": "Pañcāyudha stōtram"},
+        "kind": "stotra",
+        "pages": "25-27",
+    },
+    "sharanagati": {"title": {"te": "శరణాగతి", "en": "Śaraṇāgati"}, "kind": "stotra", "pages": "27"},
     "ramayana_chamaram": {
         "title": {"te": "చామర శ్లోకములు (రామాయణం)", "en": "Cāmara ślōkas (Rāmāyaṇa)"},
         "kind": "stotra",

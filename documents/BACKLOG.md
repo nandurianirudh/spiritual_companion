@@ -162,6 +162,13 @@ recitation box, key frames and GIFs).
   Nityanusandhanam, not a Jeeyar Educational Trust book (user correction).
   Code docstrings, corpus README and CLAUDE.md now say so. JET remains the
   publisher of `book_Books_sandhyavandhanam.pdf` only.
+- [x] New Library texts (user OK 2026-12-10): పంచాయుధ స్తోత్రము (pp.25-26) and
+  శరణాగతి (p.27). Panchayudha's Long version ends with శరణాగతి, as the user's
+  family recites it; Short is the stotram alone.
+- [ ] Next texts, one at a time, version to be picked by the user: వరదోభవ
+  (pp.79-80), సమష్టి ప్రార్థన morning/night (pp.3-6), Gayatri with ధ్యేయస్సదా
+  (p.7 or p.187), dhyana slokas (p.8, p.10 or pp.167-168), Gurustuti (pp.1-2,
+  p.9 or pp.169-170).
 
 ## Later
 
