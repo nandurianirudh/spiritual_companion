@@ -156,8 +156,31 @@ recitation box, key frames and GIFs).
   Hidden on Today, Library list, building blocks, single-version texts, You, About.
   This replaces the earlier "toggles on every screen" decision.
 
+## Done: Nityanusandhanam source credit (fixed 2026-12-10)
+
+- [x] `nityanusthanam_230312_184928.pdf` is the Mumukshujana Mahapeetham
+  Nityanusandhanam, not a Jeeyar Educational Trust book (user correction).
+  Code docstrings, corpus README and CLAUDE.md now say so. JET remains the
+  publisher of `book_Books_sandhyavandhanam.pdf` only.
+- [x] New Library texts (user OK 2026-12-10): పంచాయుధ స్తోత్రము (pp.25-26) and
+  శరణాగతి (p.27). Panchayudha's Long version ends with శరణాగతి, as the user's
+  family recites it; Short is the stotram alone.
+- [x] వరదోభవ (pp.79-80), Telugu Hanuman song, under Songs; typed as printed.
+- [x] సమష్టి ప్రార్థన, morning (pp.3-5) and night (p.6 + the shared ప్రార్థన),
+  in a new Library group ప్రార్థనలు · Prayers (text kind `prayer`).
+- [x] ధ్యేయస్సదా · గాయత్రీ మంత్రము (p.7): Short = Gayatri only, Long = from the
+  top plus p.187's శాంతి మంత్రము (user, 2026-12-10).
+- [x] గురుస్తుతి 1 (భక్తావతంస…, p.9, 5 verses) and గురుస్తుతి 2 (ఆరాధ్యమో…, p.1,
+  6 verses). యో నిత్యమచ్యుత…, భూతం సరశ్చ…, అస్మద్దేశిక… belong to the dhyana slokas.
+- [x] ధ్యాన శ్లోకాలు group (kind `dhyana`): 8 separate slokas, one row each
+  (శ్రీశైలేశ, లక్ష్మీనాథ, యో నిత్యమచ్యుత, మాతా పితా, భూతం సరశ్చ, అస్మద్దేశిక,
+  సవ్యం పాదం, లక్ష్మీం క్షీర). No Gurustuti verses here (user, 2026-12-11).
+- [x] Short ⓘ note per dhyana sloka (whom it praises, author), Library page only;
+  texts can carry an optional lang-keyed `note` (user OK 2026-12-11).
+
 ## Later
 
+- **Vercel Web Analytics** (parked 2026-12-10).
 - **Ashaucha mode:** stop after arghya, with no japa or upasthanam (book Q18).
 - **Short Sandhyavandanam based on the core parts:** arghya, japa ×10 and
   upasthanam (book Q19, Q36). Only if wanted; no source permits skipping

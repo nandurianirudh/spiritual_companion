@@ -58,6 +58,7 @@ def _meta(text_id: str, lang: str) -> dict[str, object]:
         "kind": t["kind"],
         "source": f"{SOURCE[lang]} p.{t['pages']}",
         "has_short": has_short(text_id),
+        "note": t["note"][lang] if "note" in t else None,
     }
 
 

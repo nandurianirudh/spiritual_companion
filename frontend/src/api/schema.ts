@@ -845,7 +845,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "vedic" | "stotra" | "song";
+            kind: "vedic" | "stotra" | "song" | "prayer" | "dhyana";
             /**
              * Source
              * @description Book and page(s) the text is typed from.
@@ -856,6 +856,11 @@ export interface components {
              * @description True if `length=short` gives a shorter version.
              */
             has_short: boolean;
+            /**
+             * Note
+             * @description Short note about the text (whom it praises, author), in `lang`.
+             */
+            note?: string | null;
             /**
              * Length
              * @enum {string}
@@ -880,7 +885,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "vedic" | "stotra" | "song";
+            kind: "vedic" | "stotra" | "song" | "prayer" | "dhyana";
             /**
              * Source
              * @description Book and page(s) the text is typed from.
@@ -891,6 +896,11 @@ export interface components {
              * @description True if `length=short` gives a shorter version.
              */
             has_short: boolean;
+            /**
+             * Note
+             * @description Short note about the text (whom it praises, author), in `lang`.
+             */
+            note?: string | null;
         };
         /** TextRef */
         TextRef: {

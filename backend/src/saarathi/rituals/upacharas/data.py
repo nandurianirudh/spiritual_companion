@@ -1,5 +1,5 @@
 """Shodasopachara pooja: the 16 upacharas, from Nityanusthanam pp.82-99
-(Jeeyar Educational Trust; PDF page == printed page).
+(Mumukshujana Mahapeetham; PDF page == printed page).
 
 The book lists ~23 offerings; the user chose the customary 16 Telugu
 grouping (2026-12-08), with the book's smaller offerings as sub-steps inside

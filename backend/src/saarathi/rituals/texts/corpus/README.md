@@ -1,7 +1,7 @@
 # Text corpus
 
 Typed from page images of `documents/nityanusthanam_230312_184928.pdf`
-(Jeeyar trust Nityanusandhanam; its PDF text layer is unusable). Each module
+(Mumukshujana Mahapeetham Nityanusandhanam; its PDF text layer is unusable). Each module
 holds one `TEXT` string with the source page(s) in its docstring.
 
 Format: verses are separated by a blank line, lines within a verse by a newline.
