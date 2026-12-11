@@ -857,6 +857,11 @@ export interface components {
              */
             has_short: boolean;
             /**
+             * Note
+             * @description Short note about the text (whom it praises, author), in `lang`.
+             */
+            note?: string | null;
+            /**
              * Length
              * @enum {string}
              */
@@ -891,6 +896,11 @@ export interface components {
              * @description True if `length=short` gives a shorter version.
              */
             has_short: boolean;
+            /**
+             * Note
+             * @description Short note about the text (whom it praises, author), in `lang`.
+             */
+            note?: string | null;
         };
         /** TextRef */
         TextRef: {

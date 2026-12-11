@@ -175,7 +175,8 @@ recitation box, key frames and GIFs).
 - [x] ధ్యాన శ్లోకాలు group (kind `dhyana`): 8 separate slokas, one row each
   (శ్రీశైలేశ, లక్ష్మీనాథ, యో నిత్యమచ్యుత, మాతా పితా, భూతం సరశ్చ, అస్మద్దేశిక,
   సవ్యం పాదం, లక్ష్మీం క్షీర). No Gurustuti verses here (user, 2026-12-11).
-- [ ] Short note per dhyana sloka (whom it praises, author): wording awaiting user OK.
+- [x] Short ⓘ note per dhyana sloka (whom it praises, author), Library page only;
+  texts can carry an optional lang-keyed `note` (user OK 2026-12-11).
 
 ## Later
 

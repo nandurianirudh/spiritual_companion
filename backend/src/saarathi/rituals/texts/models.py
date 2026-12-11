@@ -13,6 +13,7 @@ class TextInfo(BaseModel):
     kind: Literal["vedic", "stotra", "song", "prayer", "dhyana"]
     source: str = Field(description="Book and page(s) the text is typed from.")
     has_short: bool = Field(description="True if `length=short` gives a shorter version.")
+    note: str | None = Field(default=None, description="Short note about the text (whom it praises, author), in `lang`.")
 
 
 class Texts(BaseModel):

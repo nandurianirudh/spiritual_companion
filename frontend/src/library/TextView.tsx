@@ -69,6 +69,12 @@ export function TextView({ id }: { id: string }) {
               {text.source}
               {text.has_short && ` · ${t(lang, text.length === "short" ? "short" : "long")}`}
             </p>
+            {text.note && (
+              <p className="text-note" lang={tl}>
+                <span aria-hidden="true">ⓘ </span>
+                {text.note}
+              </p>
+            )}
             <div className="text-full">
               {text.verses.map((v, i) => (
                 <Verse key={i} lines={v} lang={lang} />
