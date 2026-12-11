@@ -63,6 +63,8 @@ TEXTS: dict[str, dict] = {
         "kind": "stotra",
         "pages": "7, 187",
     },
+    "gurustuti_1": {"title": {"te": "గురుస్తుతి 1", "en": "Gurustuti 1"}, "kind": "stotra", "pages": "9"},
+    "gurustuti_2": {"title": {"te": "గురుస్తుతి 2", "en": "Gurustuti 2"}, "kind": "stotra", "pages": "1"},
     "ramayana_chamaram": {
         "title": {"te": "చామర శ్లోకములు (రామాయణం)", "en": "Cāmara ślōkas (Rāmāyaṇa)"},
         "kind": "stotra",

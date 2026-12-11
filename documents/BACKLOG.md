@@ -170,8 +170,9 @@ recitation box, key frames and GIFs).
   in a new Library group ప్రార్థనలు · Prayers (text kind `prayer`).
 - [x] ధ్యేయస్సదా · గాయత్రీ మంత్రము (p.7): Short = Gayatri only, Long = from the
   top plus p.187's శాంతి మంత్రము (user, 2026-12-10).
-- [ ] Next texts, one at a time, version to be picked by the user: dhyana
-  slokas (p.8, p.10 or pp.167-168), Gurustuti (pp.1-2, p.9 or pp.169-170).
+- [x] గురుస్తుతి 1 (భక్తావతంస…, p.9, 5 verses) and గురుస్తుతి 2 (ఆరాధ్యమో…, p.1,
+  6 verses). యో నిత్యమచ్యుత…, భూతం సరశ్చ…, అస్మద్దేశిక… belong to the dhyana slokas.
+- [ ] Next: dhyana slokas (p.8, p.10 or pp.167-168), version to be picked.
 
 ## Later
 
