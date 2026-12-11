@@ -172,7 +172,10 @@ recitation box, key frames and GIFs).
   top plus p.187's శాంతి మంత్రము (user, 2026-12-10).
 - [x] గురుస్తుతి 1 (భక్తావతంస…, p.9, 5 verses) and గురుస్తుతి 2 (ఆరాధ్యమో…, p.1,
   6 verses). యో నిత్యమచ్యుత…, భూతం సరశ్చ…, అస్మద్దేశిక… belong to the dhyana slokas.
-- [ ] Next: dhyana slokas (p.8, p.10 or pp.167-168), version to be picked.
+- [x] ధ్యాన శ్లోకాలు group (kind `dhyana`): 8 separate slokas, one row each
+  (శ్రీశైలేశ, లక్ష్మీనాథ, యో నిత్యమచ్యుత, మాతా పితా, భూతం సరశ్చ, అస్మద్దేశిక,
+  సవ్యం పాదం, లక్ష్మీం క్షీర). No Gurustuti verses here (user, 2026-12-11).
+- [ ] Short note per dhyana sloka (whom it praises, author): wording awaiting user OK.
 
 ## Later
 

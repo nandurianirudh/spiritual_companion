@@ -6,7 +6,7 @@ Wording lives in `corpus/<id>.py`; see corpus/README.md for the format and
 the Short/Long markers. Not priest-verified; no Vedic svara marks yet.
 
 kind: vedic (suktam/upanishad), stotra (shloka, ashtottaram), song (Telugu keertana),
-prayer (Telugu prose prayer).
+prayer (Telugu prose prayer), dhyana (one dhyana sloka each).
 """
 
 from __future__ import annotations
@@ -65,6 +65,14 @@ TEXTS: dict[str, dict] = {
     },
     "gurustuti_1": {"title": {"te": "గురుస్తుతి 1", "en": "Gurustuti 1"}, "kind": "stotra", "pages": "9"},
     "gurustuti_2": {"title": {"te": "గురుస్తుతి 2", "en": "Gurustuti 2"}, "kind": "stotra", "pages": "1"},
+    "dhyana_srisailesa": {"title": {"te": "శ్రీశైలేశ దయాపాత్రం", "en": "Śrīśailēśa dayāpātraṁ"}, "kind": "dhyana", "pages": "8"},
+    "dhyana_lakshminatha": {"title": {"te": "లక్ష్మీనాథ సమారంభాం", "en": "Lakṣmīnātha samāraṁbhāṁ"}, "kind": "dhyana", "pages": "8"},
+    "dhyana_yo_nityam": {"title": {"te": "యో నిత్యమచ్యుత", "en": "Yō nityamacyuta"}, "kind": "dhyana", "pages": "8"},
+    "dhyana_mata_pita": {"title": {"te": "మాతా పితా యువతయః", "en": "Mātā pitā yuvatayaḥ"}, "kind": "dhyana", "pages": "8"},
+    "dhyana_bhutam_sarascha": {"title": {"te": "భూతం సరశ్చ", "en": "Bhūtaṁ saraśca"}, "kind": "dhyana", "pages": "8"},
+    "dhyana_asmaddesika": {"title": {"te": "అస్మద్దేశిక", "en": "Asmaddēśika"}, "kind": "dhyana", "pages": "168"},
+    "dhyana_savyam_padam": {"title": {"te": "సవ్యం పాదం", "en": "Savyaṁ pādaṁ"}, "kind": "dhyana", "pages": "10"},
+    "dhyana_lakshmim_ksheera": {"title": {"te": "లక్ష్మీం క్షీరసముద్రరాజతనయాం", "en": "Lakṣmīṁ kṣīrasamudra"}, "kind": "dhyana", "pages": "10"},
     "ramayana_chamaram": {
         "title": {"te": "చామర శ్లోకములు (రామాయణం)", "en": "Cāmara ślōkas (Rāmāyaṇa)"},
         "kind": "stotra",

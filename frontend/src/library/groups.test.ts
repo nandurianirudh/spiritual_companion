@@ -24,9 +24,9 @@ describe("library groups", () => {
   });
 
   it("orders groups and sorts texts by kind, ashtottarams apart from other stotras", () => {
-    const texts = [text("purusha_suktam", "vedic"), text("rama_ashtottaram", "stotra"), text("mangalam", "stotra"), text("lali", "song"), text("samashti_prarthana_pratah", "prayer")];
+    const texts = [text("purusha_suktam", "vedic"), text("rama_ashtottaram", "stotra"), text("mangalam", "stotra"), text("lali", "song"), text("samashti_prarthana_pratah", "prayer"), text("dhyana_srisailesa", "dhyana")];
     const groups = libraryGroups("en", titles, practices, texts, ups);
-    expect(groups.map((g) => g.id)).toEqual(["blocks", "vedic", "ashtottaram", "shloka", "song", "prayer"]);
+    expect(groups.map((g) => g.id)).toEqual(["blocks", "vedic", "ashtottaram", "shloka", "dhyana", "song", "prayer"]);
     expect(groups[0]!.rows.map((r) => r.id)).toEqual([...BLOCKS]);
     expect(groups.find((g) => g.id === "shloka")!.rows.map((r) => r.id)).toEqual(["mangalam"]);
     expect(groups.find((g) => g.id === "song")!.rows[0]!.tags).toEqual(["Pooja"]);

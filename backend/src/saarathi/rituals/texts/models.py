@@ -10,7 +10,7 @@ from saarathi.core.types import Length
 class TextInfo(BaseModel):
     id: str
     title: str = Field(description="Display name, in `lang`.")
-    kind: Literal["vedic", "stotra", "song", "prayer"]
+    kind: Literal["vedic", "stotra", "song", "prayer", "dhyana"]
     source: str = Field(description="Book and page(s) the text is typed from.")
     has_short: bool = Field(description="True if `length=short` gives a shorter version.")
 
