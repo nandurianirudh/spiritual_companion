@@ -87,10 +87,14 @@ const L = {
   patraSetup: { te: "పాత్రల అమరిక", en: "Vessel setup" },
   patras: { te: "పాత్రలు", en: "Patras" },
   patrasHint: {
-    te: "5 = పాద్య, అర్ఘ్య, ఆచమనీయ, స్నానీయ, శుద్ధోదక పాత్రలు + ప్రతిగ్రహ. 2 = పూజా జలం + ప్రతిగ్రహ.",
-    en: "5 = padya, arghya, achamaniya, snaniya, shuddhodaka + pratigraha. 2 = pooja water + pratigraha.",
+    te: "5 = అర్ఘ్య, పాద్య, ఆచమనీయ, స్నానీయ, శుద్ధోదక పాత్రలు + ప్రతిగ్రహ. 2 = పూజా జలం + ప్రతిగ్రహ.",
+    en: "5 = arghya, padya, achamaniya, snaniya, shuddhodaka + pratigraha. 2 = pooja water + pratigraha.",
   },
   seating: { te: "మీరు కూర్చునే విధం", en: "Seating" },
+  seatingHint: {
+    te: "గ్రంథం ప్రకారం ఆరాధకులు స్వామికి కుడివైపున కూర్చుంటారు, అంటే స్వామి మీ ఎడమవైపు. పాత్రలు అవే చోట్ల ఉంటాయి; చిత్రం మీరు కూర్చున్న వైపు నుండి కనిపిస్తుంది. దీన్ని ఇక్కడ గానీ, మీరు ట్యాబ్‌లో గానీ మార్చవచ్చు.",
+    en: "The book seats you at the Lord's right, so the Lord is on your left. The vessels stay where they are; the picture turns to match your seat. Change this here or in the You tab.",
+  },
   facingLord: { te: "స్వామికి ఎదురుగా", en: "facing the Lord" },
   lordOnLeft: { te: "స్వామి ఎడమవైపు", en: "Lord on your left" },
   yourAchamana: { te: "మీ ఆచమన పాత్ర", en: "your achamana patra" },
@@ -105,8 +109,8 @@ const L = {
     en: "Pour every offering into the pratigraha; after the pooja that water is the theertham.",
   },
   patraSource: {
-    te: "శ్రీవైష్ణవ తిరువారాధన క్రమం ఆధారంగా; పండితుల పరిశీలన కావాలి.",
-    en: "From Sri Vaishnava thiruvaradhanam write-ups; pending priest review.",
+    te: "తిరువారాధన క్రమం ఆధారంగా: అర్ఘ్యం 1, పాద్యం 2, ఆచమనీయం 3 ఉద్ధరిణులు; ప్రతి ఉపచారం తరువాత ఉద్ధరిణిని శుద్ధోదకంలో ఒకసారి కడగాలి. పండితుల పరిశీలన కావాలి.",
+    en: "From the thiruvaradhanam kramam: arghya 1, padya 2, achamaniya 3 spoons; rinse the uddharini in shuddhodakam once after each offering. Pending priest review.",
   },
   // Errors (user decision 2026-12-09: non-technical, both scripts, never block a flow)
   rateLimited: { te: "చాలా అభ్యర్థనలు వచ్చాయి. ఒక నిమిషం తరువాత మళ్ళీ ప్రయత్నించండి.", en: "Too many requests. Try again in a minute." },

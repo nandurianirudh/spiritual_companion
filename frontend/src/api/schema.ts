@@ -624,7 +624,7 @@ export interface components {
             target: "pratigraha" | "lord";
             /**
              * Times
-             * @description Uddharini spoons: padya 1, arghya 2, achamaniya 3, snaniya 1.
+             * @description Uddharini spoons: arghya 1, padya 2, achamaniya 3, snaniya 1.
              * @default 1
              */
             times: number;
@@ -1036,7 +1036,7 @@ export interface components {
              * Position
              * @enum {string}
              */
-            position: "near_right" | "near_left" | "far_left" | "far_right" | "centre" | "toward_lord";
+            position: "lord_side" | "left" | "centre" | "right" | "your_side" | "your_side_right";
             /** Name */
             name: string;
             /**

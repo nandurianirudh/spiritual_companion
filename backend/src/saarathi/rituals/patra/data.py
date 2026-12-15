@@ -1,14 +1,19 @@
 """Panchapatra (vessel) setup for Shodasopachara pooja.
 
-Neither of the user's books describes the vessel layout, so this follows
-Sri Vaishnava thiruvaradhanam write-ups (user-approved 2026-12-08):
-- positions: Oppiliappan list, Laghu ThiruvArAdhanam
-  (ibiblio.org/sripedia/oppiliappan/archives/jan05/msg00064.html), redrawn
-  relative to the performer: arghya near right, padya near left (clockwise),
-  achamaniya far left, snaniya far right, shuddhodaka (sarvartha toyam) centre,
-  pratigraha between the plate and the Lord;
-- uses: granthams.koyil.org srivaishnava-thiruvaradhanam (vessel 4 =
-  snaniya, madhuvargam, paniya) and ramanuja.org bhakti dec98/0158 (water
+Source: Sripathi Stutimala (book_Books_Sripathi_Stutimala_Telugu-1.pdf, the
+reviewer's book; printed page = PDF page - 10), తిరువారాధన క్రమము pp.22-36
+(user decision 2026-12-15, after a ritual expert's review):
+- positions: p.23 "పంచపాత్రలను ఉంచు క్రమము", a 3x3 grid with the Lord at the
+  top: స్నాన (పూర్ణజలకుంభం) top centre; అర్ఘ్య, పాద్య, ఆచమన across the middle;
+  శుద్ధజల bottom centre, పతద్గ్రహపాత్ర bottom right. Positions below are named
+  in that frame, i.e. as seen sitting FACING the Lord (the app's default). The
+  book seats the performer at the Lord's right (p.29 item 26), so the Lord is on
+  their left; the UI rotates the same layout for that seating;
+- spoons: p.33, arghya once, padya twice, achamana thrice (also acharya.org
+  thiruvArAdhana-kramam and srivaishnavam.com/aradhana.htm); the uddharini is
+  rinsed in shuddhodaka once after each offering (p.28 item 13, p.33);
+- uses: granthams.koyil.org srivaishnava-thiruvaradhanam (snaniya vessel also
+  serves madhuvargam and paniya) and ramanuja.org bhakti dec98/0158 (water
   collected in the pratigraha is the theertham given afterwards).
 The 2-patra set (pooja water + pratigraha) is our adaptation (user-approved).
 Pending priest review.
@@ -22,13 +27,12 @@ from __future__ import annotations
 COUNTS = (5, 2)
 
 # id -> uddharini spoons per offering (`times`, offering vessels only), Telugu
-# name, uses. Spoons are the user's family practice (2026-12-08): padya 1,
-# arghya 2, achamaniya and shuddhachamaniya 3, snaniya 1; the uddharini is rinsed
-# in shuddhodaka after every spoon. (ramanuja.org bhakti dec98/0158 gives
-# arghya 1, padya 2, achamaniya 3 and notes counts vary by tradition.)
+# name, uses. Spoons per Sripathi Stutimala p.33 (user decision 2026-12-15,
+# replacing the 2026-12-08 family counts): arghya 1, padya 2, achamaniya and
+# shuddhachamaniya 3, snaniya 1.
 VESSELS: dict[str, dict] = {
-    "arghyam": {"times": 2, "te": "అర్ఘ్యం", "use_te": "హస్తములకు", "use_en": "for the hands"},
-    "padyam": {"times": 1, "te": "పాద్యం", "use_te": "పాదములకు", "use_en": "for the feet"},
+    "arghyam": {"times": 1, "te": "అర్ఘ్యం", "use_te": "హస్తములకు", "use_en": "for the hands"},
+    "padyam": {"times": 2, "te": "పాద్యం", "use_te": "పాదములకు", "use_en": "for the feet"},
     "achamaniyam": {"times": 3, "te": "ఆచమనీయం", "use_te": "ఆచమనమునకు", "use_en": "to sip"},
     "snaniyam": {
         "times": 1,
@@ -49,21 +53,21 @@ VESSELS: dict[str, dict] = {
     },
 }
 
-# Positions relative to the performer, looking at the plate:
-# near_right/near_left/far_left/far_right/centre on the plate, and
-# "toward_lord" = between the plate and the Lord.
+# Cells of the book's 3x3 grid, seen facing the Lord (Lord beyond the top row):
+# lord_side = top centre, left / centre / right = middle row,
+# your_side = bottom centre, your_side_right = bottom right.
 LAYOUTS: dict[int, tuple[tuple[str, str, str], ...]] = {
     # (vessel id, number shown, position)
     5: (
-        ("arghyam", "1", "near_right"),
-        ("padyam", "2", "near_left"),
-        ("achamaniyam", "3", "far_left"),
-        ("snaniyam", "4", "far_right"),
-        ("shuddhodakam", "5", "centre"),
-        ("pratigraha", "P", "toward_lord"),
+        ("arghyam", "1", "left"),
+        ("padyam", "2", "centre"),
+        ("achamaniyam", "3", "right"),
+        ("snaniyam", "4", "lord_side"),
+        ("shuddhodakam", "5", "your_side"),
+        ("pratigraha", "P", "your_side_right"),
     ),
     2: (
-        ("pooja_jalam", "1", "near_right"),
-        ("pratigraha", "2", "toward_lord"),
+        ("pooja_jalam", "1", "centre"),
+        ("pratigraha", "2", "your_side_right"),
     ),
 }

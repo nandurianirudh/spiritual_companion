@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { UpacharaItem } from "../api/client";
-import { moveFor, waterItems } from "./patra";
+import { DROP, moveFor, rinseAt, START, waterItems } from "./patra";
 
 describe("moveFor", () => {
-  it("5 patras: the tagged vessel to the pratigraha, then rinse", () => {
+  it("5 patras: the tagged vessel to the pratigraha, then one rinse", () => {
     expect(moveFor({ source: "padyam", target: "pratigraha", times: 2 }, 5)).toEqual({ source: "padyam", target: "pratigraha", rinse: true, times: 2 });
   });
   it("abhishekam goes onto the Lord with no rinse", () => {
@@ -27,5 +27,11 @@ describe("waterItems", () => {
       { type: "offering", lines: ["c"], patra: { source: "snaniyam", target: "lord" } },
     ] as UpacharaItem[];
     expect(waterItems(items)).toEqual([1, 3]);
+  });
+});
+
+describe("rinseAt", () => {
+  it("rinses once, after the last spoon", () => {
+    expect(rinseAt({ source: "achamaniyam", target: "pratigraha", rinse: true, times: 3 })).toBeCloseTo(START + 3 * DROP);
   });
 });

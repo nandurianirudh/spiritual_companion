@@ -18,9 +18,12 @@ from __future__ import annotations
 
 FORMULA = ("సమస్త పరివార సమేతాయ", "సర్వదివ్యమంగళ స్వరూపాయ", "శ్రీమతే నారాయణాయ నమః ।")
 
-_PADYA_ARGHYA_ACHAMANA = (
-    ("offer", "పాదయోః పాద్యం సమర్పయామి ॥", "padyam"),
+# Arghya before padya: Sripathi Stutimala p.33 and the Sri Vaishnava
+# thiruvaradhanam kramams (user decision 2026-12-15); Nityanusthanam p.83 has
+# padya first. The offering lines themselves are Nityanusthanam's.
+_ARGHYA_PADYA_ACHAMANA = (
     ("offer", "హస్తయోః అర్ఘ్యం సమర్పయామి ॥", "arghyam"),
+    ("offer", "పాదయోః పాద్యం సమర్పయామి ॥", "padyam"),
     ("offer", "ముఖే ఆచమనీయం సమర్పయామి ॥", "achamaniyam"),
 )
 
@@ -47,18 +50,18 @@ UPACHARAS: tuple[dict, ...] = (
         "items": (("offer", "స్వాగతం సమర్పయామి ॥"), ("offer", "రత్నఖచిత దివ్యసింహాసనం సమర్పయామి ॥")),
     },
     {
-        "id": "padyam",
-        "title": {"te": "పాద్యం", "en": "Pādyam"},
-        "instruction": {"te": "పాదములకు జలము సమర్పించవలెను.", "en": "Offer water at the feet."},
-        "pages": "83",
-        "items": (("offer", "పాదయోః పాద్యం సమర్పయామి ॥", "padyam"),),
-    },
-    {
         "id": "arghyam",
         "title": {"te": "అర్ఘ్యం", "en": "Arghyam"},
         "instruction": {"te": "హస్తములకు జలము సమర్పించవలెను.", "en": "Offer water to the hands."},
         "pages": "83",
         "items": (("offer", "హస్తయోః అర్ఘ్యం సమర్పయామి ॥", "arghyam"),),
+    },
+    {
+        "id": "padyam",
+        "title": {"te": "పాద్యం", "en": "Pādyam"},
+        "instruction": {"te": "పాదములకు జలము సమర్పించవలెను.", "en": "Offer water at the feet."},
+        "pages": "83",
+        "items": (("offer", "పాదయోః పాద్యం సమర్పయామి ॥", "padyam"),),
     },
     {
         "id": "achamaniyam",
@@ -121,7 +124,7 @@ UPACHARAS: tuple[dict, ...] = (
             ("offer", "సర్వాలంకారాన్ సమర్పయామి ॥"),
             ("offer", "పుష్పైః పూజయామి ॥"),
             ("ashtottaram",),
-            *_PADYA_ARGHYA_ACHAMANA,
+            *_ARGHYA_PADYA_ACHAMANA,
         ),
     },
     {
@@ -147,7 +150,7 @@ UPACHARAS: tuple[dict, ...] = (
             ("offer", "భోజ్యాసనం సమర్పయామి ॥"),
             ("line", "నివేదనం ॥"),
             ("offer", "మధ్యే మధ్యే పానీయం సమర్పయామి ॥", "snaniyam"),
-            *_PADYA_ARGHYA_ACHAMANA,
+            *_ARGHYA_PADYA_ACHAMANA,
         ),
     },
     {

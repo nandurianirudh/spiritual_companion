@@ -13,7 +13,8 @@ class PatraCount(IntEnum):
     two = 2
 
 
-Position = Literal["near_right", "near_left", "far_left", "far_right", "centre", "toward_lord"]
+# Cells of Sripathi Stutimala's p.23 grid, named as seen facing the Lord (see data.py).
+Position = Literal["lord_side", "left", "centre", "right", "your_side", "your_side_right"]
 
 
 class Vessel(BaseModel):
@@ -33,4 +34,4 @@ class Patra(BaseModel):
 class PatraMove(BaseModel):
     source: str = Field(description="5-patra vessel id (`/v1/patra`); with 2 patras it is always pooja_jalam.")
     target: Literal["pratigraha", "lord"] = Field(description="lord = abhishekam.")
-    times: int = Field(1, description="Uddharini spoons: padya 1, arghya 2, achamaniya 3, snaniya 1.")
+    times: int = Field(1, description="Uddharini spoons: arghya 1, padya 2, achamaniya 3, snaniya 1.")

@@ -151,7 +151,7 @@ export function UpacharaCard({
       </p>
       {water.length > 0 && patra && (
         <div className="patra-mini">
-          <PatraDiagram vessels={patra.vessels} count={patras} seating={seating} move={curMove} playKey={playKey} lang={lang} />
+          <PatraDiagram vessels={patra.vessels} seating={seating} move={curMove} playKey={playKey} lang={lang} />
           {curIndex !== undefined && (
             <button type="button" className="patra-replay" onClick={() => play(curIndex)}>
               ↻ {t(lang, "replay")}

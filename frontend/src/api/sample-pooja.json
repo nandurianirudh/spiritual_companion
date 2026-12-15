@@ -90,32 +90,8 @@
           ]
         },
         {
-          "id": "padyam",
-          "n": 4,
-          "title": "పాద్యం",
-          "instruction": "పాదములకు జలము సమర్పించవలెను.",
-          "pages": "83",
-          "items": [
-            {
-              "type": "offering",
-              "formula": true,
-              "lines": [
-                "పాదయోః పాద్యం సమర్పయామి ॥"
-              ],
-              "text_id": null,
-              "title": null,
-              "long_only": false,
-              "patra": {
-                "source": "padyam",
-                "target": "pratigraha",
-                "times": 1
-              }
-            }
-          ]
-        },
-        {
           "id": "arghyam",
-          "n": 5,
+          "n": 4,
           "title": "అర్ఘ్యం",
           "instruction": "హస్తములకు జలము సమర్పించవలెను.",
           "pages": "83",
@@ -131,6 +107,30 @@
               "long_only": false,
               "patra": {
                 "source": "arghyam",
+                "target": "pratigraha",
+                "times": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "padyam",
+          "n": 5,
+          "title": "పాద్యం",
+          "instruction": "పాదములకు జలము సమర్పించవలెను.",
+          "pages": "83",
+          "items": [
+            {
+              "type": "offering",
+              "formula": true,
+              "lines": [
+                "పాదయోః పాద్యం సమర్పయామి ॥"
+              ],
+              "text_id": null,
+              "title": null,
+              "long_only": false,
+              "patra": {
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -410,13 +410,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "పాదయోః పాద్యం సమర్పయామి ॥"
+                "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "padyam",
+                "source": "arghyam",
                 "target": "pratigraha",
                 "times": 1
               }
@@ -425,13 +425,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
+                "పాదయోః పాద్యం సమర్పయామి ॥"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "arghyam",
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -556,13 +556,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "పాదయోః పాద్యం సమర్పయామి ॥"
+                "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "padyam",
+                "source": "arghyam",
                 "target": "pratigraha",
                 "times": 1
               }
@@ -571,13 +571,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
+                "పాదయోః పాద్యం సమర్పయామి ॥"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "arghyam",
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -776,23 +776,23 @@
           {
             "id": "arghyam",
             "num": "1",
-            "position": "near_right",
+            "position": "left",
             "name": "అర్ఘ్యం",
             "use": "హస్తములకు",
-            "times": 2
+            "times": 1
           },
           {
             "id": "padyam",
             "num": "2",
-            "position": "near_left",
+            "position": "centre",
             "name": "పాద్యం",
             "use": "పాదములకు",
-            "times": 1
+            "times": 2
           },
           {
             "id": "achamaniyam",
             "num": "3",
-            "position": "far_left",
+            "position": "right",
             "name": "ఆచమనీయం",
             "use": "ఆచమనమునకు",
             "times": 3
@@ -800,7 +800,7 @@
           {
             "id": "snaniyam",
             "num": "4",
-            "position": "far_right",
+            "position": "lord_side",
             "name": "స్నానీయం",
             "use": "స్నానం, మధుపర్కం, పానీయం",
             "times": 1
@@ -808,7 +808,7 @@
           {
             "id": "shuddhodakam",
             "num": "5",
-            "position": "centre",
+            "position": "your_side",
             "name": "శుద్ధోదకం",
             "use": "ఉద్ధరిణి శుద్ధి చేయుటకు",
             "times": null
@@ -816,7 +816,7 @@
           {
             "id": "pratigraha",
             "num": "P",
-            "position": "toward_lord",
+            "position": "your_side_right",
             "name": "ప్రతిగ్రహ పాత్ర",
             "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం",
             "times": null
@@ -829,7 +829,7 @@
           {
             "id": "pooja_jalam",
             "num": "1",
-            "position": "near_right",
+            "position": "centre",
             "name": "పూజా జలం",
             "use": "అన్ని ఉపచారములకు",
             "times": null
@@ -837,7 +837,7 @@
           {
             "id": "pratigraha",
             "num": "2",
-            "position": "toward_lord",
+            "position": "your_side_right",
             "name": "ప్రతిగ్రహ పాత్ర",
             "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం",
             "times": null
@@ -937,32 +937,8 @@
           ]
         },
         {
-          "id": "padyam",
-          "n": 4,
-          "title": "Pādyam",
-          "instruction": "Offer water at the feet.",
-          "pages": "83",
-          "items": [
-            {
-              "type": "offering",
-              "formula": true,
-              "lines": [
-                "pādayōḥ pādyaṁ samarpayāmi ||"
-              ],
-              "text_id": null,
-              "title": null,
-              "long_only": false,
-              "patra": {
-                "source": "padyam",
-                "target": "pratigraha",
-                "times": 1
-              }
-            }
-          ]
-        },
-        {
           "id": "arghyam",
-          "n": 5,
+          "n": 4,
           "title": "Arghyam",
           "instruction": "Offer water to the hands.",
           "pages": "83",
@@ -978,6 +954,30 @@
               "long_only": false,
               "patra": {
                 "source": "arghyam",
+                "target": "pratigraha",
+                "times": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "padyam",
+          "n": 5,
+          "title": "Pādyam",
+          "instruction": "Offer water at the feet.",
+          "pages": "83",
+          "items": [
+            {
+              "type": "offering",
+              "formula": true,
+              "lines": [
+                "pādayōḥ pādyaṁ samarpayāmi ||"
+              ],
+              "text_id": null,
+              "title": null,
+              "long_only": false,
+              "patra": {
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -1257,13 +1257,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "pādayōḥ pādyaṁ samarpayāmi ||"
+                "hastayōḥ arghyaṁ samarpayāmi ||"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "padyam",
+                "source": "arghyam",
                 "target": "pratigraha",
                 "times": 1
               }
@@ -1272,13 +1272,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "hastayōḥ arghyaṁ samarpayāmi ||"
+                "pādayōḥ pādyaṁ samarpayāmi ||"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "arghyam",
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -1403,13 +1403,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "pādayōḥ pādyaṁ samarpayāmi ||"
+                "hastayōḥ arghyaṁ samarpayāmi ||"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "padyam",
+                "source": "arghyam",
                 "target": "pratigraha",
                 "times": 1
               }
@@ -1418,13 +1418,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "hastayōḥ arghyaṁ samarpayāmi ||"
+                "pādayōḥ pādyaṁ samarpayāmi ||"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "arghyam",
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -1623,23 +1623,23 @@
           {
             "id": "arghyam",
             "num": "1",
-            "position": "near_right",
+            "position": "left",
             "name": "arghyaṁ",
             "use": "for the hands",
-            "times": 2
+            "times": 1
           },
           {
             "id": "padyam",
             "num": "2",
-            "position": "near_left",
+            "position": "centre",
             "name": "pādyaṁ",
             "use": "for the feet",
-            "times": 1
+            "times": 2
           },
           {
             "id": "achamaniyam",
             "num": "3",
-            "position": "far_left",
+            "position": "right",
             "name": "ācamanīyaṁ",
             "use": "to sip",
             "times": 3
@@ -1647,7 +1647,7 @@
           {
             "id": "snaniyam",
             "num": "4",
-            "position": "far_right",
+            "position": "lord_side",
             "name": "snānīyaṁ",
             "use": "bath, madhuparkam, drinking water",
             "times": 1
@@ -1655,7 +1655,7 @@
           {
             "id": "shuddhodakam",
             "num": "5",
-            "position": "centre",
+            "position": "your_side",
             "name": "śuddhōdakaṁ",
             "use": "to rinse the uddharini",
             "times": null
@@ -1663,7 +1663,7 @@
           {
             "id": "pratigraha",
             "num": "P",
-            "position": "toward_lord",
+            "position": "your_side_right",
             "name": "pratigraha pātra",
             "use": "pour each offering here; this is the theertham",
             "times": null
@@ -1676,7 +1676,7 @@
           {
             "id": "pooja_jalam",
             "num": "1",
-            "position": "near_right",
+            "position": "centre",
             "name": "pūjā jalaṁ",
             "use": "for every offering",
             "times": null
@@ -1684,7 +1684,7 @@
           {
             "id": "pratigraha",
             "num": "2",
-            "position": "toward_lord",
+            "position": "your_side_right",
             "name": "pratigraha pātra",
             "use": "pour each offering here; this is the theertham",
             "times": null

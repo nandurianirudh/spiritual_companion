@@ -592,9 +592,8 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
 .pd-lord { fill: var(--maroon); }
 .pd-lord.hi { stroke: var(--saffron); stroke-width: 3; }
 .pd-lord-t, .pd-lord-s { fill: #fffaf2; font-size: 13px; }
-.pd-prati { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 5 3; }
-.pd-prati.hi { stroke: var(--saffron); stroke-width: 2.6; }
-.pd-prati-t { fill: var(--ink-soft); font-size: 10px; }
+.pd-v.prati .pd-cup { fill: #f6efe4; stroke: var(--ink-soft); stroke-width: 1.8; stroke-dasharray: 5 3; }
+.pd-v.prati.to .pd-cup { stroke: var(--saffron); stroke-width: 2.8; }
 .pd-plate { fill: #e9d3b0; stroke: #c9a46e; stroke-width: 1.6; }
 .pd-cup { fill: #fff; stroke: #7a2e1d; stroke-width: 2.4; }
 .pd-water { fill: #cfe3f2; }
@@ -616,11 +615,7 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
 .pd-anim .pd-pour { animation: pd-draw 0.8s 0.1s ease-in-out both; }
 /* Each spoon's drop (delay set inline: START + i * SPOON). */
 .pd-anim .pd-drop { animation: pd-drop 1.2s linear both; }
-.pd-rinse { opacity: 0; }
-.pd-rinse.last { opacity: 1; }
-.pd-anim .pd-rinse { animation: pd-rinse 1s ease-in-out both; }
-.pd-anim .pd-rinse.last { animation: pd-draw 0.9s ease-in-out both; }
-@keyframes pd-rinse { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.pd-anim .pd-rinse { animation: pd-draw 0.9s ease-in-out both; }
 .pd-v.src .pd-halo { animation: pd-glow 0.6s ease-out both; }
 .pd-counter rect { fill: var(--maroon); }
 .pd-count { fill: #fffaf2; font-size: 11.5px; font-weight: 700; opacity: 0; }
@@ -634,7 +629,7 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
 @keyframes pd-glow { from { opacity: 0; } to { opacity: 0.25; } }
 @media (prefers-reduced-motion: reduce) {
   .pd-anim .pd-pour, .pd-anim .pd-rinse, .pd-v .pd-halo, .pd-anim .pd-count { animation: none; }
-  .pd-anim .pd-rinse.last { stroke-dashoffset: 0; }
+  .pd-anim .pd-rinse { stroke-dashoffset: 0; }
   .pd-drop { display: none; }
 }
 .patra-mini { position: relative; background: var(--notice); border-radius: 14px; padding: 6px 6px 4px; margin: 6px 0 10px; }
