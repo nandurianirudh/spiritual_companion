@@ -47,9 +47,11 @@ VESSELS: dict[str, dict] = {
     },
     "pooja_jalam": {"te": "పూజా జలం", "use_te": "అన్ని ఉపచారములకు", "use_en": "for every offering"},
     "pratigraha": {
+        # Stutimala p.28 item 14: పతద్గ్రహపాత్ర (పటికము) holds the offered arghya etc.
+        # and the abhisheka water; that theertham is given to everyone after the aradhana.
         "te": "ప్రతిగ్రహ పాత్ర",
-        "use_te": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం",
-        "use_en": "pour each offering here; this is the theertham",
+        "use_te": "ఖాళీ పాత్ర (పతద్గ్రహం). సమర్పించిన ప్రతి జలమూ, అభిషేక జలమూ ఇందులో పోయాలి; పూజ తరువాత ఇదే తీర్థంగా అందరికీ ఇవ్వాలి",
+        "use_en": "an empty bowl (patadgraha): pour every offered water, and the abhishekam water, into it; after the pooja this is the theertham given to everyone",
     },
 }
 

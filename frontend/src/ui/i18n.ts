@@ -80,6 +80,9 @@ const L = {
   nextText: { te: "తరువాతి పాఠం", en: "Next text" },
   keepAwake: { te: "పఠనంలో స్క్రీన్ ఆరిపోకుండా", en: "Keep screen on while reciting" },
   textSize: { te: "అక్షరాల పరిమాణం", en: "Text size" },
+  svaras: { te: "వేద స్వరాలు చూపు", en: "Show Vedic svara marks" },
+  showSvaras: { te: "స్వరాలు చూపు", en: "Show svaras" },
+  hideSvaras: { te: "స్వరాలు దాచు", en: "Hide svaras" },
   finishAll: { te: "అన్నీ ముగించి ఉపచారానికి వెళ్ళు", en: "Finish all, back to the upachara" },
   closing: { te: "ముగింపు", en: "Closing" },
   light: { te: "లేత", en: "Light" },
@@ -105,8 +108,8 @@ const L = {
   on: { te: "చూపు", en: "On" },
   off: { te: "వద్దు", en: "Off" },
   theertham: {
-    te: "సమర్పించిన ప్రతి జలమూ ప్రతిగ్రహ పాత్రలో పోయాలి; పూజ తరువాత అదే తీర్థం.",
-    en: "Pour every offering into the pratigraha; after the pooja that water is the theertham.",
+    te: "ప్రతిగ్రహం ఖాళీ పాత్ర: సమర్పించిన ప్రతి జలమూ ఇందులో పోయాలి. పూజ చివర మిగతా పాత్రలలో మిగిలిన జలం కూడా ఇందులో కలిపి, అదే తీర్థంగా అందరికీ ఇవ్వాలి.",
+    en: "The pratigraha is an empty bowl: pour every offered water into it. At the end, add the water left in the other patras too, and give it all as the theertham.",
   },
   patraSource: {
     te: "తిరువారాధన క్రమం ఆధారంగా: అర్ఘ్యం 1, పాద్యం 2, ఆచమనీయం 3 ఉద్ధరిణులు; ప్రతి ఉపచారం తరువాత ఉద్ధరిణిని శుద్ధోదకంలో ఒకసారి కడగాలి. పండితుల పరిశీలన కావాలి.",
