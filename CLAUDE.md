@@ -38,7 +38,8 @@ not a ritual-template feature; regenerate it by re-rendering the PDF's
 pages and re-transcribing if it ever needs updating.
 `documents/book_Books_Sripathi_Stutimala_Telugu-1.md` is the same kind of
 transcription of the Jeeyar Educational Trust's *Sripathi Stutimala* (488pp; the
-PDF stays out of the repo, user decision 2026-12-15); printed pp.1-41 so far.
+PDF stays out of the repo, user decision 2026-12-15); the whole scan, printed
+pp.1-481 (the scan lacks pp.332-333, 428-429 and 482).
 
 ## Commands
 

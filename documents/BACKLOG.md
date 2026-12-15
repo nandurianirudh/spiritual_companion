@@ -193,8 +193,9 @@ recitation box, key frames and GIFs).
   the Telugu names.
 - **Vedic svara marks on the Sandhya upasthanam hymns.** The book prints them
   there too; the pooja's Vedic texts have them since 2026-12-15 (below).
-- **Stutimala, rest of the book:** type printed pp.42-482 into
-  `documents/book_Books_Sripathi_Stutimala_Telugu-1.md` (pp.1-41 done).
+- **Stutimala, pages missing from the scan:** printed pp.332-333, 428-429
+  and 482 aren't in the PDF; type them if a fuller copy turns up. The rest
+  of the book is in `documents/book_Books_Sripathi_Stutimala_Telugu-1.md`.
 - **Yajnopavita holding-pose drawing:** show options as PNGs for approval
   first.
 - **More places** in the desha table (`rituals/sankalpam/desha.py`).
