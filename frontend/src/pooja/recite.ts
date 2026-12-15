@@ -18,6 +18,8 @@ export interface ReadVerse {
 export interface ReadText {
   title: string;
   source?: string;
+  /** The verses carry Vedic svara marks (the reader offers to hide them). */
+  hasSvara?: boolean;
   verses: ReadVerse[];
 }
 
@@ -33,7 +35,7 @@ export interface ReadPlace {
 export const startPlace = (n: number): ReadPlace => ({ text: 0, verse: 0, status: Array<Status>(n).fill("todo") });
 
 export function fromTextResponse(t: TextResponse): ReadText {
-  return { title: t.title, source: t.source, verses: t.verses.map((lines) => ({ lines })) };
+  return { title: t.title, source: t.source, hasSvara: t.has_svara, verses: t.verses.map((lines) => ({ lines })) };
 }
 
 /** A Sandhyavandanam step's hymn: instruction lines become notes on the verse they lead into. */
@@ -62,3 +64,10 @@ export function firstVisible(bottoms: number[], scrollTop: number): number {
   const i = bottoms.findIndex((b) => b > scrollTop + 8);
   return i < 0 ? Math.max(0, bottoms.length - 1) : i;
 }
+
+/**
+ * Vedic svara marks: Telugu anudatta U+0952, svarita U+0951, dirgha svarita U+1CDA,
+ * and their IAST look-alikes U+0331, U+030D, U+030E (the API's en side).
+ */
+const SVARA = /[\u0951\u0952\u1CDA\u0331\u030D\u030E]/g;
+export const stripSvara = (s: string): string => s.replace(SVARA, "");

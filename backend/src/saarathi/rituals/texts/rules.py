@@ -50,6 +50,20 @@ def has_short(text_id: str) -> bool:
     return len(short_v) < len(long_v)
 
 
+SVARA_MARKS = "\u0951\u0952\u1cda"
+
+
+# In IAST the Telugu svara marks become the Latin combining marks that look the
+# same (Latin fonts lack the Devanagari-block ones): anudatta underline U+0331,
+# svarita vertical line above U+030D, dirgha svarita double line above U+030E.
+_LATIN_SVARA = str.maketrans({"\u0952": "\u0331", "\u0951": "\u030d", "\u1cda": "\u030e"})
+
+
+def has_svara(text_id: str) -> bool:
+    long_v, _ = _parsed(text_id)
+    return any(ch in SVARA_MARKS for verse in long_v for line in verse for ch in line)
+
+
 def _meta(text_id: str, lang: str) -> dict[str, object]:
     t = TEXTS[text_id]
     return {
@@ -58,6 +72,7 @@ def _meta(text_id: str, lang: str) -> dict[str, object]:
         "kind": t["kind"],
         "source": f"{SOURCE[lang]} p.{t['pages']}",
         "has_short": has_short(text_id),
+        "has_svara": has_svara(text_id),
         "note": t["note"][lang] if "note" in t else None,
     }
 
@@ -76,5 +91,5 @@ def build_text(text_id: str, *, lang: str = "te", length: str = "long") -> Text:
     long_v, short_v = _parsed(text_id)
     verses = short_v if length == "short" else long_v
     if lang == "en":
-        verses = tuple(tuple(te_to_iast(ln) for ln in v) for v in verses)
+        verses = tuple(tuple(te_to_iast(ln).translate(_LATIN_SVARA) for ln in v) for v in verses)
     return Text.model_validate({**_meta(text_id, lang), "length": length, "verses": [list(v) for v in verses]})

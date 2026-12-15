@@ -11,6 +11,13 @@ Short/Long markers (parsed by `rituals/texts/rules.py`, never shown):
 - `@short` on its own line: everything after it is the Short version.
 - No marker: Short == Long.
 
-Vedic svara (accent) marks are NOT included yet: no machine-readable accented
-source was reachable, and hand-reading accents from scans risks errors.
+Vedic svara (accent) marks follow the Nityanusthanam book, which prints them on
+Purusha Suktam, Sri Suktam, Narayanopanishat and Mantrapushpam (pp.114-140):
+underline = anudatta U+0952 (॒), line above = svarita U+0951 (॑), double line
+above = dirgha svarita U+1CDA (᳚). A mark goes after the whole syllable (after
+its vowel sign, ం or ః), never after a halant. They were placed by aligning an
+accented Taittiriya reference (used to check only, never copied) and then read
+against the book page by page; where the two differ the book is followed, and
+`documents/svara-notes.md` lists those places for the reviewer. The app can hide
+them (profile `svaras`); `has_svara` on a text says whether it has any.
 All texts are pending priest review.

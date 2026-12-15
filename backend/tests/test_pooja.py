@@ -40,7 +40,7 @@ def test_mangalam_short_is_the_twelve_approved_verses():
 def test_mantrapushpam_short_starts_at_rajadhirajaya_and_includes_gayatris():
     short = build_text("mantrapushpam", length="short")["verses"]
     long_ = build_text("mantrapushpam", length="long")["verses"]
-    assert short[0][0].startswith("రాజాధిరాజాయ")
+    assert "".join(c for c in short[0][0] if c not in "\u0951\u0952\u1cda").startswith("రాజాధిరాజాయ")
     assert long_[-len(short):] == short
     assert any("నారాయణాయ విద్మహే" in line for v in short for line in v)
 
@@ -86,3 +86,44 @@ def test_shuddhi_and_pooja_practice():
     assert s[0]["lines"][0].startswith("apavitraḥ") and len(s[1]["lines"]) == 3
     pooja = next(p for p in client.get("/v1/practices").json()["practices"] if p["id"] == "pooja")
     assert pooja["steps"] == ["patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas"]
+
+
+SVARA_TEXTS = {"purusha_suktam", "sri_suktam", "narayanopanishat", "mantrapushpam"}
+SVARA_MARKS = "॒॑᳚"
+
+
+LATIN_SVARA_MARKS = "\u0331\u030d\u030e"
+
+
+@pytest.mark.parametrize("lang,marks", [("te", SVARA_MARKS), ("en", LATIN_SVARA_MARKS)])
+def test_vedic_texts_carry_svara_marks_in_both_scripts(lang, marks):
+    for text_id in SVARA_TEXTS:
+        t = build_text(text_id, lang=lang)
+        assert t["has_svara"]
+        joined = "".join(ln for v in t["verses"] for ln in v)
+        for mark in marks:
+            assert mark in joined, (text_id, lang, hex(ord(mark)))
+        if lang == "en":
+            assert not any(m in joined for m in SVARA_MARKS)
+
+
+def test_only_the_books_accented_texts_have_svaras():
+    from saarathi.rituals.texts.rules import list_texts
+
+    assert {t.id for t in list_texts().texts if t.has_svara} == SVARA_TEXTS
+
+
+def test_svara_never_follows_a_halant():
+    for text_id in SVARA_TEXTS:
+        for verse in build_text(text_id)["verses"]:
+            for line in verse:
+                for i, ch in enumerate(line[1:], 1):
+                    if ch in SVARA_MARKS:
+                        assert line[i - 1] != "్", (text_id, line)
+
+
+def test_book_prints_the_vaishnava_gayatris_without_svaras():
+    for verse in build_text("mantrapushpam")["verses"]:
+        for line in verse:
+            if "విద్మహే" in line:
+                assert not any(m in line for m in SVARA_MARKS), line

@@ -6,7 +6,7 @@ import { Sheet } from "../ui/Sheet";
 import { reducedMotion } from "../ui/swipe";
 import { useDialog } from "../ui/useDialog";
 import { glue } from "./flow";
-import { firstVisible, fromTextResponse, startPlace, type ReadPlace, type ReadText, type ReadVerse, type Status } from "./recite";
+import { firstVisible, fromTextResponse, startPlace, stripSvara, type ReadPlace, type ReadText, type ReadVerse, type Status } from "./recite";
 import { SIZES, useReaderPrefs } from "./readerPrefs";
 import { Loading } from "../ui/Loading";
 import { useReconnects } from "../api/offline";
@@ -30,15 +30,33 @@ export function useTexts(ids: string[], lang: Lang, length: Length): (TextRespon
 }
 
 export function Verse({ lines, lang, className = "" }: { lines: string[]; lang: Lang; className?: string }) {
+  const [prefs] = useReaderPrefs();
   return (
     <p className={`verse reading verse-${lang} ${className}`} lang={lang === "te" ? "te" : "sa-Latn"}>
       {lines.map((l, i) => (
         <span key={i}>
-          {glue(l)}
+          {glue(prefs.svaras ? l : stripSvara(l))}
           <br />
         </span>
       ))}
     </p>
+  );
+}
+
+/** Show / hide the svara marks (one device setting, shared with the reader and the You tab). */
+export function SvaraToggle({ lang }: { lang: Lang }) {
+  const [prefs, setPrefs] = useReaderPrefs();
+  const tl = lang === "te" ? "te" : undefined;
+  return (
+    <button
+      type="button"
+      className="svara-toggle"
+      aria-pressed={prefs.svaras}
+      onClick={() => setPrefs({ ...prefs, svaras: !prefs.svaras })}
+      lang={tl}
+    >
+      {t(lang, prefs.svaras ? "hideSvaras" : "showSvaras")}
+    </button>
   );
 }
 
@@ -345,6 +363,12 @@ export function ReadAlong({
               <span lang={tl}>{t(lang, "keepAwake")}</span>
               <input type="checkbox" checked={prefs.awake} onChange={(e) => setPrefs({ ...prefs, awake: e.target.checked })} />
             </label>
+            {texts.some((x) => x?.hasSvara) && (
+              <label className="ra-switch">
+                <span lang={tl}>{t(lang, "svaras")}</span>
+                <input type="checkbox" checked={prefs.svaras} onChange={(e) => setPrefs({ ...prefs, svaras: e.target.checked })} />
+              </label>
+            )}
             <div className="ra-switch">
               <span lang={tl}>{t(lang, "textSize")}</span>
               {sizer}
@@ -430,6 +454,7 @@ export function RecitationBox({
         <span className="rb-hint" lang={tl}>
           {t(lang, "scrollToRead")}
         </span>
+        {texts.some((x) => x?.hasSvara) && <SvaraToggle lang={lang} />}
         <button type="button" className="rb-expand" onClick={expand} lang={tl}>
           <span aria-hidden="true">⤢</span> {t(lang, "fullScreen")}
         </button>

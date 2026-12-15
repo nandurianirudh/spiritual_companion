@@ -495,7 +495,10 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
 /* ---- Recitation box on the card: scrolls on its own, ⤢ grows it into the reader ---- */
 .recite-box { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .rb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); }
-.rb-hint { font-size: 0.78rem; color: var(--ink-soft); }
+.rb-hint { font-size: 0.78rem; color: var(--ink-soft); margin-right: auto; }
+.svara-toggle { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); font-size: 0.85rem; }
+.svara-toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.svara-row { display: flex; justify-content: flex-end; margin: 4px 0 8px; }
 .rb-expand { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--accent); font-size: 0.85rem; font-weight: 600; }
 .rb-scroll {
   max-height: 300px;

@@ -13,6 +13,9 @@ class TextInfo(BaseModel):
     kind: Literal["vedic", "stotra", "song", "prayer", "dhyana"]
     source: str = Field(description="Book and page(s) the text is typed from.")
     has_short: bool = Field(description="True if `length=short` gives a shorter version.")
+    has_svara: bool = Field(
+        description="True if the verses carry Vedic svara marks (U+0951 svarita, U+0952 anudatta, U+1CDA dirgha svarita)."
+    )
     note: str | None = Field(default=None, description="Short note about the text (whom it praises, author), in `lang`.")
 
 

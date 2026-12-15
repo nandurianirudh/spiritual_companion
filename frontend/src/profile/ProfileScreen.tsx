@@ -6,6 +6,7 @@ import { t, tx } from "../ui/i18n";
 import { useTitle } from "../ui/useTitle";
 import { type Length, type Profile, type Seating, type Theme, type Threads, useProfile } from "./profile";
 import { useReconnects } from "../api/offline";
+import { useReaderPrefs } from "../pooja/readerPrefs";
 
 const OTHER = "__other__";
 
@@ -119,6 +120,7 @@ export function ProfileScreen() {
           ]}
           onChange={(v) => setting({ threads: Number(v) as Threads })}
         />
+        <SvaraSetting lang={lang} />
         <AshtottaramField lang={lang} value={saved.ashtottaram} onChange={(v) => setting({ ashtottaram: v })} />
       </Accordion>
       <a className="card practice-card" href={href.about} lang={tl}>
@@ -282,5 +284,26 @@ function ProfileForm() {
         </p>
       )}
     </form>
+  );
+}
+
+/** Vedic svara marks on Purusha Suktam, Sri Suktam, Narayanopanishat, Mantrapushpam (a device reading setting). */
+function SvaraSetting({ lang }: { lang: Lang }) {
+  const [prefs, setPrefs] = useReaderPrefs();
+  const L = (te: string, en: string) => tx(lang, te, en);
+  return (
+    <Seg<"on" | "off">
+      label={L("వేద స్వరాలు", "Vedic svara marks")}
+      hint={L(
+        "పురుష సూక్తం, శ్రీ సూక్తం, నారాయణోపనిషత్తు, మంత్రపుష్పంలో పుస్తకంలోని స్వర గుర్తులు.",
+        "The book's accent marks on Purusha Suktam, Sri Suktam, Narayanopanishat and Mantrapushpam.",
+      )}
+      value={prefs.svaras ? "on" : "off"}
+      options={[
+        ["on", L("చూపు", "On")],
+        ["off", L("వద్దు", "Off")],
+      ]}
+      onChange={(v) => setPrefs({ ...prefs, svaras: v === "on" })}
+    />
   );
 }

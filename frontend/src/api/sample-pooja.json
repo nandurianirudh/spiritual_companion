@@ -818,7 +818,7 @@
             "num": "P",
             "position": "your_side_right",
             "name": "ప్రతిగ్రహ పాత్ర",
-            "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం",
+            "use": "ఖాళీ పాత్ర (పతద్గ్రహం). సమర్పించిన ప్రతి జలమూ, అభిషేక జలమూ ఇందులో పోయాలి; పూజ తరువాత ఇదే తీర్థంగా అందరికీ ఇవ్వాలి",
             "times": null
           }
         ]
@@ -839,7 +839,7 @@
             "num": "2",
             "position": "your_side_right",
             "name": "ప్రతిగ్రహ పాత్ర",
-            "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం",
+            "use": "ఖాళీ పాత్ర (పతద్గ్రహం). సమర్పించిన ప్రతి జలమూ, అభిషేక జలమూ ఇందులో పోయాలి; పూజ తరువాత ఇదే తీర్థంగా అందరికీ ఇవ్వాలి",
             "times": null
           }
         ]
@@ -1665,7 +1665,7 @@
             "num": "P",
             "position": "your_side_right",
             "name": "pratigraha pātra",
-            "use": "pour each offering here; this is the theertham",
+            "use": "an empty bowl (patadgraha): pour every offered water, and the abhishekam water, into it; after the pooja this is the theertham given to everyone",
             "times": null
           }
         ]
@@ -1686,7 +1686,7 @@
             "num": "2",
             "position": "your_side_right",
             "name": "pratigraha pātra",
-            "use": "pour each offering here; this is the theertham",
+            "use": "an empty bowl (patadgraha): pour every offered water, and the abhishekam water, into it; after the pooja this is the theertham given to everyone",
             "times": null
           }
         ]

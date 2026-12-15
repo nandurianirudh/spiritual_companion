@@ -1,7 +1,7 @@
 import { href } from "../nav/route";
 import { useCallback, useState } from "react";
 import { fromTextResponse } from "../pooja/recite";
-import { ReadAlong, Verse, useTexts } from "../pooja/TextReader";
+import { ReadAlong, SvaraToggle, Verse, useTexts } from "../pooja/TextReader";
 import { getPlace, setPlace } from "./readPlace";
 import { useProfile } from "../profile/profile";
 import { t, tx } from "../ui/i18n";
@@ -74,6 +74,11 @@ export function TextView({ id }: { id: string }) {
                 <span aria-hidden="true">ⓘ </span>
                 {text.note}
               </p>
+            )}
+            {text.has_svara && (
+              <div className="svara-row">
+                <SvaraToggle lang={lang} />
+              </div>
             )}
             <div className="text-full">
               {text.verses.map((v, i) => (

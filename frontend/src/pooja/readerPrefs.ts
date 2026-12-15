@@ -1,20 +1,26 @@
-/** Reader preferences kept on this device: text size step and "keep screen on". */
+/** Reader preferences kept on this device: text size step, "keep screen on" and Vedic svara marks. */
 import { useCallback, useSyncExternalStore } from "react";
 
 export interface ReaderPrefs {
   size: number; // 0..4
   awake: boolean;
+  /** Show the svara marks the book prints on the Vedic texts (default on). */
+  svaras: boolean;
 }
 
 const KEY = "saarathi.reader.v1";
-const DEFAULT: ReaderPrefs = { size: 1, awake: true };
+const DEFAULT: ReaderPrefs = { size: 1, awake: true, svaras: true };
 export const SIZES = [1.05, 1.2, 1.35, 1.55, 1.8]; // rem
 
 export function parsePrefs(raw: string | null): ReaderPrefs {
   try {
     const v = raw ? (JSON.parse(raw) as Partial<ReaderPrefs>) : {};
     const size = Number.isInteger(v.size) && v.size! >= 0 && v.size! < SIZES.length ? v.size! : DEFAULT.size;
-    return { size, awake: typeof v.awake === "boolean" ? v.awake : DEFAULT.awake };
+    return {
+      size,
+      awake: typeof v.awake === "boolean" ? v.awake : DEFAULT.awake,
+      svaras: typeof v.svaras === "boolean" ? v.svaras : DEFAULT.svaras,
+    };
   } catch {
     return DEFAULT;
   }
