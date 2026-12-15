@@ -41,7 +41,7 @@ Decisions (user, 2026-12-09):
 - Q9: pravara is said twice, as printed (after the dig devata namaskaram and
   after surya vandanam).
 - Q10: Short differs from Long only in the Q1/Q2 counts.
-- Q12: Vedic svara marks are skipped for now, to be added later across all texts.
+- Q12: Vedic svara marks are skipped for now, to be added later across all texts. (Pooja texts done 2026-12-15; see "Ritual expert's review".)
 
 Viniyoga lines to add, FOR REVIEW. They are not in the book. Source:
 Narayana Yati, Sandhyavandana Bhashyam (vishvasa.github.io), with Rangachari,
@@ -191,13 +191,42 @@ recitation box, key frames and GIFs).
   (Azure Translator transliterate suggested).
 - **Customary Sanskrit tithi forms** (ప్రతిపత్ తిథౌ …). The book lists only
   the Telugu names.
-- **Vedic svara marks** on recitation texts. The book prints them on the
-  upasthanam hymns.
+- **Vedic svara marks on the Sandhya upasthanam hymns.** The book prints them
+  there too; the pooja's Vedic texts have them since 2026-12-15 (below).
+- **Stutimala, rest of the book:** type printed pp.42-482 into
+  `documents/book_Books_Sripathi_Stutimala_Telugu-1.md` (pp.1-41 done).
 - **Yajnopavita holding-pose drawing:** show options as PNGs for approval
   first.
 - **More places** in the desha table (`rituals/sankalpam/desha.py`).
 - **Profile sync across devices.** Today it is in localStorage only.
 - **Audio** for mantras, which needs a priest recording.
+
+## Ritual expert's review (2026-12-15)
+
+Source: Jeeyar Educational Trust's *Sripathi Stutimala* (project files; typed
+pages in `documents/book_Books_Sripathi_Stutimala_Telugu-1.md`, printed pp.22-41).
+- [x] Panchapatra layout per the book's p.23 grid: arghya, padya, achamana in the
+  middle row; snaniya toward the Lord; shuddhodaka on your side; pratigraha on
+  your right. App graphics only, never the book's images. Seating stays
+  "facing the Lord" by default, with "Lord on your left" (the book's p.29
+  seat, at the Lord's right) as the option, and a note that it can be changed.
+- [x] Spoons: arghya 1, padya 2, achamaniya 3 (p.33), replacing the family
+  practice (padya 1, arghya 2). Rinse the uddharini once per offering (p.28 #13).
+- [x] Arghya before padya (Stutimala p.33, acharya.org kramam,
+  srivaishnavam.com, granthams.koyil.org); Nityanusandhanam and generic
+  shodasopachara pooja put padya first.
+- [x] Pratigraha note: an empty bowl whose water (with leftover patra water) is
+  the theertham (p.28 #14, p.41).
+- [x] Vedic svaras on Purusha Suktam, Sri Suktam, Narayanopanishat and
+  Mantrapushpam, as the Nityanusthanam prints them (pp.114-140); none on the
+  Vaishnava gayatris (the book prints none). Show/hide switch, default on
+  (recitation box, Library text, reader settings, You tab). Places where the
+  book differs from the reference: `documents/svara-notes.md` (for the reviewer).
+- [ ] Stutimala extras, checked and listed but NOT added (awaiting the user's
+  picks): Kausalya supraja (p.31, 3 verses, not the full Suprabhatam),
+  acharya aradhana (p.32), parivara namaskarams (pp.32-33, 36), naivedya
+  verses + panīyam/hand-wash/gandusha lines (p.38), sattumurai (pp.40-41,
+  would sit on card 16), Vishnu Sahasranamam (p.113).
 
 ## Priest review
 

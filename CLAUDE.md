@@ -36,6 +36,9 @@ transcription of that entire 107-page scanned book (no text layer in the
 PDF, so it was vision-transcribed page by page) — a document conversion,
 not a ritual-template feature; regenerate it by re-rendering the PDF's
 pages and re-transcribing if it ever needs updating.
+`documents/book_Books_Sripathi_Stutimala_Telugu-1.md` is the same kind of
+transcription of the Jeeyar Educational Trust's *Sripathi Stutimala* (488pp; the
+PDF stays out of the repo, user decision 2026-12-15); printed pp.1-41 so far.
 
 ## Commands
 
@@ -205,7 +208,11 @@ texts were typed from page images). `rituals/texts/corpus/<id>.py` holds one
 `TEXT` per recitation (suktams, mangalam, mantrapushpam, ashtottarams, songs);
 `corpus/README.md` documents the format and the `@s` / `@short` Short-version
 markers. `rituals/texts/rules.py` parses them; `en` is generated IAST via
-`core/translit.py` (indic-transliteration, ISO 15919). No Vedic svara marks yet.
+`core/translit.py` (indic-transliteration, ISO 15919). Purusha Suktam, Sri Suktam,
+Narayanopanishat and Mantrapushpam carry the book's Vedic svara marks (U+0952/0951/1CDA;
+in `en` the Latin look-alikes U+0331/030D/030E), flagged `has_svara`; the UI can hide them
+(`svaras` in `src/pooja/readerPrefs.ts`, `stripSvara` in `recite.ts`). Book-vs-reference
+differences for the reviewer: `documents/svara-notes.md`.
 `GET /v1/texts` lists them, `GET /v1/texts/{id}?lang&length=short|long` returns verses.
 
 `rituals/upacharas/data.py` is the 16 upacharas (user-chosen Telugu grouping;
@@ -225,19 +232,22 @@ user's books without showing it to them first. All of it is pending priest revie
 
 ### Panchapatra (vessel) setup and patra guide
 
-Not in the user's books: `rituals/patra/data.py` follows Sri Vaishnava thiruvaradhanam
-write-ups (sources in its docstring), user-approved. 5 patras (arghya near right, padya
-near left, achamaniya far left, snaniya far right, shuddhodaka centre) + pratigraha
-between the plate and the Lord (its water is the theertham), or 2 (pooja water +
-pratigraha, our adaptation). `GET /v1/patra?count=5|2`. Water offerings in
-`rituals/upacharas/data.py` carry a patra tag (5-patra source vessel; `(id, "lord")` for
-abhishekam; madhuparkam = snaniya per granthams.koyil.org); `/v1/upacharas` returns it as
-`patra`. The pooja's first step is `patra` (`src/patra/PatraSetup.tsx`). On cards,
-`src/patra/PatraDiagram.tsx` draws the plate (seating: facing the Lord | Lord on your left)
-and plays take → pour (once per uddharini spoon: padya 1, arghya 2, achamaniya and
-shuddhachamaniya 3, snaniya 1, each spoon followed by a rinse, with a k/N counter) in CSS (static under reduced
-motion); `moveFor()` maps a tag
-to the 2-patra set. Profile: `patras`, `seating`, `patraGuide` (also chosen on the start screen).
+Source: the Jeeyar Educational Trust's *Sripathi Stutimala* thiruvaradhana kramam
+(printed pp.22-41, typed in `documents/book_Books_Sripathi_Stutimala_Telugu-1.md`;
+the PDF is not in the repo), the ritual expert's review of 2026-12-15. `rituals/patra/data.py`:
+5 patras laid out as the book's p.23 grid (arghya left, padya centre, achamaniya right
+in the middle row; snaniya toward the Lord; shuddhodaka on your side; pratigraha on your
+right; its water is the theertham), or 2 (pooja water + pratigraha, our adaptation).
+`GET /v1/patra?count=5|2`. Water offerings in `rituals/upacharas/data.py` carry a patra
+tag (`(id, "lord")` for abhishekam; madhuparkam = snaniya per granthams.koyil.org), arghya
+before padya (book p.33); `/v1/upacharas` returns it as `patra`. The pooja's first step is
+`patra` (`src/patra/PatraSetup.tsx`). On cards, `src/patra/PatraDiagram.tsx` draws the plate
+(seating: facing the Lord, the default | Lord on your left, the book's seat; a hint says it
+can be changed) and plays take → pour into the pratigraha (spoons: arghya 1, padya 2,
+achamaniya and shuddhachamaniya 3, snaniya 1, with a k/N counter) → one rinse in
+shuddhodaka per offering, in CSS (static under reduced motion); `moveFor()` maps a tag to
+the 2-patra set. Our own drawings only, never the book's images. Profile: `patras`,
+`seating`, `patraGuide` (also chosen on the start screen).
 
 ### Yajnopavita dharana
 

@@ -19,5 +19,5 @@ its vowel sign, ం or ః), never after a halant. They were placed by aligning 
 accented Taittiriya reference (used to check only, never copied) and then read
 against the book page by page; where the two differ the book is followed, and
 `documents/svara-notes.md` lists those places for the reviewer. The app can hide
-them (profile `svaras`); `has_svara` on a text says whether it has any.
+them (reader setting `svaras`); `has_svara` on a text says whether it has any.
 All texts are pending priest review.
