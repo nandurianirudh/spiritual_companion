@@ -7,7 +7,7 @@ import { BLOCKS, libraryGroups, practicesUsing, recitedAt, type Block } from "./
 const practices = (practicesSample as unknown as Record<"en", { practices: Practice[] }>).en.practices;
 const ups = (pooja as unknown as Record<"en", { upacharas: UpacharasResponse }>).en.upacharas;
 const titles = Object.fromEntries(BLOCKS.map((b) => [b, b])) as Record<Block, string>;
-const text = (id: string, kind: TextInfo["kind"]): TextInfo => ({ id, title: id, kind, source: "", has_short: false });
+const text = (id: string, kind: TextInfo["kind"]): TextInfo => ({ id, title: id, kind, source: "", has_short: false, has_svara: false });
 
 describe("library groups", () => {
   it("tags building blocks with the practices that use them, including expanded steps", () => {

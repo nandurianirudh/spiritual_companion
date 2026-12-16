@@ -40,6 +40,8 @@ def patra_move(tag: str | tuple[str, str] | None) -> PatraMove | None:
     or (vessel id, "lord") for abhishekam. Target defaults to the pratigraha."""
     if tag is None:
         return None
+    if tag == "all":  # theertham: every patra's water into the pratigraha (Stutimala p.41)
+        return PatraMove.model_validate({"source": "all", "target": "pratigraha", "times": 1})
     source, target = (tag, "pratigraha") if isinstance(tag, str) else tag
     if source not in VESSELS or target not in ("pratigraha", "lord"):
         raise ValueError(f"bad patra tag {tag!r}")

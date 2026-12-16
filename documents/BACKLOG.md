@@ -41,7 +41,7 @@ Decisions (user, 2026-12-09):
 - Q9: pravara is said twice, as printed (after the dig devata namaskaram and
   after surya vandanam).
 - Q10: Short differs from Long only in the Q1/Q2 counts.
-- Q12: Vedic svara marks are skipped for now, to be added later across all texts.
+- Q12: Vedic svara marks are skipped for now, to be added later across all texts. (Pooja texts done 2026-12-15; see "Ritual expert's review".)
 
 Viniyoga lines to add, FOR REVIEW. They are not in the book. Source:
 Narayana Yati, Sandhyavandana Bhashyam (vishvasa.github.io), with Rangachari,
@@ -191,13 +191,58 @@ recitation box, key frames and GIFs).
   (Azure Translator transliterate suggested).
 - **Customary Sanskrit tithi forms** (ప్రతిపత్ తిథౌ …). The book lists only
   the Telugu names.
-- **Vedic svara marks** on recitation texts. The book prints them on the
-  upasthanam hymns.
+- **Vedic svara marks on the Sandhya upasthanam hymns.** The book prints them
+  there too; the pooja's Vedic texts have them since 2026-12-15 (below).
+- **Stutimala, pages missing from the scan:** printed pp.332-333, 428-429
+  and 482 aren't in the PDF; type them if a fuller copy turns up. The rest
+  of the book is in `documents/book_Books_Sripathi_Stutimala_Telugu-1.md`.
 - **Yajnopavita holding-pose drawing:** show options as PNGs for approval
   first.
 - **More places** in the desha table (`rituals/sankalpam/desha.py`).
 - **Profile sync across devices.** Today it is in localStorage only.
 - **Audio** for mantras, which needs a priest recording.
+
+## Ritual expert's review (2026-12-15)
+
+Source: Jeeyar Educational Trust's *Sripathi Stutimala* (project files; typed
+pages in `documents/book_Books_Sripathi_Stutimala_Telugu-1.md`, printed pp.22-41).
+- [x] Panchapatra layout per the book's p.23 grid: arghya, padya, achamana in the
+  middle row; snaniya toward the Lord; shuddhodaka on your side; pratigraha on
+  your right. App graphics only, never the book's images. Seating stays
+  "facing the Lord" by default, with "Lord on your left" (the book's p.29
+  seat, at the Lord's right) as the option, and a note that it can be changed.
+- [x] Spoons: arghya 1, padya 2, achamaniya 3 (p.33), replacing the family
+  practice (padya 1, arghya 2). Rinse the uddharini once per offering (p.28 #13).
+- [x] Arghya before padya (Stutimala p.33, acharya.org kramam,
+  srivaishnavam.com, granthams.koyil.org); Nityanusandhanam and generic
+  shodasopachara pooja put padya first.
+- [x] Pratigraha note: an empty bowl whose water (with leftover patra water) is
+  the theertham (p.28 #14, p.41).
+- [x] Vedic svaras on Purusha Suktam, Sri Suktam, Narayanopanishat and
+  Mantrapushpam, as the Nityanusthanam prints them (pp.114-140); none on the
+  Vaishnava gayatris (the book prints none). Show/hide switch, default on
+  (recitation box, Library text, reader settings, You tab). Places where the
+  book differs from the reference: `documents/svara-notes.md` (for the reviewer).
+- [x] Stutimala extras (user GO 2026-12-16):
+  - Waking the Lord (pp.30-31) is its own pooja step after Shuddhi, before
+    Achamanam: the 3 కౌసల్యా సుప్రజా verses, 3 claps (tap counter), open the
+    door (Long adds the pasuram నాయగనాయ్…, p.30), remove the nirmalyam. The 3
+    surrender verses on p.31 (అమర్యాదః…) were not asked for and are left out.
+  - Naivedyam card, Long only (p.38): sprinkle + tulasi + surabhi mudra, the 3
+    verses, ఓం ×3 with the mriga mudra. The mudras are described in words.
+  - Card 16, Long only (pp.40-41): sattumurai with cues (chamaram: 2 Tiruppavai
+    pasurams, each ×2, the reader counts 1/2, 2/2; harati: Pallandu), then the
+    theertham pour (every patra into the pratigraha, animated), then the vazhi
+    verses. The book pours into a separate big vessel; we reuse the pratigraha.
+  - Full Vishnu Sahasranamam (p.113-130) in the Library only.
+- [ ] Mudra pictures for surabhi (dhenu) and mriga (naivedyam card). Our SVG
+  drawings (v1, v2, a 4-step surabhi sequence) didn't satisfy the user
+  (2026-12-16); try again later, maybe with another image model. Wanted: the
+  final pose by default plus an optional step-by-step view (hands together,
+  join the 4 pairs, turn the tips down, final). Drafts in project files
+  expert-review/stutimala-extras/.
+- [ ] Acharya aradhana (Stutimala p.32): fold into the next implementation PR.
+- [ ] Parivara namaskarams (pp.32-33, 36): checked, not asked for.
 
 ## Priest review
 

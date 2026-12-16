@@ -8,13 +8,15 @@ from saarathi.rituals.patra.models import PatraMove
 
 
 class UpacharaItem(BaseModel):
-    type: Literal["offering", "text", "ashtottaram"]
+    type: Literal["offering", "text", "ashtottaram", "theertham"]
     formula: bool = Field(False, description="offering: shown after the common formula lines.")
     lines: list[str] = Field([], description="offering: the offering line(s).")
     text_id: str | None = Field(None, description="text: id for `/v1/texts/{id}`.")
     title: str | None = None
     long_only: bool = Field(False, description="text/ashtottaram: recited in Long mode only.")
-    patra: PatraMove | None = Field(None, description="offering: water moved, for the patra guide.")
+    patra: PatraMove | None = Field(
+        None, description="offering / theertham: water moved, for the patra guide (theertham: source `all`)."
+    )
 
 
 class Upachara(BaseModel):

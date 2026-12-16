@@ -24,7 +24,7 @@ NO_STORE = "no-store"
 
 # Responses that are a pure function of the path + query (book text only, no personal data).
 CACHEABLE = re.compile(
-    r"^/v1/(practices|gotras|achamanam|pranayamam|shuddhi|upacharas|texts(/[^/]+)?"
+    r"^/v1/(practices|gotras|achamanam|pranayamam|shuddhi|waking|upacharas|texts(/[^/]+)?"
     r"|patra|yajnopavita|gayatri|sandhya)$"
 )
 # Personal or time-dependent: never stored by the CDN or the browser.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { SandhyaLine } from "../api/client";
 import samples from "../api/sample-sandhya.json";
-import { firstVisible, fromHymn, fromTextResponse, startPlace } from "./recite";
+import { firstVisible, fromHymn, fromTextResponse, startPlace, stripSvara } from "./recite";
 
 const line = (kind: SandhyaLine["kind"], text: string, extra: Partial<SandhyaLine> = {}): SandhyaLine => ({
   kind,
@@ -34,8 +34,26 @@ describe("recitation texts", () => {
   });
 
   it("wraps API texts verse by verse", () => {
-    const t = fromTextResponse({ id: "x", title: "X", kind: "stotra", source: "p.1", has_short: false, length: "long", verses: [["a"], ["b", "c"]] });
+    const t = fromTextResponse({ id: "x", title: "X", kind: "stotra", source: "p.1", has_short: false, has_svara: false, length: "long", verses: [["a"], ["b", "c"]], notes: [[], []], repeats: [1, 1] });
     expect(t.verses).toEqual([{ lines: ["a"] }, { lines: ["b", "c"] }]);
+    expect(t.hasSvara).toBe(false);
+  });
+
+  it("carries the book's cues and repeat counts", () => {
+    const t = fromTextResponse({
+      id: "s", title: "S", kind: "stotra", source: "p.40", has_short: false, has_svara: false, length: "long",
+      verses: [["a"], ["b"]],
+      notes: [[{ text: "Fan the chamaram", diagram: "chamaram" }], []],
+      repeats: [2, 1],
+    });
+    expect(t.verses[0]).toEqual({ lines: ["a"], notes: [{ text: "Fan the chamaram", diagram: "chamaram" }], repeat: 2 });
+    expect(t.verses[1]).toEqual({ lines: ["b"] });
+  });
+
+  it("strips Vedic svara marks only", () => {
+    expect(stripSvara("స॒హస్ర॑శీర్షా᳚ పురుషః")).toBe("సహస్రశీర్షా పురుషః");
+    expect(stripSvara("sa\u0331hasra\u030Dśīrṣā\u030E")).toBe("sahasraśīrṣā");
+    expect(stripSvara("vr̥tvā")).toBe("vr̥tvā");
   });
 
   it("opens the reader at the verse showing at the top of the box", () => {

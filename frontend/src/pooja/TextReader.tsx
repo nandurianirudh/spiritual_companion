@@ -6,7 +6,7 @@ import { Sheet } from "../ui/Sheet";
 import { reducedMotion } from "../ui/swipe";
 import { useDialog } from "../ui/useDialog";
 import { glue } from "./flow";
-import { firstVisible, fromTextResponse, startPlace, type ReadPlace, type ReadText, type ReadVerse, type Status } from "./recite";
+import { firstVisible, fromTextResponse, startPlace, stripSvara, type ReadPlace, type ReadText, type ReadVerse, type Status } from "./recite";
 import { SIZES, useReaderPrefs } from "./readerPrefs";
 import { Loading } from "../ui/Loading";
 import { useReconnects } from "../api/offline";
@@ -30,15 +30,33 @@ export function useTexts(ids: string[], lang: Lang, length: Length): (TextRespon
 }
 
 export function Verse({ lines, lang, className = "" }: { lines: string[]; lang: Lang; className?: string }) {
+  const [prefs] = useReaderPrefs();
   return (
     <p className={`verse reading verse-${lang} ${className}`} lang={lang === "te" ? "te" : "sa-Latn"}>
       {lines.map((l, i) => (
         <span key={i}>
-          {glue(l)}
+          {glue(prefs.svaras ? l : stripSvara(l))}
           <br />
         </span>
       ))}
     </p>
+  );
+}
+
+/** Show / hide the svara marks (one device setting, shared with the reader and the You tab). */
+export function SvaraToggle({ lang }: { lang: Lang }) {
+  const [prefs, setPrefs] = useReaderPrefs();
+  const tl = lang === "te" ? "te" : undefined;
+  return (
+    <button
+      type="button"
+      className="svara-toggle"
+      aria-pressed={prefs.svaras}
+      onClick={() => setPrefs({ ...prefs, svaras: !prefs.svaras })}
+      lang={tl}
+    >
+      {t(lang, prefs.svaras ? "hideSvaras" : "showSvaras")}
+    </button>
   );
 }
 
@@ -68,19 +86,40 @@ function useWakeLock(on: boolean) {
 }
 
 
+/** Icons for the Stutimala's stage directions (mudras are described in words; drawings are in the backlog). */
+const CUE_ICONS: Record<string, string> = {
+  chamaram: "🪶",
+  harati: "🪔",
+  theertham: "💧",
+  door: "🚪",
+  wake: "👏",
+  surabhi_mudra: "🤲",
+  mriga_mudra: "✋",
+};
+const cueIcon = (id: string | null | undefined): string | null => (id ? (CUE_ICONS[id] ?? null) : null);
+
 /** One verse of the box / reader: its stage directions (and diagram), its lines, a review tag. */
-function VerseBody({ v, lang }: { v: ReadVerse; lang: Lang }) {
+function VerseBody({ v, lang, rep }: { v: ReadVerse; lang: Lang; rep?: number }) {
   const tl = lang === "te" ? "te" : undefined;
   return (
     <>
-      {v.notes?.map((n, i) => (
-        <span key={i} className="ra-note">
-          {isDiagram(n.diagram) && <SandhyaDiagram id={n.diagram} lang={lang} />}
-          <span className="instruction" lang={tl}>
-            {n.text}
+      {v.notes?.map((n, i) => {
+        const icon = cueIcon(n.diagram);
+        return (
+          <span key={i} className="ra-note">
+            {isDiagram(n.diagram) && <SandhyaDiagram id={n.diagram} lang={lang} />}
+            <span className="instruction" lang={tl}>
+              {icon && <span aria-hidden="true">{icon} </span>}
+              {n.text}
+            </span>
           </span>
+        );
+      })}
+      {v.repeat && v.repeat > 1 && (
+        <span className="repeat-badge" lang={tl}>
+          {rep ? `${rep} / ${v.repeat}` : `× ${v.repeat}`} {tx(lang, "సార్లు", "times")}
         </span>
-      ))}
+      )}
       <Verse lines={v.lines} lang={lang} />
       {v.review && (
         <span className="not-in-book" lang={tl}>
@@ -204,7 +243,14 @@ export function ReadAlong({
     if (j < 0) close({ text: ti, verse: vi, status: st });
     else openText(j);
   };
-  const next = () => (vi < verses.length - 1 ? setVi(vi + 1) : leaveText("done"));
+  // A verse the book says to say twice (sattumurai) takes two Nexts: 1/2, then 2/2.
+  const [repAt, setRepAt] = useState({ at: "", n: 1 });
+  const at = `${ti}-${vi}`;
+  const rep = repAt.at === at ? repAt.n : 1;
+  const times = verses[vi]?.repeat ?? 1;
+  const again = rep < times;
+  const next = () =>
+    again ? setRepAt({ at, n: rep + 1 }) : vi < verses.length - 1 ? setVi(vi + 1) : leaveText("done");
   const lastVerse = vi >= verses.length - 1;
   const moreTexts = nextTodo(ti) >= 0;
   const tl = lang === "te" ? "te" : undefined;
@@ -290,7 +336,7 @@ export function ReadAlong({
             aria-current={j === vi ? "true" : undefined}
           >
             <span className="n">{j + 1}</span>
-            <VerseBody v={v} lang={lang} />
+            <VerseBody v={v} lang={lang} rep={j === vi ? rep : undefined} />
           </button>
         ))}
         {cur?.source && <p className="hint ra-source">{cur.source}</p>}
@@ -311,7 +357,7 @@ export function ReadAlong({
             </button>
           )}
           <button type="button" className="primary" onClick={next}>
-            {!lastVerse ? `${t(lang, "nextVerse")} ↓` : moreTexts ? `${t(lang, "nextText")} ›` : `${t(lang, "finishRecitation")} ✓`}
+            {again ? `${tx(lang, "మళ్ళీ చదవండి", "Say it again")} ↻` : !lastVerse ? `${t(lang, "nextVerse")} ↓` : moreTexts ? `${t(lang, "nextText")} ›` : `${t(lang, "finishRecitation")} ✓`}
             {standalone && verses.length > 0 && <small className="ra-count">{countOf(lang, vi + 1, verses.length)}</small>}
           </button>
           <button type="button" className="secondary" onClick={() => close(here())}>
@@ -345,6 +391,12 @@ export function ReadAlong({
               <span lang={tl}>{t(lang, "keepAwake")}</span>
               <input type="checkbox" checked={prefs.awake} onChange={(e) => setPrefs({ ...prefs, awake: e.target.checked })} />
             </label>
+            {texts.some((x) => x?.hasSvara) && (
+              <label className="ra-switch">
+                <span lang={tl}>{t(lang, "svaras")}</span>
+                <input type="checkbox" checked={prefs.svaras} onChange={(e) => setPrefs({ ...prefs, svaras: e.target.checked })} />
+              </label>
+            )}
             <div className="ra-switch">
               <span lang={tl}>{t(lang, "textSize")}</span>
               {sizer}
@@ -430,6 +482,7 @@ export function RecitationBox({
         <span className="rb-hint" lang={tl}>
           {t(lang, "scrollToRead")}
         </span>
+        {texts.some((x) => x?.hasSvara) && <SvaraToggle lang={lang} />}
         <button type="button" className="rb-expand" onClick={expand} lang={tl}>
           <span aria-hidden="true">⤢</span> {t(lang, "fullScreen")}
         </button>

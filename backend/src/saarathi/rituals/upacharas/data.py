@@ -10,6 +10,11 @@ a card, in book order. Each item is one of:
   (vessel id, "lord") for abhishekam; see rituals/patra/data.py
   ("text", text_id, mode)     a recitation from rituals/texts; mode = "both" | "long"
   ("ashtottaram",)            the user's chosen ashtottaram (Long only)
+  ("theertham",)              end of the aradhana: every patra's water goes into the
+                              pratigraha and is given as theertham (Stutimala p.41)
+
+Naivedyam's verses and the sattumurai are from Sripathi Stutimala pp.38-42
+(Long only, user decision 2026-12-16).
 
 Instructions are short stage directions written for the app (not book text).
 """
@@ -18,9 +23,12 @@ from __future__ import annotations
 
 FORMULA = ("సమస్త పరివార సమేతాయ", "సర్వదివ్యమంగళ స్వరూపాయ", "శ్రీమతే నారాయణాయ నమః ।")
 
-_PADYA_ARGHYA_ACHAMANA = (
-    ("offer", "పాదయోః పాద్యం సమర్పయామి ॥", "padyam"),
+# Arghya before padya: Sripathi Stutimala p.33 and the Sri Vaishnava
+# thiruvaradhanam kramams (user decision 2026-12-15); Nityanusthanam p.83 has
+# padya first. The offering lines themselves are Nityanusthanam's.
+_ARGHYA_PADYA_ACHAMANA = (
     ("offer", "హస్తయోః అర్ఘ్యం సమర్పయామి ॥", "arghyam"),
+    ("offer", "పాదయోః పాద్యం సమర్పయామి ॥", "padyam"),
     ("offer", "ముఖే ఆచమనీయం సమర్పయామి ॥", "achamaniyam"),
 )
 
@@ -47,18 +55,18 @@ UPACHARAS: tuple[dict, ...] = (
         "items": (("offer", "స్వాగతం సమర్పయామి ॥"), ("offer", "రత్నఖచిత దివ్యసింహాసనం సమర్పయామి ॥")),
     },
     {
-        "id": "padyam",
-        "title": {"te": "పాద్యం", "en": "Pādyam"},
-        "instruction": {"te": "పాదములకు జలము సమర్పించవలెను.", "en": "Offer water at the feet."},
-        "pages": "83",
-        "items": (("offer", "పాదయోః పాద్యం సమర్పయామి ॥", "padyam"),),
-    },
-    {
         "id": "arghyam",
         "title": {"te": "అర్ఘ్యం", "en": "Arghyam"},
         "instruction": {"te": "హస్తములకు జలము సమర్పించవలెను.", "en": "Offer water to the hands."},
         "pages": "83",
         "items": (("offer", "హస్తయోః అర్ఘ్యం సమర్పయామి ॥", "arghyam"),),
+    },
+    {
+        "id": "padyam",
+        "title": {"te": "పాద్యం", "en": "Pādyam"},
+        "instruction": {"te": "పాదములకు జలము సమర్పించవలెను.", "en": "Offer water at the feet."},
+        "pages": "83",
+        "items": (("offer", "పాదయోః పాద్యం సమర్పయామి ॥", "padyam"),),
     },
     {
         "id": "achamaniyam",
@@ -121,7 +129,7 @@ UPACHARAS: tuple[dict, ...] = (
             ("offer", "సర్వాలంకారాన్ సమర్పయామి ॥"),
             ("offer", "పుష్పైః పూజయామి ॥"),
             ("ashtottaram",),
-            *_PADYA_ARGHYA_ACHAMANA,
+            *_ARGHYA_PADYA_ACHAMANA,
         ),
     },
     {
@@ -142,12 +150,13 @@ UPACHARAS: tuple[dict, ...] = (
         "id": "naivedyam",
         "title": {"te": "నైవేద్యం", "en": "Naivēdyam"},
         "instruction": {"te": "నైవేద్యం నివేదించవలెను.", "en": "Offer food."},
-        "pages": "92",
+        "pages": "92; Stutimala 38",
         "items": (
             ("offer", "భోజ్యాసనం సమర్పయామి ॥"),
+            ("text", "naivedya_slokas", "long"),
             ("line", "నివేదనం ॥"),
             ("offer", "మధ్యే మధ్యే పానీయం సమర్పయామి ॥", "snaniyam"),
-            *_PADYA_ARGHYA_ACHAMANA,
+            *_ARGHYA_PADYA_ACHAMANA,
         ),
     },
     {
@@ -173,12 +182,15 @@ UPACHARAS: tuple[dict, ...] = (
             "te": "మంత్రపుష్పం సమర్పించి, చామరం వీచవలెను.",
             "en": "Offer flowers with the mantrapushpam, then fan with the chamaram.",
         },
-        "pages": "98-99, 130-140",
+        "pages": "98-99, 130-140; Stutimala 40-42",
         "items": (
             ("offer", "సువర్ణదివ్య మంత్రపుష్పం సమర్పయామి ॥"),
             ("text", "mantrapushpam", "both"),
             ("offer", "చామరం వీజయామి ॥"),
             ("text", "ramayana_chamaram", "both"),
+            ("text", "sattumurai", "long"),
+            ("theertham",),  # Long only, with the sattumurai
+            ("text", "sattumurai_vazhi", "long"),
         ),
     },
 )

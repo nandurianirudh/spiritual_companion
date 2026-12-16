@@ -90,32 +90,8 @@
           ]
         },
         {
-          "id": "padyam",
-          "n": 4,
-          "title": "పాద్యం",
-          "instruction": "పాదములకు జలము సమర్పించవలెను.",
-          "pages": "83",
-          "items": [
-            {
-              "type": "offering",
-              "formula": true,
-              "lines": [
-                "పాదయోః పాద్యం సమర్పయామి ॥"
-              ],
-              "text_id": null,
-              "title": null,
-              "long_only": false,
-              "patra": {
-                "source": "padyam",
-                "target": "pratigraha",
-                "times": 1
-              }
-            }
-          ]
-        },
-        {
           "id": "arghyam",
-          "n": 5,
+          "n": 4,
           "title": "అర్ఘ్యం",
           "instruction": "హస్తములకు జలము సమర్పించవలెను.",
           "pages": "83",
@@ -131,6 +107,30 @@
               "long_only": false,
               "patra": {
                 "source": "arghyam",
+                "target": "pratigraha",
+                "times": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "padyam",
+          "n": 5,
+          "title": "పాద్యం",
+          "instruction": "పాదములకు జలము సమర్పించవలెను.",
+          "pages": "83",
+          "items": [
+            {
+              "type": "offering",
+              "formula": true,
+              "lines": [
+                "పాదయోః పాద్యం సమర్పయామి ॥"
+              ],
+              "text_id": null,
+              "title": null,
+              "long_only": false,
+              "patra": {
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -410,13 +410,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "పాదయోః పాద్యం సమర్పయామి ॥"
+                "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "padyam",
+                "source": "arghyam",
                 "target": "pratigraha",
                 "times": 1
               }
@@ -425,13 +425,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
+                "పాదయోః పాద్యం సమర్పయామి ॥"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "arghyam",
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -513,7 +513,7 @@
           "n": 14,
           "title": "నైవేద్యం",
           "instruction": "నైవేద్యం నివేదించవలెను.",
-          "pages": "92",
+          "pages": "92; Stutimala 38",
           "items": [
             {
               "type": "offering",
@@ -524,6 +524,15 @@
               "text_id": null,
               "title": null,
               "long_only": false,
+              "patra": null
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "naivedya_slokas",
+              "title": "నివేదన శ్లోకాలు",
+              "long_only": true,
               "patra": null
             },
             {
@@ -556,13 +565,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "పాదయోః పాద్యం సమర్పయామి ॥"
+                "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "padyam",
+                "source": "arghyam",
                 "target": "pratigraha",
                 "times": 1
               }
@@ -571,13 +580,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "హస్తయోః అర్ఘ్యం సమర్పయామి ॥"
+                "పాదయోః పాద్యం సమర్పయామి ॥"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "arghyam",
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -675,7 +684,7 @@
           "n": 16,
           "title": "మంత్రపుష్పం, చామరం",
           "instruction": "మంత్రపుష్పం సమర్పించి, చామరం వీచవలెను.",
-          "pages": "98-99, 130-140",
+          "pages": "98-99, 130-140; Stutimala 40-42",
           "items": [
             {
               "type": "offering",
@@ -715,6 +724,37 @@
               "text_id": "ramayana_chamaram",
               "title": "చామర శ్లోకములు (రామాయణం)",
               "long_only": false,
+              "patra": null
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "sattumurai",
+              "title": "శాత్తుముఱై",
+              "long_only": true,
+              "patra": null
+            },
+            {
+              "type": "theertham",
+              "formula": false,
+              "lines": [],
+              "text_id": null,
+              "title": null,
+              "long_only": true,
+              "patra": {
+                "source": "all",
+                "target": "pratigraha",
+                "times": 1
+              }
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "sattumurai_vazhi",
+              "title": "తీర్థం · వాళి తిరునామాలు",
+              "long_only": true,
               "patra": null
             }
           ]
@@ -769,6 +809,16 @@
         }
       ]
     },
+    "waking": {
+      "intro": "పెరుమాళ్ళ సన్నిధికి చేరి, ఈ శ్లోకాలతో స్వామిని మేల్కొలపండి.",
+      "verses_text": "suprabhatam",
+      "claps": 3,
+      "clap": "మూడుసార్లు చప్పట్లు చరచి స్వామిని మేల్కొలపండి.",
+      "door": "తలుపులు తెరవండి.",
+      "door_text": "kavata_pasuram",
+      "after": "నిర్మాల్యం (నిన్నటి పూలు, తులసి) తొలగించండి.",
+      "pages": "30-31"
+    },
     "patra": {
       "5": {
         "count": 5,
@@ -776,23 +826,23 @@
           {
             "id": "arghyam",
             "num": "1",
-            "position": "near_right",
+            "position": "left",
             "name": "అర్ఘ్యం",
             "use": "హస్తములకు",
-            "times": 2
+            "times": 1
           },
           {
             "id": "padyam",
             "num": "2",
-            "position": "near_left",
+            "position": "centre",
             "name": "పాద్యం",
             "use": "పాదములకు",
-            "times": 1
+            "times": 2
           },
           {
             "id": "achamaniyam",
             "num": "3",
-            "position": "far_left",
+            "position": "right",
             "name": "ఆచమనీయం",
             "use": "ఆచమనమునకు",
             "times": 3
@@ -800,7 +850,7 @@
           {
             "id": "snaniyam",
             "num": "4",
-            "position": "far_right",
+            "position": "lord_side",
             "name": "స్నానీయం",
             "use": "స్నానం, మధుపర్కం, పానీయం",
             "times": 1
@@ -808,7 +858,7 @@
           {
             "id": "shuddhodakam",
             "num": "5",
-            "position": "centre",
+            "position": "your_side",
             "name": "శుద్ధోదకం",
             "use": "ఉద్ధరిణి శుద్ధి చేయుటకు",
             "times": null
@@ -816,9 +866,9 @@
           {
             "id": "pratigraha",
             "num": "P",
-            "position": "toward_lord",
+            "position": "your_side_right",
             "name": "ప్రతిగ్రహ పాత్ర",
-            "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం",
+            "use": "ఖాళీ పాత్ర (పతద్గ్రహం). సమర్పించిన ప్రతి జలమూ, అభిషేక జలమూ ఇందులో పోయాలి; పూజ తరువాత ఇదే తీర్థంగా అందరికీ ఇవ్వాలి",
             "times": null
           }
         ]
@@ -829,7 +879,7 @@
           {
             "id": "pooja_jalam",
             "num": "1",
-            "position": "near_right",
+            "position": "centre",
             "name": "పూజా జలం",
             "use": "అన్ని ఉపచారములకు",
             "times": null
@@ -837,9 +887,9 @@
           {
             "id": "pratigraha",
             "num": "2",
-            "position": "toward_lord",
+            "position": "your_side_right",
             "name": "ప్రతిగ్రహ పాత్ర",
-            "use": "సమర్పించిన జలము ఇందులో పోయవలెను; ఇదే తీర్థం",
+            "use": "ఖాళీ పాత్ర (పతద్గ్రహం). సమర్పించిన ప్రతి జలమూ, అభిషేక జలమూ ఇందులో పోయాలి; పూజ తరువాత ఇదే తీర్థంగా అందరికీ ఇవ్వాలి",
             "times": null
           }
         ]
@@ -937,32 +987,8 @@
           ]
         },
         {
-          "id": "padyam",
-          "n": 4,
-          "title": "Pādyam",
-          "instruction": "Offer water at the feet.",
-          "pages": "83",
-          "items": [
-            {
-              "type": "offering",
-              "formula": true,
-              "lines": [
-                "pādayōḥ pādyaṁ samarpayāmi ||"
-              ],
-              "text_id": null,
-              "title": null,
-              "long_only": false,
-              "patra": {
-                "source": "padyam",
-                "target": "pratigraha",
-                "times": 1
-              }
-            }
-          ]
-        },
-        {
           "id": "arghyam",
-          "n": 5,
+          "n": 4,
           "title": "Arghyam",
           "instruction": "Offer water to the hands.",
           "pages": "83",
@@ -978,6 +1004,30 @@
               "long_only": false,
               "patra": {
                 "source": "arghyam",
+                "target": "pratigraha",
+                "times": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "padyam",
+          "n": 5,
+          "title": "Pādyam",
+          "instruction": "Offer water at the feet.",
+          "pages": "83",
+          "items": [
+            {
+              "type": "offering",
+              "formula": true,
+              "lines": [
+                "pādayōḥ pādyaṁ samarpayāmi ||"
+              ],
+              "text_id": null,
+              "title": null,
+              "long_only": false,
+              "patra": {
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -1257,13 +1307,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "pādayōḥ pādyaṁ samarpayāmi ||"
+                "hastayōḥ arghyaṁ samarpayāmi ||"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "padyam",
+                "source": "arghyam",
                 "target": "pratigraha",
                 "times": 1
               }
@@ -1272,13 +1322,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "hastayōḥ arghyaṁ samarpayāmi ||"
+                "pādayōḥ pādyaṁ samarpayāmi ||"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "arghyam",
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -1360,7 +1410,7 @@
           "n": 14,
           "title": "Naivēdyam",
           "instruction": "Offer food.",
-          "pages": "92",
+          "pages": "92; Stutimala 38",
           "items": [
             {
               "type": "offering",
@@ -1371,6 +1421,15 @@
               "text_id": null,
               "title": null,
               "long_only": false,
+              "patra": null
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "naivedya_slokas",
+              "title": "Nivēdana ślōkas",
+              "long_only": true,
               "patra": null
             },
             {
@@ -1403,13 +1462,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "pādayōḥ pādyaṁ samarpayāmi ||"
+                "hastayōḥ arghyaṁ samarpayāmi ||"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "padyam",
+                "source": "arghyam",
                 "target": "pratigraha",
                 "times": 1
               }
@@ -1418,13 +1477,13 @@
               "type": "offering",
               "formula": true,
               "lines": [
-                "hastayōḥ arghyaṁ samarpayāmi ||"
+                "pādayōḥ pādyaṁ samarpayāmi ||"
               ],
               "text_id": null,
               "title": null,
               "long_only": false,
               "patra": {
-                "source": "arghyam",
+                "source": "padyam",
                 "target": "pratigraha",
                 "times": 2
               }
@@ -1522,7 +1581,7 @@
           "n": 16,
           "title": "Mantrapuṣpam, cāmaram",
           "instruction": "Offer flowers with the mantrapushpam, then fan with the chamaram.",
-          "pages": "98-99, 130-140",
+          "pages": "98-99, 130-140; Stutimala 40-42",
           "items": [
             {
               "type": "offering",
@@ -1562,6 +1621,37 @@
               "text_id": "ramayana_chamaram",
               "title": "Cāmara ślōkas (Rāmāyaṇa)",
               "long_only": false,
+              "patra": null
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "sattumurai",
+              "title": "Śāttumuṟai",
+              "long_only": true,
+              "patra": null
+            },
+            {
+              "type": "theertham",
+              "formula": false,
+              "lines": [],
+              "text_id": null,
+              "title": null,
+              "long_only": true,
+              "patra": {
+                "source": "all",
+                "target": "pratigraha",
+                "times": 1
+              }
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "sattumurai_vazhi",
+              "title": "Tīrtham · vāḷi tirunāmams",
+              "long_only": true,
               "patra": null
             }
           ]
@@ -1616,6 +1706,16 @@
         }
       ]
     },
+    "waking": {
+      "intro": "Come before the Lord and wake Him with these verses.",
+      "verses_text": "suprabhatam",
+      "claps": 3,
+      "clap": "Clap three times to wake the Lord.",
+      "door": "Open the shrine door.",
+      "door_text": "kavata_pasuram",
+      "after": "Remove yesterday's flowers and tulasi (nirmalyam).",
+      "pages": "30-31"
+    },
     "patra": {
       "5": {
         "count": 5,
@@ -1623,23 +1723,23 @@
           {
             "id": "arghyam",
             "num": "1",
-            "position": "near_right",
+            "position": "left",
             "name": "arghyaṁ",
             "use": "for the hands",
-            "times": 2
+            "times": 1
           },
           {
             "id": "padyam",
             "num": "2",
-            "position": "near_left",
+            "position": "centre",
             "name": "pādyaṁ",
             "use": "for the feet",
-            "times": 1
+            "times": 2
           },
           {
             "id": "achamaniyam",
             "num": "3",
-            "position": "far_left",
+            "position": "right",
             "name": "ācamanīyaṁ",
             "use": "to sip",
             "times": 3
@@ -1647,7 +1747,7 @@
           {
             "id": "snaniyam",
             "num": "4",
-            "position": "far_right",
+            "position": "lord_side",
             "name": "snānīyaṁ",
             "use": "bath, madhuparkam, drinking water",
             "times": 1
@@ -1655,7 +1755,7 @@
           {
             "id": "shuddhodakam",
             "num": "5",
-            "position": "centre",
+            "position": "your_side",
             "name": "śuddhōdakaṁ",
             "use": "to rinse the uddharini",
             "times": null
@@ -1663,9 +1763,9 @@
           {
             "id": "pratigraha",
             "num": "P",
-            "position": "toward_lord",
+            "position": "your_side_right",
             "name": "pratigraha pātra",
-            "use": "pour each offering here; this is the theertham",
+            "use": "an empty bowl (patadgraha): pour every offered water, and the abhishekam water, into it; after the pooja this is the theertham given to everyone",
             "times": null
           }
         ]
@@ -1676,7 +1776,7 @@
           {
             "id": "pooja_jalam",
             "num": "1",
-            "position": "near_right",
+            "position": "centre",
             "name": "pūjā jalaṁ",
             "use": "for every offering",
             "times": null
@@ -1684,9 +1784,9 @@
           {
             "id": "pratigraha",
             "num": "2",
-            "position": "toward_lord",
+            "position": "your_side_right",
             "name": "pratigraha pātra",
-            "use": "pour each offering here; this is the theertham",
+            "use": "an empty bowl (patadgraha): pour every offered water, and the abhishekam water, into it; after the pooja this is the theertham given to everyone",
             "times": null
           }
         ]

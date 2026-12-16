@@ -54,6 +54,9 @@ export function PatraChoices({ lang }: { lang: Lang }) {
             </button>
           ))}
         </div>
+        <p className="hint" lang={tl}>
+          {t(lang, "seatingHint")}
+        </p>
       </div>
     </>
   );
@@ -71,7 +74,7 @@ export function PatraSetup({ lang }: { lang: Lang }) {
       </div>
       {data ? (
         <>
-          <PatraDiagram vessels={data.vessels} count={profile.patras} seating={profile.seating} full lang={lang} />
+          <PatraDiagram vessels={data.vessels} seating={profile.seating} full lang={lang} />
           <ol className="patra-legend">
             {data.vessels.map((v) => (
               <li key={v.id}>

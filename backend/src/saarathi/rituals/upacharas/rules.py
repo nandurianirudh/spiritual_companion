@@ -20,6 +20,8 @@ def _item(raw: tuple, lang: str) -> dict[str, object]:
             "lines": [script(x) for x in raw[1].split("\n")],
             "patra": patra_move(raw[2] if len(raw) > 2 else None),
         }
+    if kind == "theertham":
+        return {"type": "theertham", "patra": patra_move("all"), "long_only": True}
     if kind == "text":
         return {"type": "text", "text_id": raw[1], "title": TEXTS[raw[1]]["title"][lang], "long_only": raw[2] == "long"}
     return {"type": "ashtottaram", "text_id": None, "title": "అష్టోత్తరం" if lang == "te" else "Aṣṭōttaram", "long_only": True}

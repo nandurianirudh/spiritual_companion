@@ -157,6 +157,7 @@ export function PracticeFlow({ id }: { id: string }) {
         thread={slot.thread}
         threads={profile.threads}
         length={profile.length}
+        onReading={setReading}
       />
     );
   }

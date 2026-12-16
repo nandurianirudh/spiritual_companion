@@ -31,6 +31,7 @@ from saarathi.rituals.sankalpam.rules import resolve_sankalpam
 from saarathi.rituals.sankalpam.template import SLOT_FIELDS
 from saarathi.rituals.shuddhi.rules import build_shuddhi
 from saarathi.rituals.upacharas.rules import build_upacharas
+from saarathi.rituals.waking.rules import build_waking
 from saarathi.rituals.yajnopavita.rules import build_yajnopavita
 
 BACKEND = Path(__file__).resolve().parents[1]
@@ -83,6 +84,7 @@ def build_samples() -> dict[str, Any]:
             lang: {
                 "upacharas": build_upacharas(lang=lang).model_dump(),
                 "shuddhi": build_shuddhi(lang=lang).model_dump(),
+                "waking": build_waking(lang=lang).model_dump(),
                 "patra": {str(n): build_patra(count=n, lang=lang).model_dump() for n in (5, 2)},
             }
             for lang in langs

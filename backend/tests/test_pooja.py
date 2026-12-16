@@ -40,7 +40,7 @@ def test_mangalam_short_is_the_twelve_approved_verses():
 def test_mantrapushpam_short_starts_at_rajadhirajaya_and_includes_gayatris():
     short = build_text("mantrapushpam", length="short")["verses"]
     long_ = build_text("mantrapushpam", length="long")["verses"]
-    assert short[0][0].startswith("రాజాధిరాజాయ")
+    assert "".join(c for c in short[0][0] if c not in "\u0951\u0952\u1cda").startswith("రాజాధిరాజాయ")
     assert long_[-len(short):] == short
     assert any("నారాయణాయ విద్మహే" in line for v in short for line in v)
 
@@ -59,7 +59,16 @@ def test_upacharas_are_the_sixteen_with_chamaram_last():
         ups = body["upacharas"]
         assert [u["n"] for u in ups] == list(range(1, 17))
         last = ups[-1]["items"]
-        assert last[-2]["lines"][0].startswith("చామరం" if lang == "te" else "cāmara")
+        chamaram = next(i for i in last if i["type"] == "offering" and i["lines"][0].startswith("చామరం" if lang == "te" else "cāmara"))
+        # Chamaram, then (Stutimala pp.40-42) sattumurai, theertham, vazhi.
+        tail = last[last.index(chamaram) + 1 :]
+        assert [(i["type"], i["text_id"], i["long_only"]) for i in tail] == [
+            ("text", "ramayana_chamaram", False),
+            ("text", "sattumurai", True),
+            ("theertham", None, True),
+            ("text", "sattumurai_vazhi", True),
+        ]
+        assert tail[2]["patra"] == {"source": "all", "target": "pratigraha", "times": 1}
         assert {a["id"] for a in body["ashtottarams"]} == set(ASHTOTTARAMS)
         for u in ups:
             for item in u["items"]:
@@ -85,4 +94,84 @@ def test_shuddhi_and_pooja_practice():
     s = client.get("/v1/shuddhi", params={"lang": "en"}).json()["steps"]
     assert s[0]["lines"][0].startswith("apavitraḥ") and len(s[1]["lines"]) == 3
     pooja = next(p for p in client.get("/v1/practices").json()["practices"] if p["id"] == "pooja")
-    assert pooja["steps"] == ["patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas"]
+    assert pooja["steps"] == ["patra", "shuddhi", "waking", "achamanam", "pranayamam", "sankalpam", "upacharas"]
+
+
+SVARA_TEXTS = {"purusha_suktam", "sri_suktam", "narayanopanishat", "mantrapushpam"}
+SVARA_MARKS = "॒॑᳚"
+
+
+LATIN_SVARA_MARKS = "\u0331\u030d\u030e"
+
+
+@pytest.mark.parametrize("lang,marks", [("te", SVARA_MARKS), ("en", LATIN_SVARA_MARKS)])
+def test_vedic_texts_carry_svara_marks_in_both_scripts(lang, marks):
+    for text_id in SVARA_TEXTS:
+        t = build_text(text_id, lang=lang)
+        assert t["has_svara"]
+        joined = "".join(ln for v in t["verses"] for ln in v)
+        for mark in marks:
+            assert mark in joined, (text_id, lang, hex(ord(mark)))
+        if lang == "en":
+            assert not any(m in joined for m in SVARA_MARKS)
+
+
+def test_only_the_books_accented_texts_have_svaras():
+    from saarathi.rituals.texts.rules import list_texts
+
+    assert {t.id for t in list_texts().texts if t.has_svara} == SVARA_TEXTS
+
+
+def test_svara_never_follows_a_halant():
+    for text_id in SVARA_TEXTS:
+        for verse in build_text(text_id)["verses"]:
+            for line in verse:
+                for i, ch in enumerate(line[1:], 1):
+                    if ch in SVARA_MARKS:
+                        assert line[i - 1] != "్", (text_id, line)
+
+
+def test_book_prints_the_vaishnava_gayatris_without_svaras():
+    for verse in build_text("mantrapushpam")["verses"]:
+        for line in verse:
+            if "విద్మహే" in line:
+                assert not any(m in line for m in SVARA_MARKS), line
+
+
+def test_waking_step():
+    for lang in ("te", "en"):
+        w = client.get("/v1/waking", params={"lang": lang}).json()
+        assert w["claps"] == 3 and w["pages"] == "30-31"
+        assert w["verses_text"] in TEXTS and w["door_text"] in TEXTS
+    assert client.get("/v1/waking", params={"lang": "en"}).json()["clap"].startswith("Clap")
+    v = client.get("/v1/texts/suprabhatam").json()
+    assert v["verses"][0][0].startswith("కౌసల్యా సుప్రజా రామ") and len(v["verses"]) == 3
+    assert v["source"] == "శ్రీపతి స్తుతిమాల p.30-31"
+
+
+def test_naivedyam_long_adds_book_verses_with_mudras():
+    card = next(u for u in client.get("/v1/upacharas").json()["upacharas"] if u["id"] == "naivedyam")
+    ids = [(i["type"], i.get("text_id")) for i in card["items"]]
+    assert ids[:3] == [("offering", None), ("text", "naivedya_slokas"), ("offering", None)]
+    t = client.get("/v1/texts/naivedya_slokas", params={"lang": "en"}).json()
+    assert [n["diagram"] for n in t["notes"][0]] == ["surabhi_mudra"]
+    assert [n["diagram"] for n in t["notes"][-1]] == ["mriga_mudra"]
+    assert t["verses"][-1] == ["ōṁ ōṁ ōṁ"]
+
+
+def test_sattumurai_cues_and_repeats():
+    t = client.get("/v1/texts/sattumurai").json()
+    assert t["repeats"] == [2, 2, 1]
+    assert [[n["diagram"] for n in v] for v in t["notes"]] == [["chamaram"], [], ["harati"]]
+    assert t["verses"][2][0].startswith("పల్లాణ్డు")
+    vz = client.get("/v1/texts/sattumurai_vazhi").json()
+    assert vz["notes"][0][0]["diagram"] == "theertham" and vz["verses"][-1][-1].endswith("నిత్యమంగళమ్ ॥")
+
+
+def test_vishnu_sahasranamam_full():
+    t = client.get("/v1/texts/vishnu_sahasranamam").json()
+    assert t["verses"][0][0].startswith("శుక్లాంబరధరం") and t["verses"][-1][-1] == "సర్వం శ్రీ కృష్ణార్పణమస్తు"
+    # The book: read slokas 107 and 108 twice.
+    twice = [v[0] for v, r in zip(t["verses"], t["repeats"], strict=True) if r == 2]
+    assert [x[:6] for x in twice] == ["శంఖభృత", "వనమాలీ"]
+    assert not any(c.isdigit() for v in t["verses"] for ln in v for c in ln)

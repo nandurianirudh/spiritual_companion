@@ -60,14 +60,17 @@ export function selectedTexts(
     .filter(Boolean);
 }
 
-/** Splits a card's items into runs: offerings stay single, consecutive texts form one group. */
-export type Run = { kind: "offering"; item: UpacharaItem; index: number } | { kind: "texts"; items: { item: UpacharaItem; index: number }[] };
+/** Splits a card's items into runs: offerings (and the theertham pour) stay single, consecutive texts form one group. */
+export type Run =
+  | { kind: "offering"; item: UpacharaItem; index: number }
+  | { kind: "theertham"; item: UpacharaItem; index: number }
+  | { kind: "texts"; items: { item: UpacharaItem; index: number }[] };
 
 export function runs(items: UpacharaItem[]): Run[] {
   const out: Run[] = [];
   items.forEach((item, index) => {
-    if (item.type === "offering") {
-      out.push({ kind: "offering", item, index });
+    if (item.type === "offering" || item.type === "theertham") {
+      out.push(item.type === "offering" ? { kind: "offering", item, index } : { kind: "theertham", item, index });
       return;
     }
     const last = out[out.length - 1];

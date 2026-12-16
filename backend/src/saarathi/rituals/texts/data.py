@@ -1,9 +1,11 @@
 """Registry of recitation texts ("inserts") that practices attach to steps.
 
-Every text is typed from Nityanusthanam (Mumukshujana Mahapeetham;
-documents/nityanusthanam_230312_184928.pdf, PDF page == printed page).
+Texts are typed from Nityanusthanam (Mumukshujana Mahapeetham;
+documents/nityanusthanam_230312_184928.pdf, PDF page == printed page), or from
+the Jeeyar Educational Trust's Sripathi Stutimala where `book` is "stutimala"
+(printed pages; typed in documents/book_Books_Sripathi_Stutimala_Telugu-1.md).
 Wording lives in `corpus/<id>.py`; see corpus/README.md for the format and
-the Short/Long markers. Not priest-verified; no Vedic svara marks yet.
+the Short/Long markers. Not priest-verified.
 
 kind: vedic (suktam/upanishad), stotra (shloka, ashtottaram), song (Telugu keertana),
 prayer (Telugu prose prayer), dhyana (one dhyana sloka each).
@@ -80,6 +82,56 @@ TEXTS: dict[str, dict] = {
         "kind": "stotra",
         "pages": "99",
     },
+    # Sripathi Stutimala thiruvaradhana kramam (user-approved 2026-12-16).
+    "suprabhatam": {
+        "title": {"te": "మేల్కొలుపు", "en": "Mēlkolupu"},
+        "kind": "stotra",
+        "pages": "30-31",
+        "book": "stutimala",
+        "note": {
+            "te": "స్వామిని మేల్కొలిపే శ్లోకాలు. పెద్ద విధానంలో ముందు తలుపు తెరిచేటప్పుడు చదివే తిరుప్పావై పాశురం.",
+            "en": "Verses to wake the Lord. Long adds the Tiruppavai pasuram read while opening the door.",
+        },
+    },
+    "kavata_pasuram": {
+        "title": {"te": "కవాటం తెరిచే పాశురం", "en": "Kavāṭam pāśuram"},
+        "kind": "stotra",
+        "pages": "30",
+        "book": "stutimala",
+        "note": {"te": "తిరుప్పావై పాశురం, తలుపు తెరిచేటప్పుడు చదువుతారు.", "en": "A Tiruppavai pasuram, read while opening the shrine door."},
+    },
+    "naivedya_slokas": {
+        "title": {"te": "నివేదన శ్లోకాలు", "en": "Nivēdana ślōkas"},
+        "kind": "stotra",
+        "pages": "38",
+        "book": "stutimala",
+    },
+    "sattumurai": {
+        "title": {"te": "శాత్తుముఱై", "en": "Śāttumuṟai"},
+        "kind": "stotra",
+        "pages": "40",
+        "book": "stutimala",
+        "note": {
+            "te": "చామరం వీస్తూ రెండు తిరుప్పావై పాశురాలు (ఒక్కొక్కటి రెండుసార్లు), హారతి చూపుతూ పల్లాండు.",
+            "en": "Two Tiruppavai pasurams while fanning the chamaram (each twice), then Pallandu with the harati.",
+        },
+    },
+    "sattumurai_vazhi": {
+        "title": {"te": "తీర్థం · వాళి తిరునామాలు", "en": "Tīrtham · vāḷi tirunāmams"},
+        "kind": "stotra",
+        "pages": "41",
+        "book": "stutimala",
+    },
+    "vishnu_sahasranamam": {
+        "title": {"te": "శ్రీవిష్ణు సహస్రనామ స్తోత్రము", "en": "Śrī viṣṇu sahasranāma stōtram"},
+        "kind": "stotra",
+        "pages": "113-130",
+        "book": "stutimala",
+        "note": {
+            "te": "పూర్వ పీఠిక, ధ్యానం, వేయి నామాలు, ఉత్తర పీఠికతో పూర్తి స్తోత్రం (మహాభారతం, అనుశాసనిక పర్వం).",
+            "en": "The full stotram with purva peetika, dhyanam, the thousand names and uttara peetika (Mahabharata, Anushasana parva).",
+        },
+    },
 }
 
 # Pushpam (upachara 11) offers one of these in Long mode; the user picks which.
@@ -91,4 +143,48 @@ ASHTOTTARAMS = (
     "ramanuja_ashtottaram",
 )
 
-SOURCE = {"te": "నిత్యానుష్ఠానము", "en": "Nityānuṣṭhānamu"}
+SOURCES = {
+    "nityanusthanam": {"te": "నిత్యానుష్ఠానము", "en": "Nityānuṣṭhānamu"},
+    "stutimala": {"te": "శ్రీపతి స్తుతిమాల", "en": "Śrīpati stutimāla"},
+}
+
+# Stage directions a corpus verse can carry (`@cue <id>`), from the Stutimala's
+# bracketed instructions (pp.30-41). `en` is English, as for every instruction.
+# `diagram`: the icon the UI shows with it (mudra drawings: backlog, user 2026-12-16).
+CUES: dict[str, dict[str, str]] = {
+    "door": {"te": "తలుపు తెరిచేటప్పుడు", "en": "While opening the door:", "diagram": "door"},
+    "wake": {"te": "స్వామిని మేల్కొలుపుతూ", "en": "Waking the Lord:", "diagram": "wake"},
+    "surabhi": {
+        "te": (
+            "ప్రసాదాన్ని ప్రోక్షించి, తులసి ఉంచి, సురభి (ధేను) ముద్ర చూపండి: రెండు చేతులూ ఛాతీ ముందు,"
+            " అరచేతులు ఎదురెదురుగా; కుడి చూపుడు వ్రేలు ఎడమ మధ్య వ్రేలికి, ఎడమ చూపుడు కుడి మధ్యకి,"
+            " కుడి ఉంగరపు వ్రేలు ఎడమ చిటికెనకి, ఎడమ ఉంగరపు కుడి చిటికెనకి కొనలు తాకించి,"
+            " కొనలను క్రిందికి తిప్పండి. నాలుగు జతలు ఆవు పొదుగులా వేలాడుతాయి; బొటనవ్రేళ్ళు విడిగా."
+        ),
+        "en": (
+            "Sprinkle the food, place tulasi on it and show the surabhi (dhenu) mudra: hands in front"
+            " of the chest, palms facing each other; touch the tips of right index to left middle, left"
+            " index to right middle, right ring to left little, left ring to right little, then turn"
+            " the joined tips down, like a cow's udder. Thumbs apart."
+        ),
+        "diagram": "surabhi_mudra",
+    },
+    "mriga": {
+        "te": (
+            "మృగ ముద్ర (లేదా గ్రాస ముద్ర) చూపుతూ ఆరగింపు చేయండి. మృగ ముద్ర: కుడి చేతి బొటన, మధ్య,"
+            " ఉంగరపు వ్రేళ్ళ కొనలు కలిపి, చూపుడు, చిటికెన వ్రేళ్ళు పైకి."
+        ),
+        "en": (
+            "Show the mriga (or grasa) mudra as you offer the food. Mriga mudra: join the tips of the"
+            " right thumb, middle and ring fingers; index and little fingers up."
+        ),
+        "diagram": "mriga_mudra",
+    },
+    "chamaram": {
+        "te": "చామరం వీస్తూ. ప్రతి పాశురం రెండుసార్లు",
+        "en": "Fanning the chamaram. Read each pasuram twice.",
+        "diagram": "chamaram",
+    },
+    "harati": {"te": "హారతి వెలిగించి, స్వామికి చూపుతూ", "en": "Light the harati and show it to the Lord:", "diagram": "harati"},
+    "theertham": {"te": "తీర్థాన్ని అందరికీ ఇస్తూ", "en": "While giving theertham to everyone:", "diagram": "theertham"},
+}
