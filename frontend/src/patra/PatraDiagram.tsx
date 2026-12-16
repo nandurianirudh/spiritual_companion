@@ -1,7 +1,7 @@
 import type { Lang, Vessel } from "../api/client";
 import type { Seating } from "../profile/profile";
 import { t } from "../ui/i18n";
-import { arc, DROP, GEOMETRY, type Move, rinseAt, START } from "./patra";
+import { arc, DROP, GEOMETRY, type Move, rinseAt, sourcesOf, START } from "./patra";
 
 /**
  * Top-down picture of the pooja vessels (original SVG; layout from Sripathi
@@ -37,19 +37,30 @@ export function PatraDiagram({
     return v ? g.at[v.position] : null;
   };
 
-  let pour: string | null = null;
+  // One arrow per source vessel: one for an offering, every vessel in turn for the theertham.
+  const sources = move ? sourcesOf(move, vessels) : [];
+  const all = move?.source === "all";
+  const pours: string[] = [];
   let rinse: string | null = null;
-  const src = move ? pos(move.source) : null;
-  if (move && src) {
-    if (move.target === "lord") pour = arc(src, g.lordEdge, r, 2, 0);
-    else {
-      const to = pos("pratigraha");
-      if (to) pour = arc(src, to, r, r + 5);
+  if (move) {
+    for (const id of sources) {
+      const src = pos(id);
+      if (!src) continue;
+      if (move.target === "lord") pours.push(arc(src, g.lordEdge, r, 2, 0));
+      else {
+        const to = pos("pratigraha");
+        if (to) pours.push(arc(src, to, r, r + 5));
+      }
     }
     const prati = pos("pratigraha");
     const centre = pos("shuddhodakam");
     if (move.rinse && prati && centre) rinse = arc(prati, centre, r + 2, r + 5, 0);
   }
+  const pour = pours[0] ?? null;
+  // Drops: per spoon along the one arrow, or (theertham) one per vessel along its own arrow.
+  const drops = all ? pours : Array.from({ length: pour ? (move?.times ?? 0) : 0 }, () => pour!);
+  const label = (i: number, n: number) =>
+    all ? (te ? `పాత్ర ${i + 1} / ${n}` : `vessel ${i + 1} of ${n}`) : te ? `ఉద్ధరిణి ${i + 1} / ${n}` : `spoon ${i + 1} of ${n}`;
 
   return (
     <svg className={`pd ${full ? "pd-full" : "pd-mini"}`} viewBox={`0 0 340 ${height}`} role="img" aria-label={t(lang, "patraSetup")}>
@@ -73,7 +84,7 @@ export function PatraDiagram({
       <rect className="pd-plate" x={g.plate.x} y={g.plate.y} width={g.plate.w} height={g.plate.h} rx="20" />
       {vessels.map((v) => {
           const [x, y] = g.at[v.position];
-          const hi = move?.source === v.id;
+          const hi = sources.includes(v.id);
           const prati = v.id === "pratigraha";
           return (
             <g
@@ -95,28 +106,29 @@ export function PatraDiagram({
       })}
       {move && (pour || rinse) && (
         <g key={playKey} className="pd-anim">
-          {pour && <path className="pd-pour" d={pour} pathLength={1} markerEnd="url(#pd-a)" />}
-          {pour &&
-            Array.from({ length: move.times }, (_, i) => (
-              <path key={i} className="pd-drop" d={pour} pathLength={1} style={{ animationDelay: `${START + i * DROP}s` }} />
-            ))}
+          {pours.map((d, i) => (
+            <path key={`p${i}`} className="pd-pour" d={d} pathLength={1} markerEnd="url(#pd-a)" />
+          ))}
+          {drops.map((d, i) => (
+            <path key={i} className="pd-drop" d={d} pathLength={1} style={{ animationDelay: `${START + i * DROP}s` }} />
+          ))}
           {/* One rinse after the offering's last spoon (Stutimala p.28 item 13). */}
           {rinse && (
             <path className="pd-rinse last" d={rinse} pathLength={1} markerEnd="url(#pd-b)" style={{ animationDelay: `${rinseAt(move)}s` }} />
           )}
-          {/* Spoon counter: one label per spoon, each shown while its drop runs; the last stays. */}
+          {/* Counter: one label per drop (spoon, or vessel for the theertham), each shown while its drop runs; the last stays. */}
           <g className="pd-counter">
             <rect x="6" y="6" width={te ? 104 : 96} height="24" rx="12" />
-            {Array.from({ length: move.times }, (_, i) => (
+            {drops.map((_, i) => (
               <text
                 key={i}
-                className={`pd-count ${i === move.times - 1 ? "last" : ""}`}
+                className={`pd-count ${i === drops.length - 1 ? "last" : ""}`}
                 x={te ? 58 : 54}
                 y="22"
                 textAnchor="middle"
                 style={{ animationDelay: `${START + i * DROP}s`, animationDuration: `${DROP}s` }}
               >
-                {te ? `ఉద్ధరిణి ${i + 1} / ${move.times}` : `spoon ${i + 1} of ${move.times}`}
+                {label(i, drops.length)}
               </text>
             ))}
           </g>

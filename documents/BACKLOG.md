@@ -223,11 +223,20 @@ pages in `documents/book_Books_Sripathi_Stutimala_Telugu-1.md`, printed pp.22-41
   Vaishnava gayatris (the book prints none). Show/hide switch, default on
   (recitation box, Library text, reader settings, You tab). Places where the
   book differs from the reference: `documents/svara-notes.md` (for the reviewer).
-- [ ] Stutimala extras, checked and listed but NOT added (awaiting the user's
-  picks): Kausalya supraja (p.31, 3 verses, not the full Suprabhatam),
-  acharya aradhana (p.32), parivara namaskarams (pp.32-33, 36), naivedya
-  verses + panīyam/hand-wash/gandusha lines (p.38), sattumurai (pp.40-41,
-  would sit on card 16), Vishnu Sahasranamam (p.113).
+- [x] Stutimala extras (user GO 2026-12-16):
+  - Waking the Lord (pp.30-31) is its own pooja step after Shuddhi, before
+    Achamanam: the 3 కౌసల్యా సుప్రజా verses, 3 claps (tap counter), open the
+    door (Long adds the pasuram నాయగనాయ్…, p.30), remove the nirmalyam. The 3
+    surrender verses on p.31 (అమర్యాదః…) were not asked for and are left out.
+  - Naivedyam card, Long only (p.38): sprinkle + tulasi + surabhi mudra, the 3
+    verses, ఓం ×3 with the mriga mudra. Mudra drawings are our own.
+  - Card 16, Long only (pp.40-41): sattumurai with cues (chamaram: 2 Tiruppavai
+    pasurams, each ×2, the reader counts 1/2, 2/2; harati: Pallandu), then the
+    theertham pour (every patra into the pratigraha, animated), then the vazhi
+    verses. The book pours into a separate big vessel; we reuse the pratigraha.
+  - Full Vishnu Sahasranamam (p.113-130) in the Library only.
+- [ ] Acharya aradhana (Stutimala p.32): fold into the next implementation PR.
+- [ ] Parivara namaskarams (pp.32-33, 36): checked, not asked for.
 
 ## Priest review
 

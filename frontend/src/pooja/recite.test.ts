@@ -34,9 +34,20 @@ describe("recitation texts", () => {
   });
 
   it("wraps API texts verse by verse", () => {
-    const t = fromTextResponse({ id: "x", title: "X", kind: "stotra", source: "p.1", has_short: false, has_svara: false, length: "long", verses: [["a"], ["b", "c"]] });
+    const t = fromTextResponse({ id: "x", title: "X", kind: "stotra", source: "p.1", has_short: false, has_svara: false, length: "long", verses: [["a"], ["b", "c"]], notes: [[], []], repeats: [1, 1] });
     expect(t.verses).toEqual([{ lines: ["a"] }, { lines: ["b", "c"] }]);
     expect(t.hasSvara).toBe(false);
+  });
+
+  it("carries the book's cues and repeat counts", () => {
+    const t = fromTextResponse({
+      id: "s", title: "S", kind: "stotra", source: "p.40", has_short: false, has_svara: false, length: "long",
+      verses: [["a"], ["b"]],
+      notes: [[{ text: "Fan the chamaram", diagram: "chamaram" }], []],
+      repeats: [2, 1],
+    });
+    expect(t.verses[0]).toEqual({ lines: ["a"], notes: [{ text: "Fan the chamaram", diagram: "chamaram" }], repeat: 2 });
+    expect(t.verses[1]).toEqual({ lines: ["b"] });
   });
 
   it("strips Vedic svara marks only", () => {

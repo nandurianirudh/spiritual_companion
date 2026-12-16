@@ -10,6 +10,11 @@ a card, in book order. Each item is one of:
   (vessel id, "lord") for abhishekam; see rituals/patra/data.py
   ("text", text_id, mode)     a recitation from rituals/texts; mode = "both" | "long"
   ("ashtottaram",)            the user's chosen ashtottaram (Long only)
+  ("theertham",)              end of the aradhana: every patra's water goes into the
+                              pratigraha and is given as theertham (Stutimala p.41)
+
+Naivedyam's verses and the sattumurai are from Sripathi Stutimala pp.38-42
+(Long only, user decision 2026-12-16).
 
 Instructions are short stage directions written for the app (not book text).
 """
@@ -145,9 +150,10 @@ UPACHARAS: tuple[dict, ...] = (
         "id": "naivedyam",
         "title": {"te": "నైవేద్యం", "en": "Naivēdyam"},
         "instruction": {"te": "నైవేద్యం నివేదించవలెను.", "en": "Offer food."},
-        "pages": "92",
+        "pages": "92; Stutimala 38",
         "items": (
             ("offer", "భోజ్యాసనం సమర్పయామి ॥"),
+            ("text", "naivedya_slokas", "long"),
             ("line", "నివేదనం ॥"),
             ("offer", "మధ్యే మధ్యే పానీయం సమర్పయామి ॥", "snaniyam"),
             *_ARGHYA_PADYA_ACHAMANA,
@@ -176,12 +182,15 @@ UPACHARAS: tuple[dict, ...] = (
             "te": "మంత్రపుష్పం సమర్పించి, చామరం వీచవలెను.",
             "en": "Offer flowers with the mantrapushpam, then fan with the chamaram.",
         },
-        "pages": "98-99, 130-140",
+        "pages": "98-99, 130-140; Stutimala 40-42",
         "items": (
             ("offer", "సువర్ణదివ్య మంత్రపుష్పం సమర్పయామి ॥"),
             ("text", "mantrapushpam", "both"),
             ("offer", "చామరం వీజయామి ॥"),
             ("text", "ramayana_chamaram", "both"),
+            ("text", "sattumurai", "long"),
+            ("theertham",),  # Long only, with the sattumurai
+            ("text", "sattumurai_vazhi", "long"),
         ),
     },
 )

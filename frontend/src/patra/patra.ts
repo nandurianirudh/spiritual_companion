@@ -3,6 +3,7 @@ import type { PatraCount, PatraMove, UpacharaItem, Vessel } from "../api/client"
 import type { Seating } from "../profile/profile";
 
 export interface Move {
+  /** A vessel id, or "all": every vessel but the pratigraha, one after another (theertham, Stutimala p.41). */
   source: string;
   target: "pratigraha" | "lord";
   /** 5 patras: rinse the uddharini in shuddhodakam once, after the offering's spoons (not after abhishekam). */
@@ -16,7 +17,8 @@ export function moveFor(tag: PatraMove | null | undefined, count: PatraCount): M
   if (!tag) return null;
   const times = tag.times ?? 1;
   if (count === 2) return { source: "pooja_jalam", target: tag.target, rinse: false, times };
-  return { source: tag.source, target: tag.target, rinse: tag.target === "pratigraha", times };
+  const all = tag.source === "all";
+  return { source: tag.source, target: tag.target, rinse: tag.target === "pratigraha" && !all, times };
 }
 
 /** "2 ఉద్ధరిణులు" / "2 spoons". */
@@ -29,6 +31,12 @@ export const START = 0.3;
 export const DROP = 1.3;
 export const RINSE = 1.1;
 
+/** The vessels a move pours from: one, or for "all" every vessel but the pratigraha, in layout order. */
+export function sourcesOf(move: Move, vessels: Vessel[]): string[] {
+  if (move.source !== "all") return [move.source];
+  return vessels.filter((v) => v.id !== "pratigraha").map((v) => v.id);
+}
+
 /** When the rinse starts (after every spoon has been poured). */
 export function rinseAt(move: Move): number {
   return START + move.times * DROP;
@@ -36,7 +44,7 @@ export function rinseAt(move: Move): number {
 
 /** Indexes of the card's items that move water, in order. */
 export function waterItems(items: UpacharaItem[]): number[] {
-  return items.flatMap((it, i) => (it.type === "offering" && it.patra ? [i] : []));
+  return items.flatMap((it, i) => ((it.type === "offering" || it.type === "theertham") && it.patra ? [i] : []));
 }
 
 export type Pos = Vessel["position"];

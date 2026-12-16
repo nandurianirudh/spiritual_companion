@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fetchText, type Lang, type Length, type TextResponse } from "../api/client";
 import { countOf, t, tx } from "../ui/i18n";
 import { SandhyaDiagram, isDiagram } from "../sandhya/SandhyaDiagram";
+import { MudraDiagram, cueIcon, isMudra } from "../guide/MudraDiagram";
 import { Sheet } from "../ui/Sheet";
 import { reducedMotion } from "../ui/swipe";
 import { useDialog } from "../ui/useDialog";
@@ -87,18 +88,28 @@ function useWakeLock(on: boolean) {
 
 
 /** One verse of the box / reader: its stage directions (and diagram), its lines, a review tag. */
-function VerseBody({ v, lang }: { v: ReadVerse; lang: Lang }) {
+function VerseBody({ v, lang, rep }: { v: ReadVerse; lang: Lang; rep?: number }) {
   const tl = lang === "te" ? "te" : undefined;
   return (
     <>
-      {v.notes?.map((n, i) => (
-        <span key={i} className="ra-note">
-          {isDiagram(n.diagram) && <SandhyaDiagram id={n.diagram} lang={lang} />}
-          <span className="instruction" lang={tl}>
-            {n.text}
+      {v.notes?.map((n, i) => {
+        const icon = cueIcon(n.diagram);
+        return (
+          <span key={i} className="ra-note">
+            {isDiagram(n.diagram) && <SandhyaDiagram id={n.diagram} lang={lang} />}
+            {isMudra(n.diagram) && <MudraDiagram id={n.diagram} lang={lang} />}
+            <span className="instruction" lang={tl}>
+              {icon && <span aria-hidden="true">{icon} </span>}
+              {n.text}
+            </span>
           </span>
+        );
+      })}
+      {v.repeat && v.repeat > 1 && (
+        <span className="repeat-badge" lang={tl}>
+          {rep ? `${rep} / ${v.repeat}` : `× ${v.repeat}`} {tx(lang, "సార్లు", "times")}
         </span>
-      ))}
+      )}
       <Verse lines={v.lines} lang={lang} />
       {v.review && (
         <span className="not-in-book" lang={tl}>
@@ -222,7 +233,14 @@ export function ReadAlong({
     if (j < 0) close({ text: ti, verse: vi, status: st });
     else openText(j);
   };
-  const next = () => (vi < verses.length - 1 ? setVi(vi + 1) : leaveText("done"));
+  // A verse the book says to say twice (sattumurai) takes two Nexts: 1/2, then 2/2.
+  const [repAt, setRepAt] = useState({ at: "", n: 1 });
+  const at = `${ti}-${vi}`;
+  const rep = repAt.at === at ? repAt.n : 1;
+  const times = verses[vi]?.repeat ?? 1;
+  const again = rep < times;
+  const next = () =>
+    again ? setRepAt({ at, n: rep + 1 }) : vi < verses.length - 1 ? setVi(vi + 1) : leaveText("done");
   const lastVerse = vi >= verses.length - 1;
   const moreTexts = nextTodo(ti) >= 0;
   const tl = lang === "te" ? "te" : undefined;
@@ -308,7 +326,7 @@ export function ReadAlong({
             aria-current={j === vi ? "true" : undefined}
           >
             <span className="n">{j + 1}</span>
-            <VerseBody v={v} lang={lang} />
+            <VerseBody v={v} lang={lang} rep={j === vi ? rep : undefined} />
           </button>
         ))}
         {cur?.source && <p className="hint ra-source">{cur.source}</p>}
@@ -329,7 +347,7 @@ export function ReadAlong({
             </button>
           )}
           <button type="button" className="primary" onClick={next}>
-            {!lastVerse ? `${t(lang, "nextVerse")} ↓` : moreTexts ? `${t(lang, "nextText")} ›` : `${t(lang, "finishRecitation")} ✓`}
+            {again ? `${tx(lang, "మళ్ళీ చదవండి", "Say it again")} ↻` : !lastVerse ? `${t(lang, "nextVerse")} ↓` : moreTexts ? `${t(lang, "nextText")} ›` : `${t(lang, "finishRecitation")} ✓`}
             {standalone && verses.length > 0 && <small className="ra-count">{countOf(lang, vi + 1, verses.length)}</small>}
           </button>
           <button type="button" className="secondary" onClick={() => close(here())}>

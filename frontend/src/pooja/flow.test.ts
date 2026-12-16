@@ -33,6 +33,8 @@ describe("pooja flow", () => {
 
   it("groups consecutive texts into one recitation run", () => {
     const r = runs([offer("a"), text("t1"), text("t2"), offer("b"), text("t3")]);
+    const theertham: UpacharaItem = { type: "theertham", formula: false, lines: [], text_id: null, title: null, long_only: true };
+    expect(runs([text("s"), theertham, text("v")]).map((x) => x.kind)).toEqual(["texts", "theertham", "texts"]);
     expect(r.map((x) => x.kind)).toEqual(["offering", "texts", "offering", "texts"]);
     expect(r[1]!.kind === "texts" && r[1]!.items.map((i) => i.index)).toEqual([1, 2]);
   });

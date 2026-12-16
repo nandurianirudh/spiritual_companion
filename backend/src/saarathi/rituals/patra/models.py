@@ -32,6 +32,9 @@ class Patra(BaseModel):
 
 
 class PatraMove(BaseModel):
-    source: str = Field(description="5-patra vessel id (`/v1/patra`); with 2 patras it is always pooja_jalam.")
+    source: str = Field(
+        description="5-patra vessel id (`/v1/patra`), or `all` (every vessel, for the theertham); "
+        "with 2 patras it is always pooja_jalam."
+    )
     target: Literal["pratigraha", "lord"] = Field(description="lord = abhishekam.")
     times: int = Field(1, description="Uddharini spoons: arghya 1, padya 2, achamaniya 3, snaniya 1.")

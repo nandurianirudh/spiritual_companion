@@ -808,3 +808,12 @@ select.compact { min-height: 44px; }
 }
 .choice button + button { border-inline-start: 1px solid var(--line); }
 .choice button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+/* ---- Mudras and repeat counts (Stutimala extras) ---- */
+.mudra svg { max-width: 200px; }
+.palm.soft, .digit.soft { fill-opacity: 0.55; }
+.mudra-finger { fill: none; stroke: var(--ink-soft); stroke-width: 7; stroke-linecap: round; }
+.mudra-finger.on { stroke: var(--saffron); }
+.mudra-tip { fill: var(--accent); }
+.mudra-hand { font-size: 11px; fill: var(--ink-soft); }
+.repeat-badge { justify-self: start; display: inline-block; margin: 2px 0; padding: 1px 8px; border-radius: 999px; background: var(--saffron); color: #fff; font-size: 0.78rem; font-weight: 600; }

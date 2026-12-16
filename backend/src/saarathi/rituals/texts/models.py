@@ -23,6 +23,13 @@ class Texts(BaseModel):
     texts: list[TextInfo]
 
 
+class TextNote(BaseModel):
+    text: str = Field(description="Stage direction from the book (Telugu, or English for `en`).")
+    diagram: str | None = Field(None, description="Picture the UI draws with it (a mudra, the chamaram, harati, theertham).")
+
+
 class Text(TextInfo):
     length: Length
     verses: list[list[str]] = Field(description="Verses in order; each verse is a list of lines.")
+    notes: list[list[TextNote]] = Field(description="Per verse: stage directions that come before it (usually none).")
+    repeats: list[int] = Field(description="Per verse: how many times to recite it (the book says twice for some).")

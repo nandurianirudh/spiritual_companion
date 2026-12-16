@@ -5,6 +5,7 @@ import { PatraSetup } from "../patra/PatraSetup";
 import { PravaraView } from "./PravaraView";
 import { SankalpamStep } from "./SankalpamStep";
 import { ShuddhiView } from "./ShuddhiView";
+import { WakingStep } from "./WakingStep";
 import { DharanaCard } from "../yajnopavita/DharanaCard";
 import { GayatriCard } from "../yajnopavita/GayatriCard";
 import { RemoveOldCard } from "../yajnopavita/RemoveOldCard";
@@ -12,6 +13,7 @@ import { RemoveOldCard } from "../yajnopavita/RemoveOldCard";
 export const STEP_TITLES: Record<string, { en: string; te: string }> = {
   patra: { en: "Vessel setup", te: "పాత్రల అమరిక" },
   shuddhi: { en: "Shuddhi", te: "శుద్ధి" },
+  waking: { en: "Waking the Lord", te: "మేల్కొలుపు" },
   achamanam: { en: "Achamanam", te: "ఆచమనం" },
   pranayamam: { en: "Pranayamam", te: "ప్రాణాయామం" },
   sankalpam: { en: "Sankalpam", te: "సంకల్పం" },
@@ -28,6 +30,7 @@ export function StepView({
   thread,
   threads = 1,
   length = "short",
+  onReading,
 }: {
   step: string;
   lang: Lang;
@@ -36,12 +39,16 @@ export function StepView({
   thread?: number;
   threads?: number;
   length?: Length;
+  /** A recitation's full-screen reader is open (the flow turns swipe off). */
+  onReading?: (reading: boolean) => void;
 }) {
   switch (step) {
     case "patra":
       return <PatraSetup lang={lang} />;
     case "shuddhi":
       return <ShuddhiView lang={lang} />;
+    case "waking":
+      return <WakingStep lang={lang} length={length} onReading={onReading} />;
     case "achamanam":
       return <AchamanamGuide lang={lang} />;
     case "pranayamam":

@@ -27,6 +27,7 @@ from saarathi.api.routers import (
     shuddhi,
     texts,
     upacharas,
+    waking,
     yajnopavita,
 )
 
@@ -99,5 +100,5 @@ def _openapi() -> dict[str, Any]:
 
 app.openapi = _openapi  # type: ignore[method-assign]
 
-for _module in (sankalpam, pravara, achamanam, pranayamam, practices, shuddhi, upacharas, texts, patra, yajnopavita, sandhya):
+for _module in (sankalpam, pravara, achamanam, pranayamam, practices, shuddhi, upacharas, texts, patra, yajnopavita, sandhya, waking):
     app.include_router(_module.router, prefix=API_PREFIX, generate_unique_id_function=_operation_id)

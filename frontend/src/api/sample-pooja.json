@@ -513,7 +513,7 @@
           "n": 14,
           "title": "నైవేద్యం",
           "instruction": "నైవేద్యం నివేదించవలెను.",
-          "pages": "92",
+          "pages": "92; Stutimala 38",
           "items": [
             {
               "type": "offering",
@@ -524,6 +524,15 @@
               "text_id": null,
               "title": null,
               "long_only": false,
+              "patra": null
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "naivedya_slokas",
+              "title": "నివేదన శ్లోకాలు",
+              "long_only": true,
               "patra": null
             },
             {
@@ -675,7 +684,7 @@
           "n": 16,
           "title": "మంత్రపుష్పం, చామరం",
           "instruction": "మంత్రపుష్పం సమర్పించి, చామరం వీచవలెను.",
-          "pages": "98-99, 130-140",
+          "pages": "98-99, 130-140; Stutimala 40-42",
           "items": [
             {
               "type": "offering",
@@ -715,6 +724,37 @@
               "text_id": "ramayana_chamaram",
               "title": "చామర శ్లోకములు (రామాయణం)",
               "long_only": false,
+              "patra": null
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "sattumurai",
+              "title": "శాత్తుముఱై",
+              "long_only": true,
+              "patra": null
+            },
+            {
+              "type": "theertham",
+              "formula": false,
+              "lines": [],
+              "text_id": null,
+              "title": null,
+              "long_only": true,
+              "patra": {
+                "source": "all",
+                "target": "pratigraha",
+                "times": 1
+              }
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "sattumurai_vazhi",
+              "title": "తీర్థం · వాళి తిరునామాలు",
+              "long_only": true,
               "patra": null
             }
           ]
@@ -768,6 +808,16 @@
           "instruction": "శిరస్సు మీద జలమును కుడిచేతి బ్రొటన వ్రేలితో చల్లుకుంటూ (మూడు సార్లు)"
         }
       ]
+    },
+    "waking": {
+      "intro": "పెరుమాళ్ళ సన్నిధికి చేరి, ఈ శ్లోకాలతో స్వామిని మేల్కొలపండి.",
+      "verses_text": "suprabhatam",
+      "claps": 3,
+      "clap": "మూడుసార్లు చప్పట్లు చరచి స్వామిని మేల్కొలపండి.",
+      "door": "తలుపులు తెరవండి.",
+      "door_text": "kavata_pasuram",
+      "after": "నిర్మాల్యం (నిన్నటి పూలు, తులసి) తొలగించండి.",
+      "pages": "30-31"
     },
     "patra": {
       "5": {
@@ -1360,7 +1410,7 @@
           "n": 14,
           "title": "Naivēdyam",
           "instruction": "Offer food.",
-          "pages": "92",
+          "pages": "92; Stutimala 38",
           "items": [
             {
               "type": "offering",
@@ -1371,6 +1421,15 @@
               "text_id": null,
               "title": null,
               "long_only": false,
+              "patra": null
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "naivedya_slokas",
+              "title": "Nivēdana ślōkas",
+              "long_only": true,
               "patra": null
             },
             {
@@ -1522,7 +1581,7 @@
           "n": 16,
           "title": "Mantrapuṣpam, cāmaram",
           "instruction": "Offer flowers with the mantrapushpam, then fan with the chamaram.",
-          "pages": "98-99, 130-140",
+          "pages": "98-99, 130-140; Stutimala 40-42",
           "items": [
             {
               "type": "offering",
@@ -1562,6 +1621,37 @@
               "text_id": "ramayana_chamaram",
               "title": "Cāmara ślōkas (Rāmāyaṇa)",
               "long_only": false,
+              "patra": null
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "sattumurai",
+              "title": "Śāttumuṟai",
+              "long_only": true,
+              "patra": null
+            },
+            {
+              "type": "theertham",
+              "formula": false,
+              "lines": [],
+              "text_id": null,
+              "title": null,
+              "long_only": true,
+              "patra": {
+                "source": "all",
+                "target": "pratigraha",
+                "times": 1
+              }
+            },
+            {
+              "type": "text",
+              "formula": false,
+              "lines": [],
+              "text_id": "sattumurai_vazhi",
+              "title": "Tīrtham · vāḷi tirunāmams",
+              "long_only": true,
               "patra": null
             }
           ]
@@ -1615,6 +1705,16 @@
           "instruction": "Sprinkle water on your head with the right thumb while saying this, three times."
         }
       ]
+    },
+    "waking": {
+      "intro": "Come before the Lord and wake Him with these verses.",
+      "verses_text": "suprabhatam",
+      "claps": 3,
+      "clap": "Clap three times to wake the Lord.",
+      "door": "Open the shrine door.",
+      "door_text": "kavata_pasuram",
+      "after": "Remove yesterday's flowers and tulasi (nirmalyam).",
+      "pages": "30-31"
     },
     "patra": {
       "5": {

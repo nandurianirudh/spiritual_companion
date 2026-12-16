@@ -7,7 +7,7 @@ step id it knows. Step ids map 1:1 to `/v1/<step>` endpoints.
 
 from __future__ import annotations
 
-STEPS = ("patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas", "yajnopavita", "sandhya")
+STEPS = ("patra", "shuddhi", "waking", "achamanam", "pranayamam", "sankalpam", "upacharas", "yajnopavita", "sandhya")
 
 PRACTICES: tuple[dict, ...] = (
     {
@@ -29,9 +29,9 @@ PRACTICES: tuple[dict, ...] = (
     {
         "id": "pooja",
         "title": {"te": "షోడశోపచార పూజ", "en": "Shodashopachara pooja"},
-        # Preparation (patra setup, shuddhi..sankalpam), then the 16 upacharas as one step
+        # Preparation (patra setup, shuddhi, waking the Lord, achamanam..sankalpam), then the 16 upacharas as one step
         # that the UI expands into 16 cards (`/v1/upacharas`).
-        "steps": ["patra", "shuddhi", "achamanam", "pranayamam", "sankalpam", "upacharas"],
+        "steps": ["patra", "shuddhi", "waking", "achamanam", "pranayamam", "sankalpam", "upacharas"],
         "purposes": ["pooja"],
     },
 )

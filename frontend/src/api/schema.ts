@@ -308,6 +308,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/waking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the waking-the-Lord step
+         * @description Three waking verses, three claps, open the door (with a Tiruppavai pasuram in Long), remove the old flowers (Sripathi Stutimala pp.30-31).
+         */
+        get: operations["waking"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -613,7 +633,7 @@ export interface components {
         PatraMove: {
             /**
              * Source
-             * @description 5-patra vessel id (`/v1/patra`); with 2 patras it is always pooja_jalam.
+             * @description 5-patra vessel id (`/v1/patra`), or `all` (every vessel, for the theertham); with 2 patras it is always pooja_jalam.
              */
             source: string;
             /**
@@ -876,6 +896,16 @@ export interface components {
              * @description Verses in order; each verse is a list of lines.
              */
             verses: string[][];
+            /**
+             * Notes
+             * @description Per verse: stage directions that come before it (usually none).
+             */
+            notes: components["schemas"]["TextNote"][][];
+            /**
+             * Repeats
+             * @description Per verse: how many times to recite it (the book says twice for some).
+             */
+            repeats: number[];
         };
         /** TextInfo */
         TextInfo: {
@@ -911,6 +941,19 @@ export interface components {
              * @description Short note about the text (whom it praises, author), in `lang`.
              */
             note?: string | null;
+        };
+        /** TextNote */
+        TextNote: {
+            /**
+             * Text
+             * @description Stage direction from the book (Telugu, or English for `en`).
+             */
+            text: string;
+            /**
+             * Diagram
+             * @description Picture the UI draws with it (a mudra, the chamaram, harati, theertham).
+             */
+            diagram?: string | null;
         };
         /** TextRef */
         TextRef: {
@@ -987,7 +1030,7 @@ export interface components {
              * Type
              * @enum {string}
              */
-            type: "offering" | "text" | "ashtottaram";
+            type: "offering" | "text" | "ashtottaram" | "theertham";
             /**
              * Formula
              * @description offering: shown after the common formula lines.
@@ -1013,7 +1056,7 @@ export interface components {
              * @default false
              */
             long_only: boolean;
-            /** @description offering: water moved, for the patra guide. */
+            /** @description offering / theertham: water moved, for the patra guide (theertham: source `all`). */
             patra?: components["schemas"]["PatraMove"] | null;
         };
         /** Upacharas */
@@ -1069,6 +1112,49 @@ export interface components {
              * @description Where to touch while saying it, if anywhere.
              */
             body_part: ("lips" | "eye" | "nostril" | "ear" | "shoulder" | "navel" | "heart" | "head" | "nose" | "seat") | null;
+        };
+        /** Waking */
+        Waking: {
+            /**
+             * Intro
+             * @description What to do first (Telugu, or English for `en`).
+             */
+            intro: string;
+            /**
+             * Verses Text
+             * @description Text id (`/v1/texts/{id}`) of the 3 waking verses.
+             */
+            verses_text: string;
+            /**
+             * Claps
+             * @description How many claps wake the Lord.
+             */
+            claps: number;
+            /**
+             * Clap
+             * @description The clap instruction.
+             */
+            clap: string;
+            /**
+             * Door
+             * @description Open the door.
+             */
+            door: string;
+            /**
+             * Door Text
+             * @description Text id of the pasuram read while opening the door (Long only).
+             */
+            door_text: string;
+            /**
+             * After
+             * @description Remove the old flowers.
+             */
+            after: string;
+            /**
+             * Pages
+             * @description Sripathi Stutimala page(s).
+             */
+            pages: string;
         };
         /** Yajnopavita */
         Yajnopavita: {
@@ -1674,6 +1760,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Sandhya"];
+                };
+            };
+            /** @description Bad input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    waking: {
+        parameters: {
+            query?: {
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                lang?: "te" | "en";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Waking"];
                 };
             };
             /** @description Bad input */

@@ -34,6 +34,7 @@ export type Gotra = S["Gotra"];
 export type AchamanamResponse = S["Achamanam"];
 export type PranayamamResponse = S["Pranayamam"];
 export type ShuddhiResponse = S["Shuddhi"];
+export type WakingResponse = S["Waking"];
 export type UpacharasResponse = S["Upacharas"];
 export type Upachara = S["Upachara"];
 export type UpacharaItem = S["UpacharaItem"];
@@ -280,7 +281,7 @@ export function fetchGotras(fetchImpl?: typeof fetch): Promise<Gotra[]> {
 
 // ---- Achamanam, pranayamam, pooja, recitation texts ---------------------------------
 
-type PoojaSamples = Record<Lang, { upacharas: UpacharasResponse; shuddhi: ShuddhiResponse; patra: Record<"5" | "2", PatraResponse> }>;
+type PoojaSamples = Record<Lang, { upacharas: UpacharasResponse; shuddhi: ShuddhiResponse; waking: WakingResponse; patra: Record<"5" | "2", PatraResponse> }>;
 const poojaSamples = () => import("./sample-pooja.json").then((m) => m.default as unknown as PoojaSamples);
 
 /** Achamanam or Pranayamam with their guided steps. Null if neither the service nor a saved copy answers. */
@@ -308,6 +309,11 @@ export function fetchShuddhi(lang: Lang, fetchImpl?: typeof fetch): Promise<Shud
 }
 
 /** The recitation list; null if neither the service nor a saved copy answers. */
+/** Waking the Lord (Stutimala pp.30-31), between Shuddhi and Achamanam in the pooja. */
+export function fetchWaking(lang: Lang, fetchImpl?: typeof fetch): Promise<WakingResponse> {
+  return cachedGet(`/v1/waking?lang=${lang}`, has<WakingResponse>("verses_text"), () => poojaSamples().then((s) => s[lang].waking), fetchImpl);
+}
+
 export function fetchTexts(lang: Lang, fetchImpl?: typeof fetch): Promise<TextInfo[] | null> {
   return cachedGet<{ texts: TextInfo[] } | null>(`/v1/texts?lang=${lang}`, has<{ texts: TextInfo[] }>("texts"), () => null, fetchImpl).then(
     (b) => b?.texts ?? null,

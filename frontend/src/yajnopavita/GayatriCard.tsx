@@ -7,7 +7,7 @@ import { useLangData } from "./useData";
 import { Loading } from "../ui/Loading";
 
 /** Ring that fills as you tap once per recitation. */
-export function JapaCounter({ total, lang }: { total: number; lang: Lang }) {
+export function JapaCounter({ total, lang, hint }: { total: number; lang: Lang; hint?: string }) {
   const [n, setN] = useState(0);
   const r = 64;
   const c = 2 * Math.PI * r;
@@ -40,7 +40,7 @@ export function JapaCounter({ total, lang }: { total: number; lang: Lang }) {
         </svg>
       </button>
       <p className="hint" lang={lang === "te" ? "te" : undefined}>
-        {t(lang, "tapEach")}
+        {hint ?? t(lang, "tapEach")}
         {n > 0 && (
           <>
             {" · "}

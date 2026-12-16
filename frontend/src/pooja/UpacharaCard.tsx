@@ -4,7 +4,7 @@ import { moveFor, spoons, waterItems, type Move } from "../patra/patra";
 import { PatraDiagram } from "../patra/PatraDiagram";
 import { usePatra } from "../patra/PatraSetup";
 import type { Seating } from "../profile/profile";
-import { countOf, t } from "../ui/i18n";
+import { countOf, t, tx } from "../ui/i18n";
 import { glue, includedByDefault, runs, selectedTexts, showFormula } from "./flow";
 import { RecitationBox, useReadTexts } from "./TextReader";
 
@@ -23,6 +23,7 @@ function LengthPill({ lang, length, onChange }: { lang: Lang; length: Length; on
 
 /** "② పాద్యం → ప్రతిగ్రహ · rinse..." for an offering's water. */
 function PatraChip({ move, vessels, lang, onPlay }: { move: Move; vessels: Vessel[]; lang: Lang; onPlay: () => void }) {
+  const all = move.source === "all";
   const v = vessels.find((x) => x.id === move.source);
   const to = move.target === "lord" ? t(lang, "toLord") : (vessels.find((x) => x.id === "pratigraha")?.name ?? "");
   return (
@@ -34,8 +35,15 @@ function PatraChip({ move, vessels, lang, onPlay }: { move: Move; vessels: Vesse
         e.stopPropagation();
         onPlay();
       }} lang={lang === "te" ? "te" : undefined}>
-      <span className="patra-num">{v?.num}</span>
-      {v?.name} <span className="patra-times">× {move.times}</span> → {to}
+      {all ? (
+        tx(lang, "అన్ని పాత్రలు", "every vessel")
+      ) : (
+        <>
+          <span className="patra-num">{v?.num}</span>
+          {v?.name} <span className="patra-times">× {move.times}</span>
+        </>
+      )}{" "}
+      → {to}
       {move.rinse && <span className="patra-rinse"> · {t(lang, "rinseIn")}</span>}
     </button>
   );
@@ -125,9 +133,10 @@ export function UpacharaCard({
   patraGuide: boolean;
 }) {
   const [ticks, setTicks] = useState<Record<number, boolean>>({});
-  const hasTexts = up.items.some((i) => i.type !== "offering");
+  const hasTexts = up.items.some((i) => i.type === "text" || i.type === "ashtottaram");
   const tl = lang === "te" ? "te" : undefined;
-  const water = patraGuide ? waterItems(up.items) : [];
+  // The theertham pour is Long only, with the sattumurai.
+  const water = patraGuide ? waterItems(up.items).filter((i) => includedByDefault(up.items[i]!, length)) : [];
   const patra = usePatra(patras, lang);
   const [cur, setCur] = useState<number | null>(null);
   const [playKey, setPlayKey] = useState(0);
@@ -161,6 +170,29 @@ export function UpacharaCard({
       )}
 
       {runs(up.items).map((run, ri) => {
+        if (run.kind === "theertham") {
+          if (!includedByDefault(run.item, length)) return null;
+          const move = water.includes(run.index) && patra ? moveFor(run.item.patra, patras) : null;
+          return (
+            <div
+              key={ri}
+              className={`offering theertham ${move ? "water" : ""} ${move && run.index === curIndex ? "current" : ""}`}
+              onClick={move ? () => play(run.index) : undefined}
+            >
+              <p className="instruction" lang={tl}>
+                <span aria-hidden="true">💧 </span>
+                {patras === 2
+                  ? tx(lang, "పూజా జలాన్ని ప్రతిగ్రహ పాత్రలో పోయండి. ఇదే తీర్థం: అందరికీ ఇవ్వండి.", "Pour the pooja water into the pratigraha. This is the theertham: give it to everyone.")
+                  : tx(
+                      lang,
+                      "ఒక్కొక్క పాత్రలోని నీటిని ప్రతిగ్రహ పాత్రలో పోయండి. ఇదే తీర్థం: అందరికీ ఇవ్వండి.",
+                      "Pour the water of each vessel, one by one, into the pratigraha. This is the theertham: give it to everyone.",
+                    )}
+              </p>
+              {move && patra && <PatraChip move={move} vessels={patra.vessels} lang={lang} onPlay={() => play(run.index)} />}
+            </div>
+          );
+        }
         if (run.kind === "offering") {
           const ordinal = up.items.slice(0, run.index).filter((x) => x.type === "offering" && x.formula).length;
           const withFormula = !!run.item.formula && showFormula(length, up.n, total, ordinal);

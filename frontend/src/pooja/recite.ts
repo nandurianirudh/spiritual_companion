@@ -14,6 +14,8 @@ export interface ReadVerse {
   notes?: ReadNote[];
   /** Not in the book: shows the "for review" tag. */
   review?: boolean;
+  /** Recite it this many times (the book says twice for the sattumurai pasurams). */
+  repeat?: number;
 }
 export interface ReadText {
   title: string;
@@ -35,7 +37,16 @@ export interface ReadPlace {
 export const startPlace = (n: number): ReadPlace => ({ text: 0, verse: 0, status: Array<Status>(n).fill("todo") });
 
 export function fromTextResponse(t: TextResponse): ReadText {
-  return { title: t.title, source: t.source, hasSvara: t.has_svara, verses: t.verses.map((lines) => ({ lines })) };
+  return {
+    title: t.title,
+    source: t.source,
+    hasSvara: t.has_svara,
+    verses: t.verses.map((lines, i) => {
+      const notes = t.notes?.[i] ?? [];
+      const repeat = t.repeats?.[i] ?? 1;
+      return { lines, ...(notes.length ? { notes } : {}), ...(repeat > 1 ? { repeat } : {}) };
+    }),
+  };
 }
 
 /** A Sandhyavandanam step's hymn: instruction lines become notes on the verse they lead into. */

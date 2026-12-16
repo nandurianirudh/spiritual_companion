@@ -215,6 +215,13 @@ in `en` the Latin look-alikes U+0331/030D/030E), flagged `has_svara`; the UI can
 (`svaras` in `src/pooja/readerPrefs.ts`, `stripSvara` in `recite.ts`). Book-vs-reference
 differences for the reviewer: `documents/svara-notes.md`.
 `GET /v1/texts` lists them, `GET /v1/texts/{id}?lang&length=short|long` returns verses.
+A text's `book` (`SOURCES` in `texts/data.py`) is the Nityanusthanam or the Sripathi
+Stutimala. Corpus markers `@cue <id>` (stage direction + diagram, returned in `notes`;
+mudras drawn by `src/guide/MudraDiagram.tsx`) and `@x<n>` (say it n times, `repeats`;
+the reader counts 1/n before moving on) are in `corpus/README.md`.
+`rituals/waking/` (`GET /v1/waking`, Stutimala pp.30-31) is the pooja step after Shuddhi:
+waking verses, 3 claps (tap counter), open the door (Long: Tiruppavai pasuram), remove the
+nirmalyam (`src/steps/WakingStep.tsx`).
 
 `rituals/upacharas/data.py` is the 16 upacharas (user-chosen Telugu grouping;
 the book's smaller offerings are items inside a card, in book order), each item
@@ -247,7 +254,8 @@ before padya (book p.33); `/v1/upacharas` returns it as `patra`. The pooja's fir
 can be changed) and plays take → pour into the pratigraha (spoons: arghya 1, padya 2,
 achamaniya and shuddhachamaniya 3, snaniya 1, with a k/N counter) → one rinse in
 shuddhodaka per offering, in CSS (static under reduced motion); `moveFor()` maps a tag to
-the 2-patra set. Our own drawings only, never the book's images. Profile: `patras`,
+the 2-patra set. Card 16's `theertham` item (Long only, Stutimala p.41) has source `all`:
+every vessel is poured into the pratigraha in turn (2 patras: the pooja water). Our own drawings only, never the book's images. Profile: `patras`,
 `seating`, `patraGuide` (also chosen on the start screen).
 
 ### Yajnopavita dharana
