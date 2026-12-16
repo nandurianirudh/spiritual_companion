@@ -216,8 +216,8 @@ in `en` the Latin look-alikes U+0331/030D/030E), flagged `has_svara`; the UI can
 differences for the reviewer: `documents/svara-notes.md`.
 `GET /v1/texts` lists them, `GET /v1/texts/{id}?lang&length=short|long` returns verses.
 A text's `book` (`SOURCES` in `texts/data.py`) is the Nityanusthanam or the Sripathi
-Stutimala. Corpus markers `@cue <id>` (stage direction + diagram, returned in `notes`;
-mudras drawn by `src/guide/MudraDiagram.tsx`) and `@x<n>` (say it n times, `repeats`;
+Stutimala. Corpus markers `@cue <id>` (stage direction + icon id, returned in `notes`;
+mudras are described in words, drawings are a backlog item) and `@x<n>` (say it n times, `repeats`;
 the reader counts 1/n before moving on) are in `corpus/README.md`.
 `rituals/waking/` (`GET /v1/waking`, Stutimala pp.30-31) is the pooja step after Shuddhi:
 waking verses, 3 claps (tap counter), open the door (Long: Tiruppavai pasuram), remove the

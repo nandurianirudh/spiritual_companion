@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fetchText, type Lang, type Length, type TextResponse } from "../api/client";
 import { countOf, t, tx } from "../ui/i18n";
 import { SandhyaDiagram, isDiagram } from "../sandhya/SandhyaDiagram";
-import { MudraDiagram, cueIcon, isMudra } from "../guide/MudraDiagram";
 import { Sheet } from "../ui/Sheet";
 import { reducedMotion } from "../ui/swipe";
 import { useDialog } from "../ui/useDialog";
@@ -87,6 +86,18 @@ function useWakeLock(on: boolean) {
 }
 
 
+/** Icons for the Stutimala's stage directions (mudras are described in words; drawings are in the backlog). */
+const CUE_ICONS: Record<string, string> = {
+  chamaram: "🪶",
+  harati: "🪔",
+  theertham: "💧",
+  door: "🚪",
+  wake: "👏",
+  surabhi_mudra: "🤲",
+  mriga_mudra: "✋",
+};
+const cueIcon = (id: string | null | undefined): string | null => (id ? (CUE_ICONS[id] ?? null) : null);
+
 /** One verse of the box / reader: its stage directions (and diagram), its lines, a review tag. */
 function VerseBody({ v, lang, rep }: { v: ReadVerse; lang: Lang; rep?: number }) {
   const tl = lang === "te" ? "te" : undefined;
@@ -97,7 +108,6 @@ function VerseBody({ v, lang, rep }: { v: ReadVerse; lang: Lang; rep?: number })
         return (
           <span key={i} className="ra-note">
             {isDiagram(n.diagram) && <SandhyaDiagram id={n.diagram} lang={lang} />}
-            {isMudra(n.diagram) && <MudraDiagram id={n.diagram} lang={lang} />}
             <span className="instruction" lang={tl}>
               {icon && <span aria-hidden="true">{icon} </span>}
               {n.text}

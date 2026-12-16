@@ -150,18 +150,34 @@ SOURCES = {
 
 # Stage directions a corpus verse can carry (`@cue <id>`), from the Stutimala's
 # bracketed instructions (pp.30-41). `en` is English, as for every instruction.
-# `diagram`: what the UI draws with it.
+# `diagram`: the icon the UI shows with it (mudra drawings: backlog, user 2026-12-16).
 CUES: dict[str, dict[str, str]] = {
     "door": {"te": "తలుపు తెరిచేటప్పుడు", "en": "While opening the door:", "diagram": "door"},
     "wake": {"te": "స్వామిని మేల్కొలుపుతూ", "en": "Waking the Lord:", "diagram": "wake"},
     "surabhi": {
-        "te": "ప్రసాదాన్ని ప్రోక్షించి, తులసి ఉంచి, సురభి ముద్ర చూపండి",
-        "en": "Sprinkle the food, place tulasi on it and show the surabhi mudra.",
+        "te": (
+            "ప్రసాదాన్ని ప్రోక్షించి, తులసి ఉంచి, సురభి (ధేను) ముద్ర చూపండి: రెండు చేతులూ ఛాతీ ముందు,"
+            " అరచేతులు ఎదురెదురుగా; కుడి చూపుడు వ్రేలు ఎడమ మధ్య వ్రేలికి, ఎడమ చూపుడు కుడి మధ్యకి,"
+            " కుడి ఉంగరపు వ్రేలు ఎడమ చిటికెనకి, ఎడమ ఉంగరపు కుడి చిటికెనకి కొనలు తాకించి,"
+            " కొనలను క్రిందికి తిప్పండి. నాలుగు జతలు ఆవు పొదుగులా వేలాడుతాయి; బొటనవ్రేళ్ళు విడిగా."
+        ),
+        "en": (
+            "Sprinkle the food, place tulasi on it and show the surabhi (dhenu) mudra: hands in front"
+            " of the chest, palms facing each other; touch the tips of right index to left middle, left"
+            " index to right middle, right ring to left little, left ring to right little, then turn"
+            " the joined tips down, like a cow's udder. Thumbs apart."
+        ),
         "diagram": "surabhi_mudra",
     },
     "mriga": {
-        "te": "మృగ ముద్ర (లేదా గ్రాస ముద్ర) చూపుతూ ఆరగింపు చేయండి",
-        "en": "Show the mriga (or grasa) mudra as you offer the food:",
+        "te": (
+            "మృగ ముద్ర (లేదా గ్రాస ముద్ర) చూపుతూ ఆరగింపు చేయండి. మృగ ముద్ర: కుడి చేతి బొటన, మధ్య,"
+            " ఉంగరపు వ్రేళ్ళ కొనలు కలిపి, చూపుడు, చిటికెన వ్రేళ్ళు పైకి."
+        ),
+        "en": (
+            "Show the mriga (or grasa) mudra as you offer the food. Mriga mudra: join the tips of the"
+            " right thumb, middle and ring fingers; index and little fingers up."
+        ),
         "diagram": "mriga_mudra",
     },
     "chamaram": {

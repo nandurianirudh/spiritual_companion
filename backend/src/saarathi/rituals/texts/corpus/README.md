@@ -15,8 +15,8 @@ Short/Long markers (parsed by `rituals/texts/rules.py`, never shown):
 
 Verse markers (lines starting with `@` before a verse, any order):
 - `@cue <id>`: a stage direction shown before the verse, from `CUES` in `data.py`
-  (chamaram, harati, theertham, door, wake, surabhi, mriga); the UI draws its
-  diagram (a mudra) or icon. The API returns them in `notes`.
+  (chamaram, harati, theertham, door, wake, surabhi, mriga); the UI shows its
+  icon (mudras are described in words). The API returns them in `notes`.
 - `@x<n>` (n = 2-9): say the verse n times; the reader counts 1/n … n/n. The API
   returns `repeats`.
 

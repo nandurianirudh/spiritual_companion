@@ -229,12 +229,18 @@ pages in `documents/book_Books_Sripathi_Stutimala_Telugu-1.md`, printed pp.22-41
     door (Long adds the pasuram నాయగనాయ్…, p.30), remove the nirmalyam. The 3
     surrender verses on p.31 (అమర్యాదః…) were not asked for and are left out.
   - Naivedyam card, Long only (p.38): sprinkle + tulasi + surabhi mudra, the 3
-    verses, ఓం ×3 with the mriga mudra. Mudra drawings are our own.
+    verses, ఓం ×3 with the mriga mudra. The mudras are described in words.
   - Card 16, Long only (pp.40-41): sattumurai with cues (chamaram: 2 Tiruppavai
     pasurams, each ×2, the reader counts 1/2, 2/2; harati: Pallandu), then the
     theertham pour (every patra into the pratigraha, animated), then the vazhi
     verses. The book pours into a separate big vessel; we reuse the pratigraha.
   - Full Vishnu Sahasranamam (p.113-130) in the Library only.
+- [ ] Mudra pictures for surabhi (dhenu) and mriga (naivedyam card). Our SVG
+  drawings (v1, v2, a 4-step surabhi sequence) didn't satisfy the user
+  (2026-12-16); try again later, maybe with another image model. Wanted: the
+  final pose by default plus an optional step-by-step view (hands together,
+  join the 4 pairs, turn the tips down, final). Drafts in project files
+  expert-review/stutimala-extras/.
 - [ ] Acharya aradhana (Stutimala p.32): fold into the next implementation PR.
 - [ ] Parivara namaskarams (pp.32-33, 36): checked, not asked for.
 
