@@ -69,6 +69,9 @@ body {
   color: var(--ink);
   font: 16px/1.5 var(--font-ui);
   min-height: 100vh;
+  /* A long compound word (మాధ్యందినమాదిత్యాభిముఖోఽధీయానః, śrīvēṁkaṭādri…) must wrap,
+     not stretch the card past a phone screen. Inherited by every card and verse. */
+  overflow-wrap: anywhere;
 }
 
 .screen {
