@@ -212,7 +212,10 @@ markers. `rituals/texts/rules.py` parses them; `en` is generated IAST via
 `core/translit.py` (indic-transliteration, ISO 15919). Purusha Suktam, Sri Suktam,
 Narayanopanishat and Mantrapushpam carry the book's Vedic svara marks (U+0952/0951/1CDA;
 in `en` the Latin look-alikes U+0331/030D/030E), flagged `has_svara`; the UI can hide them
-(`svaras` in `src/pooja/readerPrefs.ts`, `stripSvara` in `recite.ts`). Book-vs-reference
+(`svaras` in `src/pooja/readerPrefs.ts`, `stripSvara` in `recite.ts`). Recitation text size is one
+saved step (`size` in `readerPrefs.ts`, అ− అ అ+ అ++), set in Settings, the అఅ button on Library
+texts (`src/ui/TextSize.tsx`) or the reader's A−/A+; `AppHeader` puts it on `<html>` as
+`--verse-scale`, which only recitation font sizes multiply by. Book-vs-reference
 differences for the reviewer: `documents/svara-notes.md`.
 `GET /v1/texts` lists them, `GET /v1/texts/{id}?lang&length=short|long` returns verses.
 A text's `book` (`SOURCES` in `texts/data.py`) is the Nityanusthanam or the Sripathi

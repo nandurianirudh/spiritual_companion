@@ -6,6 +6,7 @@ import { getPlace, setPlace } from "./readPlace";
 import { useProfile } from "../profile/profile";
 import { t, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
+import { TextSizeButton } from "../ui/TextSize";
 import { useLengthPill } from "../ui/lengthPill";
 import { useTitle } from "../ui/useTitle";
 
@@ -75,11 +76,10 @@ export function TextView({ id }: { id: string }) {
                 {text.note}
               </p>
             )}
-            {text.has_svara && (
-              <div className="svara-row">
-                <SvaraToggle lang={lang} />
-              </div>
-            )}
+            <div className="svara-row">
+              <TextSizeButton lang={lang} />
+              {text.has_svara && <SvaraToggle lang={lang} />}
+            </div>
             <div className="text-full">
               {text.verses.map((v, i) => (
                 <Verse key={i} lines={v} lang={lang} />
