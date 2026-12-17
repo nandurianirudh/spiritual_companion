@@ -2,7 +2,8 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 export interface ReaderPrefs {
-  size: number; // 0..4
+  /** Recitation text size step, an index into SCALES (0..3: అ− అ అ+ అ++). */
+  size: number;
   awake: boolean;
   /** Show the svara marks the book prints on the Vedic texts (default on). */
   svaras: boolean;
@@ -10,12 +11,19 @@ export interface ReaderPrefs {
 
 const KEY = "saarathi.reader.v1";
 const DEFAULT: ReaderPrefs = { size: 1, awake: true, svaras: true };
-export const SIZES = [1.05, 1.2, 1.35, 1.55, 1.8]; // rem
+/**
+ * One saved text size for every recitation (user decision 2026-12-17): set in
+ * You > Settings, the అఅ button on Library texts, or the reader's A−/A+. It scales
+ * only recitation text (CSS var --verse-scale), never menus or buttons.
+ */
+export const SCALES = [0.88, 1, 1.15, 1.35];
+export const SIZE_LABELS = ["అ−", "అ", "అ+", "అ++"];
 
 export function parsePrefs(raw: string | null): ReaderPrefs {
   try {
     const v = raw ? (JSON.parse(raw) as Partial<ReaderPrefs>) : {};
-    const size = Number.isInteger(v.size) && v.size! >= 0 && v.size! < SIZES.length ? v.size! : DEFAULT.size;
+    // The reader used to have 5 steps (0..4); a saved 4 becomes the largest step.
+    const size = Number.isInteger(v.size) && v.size! >= 0 ? Math.min(v.size!, SCALES.length - 1) : DEFAULT.size;
     return {
       size,
       awake: typeof v.awake === "boolean" ? v.awake : DEFAULT.awake,

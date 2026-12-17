@@ -4,6 +4,11 @@ updates:
     directory: /frontend
     schedule:
       interval: weekly
+    ignore:
+      # TypeScript 7: openapi-typescript and typescript-eslint don't support it yet
+      # (BACKLOG "Later"). Remove once they do.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
       minor-and-patch:
         update-types: [minor, patch]

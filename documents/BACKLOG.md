@@ -181,6 +181,10 @@ recitation box, key frames and GIFs).
 ## Later
 
 - **Vercel Web Analytics** (parked 2026-12-10).
+- **TypeScript 7:** Dependabot PR 21 closed 2026-12-17 because openapi-typescript
+  (peer `^5.x`) and typescript-eslint (`<6.1`) don't support it yet; Dependabot
+  skips TypeScript majors (`.github/dependabot.yml`). Upgrade once both do, and
+  remove that ignore.
 - **Ashaucha mode:** stop after arghya, with no japa or upasthanam (book Q18).
 - **Short Sandhyavandanam based on the core parts:** arghya, japa ×10 and
   upasthanam (book Q19, Q36). Only if wanted; no source permits skipping

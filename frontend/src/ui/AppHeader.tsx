@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useOffline } from "../api/offline";
+import { SCALES, useReaderPrefs } from "../pooja/readerPrefs";
 import { type Profile, useProfile } from "../profile/profile";
 import { t } from "./i18n";
 import { useLengthPillShown } from "./lengthPill";
@@ -13,7 +14,7 @@ export function effectiveTheme(p: Profile): "light" | "dark" {
 }
 
 /**
- * Applies theme and script to the page, and shows only what matters on this
+ * Applies theme, script and the recitation text size to the page, and shows only what matters on this
  * screen: the Short/Long pill where a screen asks for it (`useLengthPill`), and
  * an "Offline" badge while texts come from the copy saved on this device. Theme
  * and script are chosen in You > Settings; the tab bar does the navigation.
@@ -24,6 +25,11 @@ export function AppHeader() {
   const { lang } = profile;
   const offline = useOffline();
   const showLength = useLengthPillShown();
+  const [{ size }] = useReaderPrefs();
+
+  useEffect(() => {
+    document.documentElement.style.setProperty("--verse-scale", String(SCALES[size] ?? 1));
+  }, [size]);
 
   useEffect(() => {
     const root = document.documentElement;

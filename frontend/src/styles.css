@@ -69,6 +69,9 @@ body {
   color: var(--ink);
   font: 16px/1.5 var(--font-ui);
   min-height: 100vh;
+  /* A long compound word (మాధ్యందినమాదిత్యాభిముఖోఽధీయానః, śrīvēṁkaṭādri…) must wrap,
+     not stretch the card past a phone screen. Inherited by every card and verse. */
+  overflow-wrap: anywhere;
 }
 
 .screen {
@@ -184,10 +187,10 @@ button:disabled { cursor: progress; opacity: 0.7; }
   padding: 4px 0 4px 16px;
   border-left: 3px solid var(--saffron);
   font-family: var(--font-verse);
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--verse-scale, 1));
   line-height: 2;
 }
-.verse-en { font-size: 1.1rem; line-height: 1.85; }
+.verse-en { font-size: calc(1.1rem * var(--verse-scale, 1)); line-height: 1.85; }
 mark {
   background: var(--mark);
   color: inherit;
@@ -221,7 +224,7 @@ mark {
   .screen { gap: 24px; padding-top: 48px; }
   .card { padding: 28px; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .verse { font-size: 1.3rem; }
+  .verse { font-size: calc(1.3rem * var(--verse-scale, 1)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -330,9 +333,9 @@ select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
 .deck-nav .secondary { min-height: 48px; font-size: 1.4rem; padding: 0; }
 .deck-count { font-size: 0.85rem; color: var(--ink-soft); }
 .step-kind { margin: 0; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--saffron-ink); font-weight: 600; }
-.mantra { margin: 0; font-family: var(--font-verse); font-size: 1.7rem; line-height: 1.5; color: var(--accent); }
-.mantra.verse-en { font-size: 1.4rem; }
-.mantra.small { font-size: 1.1rem; color: var(--ink); }
+.mantra { margin: 0; font-family: var(--font-verse); font-size: calc(1.7rem * var(--verse-scale, 1)); line-height: 1.5; color: var(--accent); }
+.mantra.verse-en { font-size: calc(1.4rem * var(--verse-scale, 1)); }
+.mantra.small { font-size: calc(1.1rem * var(--verse-scale, 1)); color: var(--ink); }
 .instruction { margin: 0; color: var(--ink-soft); }
 .guide-art { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; align-items: end; }
 .guide-art.single { grid-template-columns: minmax(0, 220px); justify-content: center; }
@@ -378,7 +381,7 @@ select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
 
 .phase-do { margin: 0; display: flex; gap: 8px; align-items: baseline; font-size: 0.9rem; color: var(--ink-soft); }
 .phase-chant { display: grid; gap: 4px; padding: 8px 12px; border-left: 3px solid var(--saffron); border-radius: 0 10px 10px 0; background: var(--surface); }
-.phase-chant .mantra.small { color: var(--accent); font-size: 1.15rem; }
+.phase-chant .mantra.small { color: var(--accent); font-size: calc(1.15rem * var(--verse-scale, 1)); }
 .tag { flex: none; font: 600 0.65rem/1.6 var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; padding: 0 6px; border-radius: 4px; background: var(--line); color: var(--ink); }
 .tag.chant { justify-self: start; background: var(--saffron-ink); color: var(--surface); }
 
@@ -444,8 +447,8 @@ select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
 .upachara .eyebrow { color: var(--maroon); }
 .up-title { margin: 0; font-family: var(--font-verse); color: var(--accent); font-size: 1.3rem; }
 .offering { display: grid; gap: 4px; }
-.formula { margin: 0; font-family: var(--font-verse); font-size: 0.95rem; line-height: 1.7; color: var(--ink-soft); }
-.offer-line { margin: 0; font-family: var(--font-verse); font-size: 1.25rem; font-weight: 700; line-height: 1.8; }
+.formula { margin: 0; font-family: var(--font-verse); font-size: calc(0.95rem * var(--verse-scale, 1)); line-height: 1.7; color: var(--ink-soft); }
+.offer-line { margin: 0; font-family: var(--font-verse); font-size: calc(1.25rem * var(--verse-scale, 1)); font-weight: 700; line-height: 1.8; }
 .offer-line.verse-en, .formula.verse-en { font-family: var(--font-ui); }
 .closing { padding-top: 10px; border-top: 1px dashed var(--line); }
 .recite { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
@@ -471,7 +474,7 @@ select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
 .reader-nav { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
 .reader-nav .secondary { min-height: 48px; }
 .reader-nav .primary { min-height: 48px; }
-.verse.reading { font-size: 1.3rem; }
+.verse.reading { font-size: calc(1.3rem * var(--verse-scale, 1)); }
 .text-full { display: grid; gap: 14px; }
 /* ---- Library: named groups of compact rows (user decision 2026-12-09) ---- */
 .lib-group { display: grid; gap: 6px; }
@@ -498,7 +501,18 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
 .rb-hint { font-size: 0.78rem; color: var(--ink-soft); margin-right: auto; }
 .svara-toggle { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); font-size: 0.85rem; }
 .svara-toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-.svara-row { display: flex; justify-content: flex-end; margin: 4px 0 8px; }
+.svara-row { position: relative; display: flex; justify-content: flex-end; gap: 8px; margin: 4px 0 8px; }
+/* Text size (user-approved 2026-12-17): అఅ opens అ− అ అ+ అ++ for every recitation. */
+.size-btn { min-height: 44px; min-width: 56px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--accent); font: 600 1rem var(--font-verse); }
+.size-btn small { font-size: 0.72em; }
+.size-btn[aria-expanded="true"] { border-color: var(--accent); }
+.size-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: min(290px, 86vw); padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.size-pop p { margin: 0 0 10px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+.size-pop p.hint { margin: 10px 0 0; font-weight: 400; font-size: 0.8rem; }
+.size-seg { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.size-seg button { min-height: 48px; border: 0; border-right: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: var(--font-verse); }
+.size-seg button:last-child { border-right: 0; }
+.size-seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .rb-expand { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--accent); font-size: 0.85rem; font-weight: 600; }
 .rb-scroll {
   max-height: 300px;
@@ -512,7 +526,7 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
 .rb-verse { display: grid; grid-template-columns: 20px 1fr; gap: 6px; padding: 4px 6px 4px 0; border-left: 3px solid transparent; border-radius: 0 10px 10px 0; }
 .rb-verse.cur { background: var(--mark); border-left-color: var(--saffron); }
 .rb-verse .n { font-size: 0.7rem; font-weight: 600; color: var(--ink-soft); padding: 0.7em 0 0 4px; }
-.rb-verse .verse { margin: 0; padding: 0; border: 0; font-size: 1.08rem; line-height: 1.8; overflow-wrap: anywhere; }
+.rb-verse .verse { margin: 0; padding: 0; border: 0; font-size: calc(1.08rem * var(--verse-scale, 1)); line-height: 1.8; overflow-wrap: anywhere; }
 .ra-note { display: grid; gap: 6px; margin: 0 0 6px; padding: 6px 10px; border-radius: 10px; background: var(--mark); }
 .ra-note .instruction { margin: 0; font-size: 0.9rem; }
 .ra-note svg { max-width: 260px; }
@@ -534,7 +548,6 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
   display: flex;
   flex-direction: column;
   background: var(--bg);
-  --read-size: 1.2rem;
 }
 .ra-top, .ra-chips, .ra-scroll > *, .ra-bar > * { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; }
 .ra-top { display: flex; align-items: center; gap: 10px; padding: max(12px, env(safe-area-inset-top)) 14px 6px; }
@@ -560,8 +573,8 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
   text-align: left;
 }
 .ra-verse .n { position: absolute; left: 10px; top: 14px; font-size: 0.7rem; font-weight: 600; color: var(--ink-soft); }
-.ra-verse .verse { margin: 0; padding: 0; border: 0; font-size: var(--read-size); line-height: 1.85; overflow-wrap: anywhere; }
-.ra-verse .verse-en { font-size: calc(var(--read-size) * 0.92); }
+.ra-verse .verse { margin: 0; padding: 0; border: 0; font-size: calc(1.2rem * var(--verse-scale, 1)); line-height: 1.85; overflow-wrap: anywhere; }
+.ra-verse .verse-en { font-size: calc(1.1rem * var(--verse-scale, 1)); }
 .ra-verse.past { opacity: 0.45; }
 .ra-verse.cur { background: var(--mark); border-left-color: var(--saffron); }
 .ra-source { text-align: center; }
@@ -669,7 +682,7 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
 .lead { margin: 0; font-size: 1.05rem; }
 .plain-list { margin: 0; padding-left: 20px; font-size: 0.92rem; line-height: 1.6; }
 .touch-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.touch-lines li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-family: var(--font-verse); font-size: 1.05rem; }
+.touch-lines li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-family: var(--font-verse); font-size: calc(1.05rem * var(--verse-scale, 1)); }
 .touch { font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-soft); }
 .touch::before { content: "– "; }
 .wear { display: flex; gap: 12px; align-items: center; border-radius: 12px; padding: 10px; background: var(--notice); }
@@ -700,7 +713,7 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
 
 /* ---- Sandhyavandanam step cards ---- */
 .sd-lines { display: grid; gap: 6px; }
-.sd-mantra { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-family: var(--font-verse); font-size: 1.1rem; line-height: 1.7; }
+.sd-mantra { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-family: var(--font-verse); font-size: calc(1.1rem * var(--verse-scale, 1)); line-height: 1.7; }
 .sd-mantra.verse-en { font-family: var(--font-ui); }
 .sd-mantra.review { border-left: 3px dashed var(--line); padding-left: 8px; }
 .sd-badges { display: flex; flex-wrap: wrap; gap: 6px; }

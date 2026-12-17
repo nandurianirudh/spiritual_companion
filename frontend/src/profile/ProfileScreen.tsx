@@ -6,7 +6,7 @@ import { t, tx } from "../ui/i18n";
 import { useTitle } from "../ui/useTitle";
 import { type Length, type Profile, type Seating, type Theme, type Threads, useProfile } from "./profile";
 import { useReconnects } from "../api/offline";
-import { useReaderPrefs } from "../pooja/readerPrefs";
+import { SIZE_LABELS, useReaderPrefs } from "../pooja/readerPrefs";
 
 const OTHER = "__other__";
 
@@ -120,6 +120,7 @@ export function ProfileScreen() {
           ]}
           onChange={(v) => setting({ threads: Number(v) as Threads })}
         />
+        <TextSizeSetting lang={lang} />
         <SvaraSetting lang={lang} />
         <AshtottaramField lang={lang} value={saved.ashtottaram} onChange={(v) => setting({ ashtottaram: v })} />
       </Accordion>
@@ -284,6 +285,21 @@ function ProfileForm() {
         </p>
       )}
     </form>
+  );
+}
+
+/** One saved recitation text size, shared with the అఅ button and the reader's A−/A+ (2026-12-17). */
+function TextSizeSetting({ lang }: { lang: Lang }) {
+  const [prefs, setPrefs] = useReaderPrefs();
+  type Step = "0" | "1" | "2" | "3";
+  return (
+    <Seg<Step>
+      label={t(lang, "textSize")}
+      hint={tx(lang, "శ్లోకాలు, మంత్రాల అక్షరాలకు మాత్రమే.", "For verses and mantras only.")}
+      value={String(prefs.size) as Step}
+      options={SIZE_LABELS.map((l, i) => [String(i) as Step, l])}
+      onChange={(v) => setPrefs({ ...prefs, size: Number(v) })}
+    />
   );
 }
 

@@ -7,7 +7,7 @@ import { reducedMotion } from "../ui/swipe";
 import { useDialog } from "../ui/useDialog";
 import { glue } from "./flow";
 import { firstVisible, fromTextResponse, startPlace, stripSvara, type ReadPlace, type ReadText, type ReadVerse, type Status } from "./recite";
-import { SIZES, useReaderPrefs } from "./readerPrefs";
+import { SCALES, useReaderPrefs } from "./readerPrefs";
 import { Loading } from "../ui/Loading";
 import { useReconnects } from "../api/offline";
 
@@ -254,13 +254,13 @@ export function ReadAlong({
   const lastVerse = vi >= verses.length - 1;
   const moreTexts = nextTodo(ti) >= 0;
   const tl = lang === "te" ? "te" : undefined;
-  const size = (d: number) => setPrefs({ ...prefs, size: Math.max(0, Math.min(SIZES.length - 1, prefs.size + d)) });
+  const size = (d: number) => setPrefs({ ...prefs, size: Math.max(0, Math.min(SCALES.length - 1, prefs.size + d)) });
   const sizer = (
     <div className="pill" role="group" aria-label="Text size">
       <button type="button" onClick={() => size(-1)} disabled={prefs.size === 0} aria-label="Smaller text">
         A−
       </button>
-      <button type="button" onClick={() => size(1)} disabled={prefs.size === SIZES.length - 1} aria-label="Larger text">
+      <button type="button" onClick={() => size(1)} disabled={prefs.size === SCALES.length - 1} aria-label="Larger text">
         A+
       </button>
     </div>
@@ -274,7 +274,6 @@ export function ReadAlong({
       aria-modal="true"
       aria-label={cur?.title ?? heading}
       data-noswipe=""
-      style={{ ["--read-size" as string]: `${SIZES[prefs.size]}rem` }}
     >
       <div className="ra-top">
         <button
