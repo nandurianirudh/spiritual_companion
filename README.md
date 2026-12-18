@@ -3,6 +3,8 @@
 Personal spiritual companion app. MVP: Sankalpam generator driven by
 Telugu Panchangam data. See `CLAUDE.md` for commands and architecture.
 
+Live at **https://saarathi.nandurianirudh.com**.
+
 **Copyright © 2026 Nanduri V P S Anirudh. All rights reserved.** The code is
 public to read, but it is not open source: no reuse without written permission.
 See [LICENSE](LICENSE).

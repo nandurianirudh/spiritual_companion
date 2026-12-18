@@ -21,7 +21,9 @@ Vercel project using Vercel Services. `/v1/*`, `/health`, `/docs` and
 resolves entrypoints to files and doesn't know the src/ layout; also set under
 `[tool.vercel]` in `pyproject.toml`); every
 other path goes to the Vite site in `frontend/`. Same origin, so no CORS or
-`VITE_API_URL` is needed in that deployment. There is no Docker setup (removed
+`VITE_API_URL` is needed in that deployment. Production is
+https://saarathi.nandurianirudh.com (DNS: CNAME in Cloudflare, DNS only); the old
+`spiritual-companion-two.vercel.app` 308-redirects there via `vercel.json`'s `redirects`. There is no Docker setup (removed
 2026-12-09 by user decision); run locally with uv and npm.
 
 `documents/BACKLOG.md` is the to-do list, the planned work and the user's
