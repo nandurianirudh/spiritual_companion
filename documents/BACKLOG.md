@@ -178,6 +178,14 @@ recitation box, key frames and GIFs).
 - [x] Short ⓘ note per dhyana sloka (whom it praises, author), Library page only;
   texts can carry an optional lang-keyed `note` (user OK 2026-12-11).
 
+## Done: own domain (user GO 2026-12-18)
+
+- [x] App moved to https://saarathi.nandurianirudh.com (Vercel primary domain;
+  CNAME `saarathi` in Cloudflare, DNS only). The old
+  `spiritual-companion-two.vercel.app` 308-redirects to it (`vercel.json`).
+  Profiles live in localStorage per origin, so anyone who saved one on the old
+  URL saves it again once.
+
 ## Later
 
 - **Vercel Web Analytics** (parked 2026-12-10).
