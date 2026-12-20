@@ -951,8 +951,8 @@ select.compact { min-height: 44px; }
 .appbar .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); text-decoration: none; font-family: var(--font-verse); font-weight: 700; font-size: 1.2rem; line-height: 1; padding: 6px 0; }
 .appbar .brand img { display: block; width: 36px; height: 36px; }
 /* With line-height 1 the serif's letters sit high in their box (measured: 5 px above the emblem's
-   middle at 19 px). Move them down so the word's middle meets the emblem's (fix 2). */
-.appbar .brand span, .topnav .brand span, .lockup span { position: relative; top: 0.27em; }
+   middle at 19 px, 2 px too low at 0.27em on Home). Move them down so the word's middle meets the emblem's (fix 2). */
+.appbar .brand span, .topnav .brand span, .lockup span { position: relative; top: 0.24em; }
 /* On phones the back arrow lives in the bar, so the page's own one steps aside. */
 @media (max-width: 899px) {
   .appbar + .topbar .pills, .topbar .pills { position: fixed; top: calc(env(safe-area-inset-top) + 3px); right: 8px; z-index: 21; }
