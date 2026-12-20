@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_PROFILE, parseProfile } from "./profile";
+import { EMPTY_PROFILE, parseProfile, placeOf } from "./profile";
 
 describe("parseProfile", () => {
   it("returns defaults for missing or broken data", () => {
@@ -36,5 +36,18 @@ describe("first visit and time zone", () => {
   it("keeps a real time zone and drops a made-up one", () => {
     expect(parseProfile(JSON.stringify({ tz: "America/Chicago" })).tz).toBe("America/Chicago");
     expect(parseProfile(JSON.stringify({ tz: "Nowhere/Here" })).tz).toBe("Asia/Kolkata");
+  });
+});
+
+describe("my location", () => {
+  it("keeps a saved location and uses it as the place", () => {
+    const p = parseProfile(JSON.stringify({ placeId: "here", here: { lat: 32.8, lng: -96.8, tz: "America/Chicago" } }));
+    expect(p.placeId).toBe("here");
+    expect(placeOf(p)).toMatchObject({ city: "My location", lat: 32.8, tz: "America/Chicago" });
+  });
+  it("falls back when the saved location is broken", () => {
+    const p = parseProfile(JSON.stringify({ placeId: "here", here: { lat: 300, lng: 0, tz: "Nowhere/X" } }));
+    expect(p.placeId).toBe("hyderabad");
+    expect(p.here).toBeUndefined();
   });
 });

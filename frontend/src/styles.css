@@ -826,3 +826,4 @@ select.compact { min-height: 44px; }
 
 /* ---- Repeat counts (Stutimala sattumurai) ---- */
 .repeat-badge { justify-self: start; display: inline-block; margin: 2px 0; padding: 1px 8px; border-radius: 999px; background: var(--saffron); color: #fff; font-size: 0.78rem; font-weight: 600; }
+.tz-search { margin-top: 8px; }

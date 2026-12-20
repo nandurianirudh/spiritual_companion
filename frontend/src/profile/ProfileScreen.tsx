@@ -1,11 +1,12 @@
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { fetchGotras, fetchUpacharas, type Gotra, type Lang } from "../api/client";
 import { href } from "../nav/route";
-import { PLACES, placeName } from "../sankalpam/places";
+import { COMMON_ZONES, PLACES, placeName, zoneLabel } from "../sankalpam/places";
+import { TimeZoneSetting } from "./TimeZoneSetting";
 import { t, tx } from "../ui/i18n";
 import { Seg } from "../ui/Seg";
 import { useTitle } from "../ui/useTitle";
-import { type Length, type Profile, type Seating, type Theme, type Threads, useProfile } from "./profile";
+import { HERE_ID, type Length, type Profile, type Seating, type Theme, type Threads, useProfile } from "./profile";
 import { useReconnects } from "../api/offline";
 import { sizeLabels, useReaderPrefs } from "../pooja/readerPrefs";
 
@@ -45,7 +46,7 @@ export function ProfileScreen() {
       </Accordion>
       <Accordion
         title={t(lang, "settings")}
-        sub={L("లిపి, రూపం, పాఠం నిడివి, పాత్రలు, యజ్ఞోపవీతాలు…", "Script, theme, length, vessels, threads…")}
+        sub={L("లిపి, రూపం, సమయ మండలం, పాఠం నిడివి, పాత్రలు…", "Script, theme, time zone, length, vessels…")}
         open={open === "settings"}
         onToggle={() => toggle("settings")}
         lang={lang}
@@ -70,6 +71,7 @@ export function ProfileScreen() {
           ]}
           onChange={(v) => setting({ theme: v })}
         />
+        <TimeZoneSetting lang={lang} value={saved.tz} onChange={(tz) => setting({ tz })} />
         <Seg<Length>
           label={L("మామూలుగా పాఠం నిడివి", "Recitation length (default)")}
           hint={L("ఆచరణలో, రెండు రూపాలున్న పాఠాలలో పైన బటన్‌తో కూడా మార్చవచ్చు.", "Also on the button at the top inside a practice, and on texts that have both versions.")}
@@ -190,7 +192,33 @@ function ProfileForm() {
   const [saved, save] = useProfile();
   const lang = saved.lang;
   const L = (te: string, en: string) => tx(lang, te, en);
-  const [draft, setDraft] = useState({ name: saved.name, gotra: saved.gotra, placeId: saved.placeId });
+  const [draft, setDraft] = useState({ name: saved.name, gotra: saved.gotra, placeId: saved.placeId, here: saved.here });
+  const [locating, setLocating] = useState(false);
+  const [geoError, setGeoError] = useState<string | null>(null);
+  // "Use my location" (audit #17): the device's position and its own clock for the Panchangam.
+  // The label never shows the device zone; the time zone for display stays the one in Settings.
+  const locate = () => {
+    if (!("geolocation" in navigator)) {
+      setGeoError(L("ఈ బ్రౌజర్‌లో స్థానం అందుబాటులో లేదు.", "Location isn't available in this browser."));
+      return;
+    }
+    setLocating(true);
+    setGeoError(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const here = { lat: pos.coords.latitude, lng: pos.coords.longitude, tz: Intl.DateTimeFormat().resolvedOptions().timeZone };
+        set({ placeId: HERE_ID, here });
+        setLocating(false);
+      },
+      () => {
+        setGeoError(L("మీ స్థానం తెలియలేదు. ఒక నగరం ఎంచుకోండి.", "Couldn't get your location. Pick a city instead."));
+        setLocating(false);
+      },
+      { maximumAge: 10 * 60_000, timeout: 15_000 },
+    );
+  };
+  const placeTz = draft.placeId === HERE_ID ? draft.here?.tz : PLACES.find((p) => p.id === draft.placeId)?.tz;
+  const suggestZone = placeTz && placeTz !== saved.tz ? COMMON_ZONES.find((z) => z.tz === placeTz) : undefined;
   const [done, setDone] = useState(false);
   const [gotras, setGotras] = useState<Gotra[]>([]);
   const net = useReconnects();
@@ -210,7 +238,7 @@ function ProfileForm() {
       className="form"
       onSubmit={(e) => {
         e.preventDefault();
-        save({ ...saved, placeId: draft.placeId, name: draft.name.trim(), gotra: draft.gotra.trim() });
+        save({ ...saved, placeId: draft.placeId, ...(draft.here ? { here: draft.here } : {}), name: draft.name.trim(), gotra: draft.gotra.trim() });
         setDone(true);
       }}
     >
@@ -253,13 +281,32 @@ function ProfileForm() {
       </div>
       <div className="field">
         <label htmlFor="p-place">{L("ప్రదేశం", "Place")}</label>
-        <select id="p-place" value={draft.placeId} onChange={(e) => set({ placeId: e.target.value })}>
+        <select
+          id="p-place"
+          value={draft.placeId}
+          onChange={(e) => (e.target.value === HERE_ID && !draft.here ? locate() : set({ placeId: e.target.value }))}
+        >
+          {draft.here && <option value={HERE_ID}>{L("నా స్థానం", "My location")}</option>}
           {PLACES.map((p) => (
             <option key={p.id} value={p.id}>
               {placeName(p, lang)}
             </option>
           ))}
+          {!draft.here && <option value={HERE_ID}>{locating ? L("వెతుకుతున్నాం…", "Locating…") : L("నా స్థానం వాడు", "Use my location")}</option>}
         </select>
+        {geoError && (
+          <p className="hint error" role="alert">
+            {geoError}
+          </p>
+        )}
+        {suggestZone && (
+          <p className="hint">
+            <button type="button" className="link" onClick={() => save({ ...saved, tz: suggestZone.tz })}>
+              {L(`సమయాలు ${suggestZone.te}లో చూపాలా?`, `Show times in ${suggestZone.en}?`)}
+            </button>{" "}
+            {L(`ఇప్పుడు ${zoneLabel(saved.tz)} లో చూపుతున్నాం.`, `Times show in ${zoneLabel(saved.tz)} now.`)}
+          </p>
+        )}
       </div>
       <button type="submit" className="primary">
         {L("భద్రపరచు", "Save")}

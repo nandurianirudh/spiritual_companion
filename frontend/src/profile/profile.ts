@@ -32,7 +32,12 @@ export interface Profile {
   threads: Threads;
   /** Time zone for every date and time on screen; India (IST) unless changed in Settings. */
   tz: string;
+  /** "Use my location" in Profile: kept only here, used when placeId is HERE_ID. */
+  here?: { lat: number; lng: number; tz: string };
 }
+
+export const HERE_ID = "here";
+const isCoord = (n: unknown, max: number): n is number => typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= max;
 
 export type Threads = 1 | 2 | 3;
 
@@ -58,10 +63,13 @@ export function parseProfile(raw: string | null): Profile {
   if (!raw) return EMPTY_PROFILE;
   try {
     const v = JSON.parse(raw) as Partial<Profile>;
+    const h = v.here;
+    const here = h && isCoord(h.lat, 90) && isCoord(h.lng, 180) && validTz(h.tz) ? { lat: h.lat, lng: h.lng, tz: h.tz } : undefined;
     return {
       name: typeof v.name === "string" ? v.name : "",
       gotra: typeof v.gotra === "string" ? v.gotra : "",
-      placeId: PLACES.some((p) => p.id === v.placeId) ? v.placeId! : DEFAULT_PLACE.id,
+      placeId: PLACES.some((p) => p.id === v.placeId) || (v.placeId === HERE_ID && here) ? v.placeId! : DEFAULT_PLACE.id,
+      ...(here ? { here } : {}),
       lang: v.lang === "te" ? "te" : "en",
       theme: v.theme === "light" || v.theme === "dark" ? v.theme : "system",
       length: v.length === "long" ? "long" : "short",
@@ -78,6 +86,7 @@ export function parseProfile(raw: string | null): Profile {
 }
 
 export function placeOf(p: Profile): Place {
+  if (p.placeId === HERE_ID && p.here) return { id: HERE_ID, city: "My location", te: "నా స్థానం", ...p.here };
   return PLACES.find((x) => x.id === p.placeId) ?? DEFAULT_PLACE;
 }
 

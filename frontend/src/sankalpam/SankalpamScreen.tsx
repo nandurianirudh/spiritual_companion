@@ -2,16 +2,15 @@ import { useEffect, useState } from "react";
 import { checkPlace, fetchSankalpam, type Lang, type Purpose, type SankalpamQuery, type SankalpamResult } from "../api/client";
 import { useReconnects } from "../api/offline";
 import { href } from "../nav/route";
-import { placeOf, useProfile, type Profile } from "../profile/profile";
+import { HERE_ID, placeOf, useProfile, type Profile } from "../profile/profile";
 import { PanchangamDetails } from "./PanchangamDetails";
-import { PLACES, nowIn, type Place } from "./places";
+import { PLACES, convertClock, nowIn, placeName, zoneLabel, type Place } from "./places";
 import { SankalpamFailure } from "./SankalpamFailure";
 import { SankalpamText } from "./SankalpamText";
 import { failureText, t, tx } from "../ui/i18n";
 import { useTitle } from "../ui/useTitle";
 import { Loading } from "../ui/Loading";
 
-const HERE_ID = "here";
 
 const PURPOSES: { id: Purpose; label: string; te: string }[] = [
   { id: "sandhya_pratah", label: "Sandhyavandanam: morning (prātaḥ)", te: "ప్రాతః సంధ్యావందనం" },
@@ -21,22 +20,31 @@ const PURPOSES: { id: Purpose; label: string; te: string }[] = [
   { id: "pooja", label: "Shodashopachara pooja", te: "షోడశోపచార పూజ" },
 ];
 
-function initialQuery(profile: Profile): SankalpamQuery {
-  const place = placeOf(profile);
-  const { date, time } = nowIn(place.tz);
-  const { city, lat, lng, tz } = place;
-  return { lang: profile.lang, purpose: "sandhya_pratah", name: profile.name, gotra: profile.gotra, date, time, city, lat, lng, tz };
+/**
+ * The form's date and time are on the user's own clock (their time zone in Settings, India by
+ * default, user-approved 2026-12-20); the Panchangam is worked out at the place, so the request
+ * carries the same moment on the place's clock. Opens on pooja at the current time (2026-12-19).
+ */
+function initialDraft(profile: Profile): SankalpamQuery {
+  const { city, lat, lng, tz } = placeOf(profile);
+  return { lang: profile.lang, purpose: "pooja", name: profile.name, gotra: profile.gotra, ...nowIn(profile.tz), city, lat, lng, tz };
+}
+
+/** The draft (user's clock) as a request (place's clock). */
+function toPlaceClock(d: SankalpamQuery, userTz: string): SankalpamQuery {
+  if (!d.date || !d.time || !/^\d{1,2}:\d{2}$/.test(d.time)) return { ...d };
+  return { ...d, ...convertClock(d.date, d.time, userTz, d.tz) };
 }
 
 export function SankalpamScreen() {
   // `draft` is what the form shows; `query` is what was last submitted and fetched.
   const [profile] = useProfile();
-  const [draft, setDraft] = useState<SankalpamQuery>(() => initialQuery(profile));
+  const [draft, setDraft] = useState<SankalpamQuery>(() => initialDraft(profile));
   const [placeId, setPlaceId] = useState<string>(profile.placeId);
-  const [here, setHere] = useState<Place | null>(null);
+  const [here, setHere] = useState<Place | null>(() => (profile.placeId === HERE_ID ? placeOf(profile) : null));
   const [locating, setLocating] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
-  const [query, setQuery] = useState<SankalpamQuery>(draft);
+  const [query, setQuery] = useState<SankalpamQuery>(() => toPlaceClock(draft, profile.tz));
   const [result, setResult] = useState<SankalpamResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [blanks, setBlanks] = useState(false);
@@ -125,14 +133,15 @@ export function SankalpamScreen() {
     );
   };
 
-  const useNow = () => setDraft((d) => ({ ...d, ...nowIn(d.tz) }));
+  const useNow = () => setDraft((d) => ({ ...d, ...nowIn(profile.tz) }));
+  const zone = zoneLabel(profile.tz);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const bad = checkPlace(draft);
     setBadField(bad);
     if (bad) return;
-    setQuery({ ...draft });
+    setQuery(toPlaceClock(draft, profile.tz));
   };
 
   const showing = result && (result.kind === "live" || result.kind === "sample") ? result.data : null;
@@ -150,9 +159,13 @@ export function SankalpamScreen() {
       <header className="hero">
         <a className="back floating" href={href.library()} aria-label={`${t(lang, "back")}: ${t(lang, "library")}`}>‹</a>
         <p className="eyebrow" lang={tl}>{t(lang, "library")}</p>
-        <h1>
-          Sankalpam <span lang="te">సంకల్పం</span>
-        </h1>
+        {lang === "te" ? (
+          <h1 lang="te">సంకల్పం</h1>
+        ) : (
+          <h1>
+            Sankalpam <span lang="te">సంకల్పం</span>
+          </h1>
+        )}
         <p className="lede" lang={tl}>
           {tx(
             lang,
@@ -188,10 +201,10 @@ export function SankalpamScreen() {
         <div className="field">
           <label htmlFor="place">{tx(lang, "ప్రదేశం", "Place")}</label>
           <select id="place" value={placeId} onChange={(e) => onPlaceChange(e.target.value)} {...invalidAttrs(badField === "lng" || badField === "tz" ? badField : "lat")}>
-            {here && <option value={HERE_ID}>{tx(lang, "నా స్థానం", "My location")} ({here.tz})</option>}
+            {here && <option value={HERE_ID}>{tx(lang, "నా స్థానం", "My location")}</option>}
             {PLACES.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.city}
+                {placeName(p, lang)}
               </option>
             ))}
             {!here && <option value={HERE_ID}>{locating ? tx(lang, "వెతుకుతున్నాం…", "Locating…") : tx(lang, "నా స్థానం వాడు", "Use my location")}</option>}
@@ -219,7 +232,7 @@ export function SankalpamScreen() {
             {fieldError("date")}
           </div>
           <div className="field">
-            <label htmlFor="time">{tx(lang, "కర్మ సమయం", "Ritual time")}</label>
+            <label htmlFor="time">{tx(lang, `కర్మ సమయం (${zone})`, `Ritual time (${zone})`)}</label>
             <input
               id="time"
               type="time"
@@ -234,8 +247,8 @@ export function SankalpamScreen() {
         <p className="hint">
           {tx(
             lang,
-            `సమయం ముఖ్యం: తిథి, నక్షత్రం రోజు మధ్యలో మారవచ్చు. సమయాలు ${draft.city} (${draft.tz}) ప్రకారం.`,
-            `Time matters: tithi and nakshatra can change mid-day. Times are local to ${draft.city} (${draft.tz}).`,
+            `సమయం ముఖ్యం: తిథి, నక్షత్రం రోజు మధ్యలో మారవచ్చు. సమయాలన్నీ ${zone} ప్రకారం; పంచాంగం ఎంచుకున్న ప్రదేశానికి.`,
+            `Time matters: tithi and nakshatra can change mid-day. All times are in ${zone}; the Panchangam is for the place you chose.`,
           )}{" "}
           <button type="button" className="link" onClick={useNow}>
             {tx(lang, "ఇప్పటి సమయం", "Use current time")}
@@ -255,8 +268,8 @@ export function SankalpamScreen() {
           <p className="notice" role="status">
             {tx(
               lang,
-              "నమూనా: ఇది 29 ఆగస్టు 2026, 06:00, హైదరాబాద్ సంకల్పం, మీ ఎంపిక కాదు.",
-              "Sample: this is the Sankalpam for 29 Aug 2026, 06:00, Hyderabad, not your selection.",
+              "నమూనా: ఇది 29 ఆగస్టు 2026, 06:00 IST, హైదరాబాద్ సంకల్పం, మీ ఎంపిక కాదు.",
+              "Sample: this is the Sankalpam for 29 Aug 2026, 06:00 IST, Hyderabad, not your selection.",
             )}
           </p>
         )}
@@ -292,7 +305,7 @@ export function SankalpamScreen() {
                   {showing.desha.needs_review && tx(lang, " · పండితుల పరిశీలన కావాలి", " · awaiting priest check")}
                 </p>
               )}
-              <PanchangamDetails p={showing.panchangam} lang={lang} />
+              <PanchangamDetails p={showing.panchangam} lang={lang} tz={profile.tz} />
             </div>
           )
         )}
