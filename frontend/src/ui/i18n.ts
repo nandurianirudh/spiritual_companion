@@ -2,7 +2,7 @@
 import type { Lang } from "../api/client";
 
 const L = {
-  today: { te: "ఈరోజు", en: "Today" },
+  today: { te: "హోమ్", en: "Home" },
   library: { te: "గ్రంథాలయం", en: "Library" },
   profile: { te: "వివరాలు", en: "Profile" },
   you: { te: "మీరు", en: "You" },

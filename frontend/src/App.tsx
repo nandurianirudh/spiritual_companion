@@ -8,6 +8,7 @@ import { PracticeFlow } from "./practices/PracticeFlow";
 import { ProfileScreen } from "./profile/ProfileScreen";
 import { TodayScreen } from "./today/TodayScreen";
 import { AppHeader } from "./ui/AppHeader";
+import { PhoneBrand } from "./ui/PhoneBrand";
 import { ErrorBoundary } from "./ui/ErrorBoundary";
 import { TabBar } from "./ui/TabBar";
 import { TopNav } from "./ui/TopNav";
@@ -21,6 +22,7 @@ export function App() {
   return (
     <div className="app">
       <TopNav active={route.tab} />
+      {((route.tab === "library" && !("text" in route) && !route.step) || (route.tab === "profile" && !("page" in route && route.page))) && <PhoneBrand />}
       <AppHeader />
       <ErrorBoundary resetKey={window.location.hash}>
         {route.tab === "today" && ("practice" in route ? <PracticeFlow key={route.practice} id={route.practice} /> : <TodayScreen />)}

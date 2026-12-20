@@ -31,7 +31,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; resetKey: st
           </p>
           <p>
             <a href={href.today} onClick={() => this.setState({ failed: false })}>
-              {te ? "ఈరోజుకు వెళ్ళండి" : "Go to Today"}
+              {te ? "హోమ్‌కు వెళ్ళండి" : "Go to Home"}
             </a>{" "}
             ·{" "}
             <button type="button" className="link" onClick={() => window.location.reload()}>

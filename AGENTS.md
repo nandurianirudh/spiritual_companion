@@ -363,7 +363,7 @@ service worker: book texts are saved on the device after first use; `/v1/sankalp
 answers in localStorage, keyed by script/date/place (never name or gotra), valid until
 1 minute before the first anga end or the next sunrise; `fetchSankalpam` reuses a built
 text in memory for the same window. Errors and samples are never cached.
-App shell: hash routes (`src/nav/route.ts`) with three bottom tabs: Today
+App shell: hash routes (`src/nav/route.ts`) with three bottom tabs: Home (route id `today`)
 (practice cards from `GET /v1/practices`, each a guided flow of step ids in
 `src/practices/PracticeFlow.tsx`), Library (each step alone, `src/steps/StepView.tsx`
 maps step id -> component; listed in named groups by `src/library/groups.ts`: మూల విధులు ·

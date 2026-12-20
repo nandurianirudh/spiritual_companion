@@ -10,7 +10,7 @@ const LINKS: { id: Tab; to: string }[] = [
 
 /**
  * Laptop top bar (option A, user-approved 2026-12-19): the wheel mark and name on the left,
- * Today / Library / You on the right. Shown from 900 px; phones keep the bottom tab bar.
+ * Home / Library / You on the right. Shown from 900 px; phones keep the bottom tab bar.
  */
 export function TopNav({ active }: { active: Tab }) {
   const [{ lang }] = useProfile();

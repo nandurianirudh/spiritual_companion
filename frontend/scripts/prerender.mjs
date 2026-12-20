@@ -66,7 +66,7 @@ function page({ path, title, description, body, data = [] }) {
 ${data.map(ld).join("\n")}
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="28" height="28" />Saarathi</a><a class="open" href="/#/today">Open Saarathi ›</a></header>
+<header class="top"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="28" height="28" />Saarathi</a><a class="open" href="/#/home">Open Saarathi ›</a></header>
 <main>
 <img class="emblem" src="/emblem.webp" alt="Saarathi: Sri Krishna as Arjuna's charioteer" width="120" height="120" />
 ${body}
@@ -132,11 +132,11 @@ write(
         (s) =>
           `<section><h2>${esc(s.title.en)}</h2>${s.id === "basics" ? `<p class="small">${esc(faq.source.en)}</p>` : ""}${s.note ? `<p class="small">${esc(s.note.en)}</p>` : ""}${s.items
             .map(
-              (i) =>
-                `<article id="${esc(i.id)}"><h3>${i.book ? `${i.book}. ` : ""}${esc(i.q.en)}</h3>${answer(i.a.en)}${
+              (i, n) =>
+                `<article id="${esc(i.id)}"><h3>${n + 1}. ${esc(i.q.en)}</h3>${answer(i.a.en)}${
                   i.own ? `<h4>In his own words</h4>${i.own.en.map((p) => `<p>${esc(p)}</p>`).join("")}` : ""
                 }${i.link ? `<p><a href="${esc(i.link)}" rel="noopener">Find Nanduri Anirudh on LinkedIn</a></p>` : ""}${
-                  i.page ? `<p class="small">${i.ours ? "List from the book, " : "Book, "}${/[-–,]/.test(String(i.page)) ? "pp." : "p."} ${esc(i.page)}</p>` : ""
+                  i.page ? `<p class="small">${i.ours ? "List from the book, " : i.book ? `Book, question ${i.book} · ` : "Book, "}${/[-–,]/.test(String(i.page)) ? "pp." : "p."} ${esc(i.page)}</p>` : ""
                 }</article>`,
             )
             .join("\n")}</section>`,

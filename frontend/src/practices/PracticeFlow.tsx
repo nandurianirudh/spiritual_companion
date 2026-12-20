@@ -94,7 +94,7 @@ export function PracticeFlow({ id }: { id: string }) {
           <p className="missing-title">{tx(lang, "ఈ అనుష్ఠానం కనబడలేదు.", "We couldn't find that practice.")}</p>
           <p className="hint">{tx(lang, "లింక్ పాతది కావచ్చు.", "The link may be old.")}</p>
           <a className="primary as-button" href={href.today}>
-            {tx(lang, "ఈరోజుకి వెళ్ళు ›", "Back to Today ›")}
+            {tx(lang, "హోమ్‌కు వెళ్ళు ›", "Back to Home ›")}
           </a>
         </section>
       </main>

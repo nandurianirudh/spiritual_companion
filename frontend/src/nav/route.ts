@@ -8,7 +8,7 @@ export type Route =
   | { tab: "library"; text: string }
   | { tab: "profile"; page?: "about" | "faq" | "terms" };
 
-/** Hash routes keep the app a static site: #/today, #/practice/<id>, #/library[/<step>], #/library/text/<id>, #/profile[/about|/faq|/terms]. */
+/** Hash routes keep the app a static site: #/home (old #/today still works), #/practice/<id>, #/library[/<step>], #/library/text/<id>, #/profile[/about|/faq|/terms]. */
 export function parseRoute(hash: string): Route {
   try {
     return parse(hash);
@@ -29,7 +29,7 @@ function parse(hash: string): Route {
 }
 
 export const href = {
-  today: "#/today",
+  today: "#/home",
   practice: (id: string) => `#/practice/${encodeURIComponent(id)}`,
   library: (step?: string) => (step ? `#/library/${encodeURIComponent(step)}` : "#/library"),
   libraryText: (id: string) => `#/library/text/${encodeURIComponent(id)}`,

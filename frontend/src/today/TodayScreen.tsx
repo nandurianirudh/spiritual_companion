@@ -3,7 +3,8 @@ import { fetchPractices, type Practice } from "../api/client";
 import { href } from "../nav/route";
 import { PURPOSE_LABELS, sandhyaForTime } from "../practices/sandhya";
 import { placeOf, useProfile } from "../profile/profile";
-import { clockIn, nowIn, placeName, zoneLabel } from "../sankalpam/places";
+import { nowIn } from "../sankalpam/places";
+import { RightNow } from "./RightNow";
 import { t, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
 import { useTitle } from "../ui/useTitle";
@@ -39,10 +40,6 @@ export function TodayScreen() {
     }
   };
   useTitle(t(lang, "today"));
-  // Date and clock in the user's time zone (India unless changed in Settings), always labelled.
-  const now = new Date();
-  const day = new Intl.DateTimeFormat(lang === "te" ? "te-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: profile.tz }).format(now);
-  const clock = `${clockIn(now, profile.tz, lang)} ${zoneLabel(profile.tz)}`;
 
   useEffect(() => {
     let live = true;
@@ -52,20 +49,41 @@ export function TodayScreen() {
     };
   }, [lang, net]);
 
+  // Home (user-approved 2026-12-20, picture 26): the emblem, the panchangam right now, then
+  // the practices. The welcome line and the profile prompt follow the practices.
   return (
-    <main className="screen">
-      <header className="hero">
+    <main className="screen home-screen">
+      <h1 className="sr-only">{tx(lang, "సారథి: హోమ్", "Saarathi: Home")}</h1>
+      <img className="home-emblem" src="/emblem.webp" alt="" width="104" height="104" />
+      <RightNow lang={lang} place={place} tz={profile.tz} />
+
+      <h2 className="home-practices">
         {lang === "te" ? (
-          <h1 lang="te">నిత్యానుష్ఠానం</h1>
+          <span lang="te">నిత్యానుష్ఠానం</span>
         ) : (
-          <h1>
+          <>
             Practices <span lang="te">నిత్యానుష్ఠానం</span>
-          </h1>
+          </>
         )}
-        <p className="lede" lang={tl}>
-          {day} · {placeName(place, lang)} · <time dateTime={now.toISOString()}>{clock}</time>
-        </p>
-      </header>
+      </h2>
+      <ul className="practice-list">
+        {(practices ?? []).map((p) => (
+          <li key={p.id}>
+            <a className="card practice-card" href={href.practice(p.id)}>
+              <span className="practice-title" lang={tl}>{p.title}</span>
+              <span className="practice-meta" lang={tl}>
+                {p.id === "sandhyavandanam"
+                  ? `${tx(lang, "ఇప్పుడు", "Now")}: ${PURPOSE_LABELS[sandhyaForTime(time)][lang]}`
+                  : p.steps.includes("upacharas")
+                    ? tx(lang, `పూర్వాంగం ${p.steps.length - 1} + ఉపచారాలు 16`, `Purvangam ${p.steps.length - 1} + 16 upacharas`)
+                    : tx(lang, `${p.steps.length} అడుగులు`, `${p.steps.length} steps`)}
+              </span>
+              <span className="chev" aria-hidden="true">›</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {!practices && <Loading lang={lang} lines={3} />}
 
       {intro && (
         <div className="intro" lang={tl}>
@@ -88,25 +106,6 @@ export function TodayScreen() {
           <span>{tx(lang, "పేరు, గోత్రం, ప్రదేశం: ఒకసారి ఇస్తే ప్రతి సంకల్పంలో వాడతాం.", "Name, gotra and place, entered once and used in every Sankalpam.")}</span>
         </a>
       )}
-
-      <ul className="practice-list">
-        {(practices ?? []).map((p) => (
-          <li key={p.id}>
-            <a className="card practice-card" href={href.practice(p.id)}>
-              <span className="practice-title" lang={tl}>{p.title}</span>
-              <span className="practice-meta" lang={tl}>
-                {p.id === "sandhyavandanam"
-                  ? `${tx(lang, "ఇప్పుడు", "Now")}: ${PURPOSE_LABELS[sandhyaForTime(time)][lang]}`
-                  : p.steps.includes("upacharas")
-                    ? tx(lang, `పూర్వాంగం ${p.steps.length - 1} + ఉపచారాలు 16`, `Purvangam ${p.steps.length - 1} + 16 upacharas`)
-                    : tx(lang, `${p.steps.length} అడుగులు`, `${p.steps.length} steps`)}
-              </span>
-              <span className="chev" aria-hidden="true">›</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      {!practices && <Loading lang={lang} lines={3} />}
       <Footer lang={lang} />
     </main>
   );

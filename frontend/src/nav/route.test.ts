@@ -5,6 +5,7 @@ describe("parseRoute", () => {
   it.each([
     ["", { tab: "today" }],
     ["#/today", { tab: "today" }],
+    ["#/home", { tab: "today" }],
     ["#/practice/pooja", { tab: "today", practice: "pooja" }],
     ["#/library", { tab: "library" }],
     ["#/library/achamanam", { tab: "library", step: "achamanam" }],

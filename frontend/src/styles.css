@@ -847,6 +847,9 @@ select.compact { min-height: 44px; }
   .topnav nav a:hover { color: var(--ink); }
   .topnav nav a[aria-current="page"] { background: var(--mark); color: var(--accent); font-weight: 600; }
   .topbar { top: 65px; }
+  /* Short/Long sits in the top bar, centred, not on a row of its own. */
+  .topbar { padding-top: 0; }
+  .topbar .pills { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 21; }
 
   .screen { max-width: 960px; }
   .lib-cols { columns: 2; column-gap: 24px; }
@@ -876,7 +879,7 @@ select.compact { min-height: 44px; }
 .page-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; justify-items: center; gap: 4px 8px; padding-top: 4px; }
 .page-head .back { grid-column: 1; grid-row: 1; justify-self: start; }
 .page-emblem { grid-column: 2; grid-row: 1; width: 96px; height: 96px; }
-.page-head h1 { grid-column: 1 / -1; text-align: center; margin: 0; }
+.page-head h1 { grid-column: 1 / -1; text-align: center; margin: 14px 0 0; }
 .about-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .link-rows { padding: 0; overflow: hidden; display: grid; }
 .link-rows a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 18px; color: inherit; text-decoration: none; }
@@ -885,12 +888,51 @@ select.compact { min-height: 44px; }
 .link-rows b { font-size: 1.05rem; }
 .link-rows small { color: var(--ink-soft); font-size: 0.82rem; }
 .faq-search { min-height: 48px; }
-.faq-section { display: grid; gap: 8px; }
-.faq-section h2 { margin: 12px 0 0; font-family: var(--font-verse); color: var(--accent); font-size: 1.2rem; }
-.faq-item { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 0 16px; }
-.faq-item summary { min-height: 48px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; padding: 10px 0; }
+/* FAQ (picture 25): sections fold, closed by default; each question numbered 1, 2, 3 in a fixed
+   column, with an arrow that turns when open. */
+.faq-section { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.faq-sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 10px; min-height: 56px; padding: 8px 16px; cursor: pointer; list-style: none; }
+.faq-sec-head::-webkit-details-marker, .faq-item summary::-webkit-details-marker { display: none; }
+.faq-sec-head h2 { margin: 0; font-family: var(--font-verse); color: var(--accent); font-size: 1.15rem; }
+.faq-count { font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+.faq-chev { color: var(--ink-soft); transition: transform 0.15s ease; }
+.faq-section[open] > .faq-sec-head { border-bottom: 1px solid var(--line); }
+.faq-section[open] > .faq-sec-head .faq-chev, .faq-item[open] > summary .faq-chev { transform: rotate(180deg); }
+.faq-sec-body { display: grid; gap: 8px; padding: 12px; }
+.faq-item { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 0 14px; }
+.faq-item summary { min-height: 48px; display: grid; grid-template-columns: 2.2em minmax(0, 1fr) 20px; align-items: start; gap: 6px; cursor: pointer; font-weight: 600; padding: 12px 0; list-style: none; }
+.faq-item summary .faq-chev { margin-top: 1px; }
 .faq-item[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .faq-item h3 { font-size: 1rem; margin: 14px 0 4px; }
-.faq-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.faq-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .faq-page { font-size: 0.82rem; color: var(--ink-soft); }
+.faq-note { font-size: 0.88rem; }
+.link-btn { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--accent); text-decoration: underline; cursor: pointer; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .faq-chev { transition: none; } }
 .faq-item ul { padding-left: 20px; }
+
+/* Home (picture 26): emblem, the panchangam right now, then the practices. */
+.home-emblem { display: block; width: 104px; height: 104px; margin: 4px auto 0; }
+.rightnow { display: grid; gap: 6px; padding: 16px 18px; }
+.rn-eyebrow { margin: 0; font: 600 0.72rem/1.4 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--saffron-ink); }
+.rightnow[lang="te"] .rn-eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+.rn-day { margin: 0; font-family: var(--font-verse); color: var(--accent); font-size: 1.35rem; }
+.rn-year { margin: 0; font-weight: 600; font-size: 0.95rem; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.rn-grid { margin: 4px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.rn-grid > div { min-width: 0; }
+.rn-grid dt { font-size: 0.78rem; color: var(--ink-soft); }
+.rn-grid dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.rn-grid small { display: block; font-weight: 400; font-size: 0.78rem; color: var(--ink-soft); margin-top: 2px; }
+.rn-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.88rem; }
+.rn-more { margin-left: auto; }
+.rn-more summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.rn-more[open] { flex-basis: 100%; margin-left: 0; }
+.rn-loading { height: 150px; border-radius: 10px; background: var(--line); opacity: 0.35; }
+.home-practices { margin: 14px 0 0; font-family: var(--font-verse); color: var(--accent); font-size: 1.4rem; }
+.home-practices span[lang="te"] { font-size: 0.7em; color: var(--ink-soft); font-weight: 400; margin-left: 6px; }
+.home-practices > span[lang="te"]:only-child { font-size: 1em; color: var(--accent); font-weight: 700; margin-left: 0; }
+@media (min-width: 640px) { .rn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Phones: the slim brand bar on Library and You (picture 24). */
+.phone-brand { display: flex; align-items: center; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--line); color: var(--accent); text-decoration: none; font-family: var(--font-verse); font-weight: 700; font-size: 1.2rem; background: color-mix(in srgb, var(--bg) 94%, transparent); }
+@media (min-width: 900px) { .phone-brand { display: none; } }

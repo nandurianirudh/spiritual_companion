@@ -26,10 +26,34 @@ export function FaqScreen() {
     [q, lang],
   );
 
+  // Sections start closed (user-approved 2026-12-20, picture 25). A search opens every
+  // section that has a match; clearing it goes back to what the reader had open.
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
+  const toggle = (id: string, isOpen: boolean) => {
+    if (q) return;
+    setOpen((prev) => {
+      if (prev.has(id) === isOpen) return prev;
+      const next = new Set(prev);
+      if (isOpen) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  };
+  const [noteMore, setNoteMore] = useState(false);
+
   return (
     <main className="screen flow about faq">
       <PageHead title={title} lang={lang} />
-      {lang === "en" && <p className="notice">{FAQ.aiNote}</p>}
+      {lang === "en" && (
+        <p className="notice faq-note">
+          {noteMore ? FAQ.aiNote : "English is an AI translation of the Telugu book."}{" "}
+          {!noteMore && (
+            <button type="button" className="link-btn" onClick={() => setNoteMore(true)}>
+              Read more
+            </button>
+          )}
+        </p>
+      )}
       <input
         className="faq-search"
         type="search"
@@ -39,49 +63,77 @@ export function FaqScreen() {
         aria-label={tx(lang, "ప్రశ్నలలో వెతకండి", "Search the questions")}
         lang={tl}
       />
+      <p className="hint" lang={tl}>
+        {tx(lang, "విభాగాన్ని తెరవడానికి దాని మీద నొక్కండి, జవాబు కోసం ప్రశ్న మీద నొక్కండి.", "Tap a section to open it, then a question for its answer.")}
+      </p>
       {sections.length === 0 && (
         <p className="hint" lang={tl}>
           {tx(lang, "ఏ ప్రశ్నా సరిపోలలేదు.", "No question matches that.")}
         </p>
       )}
       {sections.map((s) => (
-        <section key={s.id} className="faq-section" aria-labelledby={`faq-${s.id}`} lang={tl}>
-          <h2 id={`faq-${s.id}`}>{s.title[lang]}</h2>
-          {s.id === "basics" && <p className="hint">{FAQ.source[lang]}</p>}
-          {s.note && <p className="hint">{s.note[lang]}</p>}
-          {s.items.map((i) => (
-            <details key={i.id} id={i.id} className="faq-item" open={!!q}>
-              <summary>
-                {i.book ? <span className="faq-num">{i.book}.</span> : null} {i.q[lang]}
-              </summary>
-              <Answer text={i.a[lang]} />
-              {i.own && (
-                <>
-                  <h3>{tx(lang, "వారి మాటల్లో", "In his own words")}</h3>
-                  {i.own[lang].map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </>
-              )}
-              {i.link && (
-                <p>
-                  <a className="link" href={i.link} target="_blank" rel="noopener noreferrer">
-                    {tx(lang, "లింక్డ్‌ఇన్‌లో నండూరి అనిరుధ్", "Find Nanduri Anirudh on LinkedIn")} ↗
-                  </a>
-                </p>
-              )}
-              {i.page && (
-                <p className="faq-page">
-                  {i.ours ? tx(lang, "జాబితా: పుస్తకం, ", "List from the book, ") : tx(lang, "పుస్తకం, ", "Book, ")}
-                  {pagesLabel(lang, String(i.page))}
-                </p>
-              )}
-            </details>
-          ))}
-        </section>
+        <details
+          key={s.id}
+          className="faq-section"
+          open={!!q || open.has(s.id)}
+          onToggle={(e) => toggle(s.id, e.currentTarget.open)}
+          lang={tl}
+        >
+          <summary className="faq-sec-head">
+            <h2 id={`faq-${s.id}`}>{s.title[lang]}</h2>
+            <span className="faq-count">{tx(lang, `${s.items.length} ప్రశ్నలు`, `${s.items.length} ${s.items.length === 1 ? "question" : "questions"}`)}</span>
+            <Chevron />
+          </summary>
+          <div className="faq-sec-body">
+            {s.id === "basics" && <p className="hint">{FAQ.source[lang]}</p>}
+            {s.note && <p className="hint">{s.note[lang]}</p>}
+            {s.items.map((i, n) => (
+              <details key={i.id} id={i.id} className="faq-item" open={!!q || undefined}>
+                <summary>
+                  <span className="faq-num">{n + 1}.</span>
+                  <span className="faq-q">{i.q[lang]}</span>
+                  <Chevron />
+                </summary>
+                <Answer text={i.a[lang]} />
+                {i.own && (
+                  <>
+                    <h3>{tx(lang, "వారి మాటల్లో", "In his own words")}</h3>
+                    {i.own[lang].map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </>
+                )}
+                {i.link && (
+                  <p>
+                    <a className="link" href={i.link} target="_blank" rel="noopener noreferrer">
+                      {tx(lang, "లింక్డ్‌ఇన్‌లో నండూరి అనిరుధ్", "Find Nanduri Anirudh on LinkedIn")} ↗
+                    </a>
+                  </p>
+                )}
+                {i.page && <p className="faq-page">{sourceLine(lang, i)}</p>}
+              </details>
+            ))}
+          </div>
+        </details>
       ))}
       <Footer lang={lang} hide="faq" />
     </main>
+  );
+}
+
+/** Where an answer comes from: the book's own question number (if any) and page. */
+export function sourceLine(lang: "te" | "en", i: { book?: number; page?: number | string; ours?: boolean }): string {
+  const page = pagesLabel(lang, String(i.page));
+  if (i.ours) return tx(lang, `జాబితా: పుస్తకం, ${page}`, `List from the book, ${page}`);
+  if (i.book) return tx(lang, `పుస్తకం, ప్రశ్న ${i.book} · ${page}`, `Book, question ${i.book} · ${page}`);
+  return tx(lang, `పుస్తకం, ${page}`, `Book, ${page}`);
+}
+
+function Chevron() {
+  return (
+    <svg className="faq-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 

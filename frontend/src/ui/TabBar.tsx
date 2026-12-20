@@ -3,7 +3,7 @@ import { useProfile } from "../profile/profile";
 import { t } from "./i18n";
 
 const TABS: { id: Tab; to: string; icon: string }[] = [
-  { id: "today", to: href.today, icon: "M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" },
+  { id: "today", to: href.today, icon: "M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5" },
   { id: "library", to: href.library(), icon: "M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" },
   { id: "profile", to: href.profile, icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0" },
 ];
