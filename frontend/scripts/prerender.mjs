@@ -61,12 +61,12 @@ function page({ path, title, description, body, data = [] }) {
 <meta property="og:url" content="${url}" />
 <meta property="og:image" content="${SITE}/og-image.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
 <link rel="stylesheet" href="/pages.css" />
 ${data.map(ld).join("\n")}
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="28" height="28" />Saarathi</a><a class="open" href="/#/home">Open Saarathi ›</a></header>
+<header class="top"><a class="brand" href="/"><img src="/emblem.webp" alt="" width="36" height="36" />Saarathi</a><a class="open" href="/#/home">Open Saarathi ›</a></header>
 <main>
 <img class="emblem" src="/emblem.webp" alt="Saarathi: Sri Krishna as Arjuna's charioteer" width="120" height="120" />
 ${body}

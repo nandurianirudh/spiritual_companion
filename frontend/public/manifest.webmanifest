@@ -3,7 +3,7 @@
   "name": "Saarathi: Sandhyavandanam, Sankalpam and Pooja",
   "short_name": "Saarathi",
   "description": "Guided Sandhyavandanam, Yajnopavita dharana and Shodashopachara pooja, step by step, with a Sankalpam filled in from today's Telugu Panchangam.",
-  "start_url": "/#/today",
+  "start_url": "/#/home",
   "scope": "/",
   "display": "standalone",
   "background_color": "#fbf6ee",

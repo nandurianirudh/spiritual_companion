@@ -1,7 +1,8 @@
 import { href } from "../nav/route";
 import { useProfile } from "../profile/profile";
 import { Footer } from "../ui/Footer";
-import { t, tx } from "../ui/i18n";
+import { backLabel, tx } from "../ui/i18n";
+import { Lockup } from "../ui/TopBar";
 import { useTitle } from "../ui/useTitle";
 import { ABOUT } from "./content";
 
@@ -10,13 +11,23 @@ export function AboutScreen() {
   const [{ lang }] = useProfile();
   const tl = lang === "te" ? "te" : undefined;
   const a = ABOUT[lang];
-  useTitle(a.title);
+  // One title, the first section's "About Saarathi", shown with the emblem as the page's own
+  // large header; no top bar here (user-approved 2026-12-20, picture 32, fix 12).
+  const title = a.sections[0]?.heading ?? a.title;
+  useTitle(title);
   return (
     <main className="screen flow about">
-      <PageHead title={a.title} lang={lang} />
-      {a.sections.map((s) => (
+      <header className="brand-head">
+        <a className="back" href={href.profile} aria-label={backLabel(lang, "you")}>
+          ‹
+        </a>
+        <h1>
+          <Lockup title={title} size="page" />
+        </h1>
+      </header>
+      {a.sections.map((s, n) => (
         <section key={s.heading} className="about-section" lang={tl}>
-          <h2>{s.heading}</h2>
+          {n > 0 && <h2>{s.heading}</h2>}
           {s.paras?.map((p) => <p key={p}>{p}</p>)}
           {s.list && (
             <ul className="about-list">
@@ -48,15 +59,14 @@ export function AboutScreen() {
   );
 }
 
-/** Back to You, the emblem and the page title: one header for About, FAQ and Terms. */
+/** Back to You and the page title: one header for FAQ and Terms. The emblem sits in the top bar. */
 export function PageHead({ title, lang }: { title: string; lang: "te" | "en" }) {
   const tl = lang === "te" ? "te" : undefined;
   return (
     <header className="page-head">
-      <a className="back" href={href.profile} aria-label={`${t(lang, "back")}: ${t(lang, "you")}`}>
+      <a className="back" href={href.profile} aria-label={backLabel(lang, "you")}>
         ‹
       </a>
-      <img className="page-emblem" src="/emblem.webp" alt={tx(lang, "సారథి: అర్జునునికి రథసారథిగా శ్రీకృష్ణుడు", "Saarathi: Sri Krishna as Arjuna's charioteer")} width="120" height="120" />
       <h1 className="flow-title" lang={tl}>
         {title}
       </h1>

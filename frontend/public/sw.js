@@ -12,7 +12,7 @@
  * - /docs, /openapi.json, /health: straight to the network, never saved as the app shell.
  * - Errors are never saved.
  */
-const SHELL = "saarathi-shell-v1";
+const SHELL = "saarathi-shell-v2";
 const TEXTS = "saarathi-texts-v1";
 const ASSETS = "saarathi-assets-v1";
 const KEEP = [SHELL, TEXTS, ASSETS];
@@ -21,7 +21,7 @@ const MAX_ASSETS = 80;
 const BACKEND_PAGES = /^\/(docs|redoc|openapi\.json|health)\b/;
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(["/", "/manifest.webmanifest", "/favicon.svg"])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(["/", "/manifest.webmanifest", "/favicon-48.png"])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {

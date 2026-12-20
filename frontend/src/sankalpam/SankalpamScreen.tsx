@@ -7,7 +7,7 @@ import { PanchangamDetails } from "./PanchangamDetails";
 import { PLACES, convertClock, nowIn, placeName, zoneLabel, type Place } from "./places";
 import { SankalpamFailure } from "./SankalpamFailure";
 import { SankalpamText } from "./SankalpamText";
-import { failureText, t, tx } from "../ui/i18n";
+import { backLabel, failureText, t, tx } from "../ui/i18n";
 import { useTitle } from "../ui/useTitle";
 import { Loading } from "../ui/Loading";
 
@@ -158,7 +158,7 @@ export function SankalpamScreen() {
     <main className="screen">
       {/* Same header as every Library page: back, small "Library", the title (audit item 12). */}
       <header className="flow-head">
-        <a className="back" href={href.library()} aria-label={`${t(lang, "back")}: ${t(lang, "library")}`}>
+        <a className="back" href={href.library()} aria-label={backLabel(lang, "library")}>
           ‹
         </a>
         <div>
@@ -198,7 +198,9 @@ export function SankalpamScreen() {
             {profile.name && profile.gotra
               ? tx(lang, `మీ వివరాల నుండి పేరు, గోత్రం: ${profile.name}, ${profile.gotra}. `, `Name and gotra from your profile: ${profile.name}, ${profile.gotra}. `)
               : tx(lang, "పేరు, గోత్రం ఇంకా ఇవ్వలేదు; ఖాళీలుగా వస్తాయి. ", "No name or gotra yet; they show as blanks. ")}
-            <a href={href.profile}>{tx(lang, "వివరాలు మార్చండి", "Edit profile")}</a>
+            <a className="link" href={href.profile}>
+              {tx(lang, "వివరాలు మార్చండి ›", "Edit profile ›")}
+            </a>
           </p>
         )}
         <div className="field">

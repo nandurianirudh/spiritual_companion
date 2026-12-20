@@ -25,7 +25,6 @@ export function PracticeFlow({ id }: { id: string }) {
   const place = placeOf(profile);
   const { practice, ups, purpose, setPurpose, hasUpacharas } = usePractice(id, lang, place.tz);
   // Every practice changes with Short/Long (counts, formula, Gayatri touches); an unknown link doesn't.
-  useLengthPill(practice !== null);
   const hasSandhya = hasSandhyaStep(practice);
   const { sd, lateByClock, loading: sandhyaLoading } = useSandhya(hasSandhya, purpose, lang, profile.length, place);
   // -1 = "Before you begin"; otherwise a slot index. Kept for the sitting.
@@ -54,6 +53,8 @@ export function PracticeFlow({ id }: { id: string }) {
   const isDharana = !!practice?.steps.includes(YAJNOPAVITA_STEP);
   // Practices with a main (maroon) part get the two-colour bar and a "Before you begin" screen.
   const hasMain = !!practice?.steps.some((s) => MAIN_STEPS.includes(s));
+  // Before you begin has its own Short/Long choice in the card, so the top one waits (fix 6).
+  useLengthPill(practice != null && (index >= 0 || !hasMain));
   useEffect(() => {
     if (practice && !hasMain && index < 0) setIndex(0);
   }, [practice, hasMain, index]);
@@ -72,7 +73,7 @@ export function PracticeFlow({ id }: { id: string }) {
   const i = Math.min(index, slots.length - 1);
   const slot = !loading && i >= 0 ? (slots[i] ?? null) : null;
   const cardTitle = loading || !practice ? null : slot ? titleOf(slot) : t(lang, "beforeBegin");
-  useTitle(practice && cardTitle ? `${cardTitle} · ${practice.title}` : (practice?.title ?? null));
+  useTitle(practice === null ? tx(lang, "కనబడలేదు", "Not found") : practice && cardTitle ? `${cardTitle} · ${practice.title}` : (practice?.title ?? null));
 
   if (loading)
     return (
@@ -89,7 +90,10 @@ export function PracticeFlow({ id }: { id: string }) {
     );
   if (practice === null)
     return (
-      <main className="screen">
+      <main className="screen flow">
+        <h1 className="flow-title" lang={lang === "te" ? "te" : undefined}>
+          {tx(lang, "అనుష్ఠానం కనబడలేదు", "Practice not found")}
+        </h1>
         <section className="card form" lang={lang === "te" ? "te" : undefined}>
           <p className="missing-title">{tx(lang, "ఈ అనుష్ఠానం కనబడలేదు.", "We couldn't find that practice.")}</p>
           <p className="hint">{tx(lang, "లింక్ పాతది కావచ్చు.", "The link may be old.")}</p>
@@ -245,7 +249,7 @@ export function PracticeFlow({ id }: { id: string }) {
           </p>
         )}
         {!reading && (
-          <div className={i <= first ? "flow-nav solo" : "flow-nav"} lang={tl}>
+          <div className={i < 0 ? "flow-nav solo begin" : i <= first ? "flow-nav solo" : "flow-nav"} lang={tl}>
             {/* No greyed-out Back on the first screen (audit item 20). */}
             {i > first && (
               <button type="button" className="secondary" onClick={() => go(i - 1)}>

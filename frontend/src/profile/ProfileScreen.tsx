@@ -1,3 +1,4 @@
+import { Chevron } from "../ui/Chevron";
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { fetchGotras, fetchUpacharas, type Gotra, type Lang } from "../api/client";
 import { href } from "../nav/route";
@@ -169,7 +170,7 @@ function Accordion({ title, sub, open, onToggle, lang, children }: { title: stri
           <small>{sub}</small>
         </span>
         <span className="acc-caret" aria-hidden="true">
-          {open ? "⌃" : "⌄"}
+          <Chevron open={open} />
         </span>
       </button>
       <div className="acc-b" id={id} hidden={!open}>

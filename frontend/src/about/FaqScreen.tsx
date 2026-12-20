@@ -4,6 +4,7 @@ import { useProfile } from "../profile/profile";
 import { Footer } from "../ui/Footer";
 import { pagesLabel, tx } from "../ui/i18n";
 import { useTitle } from "../ui/useTitle";
+import { Chevron } from "../ui/Chevron";
 import { PageHead } from "./AboutScreen";
 
 /**
@@ -64,7 +65,7 @@ export function FaqScreen() {
         lang={tl}
       />
       <p className="hint" lang={tl}>
-        {tx(lang, "విభాగాన్ని తెరవడానికి దాని మీద నొక్కండి, జవాబు కోసం ప్రశ్న మీద నొక్కండి.", "Tap a section to open it, then a question for its answer.")}
+        {tx(lang, "ఒక విభాగాన్ని తెరిచి, జవాబు కోసం ప్రశ్నను తెరవండి.", "Open a section, then a question for its answer.")}
       </p>
       {sections.length === 0 && (
         <p className="hint" lang={tl}>
@@ -129,13 +130,6 @@ export function sourceLine(lang: "te" | "en", i: { book?: number; page?: number 
   return tx(lang, `పుస్తకం, ${page}`, `Book, ${page}`);
 }
 
-function Chevron() {
-  return (
-    <svg className="faq-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 /** Paragraphs split by blank lines; runs of "- " lines become a list; "1." lines stay as written. */
 export function Answer({ text }: { text: string }) {

@@ -66,12 +66,15 @@ export function HandPose({ fingers, lang = "en" }: { fingers: Fingers; lang?: "e
   );
 }
 
+/** Gokarna's thumb and index stay this cream in both themes (fix 8: dark mode turned them black). */
+const CREAM = "#f6ecd8";
+
 /** A finger drawn as one rounded stroke with an outline, joined to the palm. */
-function Finger({ x1, y1, x2, y2, on }: { x1: number; y1: number; x2: number; y2: number; on: boolean }) {
+function Finger({ x1, y1, x2, y2, on, cream }: { x1: number; y1: number; x2: number; y2: number; on: boolean; cream?: boolean }) {
   return (
     <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={on ? "var(--accent)" : "var(--ink-soft)"} strokeWidth="14.5" strokeLinecap="round" />
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={on ? "var(--saffron)" : "var(--bg)"} strokeWidth="11.5" strokeLinecap="round" />
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={on || cream ? "var(--accent)" : "var(--ink-soft)"} strokeWidth="14.5" strokeLinecap="round" />
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={on ? "var(--saffron)" : cream ? CREAM : "var(--bg)"} strokeWidth="11.5" strokeLinecap="round" />
     </g>
   );
 }
@@ -91,8 +94,8 @@ function Gokarna({ caption, lang }: { caption: string; lang: "en" | "te" }) {
         <rect x="34" y="58" width="60" height="58" rx="18" className="palm on" />
         <ellipse cx="68" cy="90" rx="15" ry="10" fill="var(--accent)" opacity="0.22" />
         <circle cx="68" cy="90" r="4" fill="#9cc9e6" stroke="var(--accent)" strokeWidth="1" />
-        <Finger x1={30} y1={106} x2={49} y2={66} on={false} />
-        <Finger x1={27} y1={62} x2={55} y2={60} on={false} />
+        <Finger x1={30} y1={106} x2={49} y2={66} on={false} cream />
+        <Finger x1={27} y1={62} x2={55} y2={60} on={false} cream />
       </svg>
       <figcaption lang={lang === "te" ? "te" : undefined}>{caption}</figcaption>
     </figure>

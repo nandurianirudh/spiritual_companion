@@ -5,7 +5,7 @@ import { href } from "../nav/route";
 import { useProfile } from "../profile/profile";
 import { SankalpamScreen } from "../sankalpam/SankalpamScreen";
 import { STEP_TITLES, StepView } from "../steps/StepView";
-import { t } from "../ui/i18n";
+import { backLabel, t } from "../ui/i18n";
 import { useTitle } from "../ui/useTitle";
 import { Loading } from "../ui/Loading";
 import { useReconnects } from "../api/offline";
@@ -37,7 +37,7 @@ export function LibraryScreen({ step }: { step?: string }) {
     return (
       <main className="screen flow">
         <header className="flow-head">
-          <a className="back" href={href.library()} aria-label={t(lang, "library")}>
+          <a className="back" href={href.library()} aria-label={backLabel(lang, "library")}>
             ‹
           </a>
           <div>

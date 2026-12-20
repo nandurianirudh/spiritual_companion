@@ -7,13 +7,14 @@ All notable changes to Saarathi. Dates are when the change reached `main`.
 ### Added
 - Time zone setting: India (IST) by default, a short list of common zones, then every zone with search. Every time on screen shows on that clock with its label, and the Library Sankalpam converts the time you enter to the place's clock.
 - "Use my location" in Profile.
-- Laptop layout from 900 px: top bar with the wheel mark, Library in two columns, and guided practices with the step list on the left.
+- Laptop layout from 900 px: top bar with the chariot emblem, Library in two columns, and guided practices with the step list on the left.
 - FAQ page: questions about Saarathi (including who made it), the Sandhyavandanam book's questions and answers (Jeeyar Educational Trust, 2001) with page numbers, and the Panchangam and place lists from the back of the book. One language at a time; the English is marked as an AI translation checked against the Telugu.
 - Terms and Privacy page, in English and Telugu.
 - Home (was Today): the chariot emblem, then a "Right now" panchangam card for your place (year, ayana, ritu, masa, paksha, tithi and nakshatra with their change times, vara, the current sandhya, sunrise and sunset; yoga and karana on a tap), then the practices. Offline it shows the last values it saw, with their time.
-- Phones: a slim bar with the wheel mark and Saarathi on Library and You.
+- Phones: a top bar on every screen but Home and About, with the chariot and Saarathi centred, a back arrow below Home, Library and You, and the Short/Long switch on the right. Inside a practice or a Library item the bottom tabs step aside.
+- Home and About open with the chariot and the name together as one large header.
 - About page section "How to use it". "About the creator" moved to the FAQ.
-- New logo: the wheel mark (icons) and the chariot emblem (About, FAQ, Terms, shared-link preview).
+- New logo: the chariot emblem, used everywhere (bars, browser tab icon, home-screen icon, shared-link preview). The earlier wheel mark is kept in documents/brand/wheel, unused.
 - Plain HTML copies of About, FAQ and Terms at /about/, /faq/ and /terms/ with structured data, plus robots.txt and sitemap.xml.
 - CI: ruff format check, pip-audit and npm audit. Python 3.13 pinned; Node 20.19+ required.
 
@@ -21,7 +22,8 @@ All notable changes to Saarathi. Dates are when the change reached `main`.
 - First visit opens in English; a saved script choice stays.
 - The Today tab is now Home (హోమ్ in Telugu); old #/today links still open it.
 - FAQ: sections fold and start closed, each with its question count; questions are numbered 1, 2, 3 in each section with an arrow that turns when open; the book's own question number moves to the end of the answer; the AI-translation note is one line with "Read more".
-- Laptop: the Short/Long switch sits in the top bar.
+- Laptop: the Short/Long switch sits in the top bar, and Home, Library and You keep one width so they never shift.
+- Small fixes: Gokarna thumb and index stay cream in dark mode; the Library Sankalpam profile link uses the app colour; a text's browser tab shows its name and its pages read "pp. 114-119"; About has one title; a broken practice link has its own heading and tab title; the arrows on You match the FAQ; every back button is named "Back to …".
 - Library Sankalpam opens on Shodashopachara pooja at the current time.
 - English Sankalpam names the Panchangam in IAST (śarad ṛtau, kṛṣṇa pakṣē) instead of the provider's plain English.
 - Telugu mode: Telugu titles, place names, gotra list, the save word భద్రపరచు, page labels (పుట), text size letters (అ), and step names in the ం form.

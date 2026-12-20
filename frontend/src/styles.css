@@ -841,7 +841,10 @@ select.compact { min-height: 44px; }
     background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
-  .topnav .brand { display: flex; align-items: center; gap: 10px; color: var(--accent); text-decoration: none; font-family: var(--font-verse); font-size: 1.25rem; font-weight: 700; }
+  .topnav .brand { display: flex; align-items: center; gap: 12px; color: var(--accent); text-decoration: none; font-family: var(--font-verse); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+  .topnav .brand img { display: block; width: 40px; height: 40px; }
+  /* Each link keeps one width, so switching tabs never moves them (fix 3). */
+  .topnav nav a { min-width: 104px; justify-content: center; }
   .topnav nav { display: flex; gap: 6px; }
   .topnav nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
   .topnav nav a:hover { color: var(--ink); }
@@ -876,10 +879,8 @@ select.compact { min-height: 44px; }
 .copy-btn { min-height: 48px; }
 
 /* About, FAQ, Terms (2026-12-20): one header with the emblem, sans link rows in You. */
-.page-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; justify-items: center; gap: 4px 8px; padding-top: 4px; }
-.page-head .back { grid-column: 1; grid-row: 1; justify-self: start; }
-.page-emblem { grid-column: 2; grid-row: 1; width: 96px; height: 96px; }
-.page-head h1 { grid-column: 1 / -1; text-align: center; margin: 14px 0 0; }
+.page-head { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+.page-head h1 { margin: 0; }
 .about-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .link-rows { padding: 0; overflow: hidden; display: grid; }
 .link-rows a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 18px; color: inherit; text-decoration: none; }
@@ -912,7 +913,6 @@ select.compact { min-height: 44px; }
 .faq-item ul { padding-left: 20px; }
 
 /* Home (picture 26): emblem, the panchangam right now, then the practices. */
-.home-emblem { display: block; width: 104px; height: 104px; margin: 4px auto 0; }
 .rightnow { display: grid; gap: 6px; padding: 16px 18px; }
 .rn-eyebrow { margin: 0; font: 600 0.72rem/1.4 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--saffron-ink); }
 .rightnow[lang="te"] .rn-eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
@@ -936,6 +936,57 @@ select.compact { min-height: 44px; }
 .home-practices > span[lang="te"]:only-child { font-size: 1em; color: var(--accent); font-weight: 700; margin-left: 0; }
 @media (min-width: 640px) { .rn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* Phones: the slim brand bar on Library and You (picture 24). */
-.phone-brand { display: flex; align-items: center; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--line); color: var(--accent); text-decoration: none; font-family: var(--font-verse); font-weight: 700; font-size: 1.2rem; background: color-mix(in srgb, var(--bg) 94%, transparent); }
-@media (min-width: 900px) { .phone-brand { display: none; } }
+
+
+/* ---- Top bar on phones, the large chariot header on Home and About (2026-12-20, pictures 28, 29, 32) ---- */
+.appbar {
+  position: sticky; top: 0; z-index: 20;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  min-height: 56px; padding: env(safe-area-inset-top) 8px 0;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.appbar-side { display: flex; align-items: center; min-width: 0; }
+.appbar .back { width: 40px; height: 40px; font-size: 1.5rem; }
+.appbar .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); text-decoration: none; font-family: var(--font-verse); font-weight: 700; font-size: 1.2rem; line-height: 1; padding: 6px 0; }
+.appbar .brand img { display: block; width: 36px; height: 36px; }
+/* The name's box sits a little low in the serif; nudge it so the letters' middle meets the emblem's (fix 2). */
+.appbar .brand span, .topnav .brand span, .lockup span { position: relative; top: -0.04em; }
+/* On phones the back arrow lives in the bar, so the page's own one steps aside. */
+@media (max-width: 899px) {
+  .appbar + .topbar .pills, .topbar .pills { position: fixed; top: calc(env(safe-area-inset-top) + 3px); right: 8px; z-index: 21; }
+  .topbar { padding-top: 0; }
+  .flow-head > .back, .page-head > .back { display: none; }
+}
+@media (min-width: 900px) { .appbar { display: none; } }
+
+.brand-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 0; font-size: inherit; }
+.brand-head > .lockup, .brand-head > h1 { grid-column: 2; }
+.brand-head > h1 { margin: 0; font-size: inherit; }
+.brand-head > .back { grid-column: 1; justify-self: start; }
+.brand-head.home { display: flex; justify-content: center; }
+.lockup { display: inline-flex; align-items: center; gap: 14px; color: var(--accent); font-family: var(--font-verse); font-weight: 700; line-height: 1; }
+.lockup img { display: block; flex: none; }
+.lockup-home img { width: 88px; height: 88px; }
+.lockup-home span { font-size: 2.6rem; }
+.lockup-page img { width: 64px; height: 64px; }
+.lockup-page span { font-size: 1.6rem; }
+@media (min-width: 900px) {
+  .lockup-home img { width: 120px; height: 120px; }
+  .lockup-home span { font-size: 3.6rem; }
+  .lockup-page img { width: 88px; height: 88px; }
+  .lockup-page span { font-size: 2.2rem; }
+  .lockup { gap: 20px; }
+}
+
+/* Inside a practice or a Library item the bottom tabs step aside (fix 5). */
+.app.focus { padding-bottom: env(safe-area-inset-bottom); }
+.app.focus .flow-nav { bottom: env(safe-area-inset-bottom); }
+/* Before you begin: Begin follows the card instead of floating over it (fix 7). */
+.flow-nav.begin { position: static; background: none; }
+
+/* Links inside hints read as app links, never browser blue (fix 10). */
+.hint a:not(.link):not(.primary) { color: var(--accent); font-weight: 600; }
+.appbar ~ main.screen { padding-top: 16px; }
+.faq-chev.open { transform: rotate(180deg); }
+.acc-caret { display: inline-flex; color: var(--accent); }

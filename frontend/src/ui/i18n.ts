@@ -191,3 +191,9 @@ export function pagesLabel(lang: Lang, pages: string): string {
   const many = /[-–,]/.test(pages);
   return lang === "te" ? `${many ? "పుటలు" : "పుట"} ${pages}` : `${many ? "pp." : "p."} ${pages}`;
 }
+
+/** Every back button is named the same way (fix 16): "Back to Library" / "వెనుకకు: గ్రంథాలయం". */
+export function backLabel(lang: Lang, where: "today" | "library" | "you"): string {
+  const to = L[where][lang];
+  return lang === "te" ? `వెనుకకు: ${to}` : `Back to ${to}`;
+}

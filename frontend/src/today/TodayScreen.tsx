@@ -5,6 +5,7 @@ import { PURPOSE_LABELS, sandhyaForTime } from "../practices/sandhya";
 import { placeOf, useProfile } from "../profile/profile";
 import { nowIn } from "../sankalpam/places";
 import { RightNow } from "./RightNow";
+import { Lockup } from "../ui/TopBar";
 import { t, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
 import { useTitle } from "../ui/useTitle";
@@ -53,8 +54,9 @@ export function TodayScreen() {
   // the practices. The welcome line and the profile prompt follow the practices.
   return (
     <main className="screen home-screen">
-      <h1 className="sr-only">{tx(lang, "సారథి: హోమ్", "Saarathi: Home")}</h1>
-      <img className="home-emblem" src="/emblem.webp" alt="" width="104" height="104" />
+      <h1 className="brand-head home">
+        <Lockup title={tx(lang, "సారథి", "Saarathi")} />
+      </h1>
       <RightNow lang={lang} place={place} tz={profile.tz} />
 
       <h2 className="home-practices">

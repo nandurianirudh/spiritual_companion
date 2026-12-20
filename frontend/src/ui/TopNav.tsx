@@ -9,18 +9,23 @@ const LINKS: { id: Tab; to: string }[] = [
 ];
 
 /**
- * Laptop top bar (option A, user-approved 2026-12-19): the wheel mark and name on the left,
+ * Laptop top bar (option A, user-approved 2026-12-19; chariot emblem 2026-12-20): the emblem and name on the left
+ * (not on Home and About, which show them large),
  * Home / Library / You on the right. Shown from 900 px; phones keep the bottom tab bar.
  */
-export function TopNav({ active }: { active: Tab }) {
+export function TopNav({ active, brand = true }: { active: Tab; brand?: boolean }) {
   const [{ lang }] = useProfile();
   const tl = lang === "te" ? "te" : undefined;
   return (
     <header className="topnav">
-      <a className="brand" href={href.today}>
-        <img src="/logo-mark.svg" alt="" width="28" height="28" />
-        <span lang={tl}>{lang === "te" ? "సారథి" : "Saarathi"}</span>
-      </a>
+      {brand ? (
+        <a className="brand" href={href.today}>
+          <img src="/emblem.webp" alt="" width="40" height="40" />
+          <span lang={tl}>{lang === "te" ? "సారథి" : "Saarathi"}</span>
+        </a>
+      ) : (
+        <span />
+      )}
       <nav aria-label={t(lang, "mainMenu")}>
         {LINKS.map((l) => (
           <a key={l.id} href={l.to} aria-current={active === l.id ? "page" : undefined} lang={tl}>
