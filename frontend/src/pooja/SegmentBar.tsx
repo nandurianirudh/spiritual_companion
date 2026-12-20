@@ -34,18 +34,12 @@ export function SegmentBar({
   groups?: { count: number; label: string }[];
 }) {
   const [open, setOpen] = useState(false);
-  const parts = groups ?? [{ count: main, label: mainLabel ?? t(lang, "upacharas") }];
   const prepDone = Math.min(index, prep);
-  let start = prep;
-  const mains = parts.map((g) => {
-    const from = start;
-    start += g.count;
-    return { ...g, from, at: Math.max(0, Math.min(index - from + 1, g.count)) };
-  });
+  const mains = mainParts(prep, main, index, lang, mainLabel, groups);
   const state = (i: number) => (i < index ? "done" : i === index ? "current" : "");
   const seg = (i: number, group: "prep" | "main") => <li key={i} className={`seg ${group} ${state(i)}`} />;
   const tl = lang === "te" ? "te" : undefined;
-  const sections = [{ label: t(lang, "prep"), from: 0, count: prep }, ...mains];
+  const sections = barSections(prep, main, index, lang, mainLabel, groups);
 
   return (
     <div className="segbar">
@@ -92,35 +86,62 @@ export function SegmentBar({
   );
 }
 
-function StepList({
+type Group = { count: number; label: string };
+
+function mainParts(prep: number, main: number, index: number, lang: Lang, mainLabel?: string, groups?: Group[]) {
+  const parts = groups ?? [{ count: main, label: mainLabel ?? t(lang, "upacharas") }];
+  let start = prep;
+  return parts.map((g) => {
+    const from = start;
+    start += g.count;
+    return { ...g, from, at: Math.max(0, Math.min(index - from + 1, g.count)) };
+  });
+}
+
+/** The purvangam and the main part's groups, as step-list sections (sheet and laptop panel). */
+export function barSections(prep: number, main: number, index: number, lang: Lang, mainLabel?: string, groups?: Group[]) {
+  return [{ label: t(lang, "prep"), from: 0, count: prep }, ...mainParts(prep, main, index, lang, mainLabel, groups)];
+}
+
+/**
+ * The steps as a list to jump from: in the sheet the bar opens on phones, and always open in
+ * the laptop panel on the left (option A, 2026-12-19). `inPanel` keeps the page from scrolling
+ * to the current row and shows each section's count.
+ */
+export function StepList({
   sections,
   titles,
   index,
   lang,
   onPick,
+  inPanel = false,
 }: {
   sections: { label: string; from: number; count: number }[];
   titles: string[];
   index: number;
   lang: Lang;
   onPick: (i: number) => void;
+  inPanel?: boolean;
 }) {
   const cur = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
-    cur.current?.scrollIntoView({ block: "center" });
-  }, []);
+    if (!inPanel) cur.current?.scrollIntoView({ block: "center" });
+  }, [inPanel]);
   const tl = lang === "te" ? "te" : undefined;
   return (
     <>
-      <h2 className="sheet-title" lang={tl}>
-        {t(lang, "stepList")}
-      </h2>
+      {!inPanel && (
+        <h2 className="sheet-title" lang={tl}>
+          {t(lang, "stepList")}
+        </h2>
+      )}
       {sections
         .filter((s) => s.count > 0)
         .map((s) => (
           <section key={s.from} className="step-group">
             <p className="step-kind" lang={tl}>
               {s.label}
+              {inPanel && ` ${Math.max(0, Math.min(index - s.from + 1, s.count))}/${s.count}`}
             </p>
             <ol className="step-list">
               {Array.from({ length: s.count }, (_, k) => {

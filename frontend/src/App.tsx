@@ -8,11 +8,13 @@ import { TodayScreen } from "./today/TodayScreen";
 import { AppHeader } from "./ui/AppHeader";
 import { ErrorBoundary } from "./ui/ErrorBoundary";
 import { TabBar } from "./ui/TabBar";
+import { TopNav } from "./ui/TopNav";
 
 export function App() {
   const route = useRoute();
   return (
     <div className="app">
+      <TopNav active={route.tab} />
       <AppHeader />
       <ErrorBoundary resetKey={window.location.hash}>
         {route.tab === "today" && ("practice" in route ? <PracticeFlow key={route.practice} id={route.practice} /> : <TodayScreen />)}

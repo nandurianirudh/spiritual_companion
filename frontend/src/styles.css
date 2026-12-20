@@ -271,7 +271,8 @@ mark {
 .notice-card { background: var(--notice); grid-template-columns: 1fr; }
 .notice-card span { font-size: 0.9rem; color: var(--ink-soft); }
 
-.flow { gap: 16px; }
+.flow, .flow-main { gap: 16px; }
+.flow-main { display: grid; min-width: 0; }
 .flow-head { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
 .flow-title { margin: 2px 0 0; font-family: var(--font-verse); font-size: 1.6rem; color: var(--accent); line-height: 1.25; }
 .flow-title span { font-size: 0.7em; color: var(--ink-soft); font-weight: 400; }
@@ -827,3 +828,42 @@ select.compact { min-height: 44px; }
 /* ---- Repeat counts (Stutimala sattumurai) ---- */
 .repeat-badge { justify-self: start; display: inline-block; margin: 2px 0; padding: 1px 8px; border-radius: 999px; background: var(--saffron); color: #fff; font-size: 0.78rem; font-weight: 600; }
 .tz-search { margin-top: 8px; }
+
+/* ---- Laptop, option A (user-approved 2026-12-19, picture 06b): top bar, two-column Library,
+   guided steps with the step list on the left. Phones keep the bottom tab bar. ---- */
+.topnav, .flow-aside { display: none; }
+@media (min-width: 900px) {
+  .app { padding-bottom: 0; }
+  .tabbar { display: none; }
+  .topnav {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    position: sticky; top: 0; z-index: 20; padding: 10px 32px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav .brand { display: flex; align-items: center; gap: 10px; color: var(--accent); text-decoration: none; font-family: var(--font-verse); font-size: 1.25rem; font-weight: 700; }
+  .topnav nav { display: flex; gap: 6px; }
+  .topnav nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
+  .topnav nav a:hover { color: var(--ink); }
+  .topnav nav a[aria-current="page"] { background: var(--mark); color: var(--accent); font-weight: 600; }
+  .topbar { top: 65px; }
+
+  .screen { max-width: 960px; }
+  .lib-cols { columns: 2; column-gap: 24px; }
+  .lib-cols .lib-group { break-inside: avoid; margin-bottom: 20px; }
+
+  .flow-split { max-width: 1120px; }
+  .flow-split { grid-template-columns: 300px minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  .flow-split > .flow-aside {
+    display: block; position: sticky; top: 84px;
+    max-height: calc(100vh - 104px); overflow: auto; padding: 16px; border: 1px solid var(--line);
+    border-radius: 16px; background: var(--surface);
+  }
+  .flow-split .segbar, .flow-split .flow-main > .progress { display: none; }
+  .aside-title { margin: 0; font-family: var(--font-verse); font-weight: 700; color: var(--accent); font-size: 1.1rem; }
+  .aside-count { margin: 2px 0 8px; font-size: 0.85rem; color: var(--ink-soft); }
+  .aside-bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; margin-bottom: 12px; }
+  .aside-bar i { display: block; height: 100%; background: var(--saffron); border-radius: inherit; }
+  .flow-aside .step-kind { margin: 12px 0 4px; }
+  .flow-aside .step-list button { font-size: 0.92rem; }
+}

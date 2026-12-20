@@ -3,7 +3,7 @@ import { practiceTitle, type Lang, type Length, type Purpose } from "../api/clie
 import { href } from "../nav/route";
 import { BeforeBegin } from "../pooja/BeforeBegin";
 import { buildSlots, loadPlace, MAIN_STEPS, savePlace, sections, YAJNOPAVITA_STEP, type Slot } from "../pooja/flow";
-import { SegmentBar } from "../pooja/SegmentBar";
+import { barSections, SegmentBar, StepList } from "../pooja/SegmentBar";
 import { UpacharaCard } from "../pooja/UpacharaCard";
 import { placeOf, useProfile } from "../profile/profile";
 import { useLengthPill } from "../ui/lengthPill";
@@ -168,91 +168,108 @@ export function PracticeFlow({ id }: { id: string }) {
     );
   }
 
+  const listSections = hasMain
+    ? barSections(prep, main, i, lang, isDharana ? t(lang, "dharana") : undefined, hasSandhya ? sandhyaGroups(slots, lang) : undefined)
+    : [{ label: practice.title, from: 0, count: slots.length }];
+
   return (
-    <main className="screen flow">
-      <header className="flow-head">
-        <div>
-          <p className="eyebrow" lang={tl}>
-            {practice.title}
-          </p>
-          <h1 className="flow-title" lang={tl}>
-            {cardTitle}
-          </h1>
-        </div>
-        {/* Screen readers hear where they are on every card change. */}
-        <p className="sr-only" aria-live="polite" lang={tl}>
-          {slot ? `${t(lang, "stepOf")} ${countOf(lang, i + 1, slots.length)}: ${cardTitle}` : cardTitle}
+    <main className="screen flow flow-split">
+      {/* Laptop only (CSS): the steps on the left like the book's contents page. */}
+      <aside className="flow-aside" aria-label={t(lang, "stepList")} lang={tl}>
+        <p className="aside-title">{practice.title}</p>
+        <p className="aside-count">
+          {i < 0 ? t(lang, "beforeBegin") : `${t(lang, "stepOf")} ${countOf(lang, i + 1, slots.length)}`}
         </p>
-      </header>
+        <div className="aside-bar" aria-hidden="true">
+          <i style={{ width: `${(Math.max(i, 0) / Math.max(slots.length - 1, 1)) * 100}%` }} />
+        </div>
+        <StepList sections={listSections} titles={titles} index={i} lang={lang} onPick={(n) => n !== i && go(n)} inPanel />
+      </aside>
+      <div className="flow-main">
+        <header className="flow-head">
+          <div>
+            <p className="eyebrow" lang={tl}>
+              {practice.title}
+            </p>
+            <h1 className="flow-title" lang={tl}>
+              {cardTitle}
+            </h1>
+          </div>
+          {/* Screen readers hear where they are on every card change. */}
+          <p className="sr-only" aria-live="polite" lang={tl}>
+            {slot ? `${t(lang, "stepOf")} ${countOf(lang, i + 1, slots.length)}: ${cardTitle}` : cardTitle}
+          </p>
+        </header>
 
-      {hasMain ? (
-        <SegmentBar
-          prep={prep}
-          main={main}
-          index={i}
-          onJump={go}
-          lang={lang}
-          titles={titles}
-          mainLabel={isDharana ? t(lang, "dharana") : undefined}
-          groups={hasSandhya ? sandhyaGroups(slots, lang) : undefined}
-        />
-      ) : (
-        <ol className="progress" aria-label={`${i + 1} / ${slots.length}`}>
-          {slots.map((_, n) => (
-            <li key={n} className={n < i ? "done" : n === i ? "current" : undefined}>
-              <button type="button" onClick={() => go(n)} aria-current={n === i ? "step" : undefined} lang={tl}>
-                {titles[n]}
+        {hasMain ? (
+          <SegmentBar
+            prep={prep}
+            main={main}
+            index={i}
+            onJump={go}
+            lang={lang}
+            titles={titles}
+            mainLabel={isDharana ? t(lang, "dharana") : undefined}
+            groups={hasSandhya ? sandhyaGroups(slots, lang) : undefined}
+          />
+        ) : (
+          <ol className="progress" aria-label={`${i + 1} / ${slots.length}`}>
+            {slots.map((_, n) => (
+              <li key={n} className={n < i ? "done" : n === i ? "current" : undefined}>
+                <button type="button" onClick={() => go(n)} aria-current={n === i ? "step" : undefined} lang={tl}>
+                  {titles[n]}
+                </button>
+              </li>
+            ))}
+          </ol>
+        )}
+
+        <section className="card result swipe" {...swipe.handlers} style={swipe.style}>
+          {practice.purposes.length > 1 && purpose && slot?.kind === "step" && slot.step === "sankalpam" && (
+            <div className="result-head">
+              <select aria-label={lang === "te" ? "ఏ సంధ్య" : "Which sandhya"} className="compact" value={purpose} onChange={(e) => setPurpose(e.target.value as Purpose)}>
+                {(practice.purposes as Purpose[]).map((p) => (
+                  <option key={p} value={p}>
+                    {PURPOSE_LABELS[p][lang]}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          {body}
+        </section>
+
+        {hint && !reading && slot && (
+          <p className="swipe-hint" lang={tl}>
+            {t(lang, "swipeHint")}
+          </p>
+        )}
+        {!reading && (
+          <div className={i <= first ? "flow-nav solo" : "flow-nav"} lang={tl}>
+            {/* No greyed-out Back on the first screen (audit item 20). */}
+            {i > first && (
+              <button type="button" className="secondary" onClick={() => go(i - 1)}>
+                {t(lang, "back")}
               </button>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      <section className="card result swipe" {...swipe.handlers} style={swipe.style}>
-        {practice.purposes.length > 1 && purpose && slot?.kind === "step" && slot.step === "sankalpam" && (
-          <div className="result-head">
-            <select aria-label={lang === "te" ? "ఏ సంధ్య" : "Which sandhya"} className="compact" value={purpose} onChange={(e) => setPurpose(e.target.value as Purpose)}>
-              {(practice.purposes as Purpose[]).map((p) => (
-                <option key={p} value={p}>
-                  {PURPOSE_LABELS[p][lang]}
-                </option>
-              ))}
-            </select>
+            )}
+            {last ? (
+              <a
+                className="primary as-button"
+                href={href.today}
+                onClick={() => {
+                  savePlace(id, 0);
+                }}
+              >
+                {t(lang, "done")}
+              </a>
+            ) : (
+              <button type="button" className="primary" onClick={() => go(i + 1)}>
+                {i < 0 ? t(lang, "begin") : `${t(lang, "next")}: ${titles[i + 1]}`}
+              </button>
+            )}
           </div>
         )}
-        {body}
-      </section>
-
-      {hint && !reading && slot && (
-        <p className="swipe-hint" lang={tl}>
-          {t(lang, "swipeHint")}
-        </p>
-      )}
-      {!reading && (
-        <div className={i <= first ? "flow-nav solo" : "flow-nav"} lang={tl}>
-          {/* No greyed-out Back on the first screen (audit item 20). */}
-          {i > first && (
-            <button type="button" className="secondary" onClick={() => go(i - 1)}>
-              {t(lang, "back")}
-            </button>
-          )}
-          {last ? (
-            <a
-              className="primary as-button"
-              href={href.today}
-              onClick={() => {
-                savePlace(id, 0);
-              }}
-            >
-              {t(lang, "done")}
-            </a>
-          ) : (
-            <button type="button" className="primary" onClick={() => go(i + 1)}>
-              {i < 0 ? t(lang, "begin") : `${t(lang, "next")}: ${titles[i + 1]}`}
-            </button>
-          )}
-        </div>
-      )}
+      </div>
     </main>
   );
 }
