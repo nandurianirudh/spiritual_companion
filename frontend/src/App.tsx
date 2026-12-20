@@ -30,7 +30,13 @@ export function App() {
           ("page" in route && route.page === "about" ? (
             <AboutScreen />
           ) : "page" in route && route.page === "faq" ? (
-            <Suspense fallback={<Loading lang="en" lines={4} />}>
+            <Suspense
+              fallback={
+                <main className="screen">
+                  <Loading lang="en" lines={4} />
+                </main>
+              }
+            >
               <FaqScreen />
             </Suspense>
           ) : "page" in route && route.page === "terms" ? (

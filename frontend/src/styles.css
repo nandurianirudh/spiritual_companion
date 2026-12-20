@@ -860,6 +860,9 @@ select.compact { min-height: 44px; }
     border-radius: 16px; background: var(--surface);
   }
   .flow-split .segbar, .flow-split .flow-main > .progress { display: none; }
+  /* Back and Next sit under the card, never over it (picture 06b). */
+  .flow-nav { bottom: 0; }
+  .flow-split .flow-nav { position: static; background: none; padding-top: 0; }
   .aside-title { margin: 0; font-family: var(--font-verse); font-weight: 700; color: var(--accent); font-size: 1.1rem; }
   .aside-count { margin: 2px 0 8px; font-size: 0.85rem; color: var(--ink-soft); }
   .aside-bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; margin-bottom: 12px; }
