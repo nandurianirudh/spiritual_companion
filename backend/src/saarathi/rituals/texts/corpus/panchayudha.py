@@ -8,7 +8,8 @@ Split words are joined and the book's gap is written as ఽ (యోఽనుద�
 
 from saarathi.rituals.texts.corpus.sharanagati import TEXT as _SHARANAGATI
 
-TEXT = """@s
+TEXT = (
+    """@s
 స్ఫురత్సహస్రార శిఖాతితీవ్రం
 సుదర్శనం భాస్కరకోటితుల్యమ్ ।
 సురద్విషాం ప్రాణవినాశి విష్ణోః
@@ -62,4 +63,6 @@ TEXT = """@s
 అటవ్యాం నారసింహశ్చ
 సర్వతః పాతు కేశవః ॥
 
-""" + _SHARANAGATI
+"""
+    + _SHARANAGATI
+)

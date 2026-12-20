@@ -37,20 +37,38 @@ _TOUCHES = (
 )
 
 _PART_TE = {
-    "lips": "పెదవి", "eye": "నేత్రము", "nostril": "నాసిక", "ear": "చెవి", "shoulder": "భుజము",
-    "navel": "నాభి", "heart": "హృదయము", "head": "శిరస్సు",
+    "lips": "పెదవి",
+    "eye": "నేత్రము",
+    "nostril": "నాసిక",
+    "ear": "చెవి",
+    "shoulder": "భుజము",
+    "navel": "నాభి",
+    "heart": "హృదయము",
+    "head": "శిరస్సు",
 }
 _PART_EN = {
-    "lips": "side of the lips", "eye": "eye", "nostril": "nostril", "ear": "ear", "shoulder": "shoulder",
-    "navel": "navel", "heart": "heart", "head": "top of the head",
+    "lips": "side of the lips",
+    "eye": "eye",
+    "nostril": "nostril",
+    "ear": "ear",
+    "shoulder": "shoulder",
+    "navel": "navel",
+    "heart": "heart",
+    "head": "top of the head",
 }
 _FINGERS_TE = {
-    "index_thumb": "చూపుడు వ్రేలు, బ్రొటన వ్రేలు", "ring_thumb": "ఉంగరపు వ్రేలు, బ్రొటన వ్రేలు",
-    "little_thumb": "చిటికెన వ్రేలు, బ్రొటన వ్రేలు", "all5": "ఐదు వ్రేళ్ళు", "palm": "అరచేయి",
+    "index_thumb": "చూపుడు వ్రేలు, బ్రొటన వ్రేలు",
+    "ring_thumb": "ఉంగరపు వ్రేలు, బ్రొటన వ్రేలు",
+    "little_thumb": "చిటికెన వ్రేలు, బ్రొటన వ్రేలు",
+    "all5": "ఐదు వ్రేళ్ళు",
+    "palm": "అరచేయి",
 }
 _FINGERS_EN = {
-    "index_thumb": "index finger and thumb", "ring_thumb": "ring finger and thumb",
-    "little_thumb": "little finger and thumb", "all5": "all five fingers", "palm": "palm",
+    "index_thumb": "index finger and thumb",
+    "ring_thumb": "ring finger and thumb",
+    "little_thumb": "little finger and thumb",
+    "all5": "all five fingers",
+    "palm": "palm",
 }
 _SIDE_TE = {"right": "కుడి", "left": "ఎడమ", None: ""}
 
@@ -65,9 +83,7 @@ def _instruction(part: str, side: str | None, fingers: str, lang: str) -> str:
 def achamanam_steps(lang: str) -> list[AchamanamStep]:
     i = 0 if lang == "te" else 1
     sip_note = (
-        "అరచేతిని గోకర్ణాకృతిలో పెట్టి నీటిని త్రాగవలెను."
-        if lang == "te"
-        else "Cup the right palm like a cow's ear and sip the water."
+        "అరచేతిని గోకర్ణాకృతిలో పెట్టి నీటిని త్రాగవలెను." if lang == "te" else "Cup the right palm like a cow's ear and sip the water."
     )
     steps = [
         AchamanamStep(kind="sip", mantra=m[i], instruction=sip_note, body_part="lips", side=None, fingers="gokarna")

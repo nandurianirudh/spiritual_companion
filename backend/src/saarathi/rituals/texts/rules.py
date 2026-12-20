@@ -18,7 +18,6 @@ class UnknownTextError(LookupError):
     """No text with this id."""
 
 
-
 class _Verse(NamedTuple):
     lines: tuple[str, ...]
     cues: tuple[str, ...] = ()
@@ -112,10 +111,12 @@ def build_text(text_id: str, *, lang: str = "te", length: str = "long") -> Text:
     long_v, short_v = _parsed(text_id)
     verses = short_v if length == "short" else long_v
     script = (lambda s: s) if lang == "te" else (lambda s: te_to_iast(s).translate(_LATIN_SVARA))
-    return Text.model_validate({
-        **_meta(text_id, lang),
-        "length": length,
-        "verses": [[script(ln) for ln in v.lines] for v in verses],
-        "notes": [[{"text": CUES[c][lang], "diagram": CUES[c].get("diagram")} for c in v.cues] for v in verses],
-        "repeats": [v.repeat for v in verses],
-    })
+    return Text.model_validate(
+        {
+            **_meta(text_id, lang),
+            "length": length,
+            "verses": [[script(ln) for ln in v.lines] for v in verses],
+            "notes": [[{"text": CUES[c][lang], "diagram": CUES[c].get("diagram")} for c in v.cues] for v in verses],
+            "repeats": [v.repeat for v in verses],
+        }
+    )

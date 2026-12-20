@@ -9,6 +9,7 @@ from saarathi.rituals.texts.rules import build_text as _build_text
 def build_text(*a, **k):
     return _build_text(*a, **k).model_dump()
 
+
 client = TestClient(app)
 
 
@@ -41,7 +42,7 @@ def test_mantrapushpam_short_starts_at_rajadhirajaya_and_includes_gayatris():
     short = build_text("mantrapushpam", length="short")["verses"]
     long_ = build_text("mantrapushpam", length="long")["verses"]
     assert "".join(c for c in short[0][0] if c not in "\u0951\u0952\u1cda").startswith("రాజాధిరాజాయ")
-    assert long_[-len(short):] == short
+    assert long_[-len(short) :] == short
     assert any("నారాయణాయ విద్మహే" in line for v in short for line in v)
 
 
@@ -59,7 +60,11 @@ def test_upacharas_are_the_sixteen_with_chamaram_last():
         ups = body["upacharas"]
         assert [u["n"] for u in ups] == list(range(1, 17))
         last = ups[-1]["items"]
-        chamaram = next(i for i in last if i["type"] == "offering" and i["lines"][0].startswith("చామరం" if lang == "te" else "cāmara"))
+        chamaram = next(
+            i
+            for i in last
+            if i["type"] == "offering" and i["lines"][0].startswith("చామరం" if lang == "te" else "cāmara")
+        )
         # Chamaram, then (Stutimala pp.40-42) sattumurai, theertham, vazhi.
         tail = last[last.index(chamaram) + 1 :]
         assert [(i["type"], i["text_id"], i["long_only"]) for i in tail] == [

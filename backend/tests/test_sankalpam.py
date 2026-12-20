@@ -102,7 +102,6 @@ def test_slot_forms_keep_unknown_values():
     assert slot_forms(p, "te")["vara"] == "రహస్య"
 
 
-
 def _fixture_panchangam(lang: str) -> Panchangam:
     from typing import Any
     from unittest import mock

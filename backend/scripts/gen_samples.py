@@ -91,11 +91,15 @@ def build_samples() -> dict[str, Any]:
             for lang in langs
         },
         "sample-yajnopavita.json": {
-            lang: {"yajnopavita": build_yajnopavita(lang=lang).model_dump(), "gayatri": build_gayatri(lang=lang).model_dump()}
+            lang: {
+                "yajnopavita": build_yajnopavita(lang=lang).model_dump(),
+                "gayatri": build_gayatri(lang=lang).model_dump(),
+            }
             for lang in langs
         },
         "sample-sandhya.json": {
-            lang: {t: build_sandhya(t, lang=lang, length="long").model_dump(mode="json") for t in TIMES} for lang in langs
+            lang: {t: build_sandhya(t, lang=lang, length="long").model_dump(mode="json") for t in TIMES}
+            for lang in langs
         },
     }
 

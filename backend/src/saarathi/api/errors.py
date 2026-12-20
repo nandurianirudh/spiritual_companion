@@ -7,6 +7,7 @@ by the Vercel firewall), 500 and 502 (provider down).
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 from fastapi import FastAPI, Request
@@ -17,7 +18,15 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from saarathi.panchangam.inputs import InputError
 
-CODES = {400: "invalid_param", 404: "not_found", 405: "method_not_allowed", 429: "rate_limited", 502: "provider_unavailable"}
+log = logging.getLogger("saarathi.api")
+
+CODES = {
+    400: "invalid_param",
+    404: "not_found",
+    405: "method_not_allowed",
+    429: "rate_limited",
+    502: "provider_unavailable",
+}
 
 
 class ErrorBody(BaseModel):
@@ -46,7 +55,9 @@ def _body(status: int, code: str, message: str, param: str | None = None) -> JSO
 # Shared `responses=` for routers, so /docs lists the error cases.
 ERRORS_400: dict[int | str, dict[str, Any]] = {400: {"model": ErrorResponse, "description": "Bad input"}}
 ERRORS_404: dict[int | str, dict[str, Any]] = {404: {"model": ErrorResponse, "description": "Unknown id"}}
-ERRORS_502: dict[int | str, dict[str, Any]] = {502: {"model": ErrorResponse, "description": "Panchangam provider unavailable"}}
+ERRORS_502: dict[int | str, dict[str, Any]] = {
+    502: {"model": ErrorResponse, "description": "Panchangam provider unavailable"}
+}
 
 
 def install(app: FastAPI) -> None:
@@ -69,3 +80,9 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(StarletteHTTPException)
     async def _http(_: Request, e: StarletteHTTPException) -> JSONResponse:
         return _body(e.status_code, CODES.get(e.status_code, "error"), str(e.detail))
+
+    @app.exception_handler(Exception)
+    async def _unexpected(_: Request, e: Exception) -> JSONResponse:
+        # Anything unhandled still answers in the one error shape (audit item 30); details go to the log only.
+        log.exception("Unhandled error", exc_info=e)
+        return _body(500, "internal", "Something went wrong on our side.")

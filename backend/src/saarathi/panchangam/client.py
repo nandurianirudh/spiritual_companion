@@ -155,9 +155,7 @@ def fetch_with_transitions(
     return {**today_raw, "data": data}
 
 
-def _effective(
-    section: dict[str, Any], prev_key: str, next_key: str, ritual_dt: datetime | None
-) -> dict[str, Any]:
+def _effective(section: dict[str, Any], prev_key: str, next_key: str, ritual_dt: datetime | None) -> dict[str, Any]:
     """Return whichever of section/prev/next is valid at `ritual_dt`:
     prev if ritual_dt is before prev's own endsAt (ritual is early enough
     that the previous transition hasn't happened yet), next if ritual_dt

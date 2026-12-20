@@ -44,6 +44,7 @@ def _operation_id(route: APIRoute) -> str:
     """Operation ids are the handler names (e.g. `sankalpam`), so generated clients read well."""
     return route.name
 
+
 app = FastAPI(
     title="saarathi",
     version=VERSION,
@@ -86,9 +87,7 @@ def health() -> HealthResponse:
 def _openapi() -> dict[str, Any]:
     """FastAPI's 422s are answered as 400s (api/errors.py), so drop them from the spec."""
     if app.openapi_schema is None:
-        spec = get_openapi(
-            title=app.title, version=app.version, description=app.description, routes=app.routes
-        )
+        spec = get_openapi(title=app.title, version=app.version, description=app.description, routes=app.routes)
         for path in spec["paths"].values():
             for op in path.values():
                 op.get("responses", {}).pop("422", None)
@@ -100,5 +99,18 @@ def _openapi() -> dict[str, Any]:
 
 app.openapi = _openapi  # type: ignore[method-assign]
 
-for _module in (sankalpam, pravara, achamanam, pranayamam, practices, shuddhi, upacharas, texts, patra, yajnopavita, sandhya, waking):
+for _module in (
+    sankalpam,
+    pravara,
+    achamanam,
+    pranayamam,
+    practices,
+    shuddhi,
+    upacharas,
+    texts,
+    patra,
+    yajnopavita,
+    sandhya,
+    waking,
+):
     app.include_router(_module.router, prefix=API_PREFIX, generate_unique_id_function=_operation_id)

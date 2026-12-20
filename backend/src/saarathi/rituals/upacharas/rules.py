@@ -24,25 +24,32 @@ def _item(raw: tuple, lang: str) -> dict[str, object]:
         return {"type": "theertham", "patra": patra_move("all"), "long_only": True}
     if kind == "text":
         return {"type": "text", "text_id": raw[1], "title": TEXTS[raw[1]]["title"][lang], "long_only": raw[2] == "long"}
-    return {"type": "ashtottaram", "text_id": None, "title": "అష్టోత్తరం" if lang == "te" else "Aṣṭōttaram", "long_only": True}
+    return {
+        "type": "ashtottaram",
+        "text_id": None,
+        "title": "అష్టోత్తరం" if lang == "te" else "Aṣṭōttaram",
+        "long_only": True,
+    }
 
 
 def build_upacharas(*, lang: str = "te") -> Upacharas:
     validate_lang(lang)
     script = (lambda s: s) if lang == "te" else te_to_iast
-    return Upacharas.model_validate({
-        "formula": [script(x) for x in FORMULA],
-        "upacharas": [
-            {
-                "id": u["id"],
-                "n": n,
-                "title": u["title"][lang],
-                "instruction": u["instruction"][lang],
-                "pages": u["pages"],
-                "items": [_item(i, lang) for i in u["items"]],
-            }
-            for n, u in enumerate(UPACHARAS, start=1)
-        ],
-        "closing": [script(x) for x in CLOSING],
-        "ashtottarams": [{"id": a, "title": TEXTS[a]["title"][lang]} for a in ASHTOTTARAMS],
-    })
+    return Upacharas.model_validate(
+        {
+            "formula": [script(x) for x in FORMULA],
+            "upacharas": [
+                {
+                    "id": u["id"],
+                    "n": n,
+                    "title": u["title"][lang],
+                    "instruction": u["instruction"][lang],
+                    "pages": u["pages"],
+                    "items": [_item(i, lang) for i in u["items"]],
+                }
+                for n, u in enumerate(UPACHARAS, start=1)
+            ],
+            "closing": [script(x) for x in CLOSING],
+            "ashtottarams": [{"id": a, "title": TEXTS[a]["title"][lang]} for a in ASHTOTTARAMS],
+        }
+    )

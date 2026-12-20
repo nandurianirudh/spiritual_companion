@@ -22,14 +22,14 @@ def build_patra(*, count: int = 5, lang: str = "te") -> Patra:
         v = VESSELS[vid]
         vessels.append(
             Vessel.model_validate(
-            {
-                "id": vid,
-                "num": num,
-                "position": pos,
-                "name": v["te"] if lang == "te" else te_to_iast(v["te"]),
-                "use": v["use_te"] if lang == "te" else v["use_en"],
-                "times": v.get("times"),
-            }
+                {
+                    "id": vid,
+                    "num": num,
+                    "position": pos,
+                    "name": v["te"] if lang == "te" else te_to_iast(v["te"]),
+                    "use": v["use_te"] if lang == "te" else v["use_en"],
+                    "times": v.get("times"),
+                }
             )
         )
     return Patra.model_validate({"count": count, "vessels": vessels})

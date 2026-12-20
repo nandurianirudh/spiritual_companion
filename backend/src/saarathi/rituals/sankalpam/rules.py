@@ -64,5 +64,7 @@ def resolve_sankalpam(
     return SankalpamResult(text=text, slots=slots, region=region)
 
 
-def build_sankalpam(panchangam: Panchangam, *, lang: str = "te", purpose: str = "sandhya_pratah", name: str = "", gotra: str = "") -> str:
+def build_sankalpam(
+    panchangam: Panchangam, *, lang: str = "te", purpose: str = "sandhya_pratah", name: str = "", gotra: str = ""
+) -> str:
     return resolve_sankalpam(panchangam, lang=lang, purpose=purpose, name=name, gotra=gotra).text

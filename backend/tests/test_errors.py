@@ -64,3 +64,22 @@ def test_openapi_lists_errors_and_enums():
     assert time_param["schema"]["enum"] == ["pratah", "madhyahnika", "sayam"]
     assert "502" in spec["paths"]["/v1/sankalpam"]["get"]["responses"]
     assert "Sandhyavandanam" in {t for op in spec["paths"].values() for m in op.values() for t in m.get("tags", [])}
+
+
+def test_unexpected_error_uses_the_error_shape() -> None:
+    """Audit item 30: an unhandled exception is a 500 with the {error:{...}} body, not plain text."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from saarathi.api.errors import install
+
+    app = FastAPI()
+    install(app)
+
+    @app.get("/boom")
+    def boom() -> None:
+        raise RuntimeError("secret detail")
+
+    r = TestClient(app, raise_server_exceptions=False).get("/boom")
+    assert r.status_code == 500
+    assert r.json() == {"error": {"code": "internal", "message": "Something went wrong on our side.", "param": None}}

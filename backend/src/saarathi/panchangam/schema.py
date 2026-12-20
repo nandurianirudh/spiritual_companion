@@ -20,17 +20,13 @@ class Transition(BaseModel):
         description="ISO datetime this anga's value ends, per the provider. Empty if unknown "
         "(e.g. after resolving to a previous-day value, whose own endsAt isn't tracked here).",
     )
-    next_name: str | None = Field(
-        default=None, description="The anga's next value after end_time, if known."
-    )
+    next_name: str | None = Field(default=None, description="The anga's next value after end_time, if known.")
 
 
 class Panchangam(BaseModel):
     date: str = Field(description="Requested ritual date, ISO format.")
     location: Location
-    ritual_time: str = Field(
-        default="", description="'HH:MM' the tithi/nakshatra/yoga/karana below were resolved for."
-    )
+    ritual_time: str = Field(default="", description="'HH:MM' the tithi/nakshatra/yoga/karana below were resolved for.")
 
     samvatsara: str = Field(description="Telugu year name, e.g. 'పరాభవ' (Parabhava).")
     masa: str = Field(description="Telugu lunar month.")

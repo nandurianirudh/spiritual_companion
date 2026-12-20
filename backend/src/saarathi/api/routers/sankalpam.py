@@ -59,7 +59,9 @@ def sankalpam(
     gotra: str = Query("", max_length=40, description="Performer's gotra (yajnopavita/pooja only)."),
 ) -> SankalpamResponse:
     panchangam = fetch(place, lang)
-    result = resolve_sankalpam(panchangam, lang=lang, purpose=purpose, name=name, gotra=gotra, te_panchangam=_telugu_side(place, lang))
+    result = resolve_sankalpam(
+        panchangam, lang=lang, purpose=purpose, name=name, gotra=gotra, te_panchangam=_telugu_side(place, lang)
+    )
     return SankalpamResponse(
         sankalpam=result.text,
         slots=result.slots,
