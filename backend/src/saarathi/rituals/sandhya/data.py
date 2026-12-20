@@ -430,24 +430,24 @@ SAMARPANAM = [
 ]
 
 TITLES = {
-    "marjanam": ("మార్జనము", "Marjanam"),
+    "marjanam": ("మార్జనం", "Marjanam"),
     "prashana": ("జలాభిమంత్రణ", "Prashana (sipping water)"),
-    "achamanam": ("ఆచమనము", "Achamanam"),
-    "punar_marjanam": ("పునర్మార్జనము", "Punar marjanam"),
-    "pranayamam": ("ప్రాణాయామము", "Pranayamam"),
-    "arghya": ("అర్ఘ్య ప్రదానము", "Arghya pradanam"),
+    "achamanam": ("ఆచమనం", "Achamanam"),
+    "punar_marjanam": ("పునర్మార్జనం", "Punar marjanam"),
+    "pranayamam": ("ప్రాణాయామం", "Pranayamam"),
+    "arghya": ("అర్ఘ్య ప్రదానం", "Arghya pradanam"),
     "chaturtha_arghya": ("చతుర్థార్ఘ్యం", "Chaturtha arghya"),
-    "pradakshina": ("ప్రదక్షిణము", "Atma pradakshina"),
+    "pradakshina": ("ప్రదక్షిణం", "Atma pradakshina"),
     "tarpanam": ("తర్పణం", "Tarpanam"),
     "japa_viniyoga": ("ప్రాణాయామ వినియోగం", "Pranayamam viniyoga"),
     "avahana": ("గాయత్రీ ఆవాహన", "Gayatri avahana"),
-    "japa": ("గాయత్రీ జపము", "Gayatri japa"),
-    "upasthanam": ("ఉపస్థానము", "Upasthanam"),
+    "japa": ("గాయత్రీ జపం", "Gayatri japa"),
+    "upasthanam": ("ఉపస్థానం", "Upasthanam"),
     "dig_devata": ("దిగ్దేవతా నమస్కారం", "Dig devata namaskaram"),
     "pravara": ("ప్రవర", "Abhivadanam (pravara)"),
     "dig_namaskaram": ("దిఙ్నమస్కారం", "Dig namaskaram"),
-    "surya_vandanam": ("సూర్యవందనము", "Surya vandanam"),
-    "samarpanam": ("సమర్పణము", "Samarpanam"),
+    "surya_vandanam": ("సూర్యవందనం", "Surya vandanam"),
+    "samarpanam": ("సమర్పణం", "Samarpanam"),
 }
 
 # Book Q40: when the main time has passed, for the chaturtha arghya.

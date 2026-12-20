@@ -3,6 +3,37 @@
 The working to-do list, kept here so it survives lost chat or session memory.
 Update it in the same PR as any decision or item it records.
 
+## Audit and polish build (2026-12-20)
+
+The 36-item audit and the approved before/after pictures, built as one PR (see CHANGELOG.md,
+Unreleased). User decisions behind it, 2026-12-19 and 2026-12-20:
+- First visit in English; save word భద్రపరచు; step names in the ం form; version 0.1.0.
+- Laptop option A from 900 px, step list on the LEFT.
+- Gokarna: three straight fingers, thumb and folded index in cream, as in the original.
+- Library Sankalpam defaults to Shodashopachara pooja at the current time.
+- Time zone setting: IST by default, common zones, "More time zones" opens the full list. The
+  server stays on IST; only display and typed times follow the setting.
+- Vessels and seating asked once, on "Before you begin".
+- Logo: his chariot concept 1 in maroon, redrawn as a vector; app icon = the chariot wheel, no
+  lettering.
+- About is about the app; "Who is Nanduri VPS Anirudh?" is one FAQ ("stellar", "more than half a
+  decade", his words). Credit: Nanduri VPS Anirudh, also known as Anirudh Nanduri or Nanduri
+  Anirudh. Contact LinkedIn only, no email anywhere.
+- FAQ one language at a time; English marked as AI translation; source line JET, Sitanagaram,
+  2001; Telugu title తరచుగా అడిగే ప్రశ్నలు.
+- Terms and Privacy v2 (no claim of complete knowledge, built for his own practice, corrections via
+  LinkedIn).
+
+Open:
+- [ ] Telugu FAQ answers come from the scan transcription (`book_Books_sandhyavandhanam.md`) with
+  wrapped lines joined and the obvious scan slips fixed (జవము → జపము and the like). A read-through
+  against the scan is still worth doing.
+- [ ] 18 possible book misprints listed for a priest's check (project files
+  `sarathi/audit/drafts/faq-translation-checks.md`), plus the list checks: years 13 and 55
+  (Pramadi, Durmukhi), Dvapara yuga 8,66,000, Shakuni before Bhadra, khanda 3 చరు. The app shows
+  the book as printed.
+- [ ] Later: a "Mantra meanings" FAQ section from book pp.74-88 (not translated yet).
+
 ## Next: full Sandhyavandanam flow (in progress)
 
 Plan doc: https://claude.ai/artifact/XDkUzQiEBP6SKdxbt6eLf9. The source is

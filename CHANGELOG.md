@@ -1,0 +1,56 @@
+# Changelog
+
+All notable changes to Saarathi. Dates are when the change reached `main`.
+
+## [Unreleased]
+
+### Added
+- Time zone setting: India (IST) by default, a short list of common zones, then every zone with search. Every time on screen shows on that clock with its label, and the Library Sankalpam converts the time you enter to the place's clock.
+- "Use my location" in Profile.
+- Laptop layout from 900 px: top bar with the wheel mark, Library in two columns, and guided practices with the step list on the left.
+- FAQ page: questions about Saarathi (including who made it), the Sandhyavandanam book's questions and answers (Jeeyar Educational Trust, 2001) with page numbers, and the Panchangam and place lists from the back of the book. One language at a time; the English is marked as an AI translation checked against the Telugu.
+- Terms and Privacy page, in English and Telugu.
+- About page section "How to use it". "About the creator" moved to the FAQ.
+- New logo: the wheel mark (icons) and the chariot emblem (About, FAQ, Terms, shared-link preview).
+- Plain HTML copies of About, FAQ and Terms at /about/, /faq/ and /terms/ with structured data, plus robots.txt and sitemap.xml.
+- CI: ruff format check, pip-audit and npm audit. Python 3.13 pinned; Node 20.19+ required.
+
+### Changed
+- First visit opens in English; a saved script choice stays.
+- Library Sankalpam opens on Shodashopachara pooja at the current time.
+- English Sankalpam names the Panchangam in IAST (śarad ṛtau, kṛṣṇa pakṣē) instead of the provider's plain English.
+- Telugu mode: Telugu titles, place names, gotra list, the save word భద్రపరచు, page labels (పుట), text size letters (అ), and step names in the ం form.
+- Vessels and seating are chosen once, on "Before you begin".
+- One switch style for every choice; tap targets at least 44 px; one header style on Library pages.
+- Credits read "Nanduri VPS Anirudh" (also known as Anirudh Nanduri or Nanduri Anirudh). Contact is LinkedIn only.
+- `CLAUDE.md` content moved to `AGENTS.md`.
+
+### Fixed
+- The ‹ n/N › row in guided steps no longer hides under the bottom buttons.
+- The step count no longer jumps while the sandhya clock check loads.
+- An old practice link shows a "couldn't find" card with a way back.
+- Offline on a first visit: the bundled copies are saved once the app is installed for offline use, and the Offline strip says when a text is the bundled copy.
+- The service worker never saves /docs, /openapi.json or /health as the app.
+- The "pratigraha" label stays inside its plate.
+- Unexpected server errors answer in the usual error shape.
+- Reduced motion turns off smooth scrolling in the reader; a blocked copy says so.
+- Older Safari (before 17.4) no longer breaks requests that combine a timeout with a cancel.
+
+## [0.1.0] - 2026-12-18
+
+First public version, built in pull requests 1 to 24.
+
+### Added
+- Sankalpam generator from the live Telugu Panchangam (TeluguPanchangam.app), with ritual-time transitions, place line, purpose, name and gotra (#1, #2).
+- Practice-based navigation: Today, Library, Profile (#3).
+- Guided Achamanam and Pranayamam with body diagram, hand poses and breath ring (#4).
+- Gotra list and pravara for seven gotras (#5).
+- Shodashopachara pooja: 16 upacharas, recitation texts and the vessel guide (#6, #7).
+- Yajnopavita dharana flow (#8).
+- Full Sandhyavandanam for morning, midday and evening (#10).
+- Swipe between cards; recitations in an expanding reader (#11).
+- Offline app, API error shape, CI (#12).
+- Nityanusandhanam credit and 16 more texts (#18).
+- Ritual expert's corrections to the pooja (#19).
+- Long-word wrapping on phones and a text-size setting (#23).
+- Custom domain saarathi.nandurianirudh.com (#24).

@@ -3,7 +3,7 @@
 React + Vite + TypeScript web app, mobile-first. Consumes the backend's
 `/v1/*` API only: no Panchangam or ritual logic lives here.
 
-Screens: Today (guided practices), Library (each step and text alone), Profile.
+Screens: Today (guided practices), Library (each step and text alone), You (profile, settings, About, FAQ, Terms and Privacy). From 900 px wide, a top bar replaces the tab bar and guided practices show the step list on the left.
 
 ## Run it
 

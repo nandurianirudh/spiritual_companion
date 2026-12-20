@@ -8,7 +8,7 @@
       "steps": [
         {
           "id": "marjanam",
-          "title": "మార్జనము",
+          "title": "మార్జనం",
           "segment": "preparation",
           "ref": null,
           "posture": "sit",
@@ -197,7 +197,7 @@
         },
         {
           "id": "achamanam_2",
-          "title": "ఆచమనము",
+          "title": "ఆచమనం",
           "segment": "preparation",
           "ref": "achamanam",
           "posture": "sit",
@@ -214,7 +214,7 @@
         },
         {
           "id": "punar_marjanam",
-          "title": "పునర్మార్జనము",
+          "title": "పునర్మార్జనం",
           "segment": "preparation",
           "ref": null,
           "posture": "sit",
@@ -322,7 +322,7 @@
         },
         {
           "id": "achamanam_3",
-          "title": "ఆచమనము",
+          "title": "ఆచమనం",
           "segment": "preparation",
           "ref": "achamanam",
           "posture": "sit",
@@ -339,7 +339,7 @@
         },
         {
           "id": "pranayamam_2",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "preparation",
           "ref": "pranayamam",
           "posture": "sit",
@@ -356,7 +356,7 @@
         },
         {
           "id": "arghya",
-          "title": "అర్ఘ్య ప్రదానము",
+          "title": "అర్ఘ్య ప్రదానం",
           "segment": "preparation",
           "ref": null,
           "posture": "stand",
@@ -429,7 +429,7 @@
         },
         {
           "id": "pranayamam_late",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "preparation",
           "ref": "pranayamam",
           "posture": "sit",
@@ -509,7 +509,7 @@
         },
         {
           "id": "pradakshina",
-          "title": "ప్రదక్షిణము",
+          "title": "ప్రదక్షిణం",
           "segment": "preparation",
           "ref": null,
           "posture": "stand",
@@ -779,7 +779,7 @@
         },
         {
           "id": "pranayamam_japa",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "gayatri",
           "ref": "pranayamam",
           "posture": "sit",
@@ -923,7 +923,7 @@
         },
         {
           "id": "japa",
-          "title": "గాయత్రీ జపము",
+          "title": "గాయత్రీ జపం",
           "segment": "gayatri",
           "ref": "gayatri",
           "posture": "stand",
@@ -1046,7 +1046,7 @@
         },
         {
           "id": "pranayamam_3",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "gayatri",
           "ref": "pranayamam",
           "posture": "sit",
@@ -1063,7 +1063,7 @@
         },
         {
           "id": "upasthanam",
-          "title": "ఉపస్థానము",
+          "title": "ఉపస్థానం",
           "segment": "upasthanam",
           "ref": null,
           "posture": "stand",
@@ -1432,7 +1432,7 @@
         },
         {
           "id": "surya_vandanam",
-          "title": "సూర్యవందనము",
+          "title": "సూర్యవందనం",
           "segment": "upasthanam",
           "ref": null,
           "posture": null,
@@ -1540,7 +1540,7 @@
         },
         {
           "id": "achamanam_4",
-          "title": "ఆచమనము",
+          "title": "ఆచమనం",
           "segment": "upasthanam",
           "ref": "achamanam",
           "posture": "sit",
@@ -1557,7 +1557,7 @@
         },
         {
           "id": "samarpanam",
-          "title": "సమర్పణము",
+          "title": "సమర్పణం",
           "segment": "upasthanam",
           "ref": null,
           "posture": null,
@@ -1691,7 +1691,7 @@
       "steps": [
         {
           "id": "marjanam",
-          "title": "మార్జనము",
+          "title": "మార్జనం",
           "segment": "preparation",
           "ref": null,
           "posture": "sit",
@@ -1862,7 +1862,7 @@
         },
         {
           "id": "achamanam_2",
-          "title": "ఆచమనము",
+          "title": "ఆచమనం",
           "segment": "preparation",
           "ref": "achamanam",
           "posture": "sit",
@@ -1879,7 +1879,7 @@
         },
         {
           "id": "punar_marjanam",
-          "title": "పునర్మార్జనము",
+          "title": "పునర్మార్జనం",
           "segment": "preparation",
           "ref": null,
           "posture": "sit",
@@ -1987,7 +1987,7 @@
         },
         {
           "id": "achamanam_3",
-          "title": "ఆచమనము",
+          "title": "ఆచమనం",
           "segment": "preparation",
           "ref": "achamanam",
           "posture": "sit",
@@ -2004,7 +2004,7 @@
         },
         {
           "id": "pranayamam_2",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "preparation",
           "ref": "pranayamam",
           "posture": "sit",
@@ -2021,7 +2021,7 @@
         },
         {
           "id": "arghya",
-          "title": "అర్ఘ్య ప్రదానము",
+          "title": "అర్ఘ్య ప్రదానం",
           "segment": "preparation",
           "ref": null,
           "posture": "stand",
@@ -2094,7 +2094,7 @@
         },
         {
           "id": "pranayamam_late",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "preparation",
           "ref": "pranayamam",
           "posture": "sit",
@@ -2174,7 +2174,7 @@
         },
         {
           "id": "pradakshina",
-          "title": "ప్రదక్షిణము",
+          "title": "ప్రదక్షిణం",
           "segment": "preparation",
           "ref": null,
           "posture": "stand",
@@ -2444,7 +2444,7 @@
         },
         {
           "id": "pranayamam_japa",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "gayatri",
           "ref": "pranayamam",
           "posture": "sit",
@@ -2588,7 +2588,7 @@
         },
         {
           "id": "japa",
-          "title": "గాయత్రీ జపము",
+          "title": "గాయత్రీ జపం",
           "segment": "gayatri",
           "ref": "gayatri",
           "posture": "stand",
@@ -2711,7 +2711,7 @@
         },
         {
           "id": "pranayamam_3",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "gayatri",
           "ref": "pranayamam",
           "posture": "sit",
@@ -2728,7 +2728,7 @@
         },
         {
           "id": "upasthanam",
-          "title": "ఉపస్థానము",
+          "title": "ఉపస్థానం",
           "segment": "upasthanam",
           "ref": null,
           "posture": "stand",
@@ -3184,7 +3184,7 @@
         },
         {
           "id": "surya_vandanam",
-          "title": "సూర్యవందనము",
+          "title": "సూర్యవందనం",
           "segment": "upasthanam",
           "ref": null,
           "posture": null,
@@ -3292,7 +3292,7 @@
         },
         {
           "id": "achamanam_4",
-          "title": "ఆచమనము",
+          "title": "ఆచమనం",
           "segment": "upasthanam",
           "ref": "achamanam",
           "posture": "sit",
@@ -3309,7 +3309,7 @@
         },
         {
           "id": "samarpanam",
-          "title": "సమర్పణము",
+          "title": "సమర్పణం",
           "segment": "upasthanam",
           "ref": null,
           "posture": null,
@@ -3443,7 +3443,7 @@
       "steps": [
         {
           "id": "marjanam",
-          "title": "మార్జనము",
+          "title": "మార్జనం",
           "segment": "preparation",
           "ref": null,
           "posture": "sit",
@@ -3632,7 +3632,7 @@
         },
         {
           "id": "achamanam_2",
-          "title": "ఆచమనము",
+          "title": "ఆచమనం",
           "segment": "preparation",
           "ref": "achamanam",
           "posture": "sit",
@@ -3649,7 +3649,7 @@
         },
         {
           "id": "punar_marjanam",
-          "title": "పునర్మార్జనము",
+          "title": "పునర్మార్జనం",
           "segment": "preparation",
           "ref": null,
           "posture": "sit",
@@ -3757,7 +3757,7 @@
         },
         {
           "id": "achamanam_3",
-          "title": "ఆచమనము",
+          "title": "ఆచమనం",
           "segment": "preparation",
           "ref": "achamanam",
           "posture": "sit",
@@ -3774,7 +3774,7 @@
         },
         {
           "id": "pranayamam_2",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "preparation",
           "ref": "pranayamam",
           "posture": "sit",
@@ -3791,7 +3791,7 @@
         },
         {
           "id": "arghya",
-          "title": "అర్ఘ్య ప్రదానము",
+          "title": "అర్ఘ్య ప్రదానం",
           "segment": "preparation",
           "ref": null,
           "posture": "stand",
@@ -3864,7 +3864,7 @@
         },
         {
           "id": "pranayamam_late",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "preparation",
           "ref": "pranayamam",
           "posture": "sit",
@@ -3944,7 +3944,7 @@
         },
         {
           "id": "pradakshina",
-          "title": "ప్రదక్షిణము",
+          "title": "ప్రదక్షిణం",
           "segment": "preparation",
           "ref": null,
           "posture": "stand",
@@ -4214,7 +4214,7 @@
         },
         {
           "id": "pranayamam_japa",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "gayatri",
           "ref": "pranayamam",
           "posture": "sit",
@@ -4358,7 +4358,7 @@
         },
         {
           "id": "japa",
-          "title": "గాయత్రీ జపము",
+          "title": "గాయత్రీ జపం",
           "segment": "gayatri",
           "ref": "gayatri",
           "posture": "sit",
@@ -4481,7 +4481,7 @@
         },
         {
           "id": "pranayamam_3",
-          "title": "ప్రాణాయామము",
+          "title": "ప్రాణాయామం",
           "segment": "gayatri",
           "ref": "pranayamam",
           "posture": "sit",
@@ -4498,7 +4498,7 @@
         },
         {
           "id": "upasthanam",
-          "title": "ఉపస్థానము",
+          "title": "ఉపస్థానం",
           "segment": "upasthanam",
           "ref": null,
           "posture": "stand",
@@ -4871,7 +4871,7 @@
         },
         {
           "id": "surya_vandanam",
-          "title": "సూర్యవందనము",
+          "title": "సూర్యవందనం",
           "segment": "upasthanam",
           "ref": null,
           "posture": null,
@@ -4979,7 +4979,7 @@
         },
         {
           "id": "achamanam_4",
-          "title": "ఆచమనము",
+          "title": "ఆచమనం",
           "segment": "upasthanam",
           "ref": "achamanam",
           "posture": "sit",
@@ -4996,7 +4996,7 @@
         },
         {
           "id": "samarpanam",
-          "title": "సమర్పణము",
+          "title": "సమర్పణం",
           "segment": "upasthanam",
           "ref": null,
           "posture": null,

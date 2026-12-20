@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Saarathi: guided Telugu daily practices (Sankalpam from live Panchangam, Sandhyavandanam, pooja) as an API and CLI"
 readme = "README.md"
 authors = [
-    { name = "Nanduri Anirudh", email = "63451312+nandurianirudh@users.noreply.github.com" }
+    { name = "Nanduri VPS Anirudh" }
 ]
 requires-python = ">=3.13"
 dependencies = [
