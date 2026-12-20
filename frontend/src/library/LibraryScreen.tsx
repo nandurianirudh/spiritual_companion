@@ -5,7 +5,7 @@ import { href } from "../nav/route";
 import { useProfile } from "../profile/profile";
 import { SankalpamScreen } from "../sankalpam/SankalpamScreen";
 import { STEP_TITLES, StepView } from "../steps/StepView";
-import { t } from "../ui/i18n";
+import { backLabel, t } from "../ui/i18n";
 import { useTitle } from "../ui/useTitle";
 import { Loading } from "../ui/Loading";
 import { useReconnects } from "../api/offline";
@@ -37,7 +37,7 @@ export function LibraryScreen({ step }: { step?: string }) {
     return (
       <main className="screen flow">
         <header className="flow-head">
-          <a className="back" href={href.library()} aria-label={t(lang, "library")}>
+          <a className="back" href={href.library()} aria-label={backLabel(lang, "library")}>
             ‹
           </a>
           <div>
@@ -63,44 +63,45 @@ export function LibraryScreen({ step }: { step?: string }) {
   return (
     <main className="screen">
       <header className="hero">
-        <p className="eyebrow" lang={tl}>{t(lang, "library")}</p>
         <h1 lang={tl}>{t(lang, "library")}</h1>
         <p className="lede" lang={tl}>
           {lang === "te" ? "ప్రతి భాగం, ప్రతి పాఠం విడిగా." : "Every part and recitation on its own."}
         </p>
       </header>
-      {groups.map((g) => (
-        <section key={g.id} className="lib-group" aria-labelledby={`lib-${g.id}`}>
-          <h2 className="lib-head" id={`lib-${g.id}`} lang={tl}>
-            <span>{GROUP_TITLES[g.id][lang]}</span>
-            {g.id === "blocks" && <small>{BLOCKS_NOTE[lang]}</small>}
-          </h2>
-          <ul className="lib-list">
-            {g.rows.map((r) => (
-              <li key={r.id}>
-                <a className="lib-row" href={href_(g, r.id)}>
-                  <span className="lib-title" lang={tl}>
-                    {r.title}
-                  </span>
-                  {(r.tags.length > 0 || r.where) && (
-                    <span className="lib-meta" lang={tl}>
-                      {r.tags.map((tag) => (
-                        <span key={tag} className="lib-tag">
-                          {tag}
-                        </span>
-                      ))}
-                      {r.where && <span>{r.where}</span>}
+      <div className="lib-cols">
+        {groups.map((g) => (
+          <section key={g.id} className="lib-group" aria-labelledby={`lib-${g.id}`}>
+            <h2 className="lib-head" id={`lib-${g.id}`} lang={tl}>
+              <span>{GROUP_TITLES[g.id][lang]}</span>
+              {g.id === "blocks" && <small>{BLOCKS_NOTE[lang]}</small>}
+            </h2>
+            <ul className="lib-list">
+              {g.rows.map((r) => (
+                <li key={r.id}>
+                  <a className="lib-row" href={href_(g, r.id)}>
+                    <span className="lib-title" lang={tl}>
+                      {r.title}
                     </span>
-                  )}
-                  <span className="chev" aria-hidden="true">
-                    ›
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                    {(r.tags.length > 0 || r.where) && (
+                      <span className="lib-meta" lang={tl}>
+                        {r.tags.map((tag) => (
+                          <span key={tag} className="lib-tag">
+                            {tag}
+                          </span>
+                        ))}
+                        {r.where && <span>{r.where}</span>}
+                      </span>
+                    )}
+                    <span className="chev" aria-hidden="true">
+                      ›
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
       {texts === undefined && <Loading lang={lang} lines={2} />}
       {texts === null && (
         <p className="notice" lang={tl}>

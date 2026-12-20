@@ -16,7 +16,9 @@ class TextInfo(BaseModel):
     has_svara: bool = Field(
         description="True if the verses carry Vedic svara marks (U+0951 svarita, U+0952 anudatta, U+1CDA dirgha svarita)."
     )
-    note: str | None = Field(default=None, description="Short note about the text (whom it praises, author), in `lang`.")
+    note: str | None = Field(
+        default=None, description="Short note about the text (whom it praises, author), in `lang`."
+    )
 
 
 class Texts(BaseModel):
@@ -25,7 +27,9 @@ class Texts(BaseModel):
 
 class TextNote(BaseModel):
     text: str = Field(description="Stage direction from the book (Telugu, or English for `en`).")
-    diagram: str | None = Field(None, description="Picture the UI draws with it (a mudra, the chamaram, harati, theertham).")
+    diagram: str | None = Field(
+        None, description="Picture the UI draws with it (a mudra, the chamaram, harati, theertham)."
+    )
 
 
 class Text(TextInfo):

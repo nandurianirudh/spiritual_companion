@@ -5,12 +5,15 @@ describe("parseRoute", () => {
   it.each([
     ["", { tab: "today" }],
     ["#/today", { tab: "today" }],
+    ["#/home", { tab: "today" }],
     ["#/practice/pooja", { tab: "today", practice: "pooja" }],
     ["#/library", { tab: "library" }],
     ["#/library/achamanam", { tab: "library", step: "achamanam" }],
     ["#/library/text/mangalam", { tab: "library", text: "mangalam" }],
     ["#/profile", { tab: "profile" }],
-    ["#/profile/about", { tab: "profile", about: true }],
+    ["#/profile/about", { tab: "profile", page: "about" }],
+    ["#/profile/faq", { tab: "profile", page: "faq" }],
+    ["#/terms", { tab: "profile", page: "terms" }],
     ["#/junk", { tab: "today" }],
     ["#/practice/%E0%A4", { tab: "today" }],
   ])("%s", (hash, route) => expect(parseRoute(hash)).toEqual(route));

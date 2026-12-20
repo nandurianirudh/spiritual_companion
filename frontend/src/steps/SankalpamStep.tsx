@@ -3,10 +3,10 @@ import { fetchSankalpam, type Lang, type Purpose, type SankalpamResult } from ".
 import { useReconnects } from "../api/offline";
 import { placeOf, useProfile } from "../profile/profile";
 import { href } from "../nav/route";
-import { nowIn } from "../sankalpam/places";
+import { nowIn, placeName } from "../sankalpam/places";
 import { SankalpamFailure } from "../sankalpam/SankalpamFailure";
 import { SankalpamText } from "../sankalpam/SankalpamText";
-import { t } from "../ui/i18n";
+import { t, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
 
 /** Sankalpam for right now, at the profile's place, for the practice's purpose. */
@@ -46,7 +46,9 @@ export function SankalpamStep({ purpose, lang }: { purpose: Purpose; lang: Lang 
     <div className="result">
       {needsName && (!name || !gotra) && (
         <p className="notice">
-          {t(lang, "addNameGotra")} <a href={href.profile}>{t(lang, "profile")}</a> {t(lang, "addNameGotraEnd")}
+          {t(lang, "addNameGotra")} <a className="link" href={href.profile}>{t(lang, "profile")}</a>
+          {lang === "te" ? "" : " "}
+          {t(lang, "addNameGotraEnd")}
         </p>
       )}
       {!result ? (
@@ -56,8 +58,12 @@ export function SankalpamStep({ purpose, lang }: { purpose: Purpose; lang: Lang 
       ) : (
         <SankalpamFailure failure={result} lang={lang} purpose={purpose} blanks={blanks} onRetry={retry} onBlanks={() => setBlanks(true)} />
       )}
-      <p className="hint">
-        {t(lang, "forPlaceNow")} {place.city}. {t(lang, "changePlace")} <a href={href.profile}>{t(lang, "profile")}</a>
+      <p className="hint" lang={lang === "te" ? "te" : undefined}>
+        {tx(lang, `ప్రస్తుతం ${placeName(place, lang)}.`, `Using ${place.city} for now.`)}{" "}
+        {tx(lang, "ప్రదేశం మార్చాలంటే:", "Change the place in")}{" "}
+        <a className="link" href={href.profile}>
+          {t(lang, "you")} ›
+        </a>
       </p>
     </div>
   );

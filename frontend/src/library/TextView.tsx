@@ -4,7 +4,7 @@ import { fromTextResponse } from "../pooja/recite";
 import { ReadAlong, SvaraToggle, Verse, useTexts } from "../pooja/TextReader";
 import { getPlace, setPlace } from "./readPlace";
 import { useProfile } from "../profile/profile";
-import { t, tx } from "../ui/i18n";
+import { backLabel, t, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
 import { TextSizeButton } from "../ui/TextSize";
 import { useLengthPill } from "../ui/lengthPill";
@@ -22,7 +22,7 @@ export function TextView({ id }: { id: string }) {
   const texts = useTexts([id], lang, length);
   const text = texts?.[0];
   const tl = lang === "te" ? "te" : undefined;
-  useTitle(text?.title ?? t(lang, "texts"));
+  useTitle(text?.title ?? t(lang, "library")); // never the generic "Texts" (fix 11)
   useLengthPill(!!text?.has_short); // a text with one version has nothing to switch
   const [reading, setReading] = useState<number | null>(null);
   const [saved, setSaved] = useState(() => getPlace(id, lang, length));
@@ -37,7 +37,7 @@ export function TextView({ id }: { id: string }) {
   return (
     <main className="screen flow">
       <header className="flow-head">
-        <a className="back" href={href.library()} aria-label={t(lang, "library")}>
+        <a className="back" href={href.library()} aria-label={backLabel(lang, "library")}>
           ‹
         </a>
         <div>
@@ -67,7 +67,7 @@ export function TextView({ id }: { id: string }) {
               </button>
             )}
             <p className="hint">
-              {text.source}
+              {lang === "en" ? pageRange(text.source) : text.source}
               {text.has_short && ` · ${t(lang, text.length === "short" ? "short" : "long")}`}
             </p>
             {text.note && (
@@ -106,4 +106,9 @@ export function TextView({ id }: { id: string }) {
       )}
     </main>
   );
+}
+
+/** "Book p.114-119" reads "Book, pp. 114-119"; "p.5" reads "p. 5" (fix 11). */
+export function pageRange(source: string): string {
+  return source.replace(/\s*\bp\.\s*(\d+)\s*[-–]\s*(\d+)/g, ", pp. $1-$2").replace(/\s*\bp\.\s*(\d+)\b/g, ", p. $1");
 }

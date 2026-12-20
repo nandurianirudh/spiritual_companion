@@ -25,16 +25,16 @@ export function SankalpamText({
   slots: Partial<Record<Slot, string>>;
   lang: Lang;
 }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"" | "ok" | "failed">("");
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setCopied("ok");
     } catch {
-      /* clipboard blocked; the text is still selectable */
+      setCopied("failed"); // clipboard blocked: say so; the text is still selectable (audit item 32)
     }
+    setTimeout(() => setCopied(""), 2500);
   };
 
   return (
@@ -62,8 +62,12 @@ export function SankalpamText({
             </>
           )}
         </span>
-        <button type="button" className="secondary" onClick={copy}>
-          {copied ? tx(lang, "కాపీ అయింది", "Copied") : tx(lang, "కాపీ చేయి", "Copy text")}
+        <button type="button" className="secondary copy-btn" onClick={copy} aria-live="polite">
+          {copied === "ok"
+            ? tx(lang, "కాపీ అయింది", "Copied")
+            : copied === "failed"
+              ? tx(lang, "కాపీ కాలేదు, పాఠం ఎంచుకుని కాపీ చేయండి", "Couldn't copy. Select the text instead.")
+              : tx(lang, "కాపీ చేయి", "Copy text")}
         </button>
       </figcaption>
     </figure>

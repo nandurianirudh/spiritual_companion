@@ -80,12 +80,20 @@ GOTRA_NAMES: dict[str, dict[str, str]] = {
 
 # Common alternate English spellings typed by users -> canonical key.
 EXTRA_ALIASES: dict[str, str] = {
-    "kausika": "కౌశిక", "koushika": "కౌశిక", "kaushik": "కౌశిక",
-    "bharadvaja": "భరద్వాజ", "bharadwaj": "భరద్వాజ",
-    "kowndinya": "కౌండిన్య", "koundinya": "కౌండిన్య",
-    "viswamitra": "విశ్వామిత్ర", "vishvamitra": "విశ్వామిత్ర",
-    "kasyapa": "కాశ్యప", "kashyap": "కాశ్యప",
-    "srivatsa": "శ్రీవత్స", "shrivatsa": "శ్రీవత్స", "sreevatsa": "శ్రీవత్స",
+    "kausika": "కౌశిక",
+    "koushika": "కౌశిక",
+    "kaushik": "కౌశిక",
+    "bharadvaja": "భరద్వాజ",
+    "bharadwaj": "భరద్వాజ",
+    "kowndinya": "కౌండిన్య",
+    "koundinya": "కౌండిన్య",
+    "viswamitra": "విశ్వామిత్ర",
+    "vishvamitra": "విశ్వామిత్ర",
+    "kasyapa": "కాశ్యప",
+    "kashyap": "కాశ్యప",
+    "srivatsa": "శ్రీవత్స",
+    "shrivatsa": "శ్రీవత్స",
+    "sreevatsa": "శ్రీవత్స",
     "athreya": "ఆత్రేయ",
 }
 

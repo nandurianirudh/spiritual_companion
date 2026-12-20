@@ -24,12 +24,8 @@ def sankalpam(
     lng: float = typer.Option(..., help="Longitude"),
     city: str = typer.Option("", help="City name, for display only"),
     tz: str = typer.Option("Asia/Kolkata"),
-    time: str = typer.Option(
-        None, help="Ritual time HH:MM (24h). Defaults to the current time in --tz."
-    ),
-    lang: str = typer.Option(
-        "te", help="Output script: 'te' (Telugu) or 'en' (IAST-romanized)."
-    ),
+    time: str = typer.Option(None, help="Ritual time HH:MM (24h). Defaults to the current time in --tz."),
+    lang: str = typer.Option("te", help="Output script: 'te' (Telugu) or 'en' (IAST-romanized)."),
     purpose: str = typer.Option(
         "sandhya_pratah", help="sandhya_pratah | sandhya_madhyahnika | sandhya_sayam | yajnopavita | pooja"
     ),

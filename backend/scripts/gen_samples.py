@@ -48,7 +48,8 @@ def _fixture_day(date: str, *_: object) -> dict[str, Any]:
 def _sankalpam(lang: str) -> dict[str, Any]:
     with mock.patch.object(pc, "_fetch_day", _fixture_day):
         p = pc.get_panchangam("2026-08-29", 17.385, 78.486, city="Hyderabad", lang=lang, ritual_time="06:00")
-    r = resolve_sankalpam(p, lang=lang)
+        te = pc.get_panchangam("2026-08-29", 17.385, 78.486, city="Hyderabad", lang="te", ritual_time="06:00")
+    r = resolve_sankalpam(p, lang=lang, te_panchangam=te)
     return {
         "sankalpam": r.text,
         "slots": r.slots,
@@ -90,11 +91,15 @@ def build_samples() -> dict[str, Any]:
             for lang in langs
         },
         "sample-yajnopavita.json": {
-            lang: {"yajnopavita": build_yajnopavita(lang=lang).model_dump(), "gayatri": build_gayatri(lang=lang).model_dump()}
+            lang: {
+                "yajnopavita": build_yajnopavita(lang=lang).model_dump(),
+                "gayatri": build_gayatri(lang=lang).model_dump(),
+            }
             for lang in langs
         },
         "sample-sandhya.json": {
-            lang: {t: build_sandhya(t, lang=lang, length="long").model_dump(mode="json") for t in TIMES} for lang in langs
+            lang: {t: build_sandhya(t, lang=lang, length="long").model_dump(mode="json") for t in TIMES}
+            for lang in langs
         },
     }
 

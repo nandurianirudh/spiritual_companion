@@ -68,6 +68,9 @@ export function useSandhya(enabled: boolean, purpose: Purpose | null, lang: Lang
   // Keyed so a reconnect refetch swaps the steps in place without a loading flash.
   const [got, setGot] = useState<{ key: string; sd: SandhyaResponse } | null>(null);
   const [lateByClock, setLateByClock] = useState(false);
+  // Which late_after the clock check has answered for: the step list waits for it, so the
+  // count doesn't jump from 26 to 28 a moment after the screen opens (audit item 10).
+  const [checked, setChecked] = useState<string | null>(null);
   const net = useReconnects();
 
   useEffect(() => {
@@ -85,15 +88,21 @@ export function useSandhya(enabled: boolean, purpose: Purpose | null, lang: Lang
     if (!lateAfter) return;
     let live = true;
     const { date, time } = nowIn(place.tz);
+    // Don't hold the screen for long on a slow network: after 3 s show the steps without it.
+    const giveUp = window.setTimeout(() => live && setChecked(lateAfter), 3000);
     fetchPanchangam({ lang, date, time, city: place.city, lat: place.lat, lng: place.lng, tz: place.tz }).then((p) => {
-      if (live && p) setLateByClock(isLate(lateAfter, Date.now(), Date.parse(p.sunrise), Date.parse(p.sunset)));
+      if (!live) return;
+      if (p) setLateByClock(isLate(lateAfter, Date.now(), Date.parse(p.sunrise), Date.parse(p.sunset)));
+      setChecked(lateAfter);
     });
     return () => {
       live = false;
+      window.clearTimeout(giveUp);
     };
   }, [lateAfter, lang, place]);
 
-  return { sd, lateByClock, loading: enabled && !!purpose && !sd };
+  const waiting = !sd || (!!sd.late_after && checked !== sd.late_after);
+  return { sd, lateByClock, loading: enabled && !!purpose && waiting };
 }
 
 export const hasSandhyaStep = (p: Practice | null | undefined) => !!p?.steps.includes(SANDHYA_STEP);

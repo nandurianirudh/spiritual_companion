@@ -1,6 +1,6 @@
 import { fetchWaking, type Lang, type Length } from "../api/client";
 import { RecitationBox, useReadTexts } from "../pooja/TextReader";
-import { tx } from "../ui/i18n";
+import { pagesLabel, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
 import { JapaCounter } from "../yajnopavita/GayatriCard";
 import { useLangData } from "../yajnopavita/useData";
@@ -38,7 +38,7 @@ export function WakingStep({ lang, length, onReading }: { lang: Lang; length: Le
         <span aria-hidden="true">🌸 </span>
         {w.after}
       </p>
-      <p className="hint" lang={tl}>{tx(lang, "శ్రీపతి స్తుతిమాల", "Śrīpati stutimāla")} p.{w.pages}</p>
+      <p className="hint" lang={tl}>{tx(lang, "శ్రీపతి స్తుతిమాల", "Śrīpati stutimāla")} · {pagesLabel(lang, w.pages)}</p>
     </div>
   );
 }

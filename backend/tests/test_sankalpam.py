@@ -100,3 +100,36 @@ def test_api_purpose_and_slots(monkeypatch):
 def test_slot_forms_keep_unknown_values():
     p = pan("te", vara="రహస్యవారం")
     assert slot_forms(p, "te")["vara"] == "రహస్య"
+
+
+def _fixture_panchangam(lang: str) -> Panchangam:
+    from typing import Any
+    from unittest import mock
+
+    from saarathi.panchangam import client as pc
+
+    fixtures = Path(__file__).parent / "fixtures"
+
+    def day(date: str, *_: object) -> dict[str, Any]:
+        data: dict[str, Any] = json.loads((fixtures / f"provider-{date}.json").read_text())
+        return data
+
+    with mock.patch.object(pc, "_fetch_day", day):
+        return pc.get_panchangam("2026-08-29", 17.385, 78.486, city="Hyderabad", lang=lang, ritual_time="06:00")
+
+
+def test_en_slots_are_iast_of_the_telugu() -> None:
+    """Audit item 12: the en Sankalpam says śarad ṛtau, not "Sharada ṛtau"."""
+    te = _fixture_panchangam("te")
+    en = _fixture_panchangam("en")
+    slots = resolve_sankalpam(en, lang="en", te_panchangam=te).slots
+    assert slots["ritu"] == "śarad"
+    assert slots["paksha"] == "kṛṣṇa"
+    assert slots["masa"] == "śrāvaṇa"
+    assert slots["vara"] == "manda"
+    assert "Sharada" not in resolve_sankalpam(en, lang="en", te_panchangam=te).text
+
+
+def test_en_slots_fall_back_to_provider_names() -> None:
+    en = _fixture_panchangam("en")
+    assert resolve_sankalpam(en, lang="en").slots["ritu"] == "Sharada"

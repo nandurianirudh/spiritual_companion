@@ -38,18 +38,26 @@ def _place(
         examples=["2026-08-29"],
     ),
     lat: float | None = Query(
-        None, ge=-90, le=90, description="Latitude, decimal degrees. Omit both lat and lng for Hyderabad.",
+        None,
+        ge=-90,
+        le=90,
+        description="Latitude, decimal degrees. Omit both lat and lng for Hyderabad.",
         examples=[17.385],
     ),
     lng: float | None = Query(
-        None, ge=-180, le=180, description="Longitude, decimal degrees. Omit both lat and lng for Hyderabad.",
+        None,
+        ge=-180,
+        le=180,
+        description="Longitude, decimal degrees. Omit both lat and lng for Hyderabad.",
         examples=[78.486],
     ),
     city: str | None = Query(
         None, max_length=60, description="Display label only; not sent to the provider.", examples=["Hyderabad"]
     ),
     tz: str = Query(
-        "Asia/Kolkata", max_length=64, description="IANA timezone of the place; also gives the default date and time.",
+        "Asia/Kolkata",
+        max_length=64,
+        description="IANA timezone of the place; also gives the default date and time.",
         examples=["Asia/Kolkata"],
     ),
     time: str | None = Query(

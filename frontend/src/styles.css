@@ -140,7 +140,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
   font-size: 1.05rem;
 }
 .secondary {
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -168,7 +168,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
 
 .toggle { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
 .toggle button {
-  min-height: 40px;
+  min-height: 44px;
   min-width: 84px;
   padding: 4px 14px;
   border: 0;
@@ -271,7 +271,8 @@ mark {
 .notice-card { background: var(--notice); grid-template-columns: 1fr; }
 .notice-card span { font-size: 0.9rem; color: var(--ink-soft); }
 
-.flow { gap: 16px; }
+.flow, .flow-main { gap: 16px; }
+.flow-main { display: grid; min-width: 0; }
 .flow-head { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
 .flow-title { margin: 2px 0 0; font-family: var(--font-verse); font-size: 1.6rem; color: var(--accent); line-height: 1.25; }
 .flow-title span { font-size: 0.7em; color: var(--ink-soft); font-weight: 400; }
@@ -296,7 +297,7 @@ mark {
 .progress li { flex: 1; }
 .progress button {
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   padding: 4px 6px;
   border: 0;
   border-top: 4px solid var(--line);
@@ -317,8 +318,10 @@ mark {
   background: linear-gradient(transparent, var(--bg) 30%);
 }
 .flow-nav .secondary { min-height: 52px; padding: 0 20px; }
+.flow-nav.solo { grid-template-columns: 1fr; }
+.missing-title { margin: 0; font-weight: 600; font-size: 1.05rem; }
 .as-button { display: grid; place-items: center; text-decoration: none; }
-select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
+select.compact { width: auto; min-height: 44px; padding: 6px 10px; }
 
 .verse.plain { white-space: pre-line; }
 
@@ -500,7 +503,7 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
 .rb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); }
 .rb-hint { font-size: 0.78rem; color: var(--ink-soft); margin-right: auto; }
 .svara-toggle { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); font-size: 0.85rem; }
-.svara-toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.svara-toggle[aria-checked="true"] { color: var(--accent); border-color: var(--accent); }
 .svara-row { position: relative; display: flex; justify-content: flex-end; gap: 8px; margin: 4px 0 8px; }
 /* Text size (user-approved 2026-12-17): అఅ opens అ− అ అ+ అ++ for every recitation. */
 .size-btn { min-height: 44px; min-width: 56px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--accent); font: 600 1rem var(--font-verse); }
@@ -824,3 +827,167 @@ select.compact { min-height: 44px; }
 
 /* ---- Repeat counts (Stutimala sattumurai) ---- */
 .repeat-badge { justify-self: start; display: inline-block; margin: 2px 0; padding: 1px 8px; border-radius: 999px; background: var(--saffron); color: #fff; font-size: 0.78rem; font-weight: 600; }
+.tz-search { margin-top: 8px; }
+
+/* ---- Laptop, option A (user-approved 2026-12-19, picture 06b): top bar, two-column Library,
+   guided steps with the step list on the left. Phones keep the bottom tab bar. ---- */
+.topnav, .flow-aside { display: none; }
+@media (min-width: 900px) {
+  .app { padding-bottom: 0; }
+  .tabbar { display: none; }
+  .topnav {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    position: sticky; top: 0; z-index: 20; padding: 10px 32px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav .brand { display: flex; align-items: center; gap: 12px; color: var(--accent); text-decoration: none; font-family: var(--font-verse); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+  .topnav .brand img { display: block; width: 40px; height: 40px; }
+  /* Each link keeps one width, so switching tabs never moves them (fix 3). */
+  .topnav nav a { min-width: 104px; justify-content: center; }
+  .topnav nav { display: flex; gap: 6px; }
+  .topnav nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
+  .topnav nav a:hover { color: var(--ink); }
+  .topnav nav a[aria-current="page"] { background: var(--mark); color: var(--accent); font-weight: 600; }
+  .topbar { top: 65px; }
+  /* Short/Long sits in the top bar, centred, not on a row of its own. */
+  .topbar { padding-top: 0; }
+  .topbar .pills { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 21; }
+
+  .screen { max-width: 960px; }
+  .lib-cols { columns: 2; column-gap: 24px; }
+  .lib-cols .lib-group { break-inside: avoid; margin-bottom: 20px; }
+
+  .flow-split { max-width: 1120px; }
+  .flow-split { grid-template-columns: 300px minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  .flow-split > .flow-aside {
+    display: block; position: sticky; top: 84px;
+    max-height: calc(100vh - 104px); overflow: auto; padding: 16px; border: 1px solid var(--line);
+    border-radius: 16px; background: var(--surface);
+  }
+  .flow-split .segbar, .flow-split .flow-main > .progress { display: none; }
+  /* Back and Next sit under the card, never over it (picture 06b). */
+  .flow-nav { bottom: 0; }
+  .flow-split .flow-nav { position: static; background: none; padding-top: 0; }
+  .aside-title { margin: 0; font-family: var(--font-verse); font-weight: 700; color: var(--accent); font-size: 1.1rem; }
+  .aside-count { margin: 2px 0 8px; font-size: 0.85rem; color: var(--ink-soft); }
+  .aside-bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; margin-bottom: 12px; }
+  .aside-bar i { display: block; height: 100%; background: var(--saffron); border-radius: inherit; }
+  .flow-aside .step-kind { margin: 12px 0 4px; }
+  .flow-aside .step-list button { font-size: 0.92rem; }
+}
+.copy-btn { min-height: 48px; }
+
+/* About, FAQ, Terms (2026-12-20): one header with the emblem, sans link rows in You. */
+.page-head { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+.page-head h1 { margin: 0; }
+.about-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.link-rows { padding: 0; overflow: hidden; display: grid; }
+.link-rows a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 18px; color: inherit; text-decoration: none; }
+.link-rows a + a { border-top: 1px solid var(--line); }
+.link-rows a > span:first-child { display: grid; gap: 2px; }
+.link-rows b { font-size: 1.05rem; }
+.link-rows small { color: var(--ink-soft); font-size: 0.82rem; }
+.faq-search { min-height: 48px; }
+/* FAQ (picture 25): sections fold, closed by default; each question numbered 1, 2, 3 in a fixed
+   column, with an arrow that turns when open. */
+.faq-section { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.faq-sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 10px; min-height: 56px; padding: 8px 16px; cursor: pointer; list-style: none; }
+.faq-sec-head::-webkit-details-marker, .faq-item summary::-webkit-details-marker { display: none; }
+.faq-sec-head h2 { margin: 0; font-family: var(--font-verse); color: var(--accent); font-size: 1.15rem; }
+.faq-count { font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+.faq-chev { color: var(--ink-soft); transition: transform 0.15s ease; }
+.faq-section[open] > .faq-sec-head { border-bottom: 1px solid var(--line); }
+.faq-section[open] > .faq-sec-head .faq-chev, .faq-item[open] > summary .faq-chev { transform: rotate(180deg); }
+.faq-sec-body { display: grid; gap: 8px; padding: 12px; }
+.faq-item { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 0 14px; }
+.faq-item summary { min-height: 48px; display: grid; grid-template-columns: 2.2em minmax(0, 1fr) 20px; align-items: start; gap: 6px; cursor: pointer; font-weight: 600; padding: 12px 0; list-style: none; }
+.faq-item summary .faq-chev { margin-top: 1px; }
+.faq-item[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.faq-item h3 { font-size: 1rem; margin: 14px 0 4px; }
+.faq-num { color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.faq-page { font-size: 0.82rem; color: var(--ink-soft); }
+.faq-note { font-size: 0.88rem; }
+.link-btn { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--accent); text-decoration: underline; cursor: pointer; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .faq-chev { transition: none; } }
+.faq-item ul { padding-left: 20px; }
+
+/* Home (picture 26): emblem, the panchangam right now, then the practices. */
+.rightnow { display: grid; gap: 6px; padding: 16px 18px; }
+.rn-eyebrow { margin: 0; font: 600 0.72rem/1.4 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--saffron-ink); }
+.rightnow[lang="te"] .rn-eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+.rn-day { margin: 0; font-family: var(--font-verse); color: var(--accent); font-size: 1.35rem; }
+.rn-year { margin: 0; font-weight: 600; font-size: 0.95rem; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.rn-grid { margin: 4px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.rn-grid > div { min-width: 0; }
+.rn-grid dt { font-size: 0.78rem; color: var(--ink-soft); }
+.rn-grid dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.rn-grid small { display: block; font-weight: 400; font-size: 0.78rem; color: var(--ink-soft); margin-top: 2px; }
+.rn-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.88rem; }
+.rn-more { margin-left: auto; }
+.rn-more summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; gap: 4px; list-style: none; }
+.rn-more summary::-webkit-details-marker { display: none; }
+.rn-more summary::after { content: "⌄"; font-size: 0.9em; line-height: 1; transform: translateY(-2px); }
+.rn-more[open] summary::after { content: "⌃"; transform: translateY(3px); }
+.rn-more[open] { flex-basis: 100%; margin-left: 0; }
+.rn-loading { height: 150px; border-radius: 10px; background: var(--line); opacity: 0.35; }
+.home-practices { margin: 4px 0 -8px; font-family: var(--font-verse); color: var(--accent); font-size: 1.4rem; }
+.home-practices span[lang="te"] { font-size: 0.7em; color: var(--ink-soft); font-weight: 400; margin-left: 6px; }
+.home-practices > span[lang="te"]:only-child { font-size: 1em; color: var(--accent); font-weight: 700; margin-left: 0; }
+@media (min-width: 640px) { .rn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+
+
+/* ---- Top bar on phones, the large chariot header on Home and About (2026-12-20, pictures 28, 29, 32) ---- */
+.appbar {
+  position: sticky; top: 0; z-index: 20;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  min-height: 56px; padding: env(safe-area-inset-top) 8px 0;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.appbar-side { display: flex; align-items: center; min-width: 0; }
+.appbar .back { width: 40px; height: 40px; font-size: 1.5rem; }
+.appbar .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); text-decoration: none; font-family: var(--font-verse); font-weight: 700; font-size: 1.2rem; line-height: 1; padding: 6px 0; }
+.appbar .brand img { display: block; width: 36px; height: 36px; }
+/* With line-height 1 the serif's letters sit high in their box (measured: 5 px above the emblem's
+   middle at 19 px, 2 px too low at 0.27em on Home). Move them down so the word's middle meets the emblem's (fix 2). */
+.appbar .brand span, .topnav .brand span, .lockup span { position: relative; top: 0.24em; }
+/* On phones the back arrow lives in the bar, so the page's own one steps aside. */
+@media (max-width: 899px) {
+  .appbar + .topbar .pills, .topbar .pills { position: fixed; top: calc(env(safe-area-inset-top) + 3px); right: 8px; z-index: 21; }
+  .topbar { padding-top: 0; }
+  .flow-head > .back, .page-head > .back { display: none; }
+}
+@media (min-width: 900px) { .appbar { display: none; } }
+
+.brand-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 0; font-size: inherit; }
+.brand-head > .lockup, .brand-head > h1 { grid-column: 2; }
+.brand-head > h1 { margin: 0; font-size: inherit; }
+.brand-head > .back { grid-column: 1; justify-self: start; }
+.brand-head.brand-home { display: flex; justify-content: center; }
+.lockup { display: inline-flex; align-items: center; gap: 14px; color: var(--accent); font-family: var(--font-verse); font-weight: 700; line-height: 1; }
+.lockup img { display: block; flex: none; }
+.lockup-home img { width: 88px; height: 88px; }
+.lockup-home span { font-size: 2.6rem; }
+.lockup-page img { width: 64px; height: 64px; }
+.lockup-page span { font-size: 1.6rem; }
+@media (min-width: 900px) {
+  .lockup-home img { width: 120px; height: 120px; }
+  .lockup-home span { font-size: 3.6rem; }
+  .lockup-page img { width: 88px; height: 88px; }
+  .lockup-page span { font-size: 2.2rem; }
+  .lockup { gap: 20px; }
+}
+
+/* Inside a practice or a Library item the bottom tabs step aside (fix 5). */
+.app.focus { padding-bottom: env(safe-area-inset-bottom); }
+.app.focus .flow-nav { bottom: env(safe-area-inset-bottom); }
+/* Before you begin: Begin follows the card instead of floating over it (fix 7). */
+.flow-nav.begin { position: static; background: none; }
+
+/* Links inside hints read as app links, never browser blue (fix 10). */
+.hint a:not(.link):not(.primary) { color: var(--accent); font-weight: 600; }
+.appbar ~ main.screen { padding-top: 16px; }
+.faq-chev.open { transform: rotate(180deg); }
+.acc-caret { display: inline-flex; color: var(--accent); }

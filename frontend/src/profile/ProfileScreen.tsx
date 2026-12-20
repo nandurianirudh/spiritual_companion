@@ -1,12 +1,15 @@
+import { Chevron } from "../ui/Chevron";
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { fetchGotras, fetchUpacharas, type Gotra, type Lang } from "../api/client";
 import { href } from "../nav/route";
-import { PLACES } from "../sankalpam/places";
+import { COMMON_ZONES, PLACES, placeName, zoneLabel } from "../sankalpam/places";
+import { TimeZoneSetting } from "./TimeZoneSetting";
 import { t, tx } from "../ui/i18n";
+import { Seg } from "../ui/Seg";
 import { useTitle } from "../ui/useTitle";
-import { type Length, type Profile, type Seating, type Theme, type Threads, useProfile } from "./profile";
+import { HERE_ID, type Length, type Profile, type Seating, type Theme, type Threads, useProfile } from "./profile";
 import { useReconnects } from "../api/offline";
-import { SIZE_LABELS, useReaderPrefs } from "../pooja/readerPrefs";
+import { sizeLabels, useReaderPrefs } from "../pooja/readerPrefs";
 
 const OTHER = "__other__";
 
@@ -44,7 +47,7 @@ export function ProfileScreen() {
       </Accordion>
       <Accordion
         title={t(lang, "settings")}
-        sub={L("లిపి, రూపం, పాఠం నిడివి, పాత్రలు, యజ్ఞోపవీతాలు…", "Script, theme, length, vessels, threads…")}
+        sub={L("లిపి, రూపం, సమయ మండలం, పాఠం నిడివి, పాత్రలు…", "Script, theme, time zone, length, vessels…")}
         open={open === "settings"}
         onToggle={() => toggle("settings")}
         lang={lang}
@@ -69,8 +72,9 @@ export function ProfileScreen() {
           ]}
           onChange={(v) => setting({ theme: v })}
         />
+        <TimeZoneSetting lang={lang} value={saved.tz} onChange={(tz) => setting({ tz })} />
         <Seg<Length>
-          label={L("పాఠం నిడివి (డిఫాల్ట్)", "Recitation length (default)")}
+          label={L("మామూలుగా పాఠం నిడివి", "Recitation length (default)")}
           hint={L("ఆచరణలో, రెండు రూపాలున్న పాఠాలలో పైన బటన్‌తో కూడా మార్చవచ్చు.", "Also on the button at the top inside a practice, and on texts that have both versions.")}
           value={saved.length}
           options={[
@@ -124,13 +128,32 @@ export function ProfileScreen() {
         <SvaraSetting lang={lang} />
         <AshtottaramField lang={lang} value={saved.ashtottaram} onChange={(v) => setting({ ashtottaram: v })} />
       </Accordion>
-      <a className="card practice-card" href={href.about} lang={tl}>
-        <span className="practice-title">{L("ఈ యాప్ గురించి", "About Saarathi")}</span>
-        <span className="practice-meta">{L("సారథి ఎందుకు, ఎవరు చేశారు", "Why it was made, and by whom")}</span>
-        <span className="chev" aria-hidden="true">›</span>
-      </a>
+      {/* Same sans style as the Profile and Settings rows (audit item 25). */}
+      <nav className="card link-rows" aria-label={L("సారథి గురించి", "About Saarathi")} lang={tl}>
+        <a href={href.about}>
+          <span>
+            <b>{L("ఈ యాప్ గురించి", "About Saarathi")}</b>
+            <small>{L("సారథి ఏమిటి, ఎందుకు, ఎలా వాడాలి", "What it is, why it was made, how to use it")}</small>
+          </span>
+          <span className="chev" aria-hidden="true">›</span>
+        </a>
+        <a href={href.faq}>
+          <span>
+            <b>{L("తరచుగా అడిగే ప్రశ్నలు", "FAQ")}</b>
+            <small>{L("సంధ్యావందనం పుస్తకం నుండి ప్రశ్నోత్తరాలు", "Questions and answers from the Sandhyavandanam book")}</small>
+          </span>
+          <span className="chev" aria-hidden="true">›</span>
+        </a>
+        <a href={href.terms}>
+          <span>
+            <b>{L("నిబంధనలు, గోప్యత", "Terms and Privacy")}</b>
+            <small>{L("మీ వివరాలు ఈ పరికరంలోనే", "Your details stay on this device")}</small>
+          </span>
+          <span className="chev" aria-hidden="true">›</span>
+        </a>
+      </nav>
       <p className="footer" lang={tl}>
-        {L("అన్నీ ఈ పరికరంలో మాత్రమే దాచుతాం. బ్రౌజర్ డేటా తుడిచినా, ఫోన్ మార్చినా పోతాయి.", "Everything is saved only on this device. Clearing your browser data or switching phones removes it.")}
+        {L("అన్నీ ఈ పరికరంలో మాత్రమే భద్రపరుస్తాం. బ్రౌజర్ డేటా తుడిచినా, ఫోన్ మార్చినా పోతాయి.", "Everything is saved only on this device. Clearing your browser data or switching phones removes it.")}
       </p>
     </main>
   );
@@ -147,29 +170,13 @@ function Accordion({ title, sub, open, onToggle, lang, children }: { title: stri
           <small>{sub}</small>
         </span>
         <span className="acc-caret" aria-hidden="true">
-          {open ? "⌃" : "⌄"}
+          <Chevron open={open} />
         </span>
       </button>
       <div className="acc-b" id={id} hidden={!open}>
         {children}
       </div>
     </section>
-  );
-}
-
-function Seg<V extends string>({ label, hint, value, options, onChange }: { label: string; hint?: string; value: V; options: [V, string][]; onChange: (v: V) => void }) {
-  return (
-    <div className="field">
-      <span className="choice-label">{label}</span>
-      <div className="choice" role="group" aria-label={label}>
-        {options.map(([v, text]) => (
-          <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)} lang={/[ఀ-౿]/.test(text) ? "te" : undefined}>
-            {text}
-          </button>
-        ))}
-      </div>
-      {hint && <p className="hint">{hint}</p>}
-    </div>
   );
 }
 
@@ -205,7 +212,33 @@ function ProfileForm() {
   const [saved, save] = useProfile();
   const lang = saved.lang;
   const L = (te: string, en: string) => tx(lang, te, en);
-  const [draft, setDraft] = useState({ name: saved.name, gotra: saved.gotra, placeId: saved.placeId });
+  const [draft, setDraft] = useState({ name: saved.name, gotra: saved.gotra, placeId: saved.placeId, here: saved.here });
+  const [locating, setLocating] = useState(false);
+  const [geoError, setGeoError] = useState<string | null>(null);
+  // "Use my location" (audit #17): the device's position and its own clock for the Panchangam.
+  // The label never shows the device zone; the time zone for display stays the one in Settings.
+  const locate = () => {
+    if (!("geolocation" in navigator)) {
+      setGeoError(L("ఈ బ్రౌజర్‌లో స్థానం అందుబాటులో లేదు.", "Location isn't available in this browser."));
+      return;
+    }
+    setLocating(true);
+    setGeoError(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const here = { lat: pos.coords.latitude, lng: pos.coords.longitude, tz: Intl.DateTimeFormat().resolvedOptions().timeZone };
+        set({ placeId: HERE_ID, here });
+        setLocating(false);
+      },
+      () => {
+        setGeoError(L("మీ స్థానం తెలియలేదు. ఒక నగరం ఎంచుకోండి.", "Couldn't get your location. Pick a city instead."));
+        setLocating(false);
+      },
+      { maximumAge: 10 * 60_000, timeout: 15_000 },
+    );
+  };
+  const placeTz = draft.placeId === HERE_ID ? draft.here?.tz : PLACES.find((p) => p.id === draft.placeId)?.tz;
+  const suggestZone = placeTz && placeTz !== saved.tz ? COMMON_ZONES.find((z) => z.tz === placeTz) : undefined;
   const [done, setDone] = useState(false);
   const [gotras, setGotras] = useState<Gotra[]>([]);
   const net = useReconnects();
@@ -225,7 +258,7 @@ function ProfileForm() {
       className="form"
       onSubmit={(e) => {
         e.preventDefault();
-        save({ ...saved, placeId: draft.placeId, name: draft.name.trim(), gotra: draft.gotra.trim() });
+        save({ ...saved, placeId: draft.placeId, ...(draft.here ? { here: draft.here } : {}), name: draft.name.trim(), gotra: draft.gotra.trim() });
         setDone(true);
       }}
     >
@@ -248,7 +281,7 @@ function ProfileForm() {
           <option value="">{L("మీ గోత్రం ఎంచుకోండి", "Choose your gotra")}</option>
           {gotras.map((g) => (
             <option key={g.id} value={g.en}>
-              {g.en} ({g.te})
+              {lang === "te" ? `${g.te} (${g.en})` : `${g.en} (${g.te})`}
             </option>
           ))}
           <option value={OTHER}>{L("ఇతరం (టైప్ చేయండి)", "Other (type it)")}</option>
@@ -268,20 +301,39 @@ function ProfileForm() {
       </div>
       <div className="field">
         <label htmlFor="p-place">{L("ప్రదేశం", "Place")}</label>
-        <select id="p-place" value={draft.placeId} onChange={(e) => set({ placeId: e.target.value })}>
+        <select
+          id="p-place"
+          value={draft.placeId}
+          onChange={(e) => (e.target.value === HERE_ID && !draft.here ? locate() : set({ placeId: e.target.value }))}
+        >
+          {draft.here && <option value={HERE_ID}>{L("నా స్థానం", "My location")}</option>}
           {PLACES.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.city}
+              {placeName(p, lang)}
             </option>
           ))}
+          {!draft.here && <option value={HERE_ID}>{locating ? L("వెతుకుతున్నాం…", "Locating…") : L("నా స్థానం వాడు", "Use my location")}</option>}
         </select>
+        {geoError && (
+          <p className="hint error" role="alert">
+            {geoError}
+          </p>
+        )}
+        {suggestZone && (
+          <p className="hint">
+            <button type="button" className="link" onClick={() => save({ ...saved, tz: suggestZone.tz })}>
+              {L(`సమయాలు ${suggestZone.te}లో చూపాలా?`, `Show times in ${suggestZone.en}?`)}
+            </button>{" "}
+            {L(`ఇప్పుడు ${zoneLabel(saved.tz)} లో చూపుతున్నాం.`, `Times show in ${zoneLabel(saved.tz)} now.`)}
+          </p>
+        )}
       </div>
       <button type="submit" className="primary">
-        {L("దాచు", "Save")}
+        {L("భద్రపరచు", "Save")}
       </button>
       {done && (
         <p className="hint" role="status">
-          {L("ఈ పరికరంలో దాచాం.", "Saved on this device.")}
+          {L("ఈ పరికరంలో భద్రపరిచాం.", "Saved on this device.")}
         </p>
       )}
     </form>
@@ -297,7 +349,7 @@ function TextSizeSetting({ lang }: { lang: Lang }) {
       label={t(lang, "textSize")}
       hint={tx(lang, "శ్లోకాలు, మంత్రాల అక్షరాలకు మాత్రమే.", "For verses and mantras only.")}
       value={String(prefs.size) as Step}
-      options={SIZE_LABELS.map((l, i) => [String(i) as Step, l])}
+      options={sizeLabels(lang).map((l, i) => [String(i) as Step, l])}
       onChange={(v) => setPrefs({ ...prefs, size: Number(v) })}
     />
   );

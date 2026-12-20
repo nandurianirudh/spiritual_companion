@@ -13,7 +13,7 @@ from saarathi.rituals.sankalpam.desha import (
     desha_forms,
     nearest_region,
 )
-from saarathi.rituals.sankalpam.forms import slot_forms
+from saarathi.rituals.sankalpam.forms import iast_slot_forms, slot_forms
 from saarathi.rituals.sankalpam.purpose import closing, uses_name, validate_purpose
 from saarathi.rituals.sankalpam.template import SANKALPAM_TEMPLATES, SLOT_FIELDS
 
@@ -39,13 +39,16 @@ def resolve_sankalpam(
     purpose: str = "sandhya_pratah",
     name: str = "",
     gotra: str = "",
+    te_panchangam: Panchangam | None = None,
 ) -> SankalpamResult:
+    """`te_panchangam` (same date, place and time, Telugu side) gives the en slots in IAST;
+    without it the en slots keep the provider's plain English names."""
     validate_lang(lang)
     validate_purpose(purpose)
     missing = [f for f in SLOT_FIELDS if not getattr(panchangam, f)]
     if missing:
         raise ValueError(f"Panchangam missing required field(s) for Sankalpam: {missing}")
-    slots = slot_forms(panchangam, lang)
+    slots = iast_slot_forms(te_panchangam) if lang == "en" and te_panchangam else slot_forms(panchangam, lang)
     loc = panchangam.location
     region = nearest_region(loc.latitude, loc.longitude)
     text = SANKALPAM_TEMPLATES[lang].format(
@@ -61,5 +64,7 @@ def resolve_sankalpam(
     return SankalpamResult(text=text, slots=slots, region=region)
 
 
-def build_sankalpam(panchangam: Panchangam, *, lang: str = "te", **kwargs: str) -> str:
-    return resolve_sankalpam(panchangam, lang=lang, **kwargs).text
+def build_sankalpam(
+    panchangam: Panchangam, *, lang: str = "te", purpose: str = "sandhya_pratah", name: str = "", gotra: str = ""
+) -> str:
+    return resolve_sankalpam(panchangam, lang=lang, purpose=purpose, name=name, gotra=gotra).text

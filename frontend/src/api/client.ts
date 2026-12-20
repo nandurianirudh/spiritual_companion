@@ -11,7 +11,7 @@
  * or to the bundled sample, and the header shows an offline badge (`offline.ts`).
  * The Sankalpam never falls back to a sample: the UI offers Retry or blanks.
  */
-import { markLive, markOffline, whenReconnected } from "./offline";
+import { markBundled, markLive, markOffline, whenReconnected } from "./offline";
 import { getCached, putCached, ritualInstant, validUntil } from "./panchangamCache";
 import type { components } from "./schema";
 import gotrasSample from "./sample-gotras.json";
@@ -70,7 +70,7 @@ export async function request<T>(path: string, isValid: (b: unknown) => b is T, 
   let res: Response;
   try {
     res = await fetchImpl(`${API_URL}${path}`, {
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      signal: signal ? anySignal(signal, timeout) : timeout,
       headers: { Accept: "application/json" },
     });
   } catch (e) {
@@ -89,6 +89,23 @@ export async function request<T>(path: string, isValid: (b: unknown) => b is T, 
   if (res.status === 429) return { kind: "rate_limited" };
   if (!res.ok || !isValid(body)) return { kind: "unavailable", status: res.status };
   return { kind: "ok", data: body, offline: res.headers.get(OFFLINE_HEADER) === "1" };
+}
+
+/**
+ * Either signal aborts the request. `AbortSignal.any` needs Safari 17.4+, so older iPhones
+ * get a small fallback instead of every request failing (audit item 15).
+ */
+export function anySignal(a: AbortSignal, b: AbortSignal): AbortSignal {
+  if (typeof AbortSignal.any === "function") return AbortSignal.any([a, b]);
+  const c = new AbortController();
+  for (const s of [a, b]) {
+    if (s.aborted) {
+      c.abort(s.reason);
+      break;
+    }
+    s.addEventListener("abort", () => c.abort(s.reason), { once: true });
+  }
+  return c.signal;
 }
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null;
@@ -117,7 +134,10 @@ function cachedGet<T>(path: string, isValid: (b: unknown) => b is T, sample: () 
     }
     memo.delete(path);
     markOffline();
-    return sample();
+    return Promise.resolve(sample()).then((v) => {
+      if (v != null) markBundled(); // the copy that came with the app, not one saved on this device
+      return v;
+    });
   });
   memo.set(path, p);
   return p;
@@ -282,6 +302,17 @@ export function fetchGotras(fetchImpl?: typeof fetch): Promise<Gotra[]> {
 // ---- Achamanam, pranayamam, pooja, recitation texts ---------------------------------
 
 type PoojaSamples = Record<Lang, { upacharas: UpacharasResponse; shuddhi: ShuddhiResponse; waking: WakingResponse; patra: Record<"5" | "2", PatraResponse> }>;
+/** Loads the bundled copies (lazy chunks) once while online, so the service worker saves them. */
+export function warmSamples(): Promise<unknown> {
+  if (!navigator.onLine) return Promise.resolve();
+  const idle = (fn: () => void) => ("requestIdleCallback" in window ? window.requestIdleCallback(fn) : setTimeout(fn, 2000));
+  return new Promise<void>((done) =>
+    idle(() => {
+      void Promise.allSettled([poojaSamples(), yajnopavitaSamples(), import("./sample-sandhya.json")]).then(() => done());
+    }),
+  );
+}
+
 const poojaSamples = () => import("./sample-pooja.json").then((m) => m.default as unknown as PoojaSamples);
 
 /** Achamanam or Pranayamam with their guided steps. Null if neither the service nor a saved copy answers. */

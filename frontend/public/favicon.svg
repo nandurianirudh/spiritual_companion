@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#7a2e1d"/><path d="M32 14c-5 8-8 13-8 19a8 8 0 0 0 16 0c0-6-3-11-8-19z" fill="#f4a72c"/><rect x="18" y="44" width="28" height="5" rx="2.5" fill="#f4a72c"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<rect width="512" height="512" rx="113" fill="#FCF8EE"/>
+<circle cx="256.0" cy="256.0" r="220.2" fill="none" stroke="#7A2E1D" stroke-width="23.0"/>
+<circle cx="256.0" cy="256.0" r="174.1" fill="none" stroke="#7A2E1D" stroke-width="46.1"/>
+<circle cx="256.0" cy="256.0" r="174.1" fill="none" stroke="#C99A3E" stroke-width="35.8"/>
+<polygon points="256.0,220.16 273.41,166.02 256.0,99.84 238.59,166.02" fill="#C99A3E" stroke="#7A2E1D" stroke-width="4.1" stroke-linejoin="round"/>
+<polygon points="281.34,230.66 331.94,204.68 366.42,145.58 307.32,180.06" fill="#C99A3E" stroke="#7A2E1D" stroke-width="4.1" stroke-linejoin="round"/>
+<polygon points="291.84,256.0 345.98,273.41 412.16,256.0 345.98,238.59" fill="#C99A3E" stroke="#7A2E1D" stroke-width="4.1" stroke-linejoin="round"/>
+<polygon points="281.34,281.34 307.32,331.94 366.42,366.42 331.94,307.32" fill="#C99A3E" stroke="#7A2E1D" stroke-width="4.1" stroke-linejoin="round"/>
+<polygon points="256.0,291.84 238.59,345.98 256.0,412.16 273.41,345.98" fill="#C99A3E" stroke="#7A2E1D" stroke-width="4.1" stroke-linejoin="round"/>
+<polygon points="230.66,281.34 180.06,307.32 145.58,366.42 204.68,331.94" fill="#C99A3E" stroke="#7A2E1D" stroke-width="4.1" stroke-linejoin="round"/>
+<polygon points="220.16,256.0 166.02,238.59 99.84,256.0 166.02,273.41" fill="#C99A3E" stroke="#7A2E1D" stroke-width="4.1" stroke-linejoin="round"/>
+<polygon points="230.66,230.66 204.68,180.06 145.58,145.58 180.06,204.68" fill="#C99A3E" stroke="#7A2E1D" stroke-width="4.1" stroke-linejoin="round"/>
+<circle cx="256.0" cy="256.0" r="43.5" fill="#C99A3E" stroke="#7A2E1D" stroke-width="7.2"/>
+<circle cx="256.0" cy="256.0" r="17.9" fill="#7A2E1D"/>
+</svg>

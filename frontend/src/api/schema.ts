@@ -26,7 +26,7 @@ export interface paths {
         };
         /**
          * Generate a Sankalpam for a date, location, and ritual time
-         * @description Resolves the Panchangam (samvatsara/masa/tithi/nakshatra/yoga/karana/...) for the given date and location, at the given ritual time, and fills the fixed Sankalpam template with those values. Tithi/nakshatra/yoga/karana are each independently checked against the ritual time — see the field docs on `time` for details. Never cached; lat/lng are rounded to ~1 km before the provider is called.
+         * @description Resolves the Panchangam (samvatsara/masa/tithi/nakshatra/yoga/karana/...) for the given date and location, at the given ritual time, and fills the fixed Sankalpam template with those values. Tithi/nakshatra/yoga/karana are each independently checked against the ritual time; see the field docs on `time` for details. Never cached; lat/lng are rounded to ~1 km before the provider is called.
          */
         get: operations["sankalpam"];
         put?: never;
@@ -103,7 +103,7 @@ export interface paths {
         };
         /**
          * Get the fixed Achamanam text
-         * @description Returns the fixed Achamanam wording (source: book_Books_sandhyavandhanam.pdf pp.4-6) — no dynamic slots, nothing varies by request other than `lang`. `en` has mantra lines IAST-romanized and instruction lines translated to English.
+         * @description Returns the fixed Achamanam wording (source: book_Books_sandhyavandhanam.pdf pp.4-6); no dynamic slots, nothing varies by request other than `lang`. `en` has mantra lines IAST-romanized and instruction lines translated to English.
          */
         get: operations["achamanam"];
         put?: never;
@@ -123,7 +123,7 @@ export interface paths {
         };
         /**
          * Get the fixed Pranayamam text
-         * @description Returns the fixed Pranayamam wording (source: book_Books_sandhyavandhanam.pdf pp.6-7) — no dynamic slots, nothing varies by request other than `lang`. `en` has mantra lines IAST-romanized and instruction lines translated to English.
+         * @description Returns the fixed Pranayamam wording (source: book_Books_sandhyavandhanam.pdf pp.6-7); no dynamic slots, nothing varies by request other than `lang`. `en` has mantra lines IAST-romanized and instruction lines translated to English.
          */
         get: operations["pranayamam"];
         put?: never;
@@ -1224,7 +1224,7 @@ export interface operations {
     sankalpam: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
                 /** @description Practice the Sankalpam is for; sets the closing clause. */
                 purpose?: "sandhya_pratah" | "sandhya_madhyahnika" | "sandhya_sayam" | "yajnopavita" | "pooja";
@@ -1283,7 +1283,7 @@ export interface operations {
     panchangam: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
                 /** @description Ritual date, YYYY-MM-DD (1950-2100). Defaults to today's date in `tz`. */
                 date?: string | null;
@@ -1344,7 +1344,7 @@ export interface operations {
                 shakha?: string | null;
                 /** @description Person's name, as it appears before 'దాస శర్మాహం'/'dāsa śarmāhaṁ'. Defaults to the source example's, in `lang`. */
                 name?: string | null;
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
             };
             header?: never;
@@ -1405,7 +1405,7 @@ export interface operations {
     achamanam: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
             };
             header?: never;
@@ -1437,7 +1437,7 @@ export interface operations {
     pranayamam: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
             };
             header?: never;
@@ -1469,7 +1469,7 @@ export interface operations {
     practices: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
             };
             header?: never;
@@ -1501,7 +1501,7 @@ export interface operations {
     shuddhi: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
             };
             header?: never;
@@ -1533,7 +1533,7 @@ export interface operations {
     upacharas: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
             };
             header?: never;
@@ -1565,7 +1565,7 @@ export interface operations {
     texts: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
             };
             header?: never;
@@ -1597,7 +1597,7 @@ export interface operations {
     text: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
                 /** @description `short` or `long`. */
                 length?: "short" | "long";
@@ -1642,7 +1642,7 @@ export interface operations {
     patra: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
                 /** @description 5 or 2. */
                 count?: components["schemas"]["PatraCount"];
@@ -1676,7 +1676,7 @@ export interface operations {
     yajnopavita: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
             };
             header?: never;
@@ -1708,7 +1708,7 @@ export interface operations {
     gayatri: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
             };
             header?: never;
@@ -1740,7 +1740,7 @@ export interface operations {
     sandhya: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
                 /** @description Which sandhya. */
                 time?: "pratah" | "madhyahnika" | "sayam";
@@ -1776,7 +1776,7 @@ export interface operations {
     waking: {
         parameters: {
             query?: {
-                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way — not a translation, just a different script. */
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
                 lang?: "te" | "en";
             };
             header?: never;

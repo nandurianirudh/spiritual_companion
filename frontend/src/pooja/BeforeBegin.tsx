@@ -2,6 +2,7 @@ import type { Lang, Length } from "../api/client";
 import { useProfile } from "../profile/profile";
 import { PatraChoices } from "../patra/PatraSetup";
 import { t } from "../ui/i18n";
+import { Seg } from "../ui/Seg";
 
 /**
  * "Before you begin": recitation length (saved as the default); for the pooja also the
@@ -22,18 +23,16 @@ export function BeforeBegin({
   const setLength = (length: Length) => save({ ...profile, length });
   return (
     <div className="form" lang={tl}>
-      <div className="field">
-        <span className="label">{t(lang, "mode")}</span>
-        <div className="pill" role="group" aria-label={t(lang, "mode")}>
-          <button type="button" aria-pressed={profile.length === "short"} onClick={() => setLength("short")}>
-            {t(lang, "short")}
-          </button>
-          <button type="button" aria-pressed={profile.length === "long"} onClick={() => setLength("long")}>
-            {t(lang, "long")}
-          </button>
-        </div>
-        <p className="hint">{t(lang, kind === "pooja" ? "modeHint" : "sandhyaModeHint")}</p>
-      </div>
+      <Seg<Length>
+        label={t(lang, "mode")}
+        hint={t(lang, kind === "pooja" ? "modeHint" : "sandhyaModeHint")}
+        value={profile.length}
+        options={[
+          ["short", t(lang, "short")],
+          ["long", t(lang, "long")],
+        ]}
+        onChange={setLength}
+      />
       {kind === "pooja" && (
         <>
           <div className="field">

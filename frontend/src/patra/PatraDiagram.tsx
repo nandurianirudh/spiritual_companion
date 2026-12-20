@@ -99,7 +99,8 @@ export function PatraDiagram({
               </text>
               {/* With the Lord on your left the pratigraha is in the far row: name above it, clear of the arrows. */}
               <text className="pd-name" x={x} y={prati && seating === "left" ? y - r - 9 : y + r + (prati ? 17 : 13)} textAnchor="middle">
-                {v.name}
+                {/* "pratigraha" alone: the full "pratigraha pātra" ran past the plate (audit item 24). */}
+                {prati ? v.name.replace(/\s*(pātra|pātraṁ|పాత్ర|పాత్రం)$/u, "") : v.name}
               </text>
             </g>
           );

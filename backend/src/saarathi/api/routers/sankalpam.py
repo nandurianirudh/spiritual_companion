@@ -47,7 +47,7 @@ class PanchangamResponse(BaseModel):
         "Resolves the Panchangam (samvatsara/masa/tithi/nakshatra/yoga/karana/...) for the "
         "given date and location, at the given ritual time, and fills the fixed Sankalpam "
         "template with those values. Tithi/nakshatra/yoga/karana are each independently "
-        "checked against the ritual time — see the field docs on `time` for details. "
+        "checked against the ritual time; see the field docs on `time` for details. "
         "Never cached; lat/lng are rounded to ~1 km before the provider is called."
     ),
 )
@@ -59,7 +59,9 @@ def sankalpam(
     gotra: str = Query("", max_length=40, description="Performer's gotra (yajnopavita/pooja only)."),
 ) -> SankalpamResponse:
     panchangam = fetch(place, lang)
-    result = resolve_sankalpam(panchangam, lang=lang, purpose=purpose, name=name, gotra=gotra)
+    result = resolve_sankalpam(
+        panchangam, lang=lang, purpose=purpose, name=name, gotra=gotra, te_panchangam=_telugu_side(place, lang)
+    )
     return SankalpamResponse(
         sankalpam=result.text,
         slots=result.slots,
@@ -67,6 +69,17 @@ def sankalpam(
         location_default=place.location_default,
         panchangam=panchangam,
     )
+
+
+def _telugu_side(place: PlaceParams, lang: str) -> Panchangam | None:
+    """For an en Sankalpam, the Telugu Panchangam whose names it romanizes (cached like any
+    fetch). If that one call fails, the en text keeps the provider's English names."""
+    if lang != "en":
+        return None
+    try:
+        return fetch(place, "te")
+    except Exception:  # noqa: BLE001 - best effort; the en side already succeeded
+        return None
 
 
 @router.get(

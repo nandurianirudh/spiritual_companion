@@ -31,6 +31,7 @@ export function StepView({
   threads = 1,
   length = "short",
   onReading,
+  inFlow = false,
 }: {
   step: string;
   lang: Lang;
@@ -41,10 +42,12 @@ export function StepView({
   length?: Length;
   /** A recitation's full-screen reader is open (the flow turns swipe off). */
   onReading?: (reading: boolean) => void;
+  /** Inside a practice flow (choices already made on "Before you begin"). */
+  inFlow?: boolean;
 }) {
   switch (step) {
     case "patra":
-      return <PatraSetup lang={lang} />;
+      return <PatraSetup lang={lang} choices={!inFlow} />;
     case "shuddhi":
       return <ShuddhiView lang={lang} />;
     case "waking":

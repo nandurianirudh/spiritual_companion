@@ -14,8 +14,7 @@ router = APIRouter(tags=["Preparation"], responses=ERRORS_400)
     "/shuddhi",
     response_model=Shuddhi,
     summary="Get the Shuddhi (prokshana) steps",
-    description="అపవిత్రః పవిత్రో వా... then ఓం పుండరీకాక్షాయ నమః ×3 "
-    "(book_Books_sandhyavandhanam.pdf, ప్రోక్షణ).",
+    description="అపవిత్రః పవిత్రో వా... then ఓం పుండరీకాక్షాయ నమః ×3 (book_Books_sandhyavandhanam.pdf, ప్రోక్షణ).",
 )
 def shuddhi(lang: Lang = "te") -> Shuddhi:
     return build_shuddhi(lang=lang)

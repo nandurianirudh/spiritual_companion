@@ -28,6 +28,12 @@ jobs:
         run: uv run pytest -q
       - name: Lint (ruff)
         run: uv run ruff check src tests scripts
+      - name: Format (ruff)
+        run: uv run ruff format --check src tests scripts
+      - name: Known vulnerabilities (pip-audit)
+        run: |
+          uv export --no-hashes --no-dev --format requirements-txt -q > "$RUNNER_TEMP/req.txt"
+          uvx pip-audit -r "$RUNNER_TEMP/req.txt" --no-deps --disable-pip
       - name: Types (mypy)
         run: uv run mypy
 
@@ -47,6 +53,8 @@ jobs:
         with:
           enable-cache: true
       - run: npm ci
+      - name: Known vulnerabilities (npm audit)
+        run: npm audit --omit=dev --audit-level=high
       - name: Types
         run: npm run typecheck
       - name: Lint (ESLint)

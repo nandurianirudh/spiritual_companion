@@ -1,5 +1,6 @@
 import type { Lang, Panchangam } from "../api/client";
 import { tx } from "../ui/i18n";
+import { convertClock, zoneLabel } from "./places";
 
 function clock(iso: string | undefined, tz: string, lang: Lang): string | null {
   if (!iso) return null;
@@ -10,11 +11,11 @@ function clock(iso: string | undefined, tz: string, lang: Lang): string | null {
     weekday: "short",
     hour: "numeric",
     minute: "2-digit",
-  }).format(d);
+  }).format(d) + ` ${zoneLabel(tz)}`;
 }
 
-export function PanchangamDetails({ p, lang }: { p: Panchangam; lang: Lang }) {
-  const tz = p.location.timezone;
+/** Times show on the user's clock (`tz`, from Settings) with its label, e.g. "Sun 6:12 am IST". */
+export function PanchangamDetails({ p, lang, tz }: { p: Panchangam; lang: Lang; tz: string }) {
   const t = p.transitions ?? {};
 
   const changing = (anga: "tithi" | "nakshatra" | "yoga" | "karana") => {
@@ -45,12 +46,16 @@ export function PanchangamDetails({ p, lang }: { p: Panchangam; lang: Lang }) {
   const sunrise = clock(p.sunrise, tz, lang);
   const sunset = clock(p.sunset, tz, lang);
 
+  // The ritual moment comes back on the place's clock; show it on the user's.
+  const when = p.ritual_time ? convertClock(p.date, p.ritual_time, p.location.timezone, tz) : { date: p.date, time: "" };
+  const at = when.time ? `${when.time} ${zoneLabel(tz)}` : "";
+
   return (
     <details className="details" open lang={lang === "te" ? "te" : undefined}>
       <summary>
         {lang === "te"
-          ? `${p.location.city}, ${p.date}${p.ritual_time ? ` ${p.ritual_time}` : ""} పంచాంగం`
-          : `Panchangam for ${p.location.city}, ${p.date}${p.ritual_time ? ` at ${p.ritual_time}` : ""}`}
+          ? `${p.location.city}, ${when.date}${at ? ` ${at}` : ""} పంచాంగం`
+          : `Panchangam for ${p.location.city}, ${when.date}${at ? ` at ${at}` : ""}`}
       </summary>
       <dl className="grid">
         {rows.map((r) => (

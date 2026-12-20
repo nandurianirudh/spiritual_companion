@@ -29,6 +29,7 @@ _MUDRA = {
     "en": "Hold the nose with the right thumb and ring finger, folding the middle finger inward.",
 }
 
+
 class _Phase(TypedDict):
     phase: str
     open_nostril: str | None
@@ -75,16 +76,18 @@ _PHASES: tuple[_Phase, ...] = (
 
 def pranayamam_steps(lang: str) -> PranayamamSteps:
     i = 0 if lang == "te" else 1
-    return PranayamamSteps.model_validate({
-        "viniyoga": [{"mantra": v[i], "body_part": v[2]} for v in _VINIYOGA],
-        "mudra": _MUDRA[lang],
-        "phases": [
-            {
-                "phase": p["phase"],
-                "open_nostril": p["open_nostril"],
-                "instruction": p["instruction"][lang],
-                "lines": p["lines"][lang],
-            }
-            for p in _PHASES
-        ],
-    })
+    return PranayamamSteps.model_validate(
+        {
+            "viniyoga": [{"mantra": v[i], "body_part": v[2]} for v in _VINIYOGA],
+            "mudra": _MUDRA[lang],
+            "phases": [
+                {
+                    "phase": p["phase"],
+                    "open_nostril": p["open_nostril"],
+                    "instruction": p["instruction"][lang],
+                    "lines": p["lines"][lang],
+                }
+                for p in _PHASES
+            ],
+        }
+    )

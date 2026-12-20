@@ -5,7 +5,7 @@
  */
 import { useCallback, useSyncExternalStore } from "react";
 import type { Lang } from "../api/client";
-import { DEFAULT_PLACE, PLACES, type Place } from "../sankalpam/places";
+import { DEFAULT_PLACE, DEFAULT_TZ, PLACES, validTz, type Place } from "../sankalpam/places";
 
 export type Theme = "system" | "light" | "dark";
 export type Length = "short" | "long";
@@ -30,7 +30,14 @@ export interface Profile {
   patraGuide: boolean;
   /** Yajnopavitas worn (book p.43): 1 brahmachari, 2 grihastha, 3 with uttariya. */
   threads: Threads;
+  /** Time zone for every date and time on screen; India (IST) unless changed in Settings. */
+  tz: string;
+  /** "Use my location" in Profile: kept only here, used when placeId is HERE_ID. */
+  here?: { lat: number; lng: number; tz: string };
 }
+
+export const HERE_ID = "here";
+const isCoord = (n: unknown, max: number): n is number => typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= max;
 
 export type Threads = 1 | 2 | 3;
 
@@ -41,7 +48,7 @@ export const EMPTY_PROFILE: Profile = {
   name: "",
   gotra: "",
   placeId: DEFAULT_PLACE.id,
-  lang: "te",
+  lang: "en", // first visit opens in English (user decision 2026-12-19); a saved choice stays
   theme: "system",
   length: "short",
   ashtottaram: DEFAULT_ASHTOTTARAM,
@@ -49,17 +56,21 @@ export const EMPTY_PROFILE: Profile = {
   seating: "facing",
   patraGuide: true,
   threads: 2,
+  tz: DEFAULT_TZ,
 };
 
 export function parseProfile(raw: string | null): Profile {
   if (!raw) return EMPTY_PROFILE;
   try {
     const v = JSON.parse(raw) as Partial<Profile>;
+    const h = v.here;
+    const here = h && isCoord(h.lat, 90) && isCoord(h.lng, 180) && validTz(h.tz) ? { lat: h.lat, lng: h.lng, tz: h.tz } : undefined;
     return {
       name: typeof v.name === "string" ? v.name : "",
       gotra: typeof v.gotra === "string" ? v.gotra : "",
-      placeId: PLACES.some((p) => p.id === v.placeId) ? v.placeId! : DEFAULT_PLACE.id,
-      lang: v.lang === "en" ? "en" : "te",
+      placeId: PLACES.some((p) => p.id === v.placeId) || (v.placeId === HERE_ID && here) ? v.placeId! : DEFAULT_PLACE.id,
+      ...(here ? { here } : {}),
+      lang: v.lang === "te" ? "te" : "en",
       theme: v.theme === "light" || v.theme === "dark" ? v.theme : "system",
       length: v.length === "long" ? "long" : "short",
       ashtottaram: typeof v.ashtottaram === "string" && /^[a-z_]+$/.test(v.ashtottaram) ? v.ashtottaram : DEFAULT_ASHTOTTARAM,
@@ -67,6 +78,7 @@ export function parseProfile(raw: string | null): Profile {
       seating: v.seating === "left" ? "left" : "facing",
       patraGuide: v.patraGuide !== false,
       threads: v.threads === 1 || v.threads === 3 ? v.threads : 2,
+      tz: validTz(v.tz) ? v.tz : DEFAULT_TZ,
     };
   } catch {
     return EMPTY_PROFILE;
@@ -74,6 +86,7 @@ export function parseProfile(raw: string | null): Profile {
 }
 
 export function placeOf(p: Profile): Place {
+  if (p.placeId === HERE_ID && p.here) return { id: HERE_ID, city: "My location", te: "నా స్థానం", ...p.here };
   return PLACES.find((x) => x.id === p.placeId) ?? DEFAULT_PLACE;
 }
 

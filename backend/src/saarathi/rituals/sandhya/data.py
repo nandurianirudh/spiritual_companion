@@ -72,10 +72,7 @@ MARJANAM = [
 
 PRASHANA = {
     "pratah": [
-        M(
-            "సూర్యశ్చేత్యస్య మంత్రస్య నారాయణ ఋషిః, ప్రకృతి ఛందః, "
-            "సూర్య మామన్యు మన్యుపతయ రాత్రిర్దేవతాః, జలాభిమంత్రణే వినియోగః"
-        ),
+        M("సూర్యశ్చేత్యస్య మంత్రస్య నారాయణ ఋషిః, ప్రకృతి ఛందః, సూర్య మామన్యు మన్యుపతయ రాత్రిర్దేవతాః, జలాభిమంత్రణే వినియోగః"),
         I("అరచేతిలోకి నీటిని తీసుకొని", "Take water in your right palm."),
         M("ఓం సూర్యశ్చ మామన్యుశ్చ మన్యుపతయశ్చ"),
         M("మన్యుకృతేభ్యః, పాపేభ్యో రక్షన్తామ్ ।"),
@@ -226,14 +223,12 @@ JAPA_HANDS = {
 }
 JAPA_BEFORE = [
     I(
-        "రెండు చేతులను కలిపి, వ్రేళ్ళపై లెక్కించుటకై వస్త్రముతో మూసుకొని గాయత్రీ మంత్రమును జపించాలి. "
-        "యజ్ఞోపవీతమును పట్టుకొన నవసరము లేదు.",
+        "రెండు చేతులను కలిపి, వ్రేళ్ళపై లెక్కించుటకై వస్త్రముతో మూసుకొని గాయత్రీ మంత్రమును జపించాలి. యజ్ఞోపవీతమును పట్టుకొన నవసరము లేదు.",
         "Join both hands and cover them with a cloth to count on the fingers. "
         "There is no need to hold the yajnopavita.",
     ),
     I(
-        "సూర్య మండలమున పద్మాసీనుడు, సర్వాభరణ భూషితుడు, శంఖ చక్రాద్యాయుధ ధారియగు నారాయణుని "
-        "మనస్సున ధ్యానిస్తూ, సూర్యునకు అభిముఖుడై",
+        "సూర్య మండలమున పద్మాసీనుడు, సర్వాభరణ భూషితుడు, శంఖ చక్రాద్యాయుధ ధారియగు నారాయణుని మనస్సున ధ్యానిస్తూ, సూర్యునకు అభిముఖుడై",
         "Facing the sun, meditate on Narayana seated on a lotus in the sun's orb, adorned with "
         "every ornament, holding the conch, the discus and his other weapons.",
     ),
@@ -266,10 +261,7 @@ UPASTHANAM_HEAD = [
 UPASTHANAM = {
     "pratah": [
         [
-            M(
-                "అస్య మంత్రస్య విశ్వామిత్ర ఋషిః, ప్రథమన గాయత్రీ ఛందః, ద్వితీయ తృతీయా త్రిష్టుప్ఛందః, "
-                "మిత్రార్య పరమాత్మా దేవతా, ఉపస్థానే వినియోగః"
-            ),
+            M("అస్య మంత్రస్య విశ్వామిత్ర ఋషిః, ప్రథమన గాయత్రీ ఛందః, ద్వితీయ తృతీయా త్రిష్టుప్ఛందః, మిత్రార్య పరమాత్మా దేవతా, ఉపస్థానే వినియోగః"),
         ],
         [
             M("మిత్రస్య చర్షణీ ధృతశ్రవో దేవస్య సానసిమ్ ।"),
@@ -438,24 +430,24 @@ SAMARPANAM = [
 ]
 
 TITLES = {
-    "marjanam": ("మార్జనము", "Marjanam"),
+    "marjanam": ("మార్జనం", "Marjanam"),
     "prashana": ("జలాభిమంత్రణ", "Prashana (sipping water)"),
-    "achamanam": ("ఆచమనము", "Achamanam"),
-    "punar_marjanam": ("పునర్మార్జనము", "Punar marjanam"),
-    "pranayamam": ("ప్రాణాయామము", "Pranayamam"),
-    "arghya": ("అర్ఘ్య ప్రదానము", "Arghya pradanam"),
+    "achamanam": ("ఆచమనం", "Achamanam"),
+    "punar_marjanam": ("పునర్మార్జనం", "Punar marjanam"),
+    "pranayamam": ("ప్రాణాయామం", "Pranayamam"),
+    "arghya": ("అర్ఘ్య ప్రదానం", "Arghya pradanam"),
     "chaturtha_arghya": ("చతుర్థార్ఘ్యం", "Chaturtha arghya"),
-    "pradakshina": ("ప్రదక్షిణము", "Atma pradakshina"),
+    "pradakshina": ("ప్రదక్షిణం", "Atma pradakshina"),
     "tarpanam": ("తర్పణం", "Tarpanam"),
     "japa_viniyoga": ("ప్రాణాయామ వినియోగం", "Pranayamam viniyoga"),
     "avahana": ("గాయత్రీ ఆవాహన", "Gayatri avahana"),
-    "japa": ("గాయత్రీ జపము", "Gayatri japa"),
-    "upasthanam": ("ఉపస్థానము", "Upasthanam"),
+    "japa": ("గాయత్రీ జపం", "Gayatri japa"),
+    "upasthanam": ("ఉపస్థానం", "Upasthanam"),
     "dig_devata": ("దిగ్దేవతా నమస్కారం", "Dig devata namaskaram"),
     "pravara": ("ప్రవర", "Abhivadanam (pravara)"),
     "dig_namaskaram": ("దిఙ్నమస్కారం", "Dig namaskaram"),
-    "surya_vandanam": ("సూర్యవందనము", "Surya vandanam"),
-    "samarpanam": ("సమర్పణము", "Samarpanam"),
+    "surya_vandanam": ("సూర్యవందనం", "Surya vandanam"),
+    "samarpanam": ("సమర్పణం", "Samarpanam"),
 }
 
 # Book Q40: when the main time has passed, for the chaturtha arghya.

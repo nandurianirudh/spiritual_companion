@@ -7,6 +7,7 @@ from saarathi.rituals.sandhya.rules import build_sandhya as _build_sandhya
 def build_sandhya(*a, **k):
     return _build_sandhya(*a, **k).model_dump()
 
+
 client = TestClient(app)
 TIMES = ("pratah", "madhyahnika", "sayam")
 

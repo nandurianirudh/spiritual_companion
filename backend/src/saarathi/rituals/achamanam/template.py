@@ -44,11 +44,11 @@ ACHAMANAM_TEMPLATE_EN = (
     "Achamanam\n"
     "Take water in the right palm cupped like a cow's ear, and drink it while chanting each name.\n"
     "First time:\n"
-    '"ōṁ acyutāya namaḥ" — drink the water.\n'
+    '"ōṁ acyutāya namaḥ", then drink the water.\n'
     "Second time:\n"
-    '"ōṁ anantāya namaḥ" — drink the water.\n'
+    '"ōṁ anantāya namaḥ", then drink the water.\n'
     "Third time:\n"
-    '"ōṁ gōvindāya namaḥ" — drink the water.\n'
+    '"ōṁ gōvindāya namaḥ", then drink the water.\n'
     "ōṁ kēśavāya namaḥ - touch the right side of the lips with the index and thumb.\n"
     "ōṁ nārāyaṇāya namaḥ - the same, on the left side.\n"
     "ōṁ mādhavāya namaḥ - touch the right eye with the thumb and ring finger.\n"

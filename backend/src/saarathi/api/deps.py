@@ -13,7 +13,7 @@ Lang = Annotated[
     LangValue,
     Query(
         description="Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording "
-        "either way — not a translation, just a different script.",
+        "either way: not a translation, just a different script.",
         examples=["te"],
     ),
 ]
