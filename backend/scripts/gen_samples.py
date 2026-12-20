@@ -48,7 +48,8 @@ def _fixture_day(date: str, *_: object) -> dict[str, Any]:
 def _sankalpam(lang: str) -> dict[str, Any]:
     with mock.patch.object(pc, "_fetch_day", _fixture_day):
         p = pc.get_panchangam("2026-08-29", 17.385, 78.486, city="Hyderabad", lang=lang, ritual_time="06:00")
-    r = resolve_sankalpam(p, lang=lang)
+        te = pc.get_panchangam("2026-08-29", 17.385, 78.486, city="Hyderabad", lang="te", ritual_time="06:00")
+    r = resolve_sankalpam(p, lang=lang, te_panchangam=te)
     return {
         "sankalpam": r.text,
         "slots": r.slots,

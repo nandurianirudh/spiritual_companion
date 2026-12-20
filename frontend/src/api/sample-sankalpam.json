@@ -65,16 +65,16 @@
     }
   },
   "en": {
-    "sankalpam": "śrī govinda! govinda! govinda! śrī mahāviṣṇōrājñayā pravartamānasya adya brahmaṇaḥ dvitīya parārdhe śrī śvētavarāha kalpē vaivasvata manvantarē, kaliyugē, prathamapādē, jambūdvīpē, bharatavarṣē, bharatakhaṇḍē, mērōrdakṣiṇa digbhāgē, śrīraṅgasya uttara dikpradēśē, kṛṣṇāgōdāvaryōrmadhyadēśē, bhagavat bhāgavatācārya sannidhau, asmin vartamāna vyāvahārika cāndramāna prabhavādi ṣaṣṭi saṁvatsarāṇāṁ madhyē Parabhava saṁvatsarē dakṣiṇāyanē Sharada ṛtau Shravana māsē Krishna pakṣē Pratipada tithau manda vāsarē Purva Bhadrapada nakṣatrē śubhayōgē śubhakaraṇē ēvaṁguṇa viśēṣaṇa viśiṣṭāyāṁ asyāṁ śubha tithau, bhagavadbhāgavatācārya kaiṅkaryarūpēṇa prātaḥ sandhyāvandanaṁ kariṣyē.",
+    "sankalpam": "śrī govinda! govinda! govinda! śrī mahāviṣṇōrājñayā pravartamānasya adya brahmaṇaḥ dvitīya parārdhe śrī śvētavarāha kalpē vaivasvata manvantarē, kaliyugē, prathamapādē, jambūdvīpē, bharatavarṣē, bharatakhaṇḍē, mērōrdakṣiṇa digbhāgē, śrīraṅgasya uttara dikpradēśē, kṛṣṇāgōdāvaryōrmadhyadēśē, bhagavat bhāgavatācārya sannidhau, asmin vartamāna vyāvahārika cāndramāna prabhavādi ṣaṣṭi saṁvatsarāṇāṁ madhyē parābhava saṁvatsarē dakṣiṇāyanē śarad ṛtau śrāvaṇa māsē kṛṣṇa pakṣē pāḍyami tithau manda vāsarē pūrvabhādra nakṣatrē śubhayōgē śubhakaraṇē ēvaṁguṇa viśēṣaṇa viśiṣṭāyāṁ asyāṁ śubha tithau, bhagavadbhāgavatācārya kaiṅkaryarūpēṇa prātaḥ sandhyāvandanaṁ kariṣyē.",
     "slots": {
-      "samvatsara": "Parabhava",
+      "samvatsara": "parābhava",
       "ayana": "dakṣiṇāyanē",
-      "ritu": "Sharada",
-      "masa": "Shravana",
-      "paksha": "Krishna",
-      "tithi": "Pratipada",
+      "ritu": "śarad",
+      "masa": "śrāvaṇa",
+      "paksha": "kṛṣṇa",
+      "tithi": "pāḍyami",
       "vara": "manda",
-      "nakshatra": "Purva Bhadrapada"
+      "nakshatra": "pūrvabhādra"
     },
     "desha": {
       "region_id": "hyderabad",

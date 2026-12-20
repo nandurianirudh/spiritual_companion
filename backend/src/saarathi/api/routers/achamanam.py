@@ -16,7 +16,7 @@ router = APIRouter(tags=["Preparation"], responses=ERRORS_400)
     summary="Get the fixed Achamanam text",
     description=(
         "Returns the fixed Achamanam wording (source: "
-        "book_Books_sandhyavandhanam.pdf pp.4-6) — no dynamic slots, "
+        "book_Books_sandhyavandhanam.pdf pp.4-6); no dynamic slots, "
         "nothing varies by request other than `lang`. `en` has mantra lines "
         "IAST-romanized and instruction lines translated to English."
     ),

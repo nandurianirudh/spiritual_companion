@@ -16,7 +16,7 @@ router = APIRouter(tags=["Preparation"], responses=ERRORS_400)
     summary="Get the fixed Pranayamam text",
     description=(
         "Returns the fixed Pranayamam wording (source: "
-        "book_Books_sandhyavandhanam.pdf pp.6-7) — no dynamic slots, "
+        "book_Books_sandhyavandhanam.pdf pp.6-7); no dynamic slots, "
         "nothing varies by request other than `lang`. `en` has mantra lines "
         "IAST-romanized and instruction lines translated to English."
     ),

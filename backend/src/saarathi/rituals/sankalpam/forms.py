@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 
+from saarathi.core.translit import te_to_iast
 from saarathi.panchangam.schema import Panchangam
 
 # Customary weekday stems (book p.94), keyed by every provider spelling seen
@@ -89,3 +90,25 @@ def slot_forms(p: Panchangam, lang: str) -> dict[str, str]:
         "vara": vara_form(p.vara, lang),
         "nakshatra": _strip(p.nakshatra, "నక్షత్రం", "నక్షత్రము", "nakshatram", "nakshatra"),
     }
+
+
+# The provider's English side gives plain names ("Sharada", "Krishna", "Purva Bhadrapada").
+# The `en` script is IAST of the Telugu recitation everywhere else, so the en Sankalpam takes
+# these slots from the Telugu Panchangam, romanized (audit item 12, approved 2026-12-19).
+_FROM_TELUGU = ("samvatsara", "ritu", "masa", "paksha", "tithi", "nakshatra")
+_NASAL = {"kg": "ṅ", "cj": "ñ", "ṭḍ": "ṇ", "td": "n", "pb": "m"}
+
+
+def _iast(te: str) -> str:
+    """IAST for a slot word, with ṛ for r̥ and the class nasal for ṁ before a stop (manda, not maṁda)."""
+    out = te_to_iast(te).replace("r̥", "ṛ").replace("l̥", "ḷ")
+    for stops, nasal in _NASAL.items():
+        out = re.sub(rf"ṁ(?=[{stops}])", nasal, out)
+    return out
+
+
+def iast_slot_forms(te_panchangam: Panchangam) -> dict[str, str]:
+    """English slots romanized from the Telugu Panchangam; ayana and vara use the en tables."""
+    te = slot_forms(te_panchangam, "te")
+    en = slot_forms(te_panchangam, "en")
+    return {k: (_iast(te[k]) if k in _FROM_TELUGU else en[k]) for k in te}
