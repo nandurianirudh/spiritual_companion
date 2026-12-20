@@ -54,7 +54,7 @@ export function TodayScreen() {
   // the practices. The welcome line and the profile prompt follow the practices.
   return (
     <main className="screen home-screen">
-      <h1 className="brand-head home">
+      <h1 className="brand-head brand-home">
         <Lockup title={tx(lang, "సారథి", "Saarathi")} />
       </h1>
       <RightNow lang={lang} place={place} tz={profile.tz} />
