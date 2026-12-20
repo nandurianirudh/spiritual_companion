@@ -1,0 +1,160 @@
+{
+ "version": {
+  "en": "Version 1.0 · Effective from 20 December 2026",
+  "te": "వెర్షన్ 1.0 · 20 డిసెంబర్ 2026 నుండి అమలులో"
+ },
+ "en": {
+  "title": "Terms and Privacy",
+  "short": "In short: Saarathi is a free personal project. It keeps your details on your own device, asks for no account and does not track you. The steps and texts are shared in good faith, without any claim of complete knowledge. Your acharya and family tradition come first.",
+  "blocks": [
+   {
+    "heading": "1. About this site",
+    "paras": [
+     "Saarathi is a personal project by Nanduri VPS Anirudh (also known as Anirudh Nanduri or Nanduri Anirudh). I built it for my own daily practice, to make Sandhyavandanam, the Sankalpam and pooja easier to follow step by step. I share it freely in case it helps others too."
+    ]
+   },
+   {
+    "heading": "2. No claim of complete knowledge",
+    "paras": [
+     "I do not claim complete or final knowledge of these practices. The steps and texts follow the books and teachers I learned from, and they may contain mistakes or differ from your family's tradition. Where your acharya or family tradition says otherwise, please follow them. The site is a guide for practice, not religious or professional advice."
+    ]
+   },
+   {
+    "heading": "3. Sources and credits",
+    "paras": [
+     "The texts come from the books named in the app and in the FAQ (Sandhyavandanam by Jeeyar Educational Trust, Sripati Stutimala and Nityanusthanam), used for personal, non-commercial study. All credit for those texts belongs to their authors and publishers. If you hold rights in any of them and would like something changed or removed, please message me on LinkedIn and I will act on it promptly."
+    ]
+   },
+   {
+    "heading": "4. Translations",
+    "paras": [
+     "Some content, such as the English version of the book's questions and answers, is translated from Telugu with the help of AI and checked against the original. Where a translation and the Telugu differ, the Telugu is correct."
+    ]
+   },
+   {
+    "heading": "5. Suggestions and corrections",
+    "paras": [
+     "If you see something that should be changed, please reach out to me on LinkedIn. I read every suggestion and update the site, so that all of us benefit."
+    ]
+   },
+   {
+    "heading": "6. Using the site",
+    "list": [
+     "The site is free and for personal, non-commercial use.",
+     "It is offered as it is, with no promise that it is complete, correct or always available.",
+     "I am not responsible for any loss or harm that comes from using it.",
+     "The site's own drawings, layout and code belong to me. You are welcome to read and use the site, but please don't copy or republish its content without my written permission."
+    ]
+   },
+   {
+    "heading": "7. Outside services",
+    "list": [
+     "Hosting: the site runs on Vercel. Vercel's own privacy policy covers the technical records it keeps.",
+     "Panchangam: dates, tithi and other details come from TeluguPanchangam.app and may sometimes be wrong or late.",
+     "Links to LinkedIn and other sites are governed by those sites' own terms."
+    ]
+   },
+   {
+    "heading": "8. Privacy",
+    "list": [
+     "No account, no sign-in, no ads, no tracking and no cookies.",
+     "Your name, gotra, place and settings are saved only in your own browser on this device.",
+     "To build a Sankalpam, the site sends your name, gotra, date, time and place to its own server. The server uses them to write the Sankalpam and does not save them. Like most websites, the hosting service may briefly keep technical request records.",
+     "To fetch the Panchangam, only the date, place and time zone are sent to TeluguPanchangam.app. Your name and gotra are never sent there.",
+     "The site saves copies of its pages on your device so it can open without internet.",
+     "I am not responsible for any leak or misuse of data caused by the hosting service, the Panchangam provider, your device or your browser."
+    ]
+   },
+   {
+    "heading": "9. Your choices",
+    "list": [
+     "You can change or clear your name, gotra and place at any time in You > Profile.",
+     "To remove everything the site saved on this device, clear this site's data in your browser settings."
+    ]
+   },
+   {
+    "heading": "10. Changes",
+    "paras": [
+     "I may update these terms as the site grows. The version and date at the top show the latest one, and earlier versions are listed in the site's change log."
+    ]
+   }
+  ]
+ },
+ "te": {
+  "title": "నిబంధనలు, గోప్యత",
+  "short": "క్లుప్తంగా: సారథి ఒక ఉచిత వ్యక్తిగత ప్రాజెక్టు. మీ వివరాలు మీ పరికరంలోనే ఉంటాయి; ఖాతా అడగదు, మిమ్మల్ని ట్రాక్ చేయదు. అడుగులు, పాఠాలు సదుద్దేశంతో పంచుకుంటున్నాం, సంపూర్ణ జ్ఞానం ఉందని చెప్పడం లేదు. మీ ఆచార్యులు, కుటుంబ సంప్రదాయమే ముందు.",
+  "blocks": [
+   {
+    "heading": "1. ఈ సైట్ గురించి",
+    "paras": [
+     "సారథి నండూరి వి. పి. ఎస్. అనిరుధ్ (అనిరుధ్ నండూరి, నండూరి అనిరుధ్ అని కూడా) వ్యక్తిగత ప్రాజెక్టు. సంధ్యావందనం, సంకల్పం, పూజ అడుగడుగునా సులభంగా అనుసరించడానికి నా సొంత నిత్యానుష్ఠానం కోసం దీన్ని నిర్మించాను. ఇతరులకూ ఉపయోగపడుతుందని ఉచితంగా పంచుకుంటున్నాను."
+    ]
+   },
+   {
+    "heading": "2. సంపూర్ణ జ్ఞానం ఉందని చెప్పడం లేదు",
+    "paras": [
+     "ఈ ఆచారాలపై నాకు సంపూర్ణమైన లేదా అంతిమమైన జ్ఞానం ఉందని నేను చెప్పడం లేదు. అడుగులు, పాఠాలు నేను నేర్చుకున్న పుస్తకాలు, గురువులను అనుసరిస్తాయి; వాటిలో పొరపాట్లు ఉండవచ్చు, మీ కుటుంబ సంప్రదాయానికి భిన్నంగా ఉండవచ్చు. మీ ఆచార్యులు లేదా కుటుంబ సంప్రదాయం వేరేగా చెబితే వారినే అనుసరించండి. ఈ సైట్ ఆచరణకు ఒక మార్గదర్శి మాత్రమే, మత లేదా వృత్తిపరమైన సలహా కాదు."
+    ]
+   },
+   {
+    "heading": "3. మూలాలు, కృతజ్ఞతలు",
+    "paras": [
+     "పాఠాలు యాప్‌లో, FAQలో పేర్కొన్న పుస్తకాల నుండి (జీయర్ ఎడ్యుకేషనల్ ట్రస్ట్ వారి సంధ్యావందనం, శ్రీపతి స్తుతిమాల, నిత్యానుష్ఠానం), వ్యక్తిగత, వాణిజ్యేతర అధ్యయనం కోసం. ఆ పాఠాల శ్రేయస్సు అంతా వాటి రచయితలు, ప్రచురణకర్తలదే. వాటిలో దేనిపైనైనా మీకు హక్కులుండి ఏదైనా మార్చాలన్నా తీసివేయాలన్నా లింక్డ్‌ఇన్‌లో నాకు సందేశం పంపండి; వెంటనే చర్య తీసుకుంటాను."
+    ]
+   },
+   {
+    "heading": "4. అనువాదాలు",
+    "paras": [
+     "పుస్తకంలోని ప్రశ్నోత్తరాల ఇంగ్లీషు రూపం వంటి కొంత భాగం ఏఐ సహాయంతో తెలుగు నుండి అనువదించి, మూలంతో సరిచూసినది. అనువాదానికి, తెలుగుకు తేడా ఉంటే తెలుగే సరైనది."
+    ]
+   },
+   {
+    "heading": "5. సూచనలు, సవరణలు",
+    "paras": [
+     "ఏదైనా మార్చాలని అనిపిస్తే లింక్డ్‌ఇన్‌లో నన్ను సంప్రదించండి. ప్రతి సూచనా చదివి, అందరికీ ఉపయోగపడేలా సైట్‌ను సవరిస్తాను."
+    ]
+   },
+   {
+    "heading": "6. సైట్ వాడకం",
+    "list": [
+     "ఈ సైట్ ఉచితం; వ్యక్తిగత, వాణిజ్యేతర వాడకానికి మాత్రమే.",
+     "ఇది ఉన్నది ఉన్నట్లుగా అందిస్తున్నాం; సంపూర్ణంగా, సరిగ్గా, ఎప్పుడూ అందుబాటులో ఉంటుందని హామీ లేదు.",
+     "దీని వాడకం వల్ల కలిగే ఏ నష్టానికీ, హానికీ నేను బాధ్యుడిని కాను.",
+     "సైట్‌లోని సొంత చిత్రాలు, రూపకల్పన, కోడ్ నావి. సైట్‌ను చదవడానికి, వాడడానికి స్వాగతం, కానీ నా లిఖిత అనుమతి లేకుండా దీని విషయాన్ని కాపీ చేయవద్దు, తిరిగి ప్రచురించవద్దు."
+    ]
+   },
+   {
+    "heading": "7. బయటి సేవలు",
+    "list": [
+     "హోస్టింగ్: సైట్ వెర్సెల్ (Vercel) మీద నడుస్తుంది. అది ఉంచే సాంకేతిక రికార్డులకు వెర్సెల్ సొంత గోప్యతా విధానం వర్తిస్తుంది.",
+     "పంచాంగం: తేదీలు, తిథి వంటి వివరాలు TeluguPanchangam.app నుండి వస్తాయి; అవి కొన్నిసార్లు తప్పుగా లేదా ఆలస్యంగా ఉండవచ్చు.",
+     "లింక్డ్‌ఇన్, ఇతర సైట్ల లింకులకు ఆయా సైట్ల సొంత నిబంధనలు వర్తిస్తాయి."
+    ]
+   },
+   {
+    "heading": "8. గోప్యత",
+    "list": [
+     "ఖాతా లేదు, సైన్-ఇన్ లేదు, ప్రకటనలు లేవు, ట్రాకింగ్ లేదు, కుకీలు లేవు.",
+     "మీ పేరు, గోత్రం, ప్రదేశం, అమరికలు ఈ పరికరంలోని మీ బ్రౌజర్‌లో మాత్రమే భద్రపరుస్తాం.",
+     "సంకల్పం తయారీకి మీ పేరు, గోత్రం, తేదీ, సమయం, ప్రదేశం సైట్ సొంత సర్వర్‌కు పంపుతాం. సర్వర్ వాటితో సంకల్పం రాసి, వాటిని భద్రపరచదు. చాలా వెబ్‌సైట్ల లాగే, హోస్టింగ్ సేవ సాంకేతిక రికార్డులను కొద్దికాలం ఉంచవచ్చు.",
+     "పంచాంగం కోసం తేదీ, ప్రదేశం, సమయ మండలం మాత్రమే TeluguPanchangam.appకు పంపుతాం. మీ పేరు, గోత్రం అక్కడికి ఎప్పుడూ పంపము.",
+     "ఇంటర్నెట్ లేకపోయినా తెరుచుకునేలా సైట్ తన పేజీల ప్రతులను మీ పరికరంలో భద్రపరుస్తుంది.",
+     "హోస్టింగ్ సేవ, పంచాంగం అందించేవారు, మీ పరికరం లేదా బ్రౌజర్ వల్ల సమాచారం బయటపడినా, దుర్వినియోగమైనా నేను బాధ్యుడిని కాను."
+    ]
+   },
+   {
+    "heading": "9. మీ ఎంపికలు",
+    "list": [
+     "మీ పేరు, గోత్రం, ప్రదేశం ఎప్పుడైనా మీరు > వివరాలులో మార్చవచ్చు లేదా తీసివేయవచ్చు.",
+     "ఈ పరికరంలో సైట్ భద్రపరిచినవన్నీ తీసివేయాలంటే, మీ బ్రౌజర్ అమరికలలో ఈ సైట్ డేటాను తుడిచివేయండి."
+    ]
+   },
+   {
+    "heading": "10. మార్పులు",
+    "paras": [
+     "సైట్ పెరిగే కొద్దీ ఈ నిబంధనలను మార్చవచ్చు. పైన ఉన్న వెర్షన్, తేదీ తాజాదాన్ని చూపుతాయి; పాత వెర్షన్లు సైట్ మార్పుల జాబితా (చేంజ్ లాగ్)లో ఉంటాయి."
+    ]
+   }
+  ]
+ }
+}

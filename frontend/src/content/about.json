@@ -1,0 +1,108 @@
+{
+ "te": {
+  "title": "ఈ యాప్ గురించి",
+  "sections": [
+   {
+    "heading": "సారథి గురించి",
+    "paras": [
+     "మన మూలాలకు దగ్గరగా ఉండాలనుకునే నేటి తరం కోసం సారథి. సంధ్యావందనం, యజ్ఞోపవీత ధారణ, షోడశోపచార పూజ వంటి నిత్యకర్మలకు సాధారణంగా ఎన్నో పుస్తకాలు, వాటిలో పేజీలు తిప్పడం తప్పదు.",
+     "సారథి ప్రతి కర్మనూ క్రమంగా, ఒకే చోట, తెలుగులో లేదా ఇంగ్లీషులో చూపిస్తుంది. మీ సంకల్పం ఈరోజు పంచాంగంతో, మీ ప్రదేశానికి తగినట్లు సిద్ధంగా ఉంటుంది.",
+     "సారథి అంటే రథాన్ని నడిపేవాడు. మీ నిత్యానుష్ఠానంలో ఈ యాప్ మీకు అలాంటి స్థిరమైన తోడుగా, అడుగడుగునా దారి చూపాలని మా ఆశ."
+    ]
+   },
+   {
+    "heading": "ఎందుకు చేశాను",
+    "paras": [
+     "మన నిత్యకర్మలు నేర్చుకుని చేయాలనుకున్నప్పుడు నాకు దారి తెలియలేదు. పుస్తకాలు చాలా ఉన్నాయి, కొన్ని చదవడమే కష్టం, అన్నిటినీ కలిపి అర్థం చేసుకోవడం ఇంకా కష్టం. ఒక ట్రస్ట్ వారి వీడియోలతో విధానం కొంత అర్థమైంది, కానీ వీడియో వేగం దానిది, నాది కాదు. ఒక్క కర్మ కోసం పుస్తకంలో 12వ పేజీ నుండి 36, 74కి వెళ్ళి మళ్ళీ 13కి రావాల్సి వచ్చేది.",
+     "ప్రతి కర్మనూ క్రమంగా, నా వేగంతో చూపించే ఒకే మార్గదర్శి కావాలనిపించింది. ఉద్యోగంలో రోజూ జెనరేటివ్ ఏఐ వాడుతున్నా, నా సొంత జీవితాన్ని మెరుగుపరిచే పనికి ఎప్పుడూ వాడలేదు. ఈ ఆలోచనపై ఒక నెల ఆలోచించి, తర్వాత నిర్మించడం మొదలుపెట్టాను. దాని ఫలితమే సారథి, ఇది ఇంకా ఎదుగుతూనే ఉంది.",
+     "మీరూ ఇలాంటిది చేయాలనుకుంటే తప్పక చేయండి. సూచనలు లేదా సవరణలు ఉంటే నాకు తెలియజేయండి."
+    ]
+   },
+   {
+    "heading": "ఎలా వాడాలి",
+    "list": [
+     [
+      "నిత్యకర్మలు",
+      "ఈరోజు పేజీలో సంధ్యావందనం, యజ్ఞోపవీత ధారణ లేదా షోడశోపచార పూజను తెరిచి, అడుగడుగునా అనుసరించండి. \"తరువాత\" నొక్కితే తరువాతి అడుగుకు వెళ్తుంది; అడుగుల జాబితాతో ఏ అడుగుకైనా నేరుగా వెళ్ళవచ్చు."
+     ],
+     [
+      "మీ సంకల్పం",
+      "మీ పేరు, గోత్రం, ప్రదేశం ఒక్కసారి మీరు > వివరాలులో ఇవ్వండి. తర్వాత ప్రతి సంకల్పం మీ తేదీ, సమయం, ప్రదేశానికి తగిన పంచాంగంతో సిద్ధమవుతుంది."
+     ],
+     [
+      "గ్రంథాలయం",
+      "ప్రతి భాగం, ప్రతి పాఠం విడిగా, ఉదాహరణకు ఆచమనం లేదా పురుష సూక్తం; ఏ తేదీ, సమయం, ప్రదేశానికైనా సంకల్పం కూడా."
+     ],
+     [
+      "అమరికలు",
+      "తెలుగు లేదా ఇంగ్లీషు లిపి, సంక్షిప్త లేదా పూర్తి పాఠం, అక్షరాల పరిమాణం, లేత లేదా ముదురు రూపం, పూజా పాత్రలు, మీ సమయ మండలం (మీరు మార్చకపోతే భారత కాలమానం, IST)."
+     ],
+     [
+      "ఇంటర్నెట్ లేకుండా",
+      "సారథిని ఒకసారి తెరిచిన తర్వాత ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది. దీన్ని మీ ఫోన్ హోమ్ స్క్రీన్‌పై యాప్‌లా కూడా పెట్టుకోవచ్చు."
+     ],
+     [
+      "ప్రశ్నలు",
+      "తరచుగా అడిగే ప్రశ్నలకు సమాధానాలు తరచుగా అడిగే ప్రశ్నలు పేజీలో ఉన్నాయి; వాటిలో చాలావరకు జీయర్ ఎడ్యుకేషనల్ ట్రస్ట్ వారి సంధ్యావందనం పుస్తకం నుండి."
+     ]
+    ]
+   }
+  ],
+  "review": "పాఠాలు ఇంకా పండితుల పరిశీలనలో ఉన్నాయి. సందేహం ఉంటే మీ ఆచార్యులను అనుసరించండి.",
+  "privacy": "మీ పేరు, గోత్రం ఈ పరికరంలోనే ఉంటాయి; సంకల్పం తయారీకి తప్ప ఎక్కడికీ పంపబడవు.",
+  "madeBy": "రూపకర్త: నండూరి వి. పి. ఎస్. అనిరుధ్. మరిన్ని వివరాలు తరచుగా అడిగే ప్రశ్నలు పేజీలో."
+ },
+ "en": {
+  "title": "About",
+  "sections": [
+   {
+    "heading": "About Saarathi",
+    "paras": [
+     "Saarathi is for anyone today who wants to stay close to their roots. Daily rites like Sandhyavandanam, Yajnopavita dharana and Shodashopachara pooja usually mean carrying several books and flipping between them.",
+     "Saarathi brings each rite into one guided flow, in order, in Telugu or English, with your Sankalpam filled in from today's panchangam for where you are.",
+     "A saarathi is a charioteer. We hope this app is yours: a steady guide that helps you keep up your rituals, one step at a time."
+    ]
+   },
+   {
+    "heading": "Why I built it",
+    "paras": [
+     "When I set out to learn our daily rituals, I felt lost. There were many books, some hard to read, and putting the pieces together was harder still. A few videos from a trust helped me see how it all flows, but a video keeps its own pace, not mine. And one practice meant flipping from page 12 to 36 to 74 and back to 13.",
+     "I wanted one guide that takes me through each rite in order, at my own pace. I use GenAI every day at work but had never used it for something that made my own life better. So I thought about the idea for a month, then started building. Saarathi is the result, and it's still growing.",
+     "If you'd like to build something similar, please do. And if you have suggestions or corrections, I'd love to hear from you."
+    ]
+   },
+   {
+    "heading": "How to use it",
+    "list": [
+     [
+      "Practices",
+      "On Today, open Sandhyavandanam, Yajnopavita dharana or Shodashopachara pooja and follow it step by step. Next takes you to the next step, and the step list lets you jump to any step."
+     ],
+     [
+      "Your Sankalpam",
+      "Enter your name, gotra and place once in You > Profile. Every Sankalpam is then filled in with the panchangam for your date, time and place."
+     ],
+     [
+      "Library",
+      "Every part and recitation on its own, like Achamanam or Purusha suktam, and a Sankalpam for any date, time and place."
+     ],
+     [
+      "Settings",
+      "Telugu or English, short or long recitations, text size, light or dark, pooja vessels, and your time zone (India Standard Time unless you change it)."
+     ],
+     [
+      "Without internet",
+      "Once you have opened Saarathi, it keeps working offline. You can also add it to your phone's home screen like an app."
+     ],
+     [
+      "Questions",
+      "The FAQ answers common questions, most of them from the Sandhyavandanam book by Jeeyar Educational Trust."
+     ]
+    ]
+   }
+  ],
+  "review": "The texts are still awaiting a priest's review. When in doubt, follow your acharya.",
+  "privacy": "Your name and gotra stay on this device and are sent only to build your Sankalpam.",
+  "madeBy": "Made by Nanduri VPS Anirudh. More in the FAQ."
+ }
+}

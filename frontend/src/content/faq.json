@@ -1,0 +1,1097 @@
+{
+ "source": {
+  "en": "From the book Sandhyavandanam (Krishna Yajurveda), published by Jeeyar Educational Trust (JET), Sitanagaram, August 2001, with the blessings of Sri Sri Sri Tridandi Chinna Srimannarayana Ramanuja Jeeyar Swamiji. Page numbers are the book's.",
+  "te": "కృష్ణ యజుర్వేద సంధ్యావందనము. శ్రీశ్రీశ్రీ త్రిదండి చిన్న శ్రీమన్నారాయణ రామానుజ జీయరు స్వామివారి మంగళాశాసనములతో. ప్రచురణ: పరిశోధనాలయము, జీయర్ ఎడ్యుకేషనల్ ట్రస్ట్, సీతానగరం. 2001, ఆగష్టు."
+ },
+ "aiNote": "These questions and answers come from the Telugu Sandhyavandanam book. The English is a translation made with AI and checked against the Telugu. Where the two differ, the Telugu original is correct. Switch to Telugu to read the original.",
+ "sections": [
+  {
+   "id": "app",
+   "title": {
+    "te": "సారథి గురించి",
+    "en": "About Saarathi"
+   },
+   "items": [
+    {
+     "id": "what",
+     "q": {
+      "en": "What is Saarathi?",
+      "te": "సారథి అంటే ఏమిటి?"
+     },
+     "a": {
+      "en": "Saarathi is a free guide for daily rites: Sandhyavandanam, Yajnopavita dharana and Shodashopachara pooja, step by step, in Telugu or English. Your Sankalpam is filled in from today's Telugu Panchangam for your date, time and place.",
+      "te": "సారథి నిత్యకర్మలకు ఉచిత మార్గదర్శి: సంధ్యావందనం, యజ్ఞోపవీత ధారణ, షోడశోపచార పూజ, అడుగడుగునా, తెలుగులో లేదా ఇంగ్లీషులో. మీ సంకల్పం మీ తేదీ, సమయం, ప్రదేశానికి తగిన ఈరోజు తెలుగు పంచాంగంతో సిద్ధంగా ఉంటుంది."
+     }
+    },
+    {
+     "id": "who",
+     "q": {
+      "en": "Who is Nanduri VPS Anirudh?",
+      "te": "నండూరి వి. పి. ఎస్. అనిరుధ్ ఎవరు?"
+     },
+     "a": {
+      "en": "Nanduri VPS Anirudh, also known as Anirudh Nanduri or Nanduri Anirudh, is an AI and product professional and the creator of Saarathi. He has more than half a decade of experience serving Fortune 50, 100 and 500 clients, with a stellar record at work. He lives between two worlds: the traditions he grew up with in his family, and a city career at the leading edge of technology in AI. He builds things like Saarathi to bring the two together and make life easier for himself and the people around him.",
+      "te": "నండూరి వి. పి. ఎస్. అనిరుధ్ (అనిరుధ్ నండూరి, నండూరి అనిరుధ్ అని కూడా) ఏఐ, ప్రొడక్ట్ రంగ నిపుణులు, సారథి రూపకర్త. ఫార్చ్యూన్ 50, 100, 500 సంస్థలకు సేవలందించడంలో అర్ధ దశాబ్దానికి పైగా అనుభవం, ఉద్యోగంలో అద్భుతమైన రికార్డు వారిది. వారు రెండు ప్రపంచాల మధ్య జీవిస్తారు: కుటుంబంలో పెరుగుతూ నేర్చుకున్న సంప్రదాయాలు ఒకవైపు, ఏఐ సాంకేతికతలో ముందు వరుసలో ఉన్న నగర ఉద్యోగం మరొకవైపు. ఈ రెండింటినీ కలిపి, తమకూ తమ చుట్టూ ఉన్నవారికీ జీవితం సులభం చేయడానికి సారథి వంటివి నిర్మిస్తారు."
+     },
+     "own": {
+      "en": [
+       "I'm Nanduri VPS Anirudh. I grew up in Hyderabad, and I'm a typical modern Hindu: juggling everyday life and a job while trying to keep up my practices.",
+       "By profession, I work where products meet AI. Before BITS School of Management (BITSoM), where I graduated as valedictorian of the Class of 2026, I worked in AI and analytics at Accenture and BRIDGEi2i. I've also written about data science on Medium, including in Towards Data Science.",
+       "Away from work, I enjoy photography, travel, Vedic science and biking."
+      ],
+      "te": [
+       "నేను నండూరి వి. పి. ఎస్. అనిరుధ్. హైదరాబాద్‌లో పెరిగాను. రోజువారీ జీవితం, ఉద్యోగం మధ్య నా ఆచారాలను పాటించడానికి ప్రయత్నించే ఒక సాధారణ ఆధునిక హిందువును.",
+       "వృత్తిరీత్యా ప్రొడక్ట్స్, ఏఐ కలిసే చోట పని చేస్తాను. బిట్స్ స్కూల్ ఆఫ్ మేనేజ్‌మెంట్ (బిట్సమ్) 2026 బ్యాచ్‌లో వాలెడిక్టోరియన్‌గా పట్టా పొందాను; అంతకు ముందు యాక్సెంచర్, బ్రిడ్జ్ఐ2ఐ సంస్థల్లో ఏఐ, అనలిటిక్స్ రంగంలో పనిచేశాను. టువర్డ్స్ డేటా సైన్స్‌తో సహా మీడియంలో డేటా సైన్స్‌పై వ్యాసాలు కూడా రాశాను.",
+       "పని బయట ఫోటోగ్రఫీ, ప్రయాణాలు, వేద విజ్ఞానం, బైకింగ్ నాకు ఇష్టం."
+      ]
+     },
+     "link": "https://www.linkedin.com/in/anirudh-nanduri"
+    },
+    {
+     "id": "same",
+     "q": {
+      "en": "Are Anirudh Nanduri and Nanduri Anirudh the same person?",
+      "te": "అనిరుధ్ నండూరి, నండూరి అనిరుధ్ ఒకరేనా?"
+     },
+     "a": {
+      "en": "Yes. Nanduri VPS Anirudh, Anirudh Nanduri and Nanduri Anirudh are the same person: the creator of Saarathi. You can find him on LinkedIn.",
+      "te": "అవును. నండూరి వి. పి. ఎస్. అనిరుధ్, అనిరుధ్ నండూరి, నండూరి అనిరుధ్ ఒకరే: సారథి రూపకర్త. లింక్డ్‌ఇన్‌లో వారిని చూడవచ్చు."
+     },
+     "link": "https://www.linkedin.com/in/anirudh-nanduri"
+    },
+    {
+     "id": "sources",
+     "q": {
+      "en": "Where do the texts come from?",
+      "te": "పాఠాలు ఎక్కడి నుండి?"
+     },
+     "a": {
+      "en": "From the books Sandhyavandanam (Krishna Yajurveda) by Jeeyar Educational Trust, Sripati Stutimala and Nityanusthanam. The app shows the book's page next to each text. The texts are still awaiting a priest's review, so when in doubt, follow your acharya.",
+      "te": "జీయర్ ఎడ్యుకేషనల్ ట్రస్ట్ వారి సంధ్యావందనం (కృష్ణ యజుర్వేదం), శ్రీపతి స్తుతిమాల, నిత్యానుష్ఠానం పుస్తకాల నుండి. ప్రతి పాఠం పక్కన పుస్తకంలోని పుట సంఖ్య చూపుతాం. పాఠాలు ఇంకా పండితుల పరిశీలనలో ఉన్నాయి; సందేహం ఉంటే మీ ఆచార్యులను అనుసరించండి."
+     }
+    },
+    {
+     "id": "privacy",
+     "q": {
+      "en": "Is my name or gotra stored anywhere?",
+      "te": "నా పేరు, గోత్రం ఎక్కడైనా భద్రపరుస్తారా?"
+     },
+     "a": {
+      "en": "Only in your own browser on this device. They are sent to Saarathi's server only to build your Sankalpam, and the server doesn't save them. There is no account, no ads and no tracking. More in Terms and Privacy.",
+      "te": "మీ పరికరంలోని బ్రౌజర్‌లో మాత్రమే. సంకల్పం తయారీకి మాత్రమే సారథి సర్వర్‌కు పంపుతాం, సర్వర్ వాటిని భద్రపరచదు. ఖాతా, ప్రకటనలు, ట్రాకింగ్ ఏవీ లేవు. మరిన్ని వివరాలు నిబంధనలు, గోప్యత పేజీలో."
+     }
+    },
+    {
+     "id": "offline",
+     "q": {
+      "en": "Does it work without internet?",
+      "te": "ఇంటర్నెట్ లేకుండా పనిచేస్తుందా?"
+     },
+     "a": {
+      "en": "Yes. Once you have opened Saarathi, the practices keep working offline. A new Sankalpam needs internet, because it uses that day's Panchangam. You can also add Saarathi to your phone's home screen like an app.",
+      "te": "అవును. సారథిని ఒకసారి తెరిచిన తర్వాత నిత్యకర్మలు ఇంటర్నెట్ లేకపోయినా పనిచేస్తాయి. కొత్త సంకల్పానికి మాత్రం ఆ రోజు పంచాంగం కావాలి కాబట్టి ఇంటర్నెట్ అవసరం. సారథిని మీ ఫోన్ హోమ్ స్క్రీన్‌పై యాప్‌లా కూడా పెట్టుకోవచ్చు."
+     }
+    }
+   ]
+  },
+  {
+   "id": "basics",
+   "title": {
+    "te": "సంధ్యావందనం: ప్రాథమికాలు",
+    "en": "Sandhyavandanam basics"
+   },
+   "items": [
+    {
+     "id": "q1",
+     "book": 1,
+     "page": 27,
+     "q": {
+      "te": "సంధ్యావందనం అనగానేమి? దీనిని ఎవరు ఆచరించాలి ?",
+      "en": "What is Sandhyavandanam? Who should do it?"
+     },
+     "a": {
+      "te": "'సంధ్యాకాలమున జగత్కారణ మైన భగవానుని నమస్కరించుట' అని అర్థము.\n\n(లేక)\n\n'కాలస్వరూపుడైన భగవంతునికి, మార్పుచెందే కాలములయందు నమస్కరించుట' అని కూడా అంటారు.\n\nబ్రాహ్మణ అబ్రాహ్మణ తేడాలేక 'ఆనందము' కోరేవారందరూ దీనిని విధిగా ఆచరించవలెను. వేదాన్ని క్రమాగత పరంపరలో నేర్చుకొనివారైనా మూలమంత్రముతో (నారాయణాష్టాక్షరీ) అర్ఘ్యమునొసంగవలెను. బ్రాహ్మణులు మాత్రం వేదమంత్రములతో విధిగా చేయవలెను.",
+      "en": "It means \"bowing to the Lord, the cause of the world, at the sandhya times\". It is also explained as \"bowing to the Lord, who is Time itself, at the times when time changes\".\n\nEveryone who seeks lasting joy (ānanda), Brahmin or not, should do it as a duty. Those who have not learned the Veda in the traditional line of teaching should offer arghya with the root mantra (the Narayana ashtakshari). Brahmins, however, must do it with the Vedic mantras."
+     }
+    },
+    {
+     "id": "q4",
+     "book": 4,
+     "page": 30,
+     "q": {
+      "te": "సంధ్యావందనము ఎందుకుచేయవలెను?",
+      "en": "Why should one do Sandhyavandanam?"
+     },
+     "a": {
+      "te": "1) సంధ్యావందనం నిత్యకర్మకు అంగము\n\n2) నిత్యానందమునకు సాధనము, ఆనందమును \"బ్రహ్మ\" అందురు. దానిని అంతా కోరతారు.\n\n\"యస్సంధ్యా ముపాసతే బ్రహ్మైవ తదుపాసతే\"\n\nసంధ్యావందనము చేసినవాడు ఆనంద మయుడగు బ్రహ్మను ఉపాసించినవాడగును.\n\n3) శాస్త్రము చెప్పినదికనుక\n\n\"అహరహస్సంధ్యా ముపాసత\"\n\nప్రతిరోజూ సంధ్యోపాసనవేయుము.\n\n4) \"సంధ్యాహీనోఽశుచిర్నిత్య మనర్హః సర్వకర్మసు యదన్యత్ కురుతే కర్మ నతస్య ఫల భాగ్భవేత్\" (దక్షస్మృతి)\n\nస్మృతులలో, సంధ్యావందనం చేయనివాడు ఏకర్మకే తగడని, అశుచి అగుననీ ఉన్నది. సంధ్యచేయకుండా చేసిన కర్మలు వ్యర్థము, ఫలించవు.\n\n5) పవిత్రతని కలిగించి, పై కర్మలను చేయుటకు\n\nఅధికారాన్నిస్తుంది. చేయు కర్మలను ఫలింపచేయునది. చేయకపోతే పాపాన్నిస్తుంది.\n\n6) కాలము చేసే ఉపకారానికి కృతజ్ఞత.\n\n7) పుట్టుకతో ఏర్పడ్డ బాధ్యత కనుక అది చేయ్యవలసిన శిక్షార్థుడగును.",
+      "en": "1. It is part of the daily duties (nitya karma).\n2. It is a means to lasting joy. Joy is called \"Brahman\", and everyone seeks it. \"yas sandhyām upāsate brahmaiva tad upāsate\": one who does Sandhyavandanam worships Brahman, who is joy itself.\n3. The scriptures command it: \"aharahas sandhyām upāsīta\", worship the sandhya every day.\n4. \"sandhyāhīno 'śucir nityam anarhaḥ sarva-karmasu, yad anyat kurute karma na tasya phala-bhāg bhavet\" (Daksha Smriti). The smritis say that one who does not do Sandhyavandanam stays impure and is unfit for any rite. Rites done without the sandhya are wasted and bear no fruit.\n5. It brings purity and gives one the right to do the other rites, and it makes those rites bear fruit. Not doing it brings sin.\n6. It is gratitude for the help that time gives us.\n7. It is a duty that comes with birth, so one who does not do it deserves to be punished."
+     }
+    },
+    {
+     "id": "q19",
+     "book": 19,
+     "page": 46,
+     "q": {
+      "te": "సంధ్యావందనమునకు ప్రధానాంశములేవి?",
+      "en": "What are the main parts of Sandhyavandanam?"
+     },
+     "a": {
+      "te": "అర్ఘ్యప్రదానవము, గాయత్రీ జపవము, సూర్యోపష్ఠానము.",
+      "en": "Offering arghya, Gayatri japa, and worship of the Sun (sūryopasthāna)."
+     }
+    },
+    {
+     "id": "q37",
+     "book": 37,
+     "page": 59,
+     "q": {
+      "te": "మంత్రములకు అర్థజ్ఞానము అవశ్యమా?",
+      "en": "Is it necessary to know the meaning of the mantras?"
+     },
+     "a": {
+      "te": "వైదికమైనటువంటి అలౌకిక వాఙ్మయానికి స్వరవముకూడ ఉన్నందున కేవలవు భాషాకట్టుబాట్లను అనుసరించి చేప్తేఅర్థము సంపూర్ణ అర్థాన్నివ్వదు. ఆ మంత్రాన్ని ఆయా భాషలలో అన్వయించుకున్న రీతినిబట్టి అది తెలిపే అనంతమైన అర్థాల్లో కొంతవరకే చూపిస్తుంది. అర్థజ్ఞానము మంచిదే కాని \"అర్థం తెలియనిదే వ్యర్థవు\" అనేది సరికాదు. క్రమంగా శిష్టాచార పద్ధతిలో ఆచరిస్తే దాని పరిపూర్ణఫలితం తప్పక లభిస్తుంది. లభించినంత వరకూ అర్థజ్ఞానము దానిమీద ప్రేమను పెంచి మరింత బాగా చేయునట్లు క్రమమైన పద్ధతిలో ప్రవర్తించునట్లుగా చేస్తుంది.",
+      "en": "Vedic texts are beyond the ordinary and also carry svara (accent), so a meaning given only by the rules of a language does not give their full meaning. Depending on how the mantra is construed in a given language, it shows only some of its endless meanings. Knowing the meaning is good, but the saying \"without knowing the meaning it is useless\" is not right. If the practice is done steadily in the way of the learned, its full fruit will surely come. As far as one can know it, the meaning increases one's love for the practice and helps one do it better and more regularly."
+     }
+    },
+    {
+     "id": "q39",
+     "book": 39,
+     "page": 60,
+     "q": {
+      "te": "నిత్యకర్మ అంటేఏమిటి?",
+      "en": "What is a nitya karma (daily duty)?"
+     },
+     "a": {
+      "te": "ఏ పని మనం చేయ్యకపోతే ప్రత్యేకమైన లాభంలేకున్నా దోషం మాత్రం ఏర్పడుతుందో ప్రతిరోజూ ఆచరించవలసిన అలాంటి వేద విధులను నిత్యకర్మ అంటారు.",
+      "en": "Vedic duties that must be done every day are called nitya karma: doing them brings no special gain, but not doing them brings a fault."
+     }
+    }
+   ]
+  },
+  {
+   "id": "times",
+   "title": {
+    "te": "సంధ్యా సమయాలు",
+    "en": "Sandhya times"
+   },
+   "items": [
+    {
+     "id": "q2",
+     "book": 2,
+     "page": 28,
+     "q": {
+      "te": "సంధ్యాకాలము అనగానేమి?",
+      "en": "What is a sandhya time?"
+     },
+     "a": {
+      "te": "రెండు ప్రధాన కాలములకు మధ్యలో కలుపుతూ ఉండు కాలమును సంధ్యాకాలము అంటారు.",
+      "en": "The time that lies between two main periods of the day and joins them is called a sandhya time."
+     }
+    },
+    {
+     "id": "q3",
+     "book": 3,
+     "page": 28,
+     "q": {
+      "te": "సంధ్యాకాలములు ఎన్ని? అవి ఏవి? వాటికి పరిమైన సమయములేవి?",
+      "en": "How many sandhya times are there, what are they, and what are their exact times?"
+     },
+     "a": {
+      "te": "\"సంధ్యాత్రయంతు కర్తవ్యం ద్విజేనాత్మ విదాసదా\" అనే ప్రమాణము ప్రకారము సంధ్యాకాలములు మూడు.\n\n1) ఉదయపు సంధ్య (దీనినే ప్రాతః సంధ్య అని అంటారు.)\n\n2) మధ్యాహ్న సంధ్య.\n\n3) సాయం సంధ్య\n\nసంధ్యోపాసనమును ఆత్మజ్ఞానముకల ద్విజుడు ఉజ్జీవనకై మూడుసార్లు తప్పక చేయవలెను.\n\n1) ప్రాతఃసంధ్యోపాసన సమయము :-\n\n\"అర్థాస్తమిత కాలాశ్ యః సంధిః ఆరాకోఽదయాత్ త్రిత సంధ్యాముపాసత సాయంకాలే సమాహితః\"\n\nసూర్యుడు సగము అస్తమించినప్పటినుంచి నక్షత్రదర్శనము అయ్యేంత వరకు సాయం సంధ్యకు ముఖ్యకాలము. అది దాటితే గౌణకాలమంటారు. గౌణమంటే అప్రధానమని అర్థము. ఆ సమయంలో చేసే ప్రధానక్రియ కొన్ని ప్రాయశ్చిత్తాలతో కూడా కలిపి చేసుకోవలసి ఉంటుంది.\n\n2) ప్రాతః సంధ్యోపాసన సమయము :-\n\n\"నక్షత్రజ్యోతి రాభవ్య సూర్యస్యోదయ దర్శనాత్ ప్రాతః సంధ్యేతి తంప్రాహుః శ్రుతయో మునిసత్తమాః\"\n\nతెల్లవారాక నక్షత్ర దర్శనమునుండి సూర్యదర్శన మగు వరకు ప్రాతస్సంధ్యా\n\nవందనానికి ముఖ్య కాలమని అందురు. ఆపై గౌణకాలము.\n\n3) మాధ్యాహ్నిక సంధ్యావందన సమయము :-\n\n\"సమ సూర్యేతు మధ్యాహ్న\"\n\nసూర్యుడు సరిగ్గా మధ్య భాగంలో పైన ఉన్న యున్న సమయము మాధ్యాహ్నిక సంధ్యావందనము నకు ముఖ్యకాలము\n\n\"అత్యర్థయావత్ ఆసాయం సంధ్యా మాధ్యాహ్నికీ మతా\"\n\nఅనగా సూర్యోదయము నుండి సూర్యాస్తమయము వరకూ ఉండే కాలాన్ని సగము చేసిన, రెండవ భాగమంతా గౌణముగా మాధ్యాహ్నిక సంధ్యాకాలానికి అంగీకరిస్తారు.",
+      "en": "By the authority \"sandhyātrayaṁ tu kartavyaṁ dvijenātmavidā sadā\", there are three sandhya times:\n1. Morning sandhya (also called prātaḥ sandhya)\n2. Midday sandhya\n3. Evening sandhya\n\nA twice-born person who knows the Self must worship the sandhya three times a day for his upliftment.\n\nEvening sandhya time (the book heads this part \"morning\", but it describes the evening): \"arthāstamita kālāś yaḥ sandhiḥ ārākodayāt, trita sandhyām upāsata sāyaṅkāle samāhitaḥ\". From when the sun is half set until the stars appear is the main time (mukhya kāla) for the evening sandhya. After that is the secondary time (gauṇa kāla); gauṇa means \"not the main one\". A rite done in the secondary time has to be done together with some atonements (prāyaścitta).\n\nMorning sandhya time: \"nakṣatrajyoti rābhavya sūryasyodaya darśanāt, prātaḥ sandhyeti tamprāhuḥ śrutayo munisattamāḥ\". From the time the stars are still seen at daybreak until the sun is seen rising is the main time for the morning sandhyavandanam. After that is the secondary time.\n\nMidday sandhya time: \"sama sūryetu madhyāhna\". When the sun is exactly overhead is the main time for the midday sandhyavandanam. \"atyartha yāvat ā sāyaṁ sandhyā mādhyāhnikī matā\": if the time from sunrise to sunset is split in half, the whole second half is accepted as the secondary time for the midday sandhya."
+     }
+    },
+    {
+     "id": "q5",
+     "book": 5,
+     "page": 32,
+     "q": {
+      "te": "ముఖ్యకాలములో సంధ్యావందనం చేయుటం కుదరకపోతే ఏం చేయాలి?",
+      "en": "What should one do if Sandhyavandanam cannot be done at the main time?"
+     },
+     "a": {
+      "te": "ఏకారణంచేతనైన సంధ్యావందనం ముఖ్య కాలములో చేయలేకపోతే తరువాతి సమయంలో చేయవచ్చు. ముఖ్యకాలమును మీరి సంధ్యావందనం ఆచరించినచో మూడుసార్లు అర్ఘ్య మిచ్చిన తర్వాత ప్రాణాయామము చేసి మరొక ప్రాయశ్చిత్తార్థ్యమును ఒసంగవలెను.\n\n\"ముఖ్యకాలే యదావశ్యం కర్మకర్తుం నశక్యతే గౌణకాలేఽపి కర్తవ్యం గౌణోఽప్యార్దృశోమతః\"\n\nవర్తమాన పరిస్థితులలో, మాధ్యాహ్నిక సంధ్యావందనం మధ్యాహ్న సమయములోనే చేయలేని పక్షంలో ప్రాతస్సంధ్య కాగానే మాధ్యాహ్నికము కూడా చేసుకొని ముగించుకోవలెను. సాయం సంధ్య మామూలుగా చేసుకోవలెను. ప్రయాణాదుల వల్ల ఉదయమే సంధ్యావందనం చేసుకోలేని సందర్భం ఏర్పడితే ఎప్పుడు స్నానాదులకవకాశంలభిస్తే అప్పుడు ముందు ప్రాతస్సంధ్య, తరువాత మాధ్యాహ్నికము చేసుకోవలెను. ఒక వేళ సాయంకాలము వరకు ఉండిపోవలసివస్తే ప్రాతస్సంధ్యావందనము, సాయంకాల సంధ్యావందనము ఆచరించి ఆ తరువాత మాధ్యాహ్నిక సంధ్యావందనము ఆచరించవలెను. ఆయా కాలాలలో సంధ్యోపాసన మానసికంగా చేసికొని శారీరకంగా ఎప్పుడు వెంటనే అవకాశం అభిస్తే అప్పుడు చేసుకోనవలెను. అంతేకానీ పూర్తిగా మానివేయరాదు.",
+      "en": "If for any reason it cannot be done at the main time, it can be done later. If it is done after the main time, then after offering arghya three times, do pranayamam and offer one more arghya as atonement (prāyaścitta arghya).\n\n\"mukhyakāle yadāvaśyaṁ karmakartuṁ naśakyate, gauṇakāle 'pi kartavyaṁ gauṇo 'pyārdṛśo mataḥ\"\n\nIn today's conditions, if the midday Sandhyavandanam cannot be done at midday, do it right after the morning sandhya. Do the evening sandhya as usual. If travel or the like keeps you from doing it in the morning, then as soon as you get a chance to bathe, do the morning sandhya first and then the midday one. If you have to wait until evening, do the morning and evening Sandhyavandanam, and after that the midday one. At each of those times, do the sandhya worship in your mind, and do it in full as soon as you get the chance. But never give it up altogether."
+     }
+    },
+    {
+     "id": "q38",
+     "book": 38,
+     "page": 60,
+     "q": {
+      "te": "పగటిని ఎన్నిభాగాలుగా విభజించవచ్చును అవిఏవి?",
+      "en": "Into how many parts can the day be divided, and what are they?"
+     },
+     "a": {
+      "te": "సూర్యోదయం నుంచి సూర్యాస్తమయం వరకు ఉండే సమయాన్ని 5 భాగాలుగా విభజించ వచ్చును. ఒక్కొక్కకాలం మూడు ముహూర్తాల సమయం అనగా 144 నిముషాలు (2 గం|| 24 నిముషాలు) కలిగి ఉంటుంది.\n\nసూర్యోదయం నుంచి మొదటి 144 నిముషాల కాలం \"ప్రాతఃకాల\"మంటారు. రెండవది \"సంగవ కాలం\" అంటారు. మూడవది \"మధ్యాహ్నకాలం\" అంటారు. నాల్గవది \"అపరాహ్ణము\", ఐదవది \"సాయంకాలం\" అంటారు.",
+      "en": "The time from sunrise to sunset can be divided into five parts. Each part is three muhurtas long, that is, 144 minutes (2 hours 24 minutes).\n\nThe first 144 minutes from sunrise are called \"prātaḥ kāla\". The second is \"saṅgava kāla\", the third \"madhyāhna kāla\", the fourth \"aparāhṇa\", and the fifth \"sāyaṅkāla\"."
+     }
+    },
+    {
+     "id": "q40",
+     "book": 40,
+     "page": 61,
+     "q": {
+      "te": "అర్ఘ్యప్రదానానికి ముఖ్యకాలమేది?",
+      "en": "What is the main time for offering arghya?"
+     },
+     "a": {
+      "te": "1) సాయంసంధ్య : సూర్యబింబం ఎర్రబారి అస్తమిస్తూ కనిపిస్తున్న సమయం అర్ఘ్య ప్రదానానికి ముఖ్యకాలము. అస్తమించాక నక్షత్రాలు వచ్చేవరకూ ఉండే సమయం మధ్యమం. నక్షత్రాలు కనిపించాక అధమకాలం.\n\n2) ప్రాతః సంధ్య : సూర్యోదయానికి ముందు నక్షత్రాలు కనిపిస్తుండేటప్పుడు ముఖ్యకాలం. సూర్యుడు ఉదయిస్తున్నప్పుడు నక్షత్రాలు కనిపించకుండా ఉండే మధ్యకాలం మధ్యమ కాలం. సూర్యుడు ఉదయించాక అధమకాలం.\n\n3) మధ్యాహ్న సంధ్యావందనం : మధ్యాహ్న సమయం ముఖ్యకాలం. సంగవ సమయం మధ్యమం. అపరాహ్ణ కాలం అధమకాలం.",
+      "en": "1. Evening sandhya: the time when the sun's disc turns red and is seen setting is the main time for offering arghya. From sunset until the stars appear is the middling time. After the stars appear is the lowest time.\n2. Morning sandhya: before sunrise, while the stars are still seen, is the main time. The time when the sun is rising and the stars can no longer be seen is the middling time. After sunrise is the lowest time.\n3. Midday Sandhyavandanam: midday is the main time. Saṅgava is the middling time. Aparāhṇa is the lowest time."
+     }
+    },
+    {
+     "id": "q48",
+     "book": 48,
+     "page": 66,
+     "q": {
+      "te": "ప్రదోషకాలమంటే ఏమి?",
+      "en": "What is pradosha time?"
+     },
+     "a": {
+      "te": "చతుర్థి, సప్తమి దినములలో సూర్యుడు అస్తమించాక 144 నిముషములు ప్రదోషకాల మంటారు. త్రయోదశినాడు అర్థరాత్రివరకు మహప్రదోషమంటారు. ఈ సమయములలో గాయత్రీ జపం భగవదారాధనం మొదలగునవి చేయుదురు. ప్రదోషకాలమందు జపము చేయుట, భగవద్ధ్యానముచేయుట ఉత్తమము.\n\n1 ఘడియ(లేక) 1 నాడి = 24 నిముషములు 1 ముహూర్తము = 48 నిముషములు",
+      "en": "On chaturthi and saptami days, the 144 minutes after sunset are called pradosha. On trayodashi, the time up to midnight is called maha pradosha. At these times people do Gayatri japa, worship of the Lord and the like. Doing japa and meditating on the Lord during pradosha is best.\n\n1 ghaḍiya (or 1 nāḍi) = 24 minutes\n1 muhurta = 48 minutes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": {
+    "te": "ప్రత్యేక సందర్భాలు",
+    "en": "Special situations"
+   },
+   "items": [
+    {
+     "id": "q6",
+     "book": 6,
+     "page": 34,
+     "q": {
+      "te": "అనారోగ్య సమయంలో సంధ్యావందనము ఎట్లాచెయ్యాలి?",
+      "en": "How should Sandhyavandanam be done during illness?"
+     },
+     "a": {
+      "te": "సంధ్యావందనము చేయుటకు కూడా వీలులే నంత రోగాధిక్యమున్నప్పుడు తండ్రి చేతకాని, కుమారుని చేతకాని, సోదరుని చేతకాని, శిష్యునిచేతకాని, తానభిమానించినవానిచేతగానీ తనకు బదులుగా సంధ్యావందనమును చేయించ వలెను. ఆ చేయునతడు\n\n\"అముకస్య, గోత్రస్య, శర్మణః భగవత్ కైంకర్య రూపం\" అని సంకల్పించి ఆ సంధ్యావందనమా చరించవలెను.\n\n\"ఉన్మత్త దోషయుక్తస్య వ్యాధితస్య చ నిత్యశః పితా భ్రాతా తథాన్యోఽవా సంధ్యావందన మాచరేత్\" (స్మృతి)\n\nజ్వరముతో ఉన్నప్పుడు :-\n\n\"జ్వరాదినా యత్ కించిత్ పీడితత్వ్య\n\nశుద్ధమమ్బరం ధృత్వా, వాగ్యతస్సమాహిత, స్వేష్ట దేవతాం ధ్యాత్వా, పుణ్యాం ధృత్వా తప్తవారిణా త్రిరాచమ్య యథాశక్తి సంధ్యావందనం కుర్యాత్||\"\n\nకొద్దిపాటి జ్వరముచే బాధింపబడుచున్నచో మడిబట్టకట్టుకొని యితర మాటలాడక కూర్చొని తన అభీష్టదేవతని ధ్యానించి బొట్టునుంచుకొని వేడినీటితో మూమ్మారాచమించి భక్తికొలది సంధ్యావందనము ఆచరించవలెను. రోగి వేడినీటితో సంధ్యాదిక్రియలను ఆచరించుట వలన దోషము లేదు.\n\n\"తప్రాధిస్స కారణాత్\" (ఆపస్తంభుడు) (కారణం జ్వరాదికం ఇతి వృత్తికారః)\n\nజ్వరాదులు నిమిత్తవముగా వేడినీరు వాడ వచ్చుననిచెప్పెను. మిక్కిలి బాధితుడైనచో తండ్రినిగాని, సోదరునిగాని, శిష్యాదులనుగాని పిలచి\n\n\"నాహమనుష్ఠాతుం శక్నోమి, త్వమేవ ఏతదాచర\" ఇతి నిర్దిశేత్\n\n\"నేను సంధ్యావందనము ఆచరించజాలను. నీవే నాకొఱకై దీనిని చేయుము\" అని నియమించ వలెను.",
+      "en": "When the illness is so severe that one cannot even do Sandhyavandanam, one should have it done on one's behalf by one's father, son, brother, disciple or someone dear. That person should make the sankalpam \"amukasya … gotrasya … śarmaṇaḥ bhagavat-kaiṅkarya-rūpam\" (naming the sick person and his gotra, as service to the Lord) and then do the Sandhyavandanam.\n\n\"unmatta-doṣa-yuktasya vyādhitasya ca nityaśaḥ, pitā bhrātā tathānyo vā sandhyāvandanam ācaret\" (Smriti): for one who is mentally unwell or constantly ill, the father, brother or another person may do the Sandhyavandanam.\n\nWith a fever: \"jvarādinā yat kiñcit pīḍitatvya, śuddham ambaraṁ dhṛtvā, vāgyatas samāhita, sveṣṭa devatāṁ dhyātvā, puṇyāṁ dhṛtvā, taptavāriṇā trirācamya yathāśakti sandhyāvandanaṁ kuryāt\". If troubled by a mild fever, put on clean ritual clothes (maḍi), sit without other talk, meditate on your chosen deity, put on the tilaka, do achamanam three times with warm water, and do Sandhyavandanam with as much devotion as you can. There is no fault in a sick person using warm water for the sandhya and other rites.\n\n\"taprādhissa kāraṇāt\" (Āpastamba; the commentator explains \"reason\" as fever and the like): he says warm water may be used for reasons such as fever. If one is very unwell, call one's father, brother or a disciple and instruct them: \"nāham anuṣṭhātuṁ śaknomi, tvam eva etad ācara\", that is, \"I am not able to do the Sandhyavandanam. Please do it for me.\""
+     }
+    },
+    {
+     "id": "q18",
+     "book": 18,
+     "page": 45,
+     "q": {
+      "te": "జాత, మృత, ఆశౌచములేర్పడ్డప్పుడు సంధ్యావందనమెలా ఆచరించాలి?",
+      "en": "How should Sandhyavandanam be done during the impurity after a birth or death?"
+     },
+     "a": {
+      "te": "జాత, మృత, ఆశౌచములో ఆయా సంబంధాన్నిబట్టి 1, 3, 10, దినములు ఆశౌచం ఉన్నంతవరకు - అర్ఘ్యప్రదానం చేసి నిలుప వలెను. గాయత్రీ ఆవాహన, జప, ఉపష్ఠానము లుండవు. అప్పుడైనా సంధ్యా వందనము మానుట అనేది ఉండదు.",
+      "en": "During the impurity after a birth or a death, for as long as it lasts (1, 3 or 10 days, depending on the relationship), offer arghya and stop there. Gayatri invocation, japa and upasthanam are not done. Even then, Sandhyavandanam is never given up."
+     }
+    },
+    {
+     "id": "q41",
+     "book": 41,
+     "page": 62,
+     "q": {
+      "te": "సంధ్యావందనమునకు ముందు స్నానంచేయవలెనా?",
+      "en": "Should one bathe before Sandhyavandanam?"
+     },
+     "a": {
+      "te": "నిత్యం స్నానం చేసియే సంధ్యావందనం చేయవలెను. అనివార్య కారణముల వలన శారీరకముగా స్నానముచేయుటకు కుదరకపోతే మంత్రస్నానముచేసి అయినసమూ సకాలమున సంధ్యావందనమాచరించవచ్చును.\n\n\"అశుచిర్వా శుచిర్వాపి కాలే సంధ్యా విధీయతే\"",
+      "en": "Sandhyavandanam should always be done after bathing. If for unavoidable reasons you cannot bathe, you may do mantra snānam (a bath by mantra) and still do Sandhyavandanam at its proper time.\n\n\"aśucir vā śucir vāpi kāle sandhyā vidhīyate\" (pure or impure, the sandhya is prescribed at its time)."
+     }
+    },
+    {
+     "id": "q46",
+     "book": 46,
+     "page": 65,
+     "q": {
+      "te": "సంధ్యావందనము చేయునపుడు ఎటువంటి వస్త్రము ధరించవలెను?",
+      "en": "What clothes should be worn for Sandhyavandanam?"
+     },
+     "a": {
+      "te": "తడిపి ఆరవేసిన, ఎండిన వస్త్రములను ధరించవలెను. తడిబట్టలతో సంధ్యావందనము చేయకూడదు. అలాచేయవలసివస్తే వస్త్రములను బాగా పిడిచి సూర్యునికి చూపి 7 సార్లు గాలిలో దులిపి దానిని ధరించి చెయ్యవచ్చును.\n\nప్రదక్షిణమందు, నవస్కారవందు, పూజయందు, హోమవందు, జపమందు, గురు, దేవతా దర్శన సవయములందు వస్త్రముచే కంఠము కప్పరాదు. ఆచార్యుని, ఏకదేవతా భక్తుని, భక్తిప్రధానుని, భగవన్మందిరమును, అశ్వర్ధవృక్షమును, అగ్నికిని, సూర్యుని వైపు వృష్ఠముపెట్టి మంత్రము జపించరాదు.",
+      "en": "Wear clothes that were washed and dried. Do not do Sandhyavandanam in wet clothes. If you must, wring them out well, show them to the Sun, shake them in the air seven times, then put them on and do it.\n\nDuring pradakshina, namaskara, puja, homa and japa, and when seeing the guru or a deity, do not cover the neck with cloth. Do not recite a mantra with your back to the acharya, a devotee of the one God, a devoted person, a temple, a peepal (aśvattha) tree, a fire or the Sun."
+     }
+    },
+    {
+     "id": "q49",
+     "book": 49,
+     "page": 67,
+     "q": {
+      "te": "సంధ్యా వందనమునకు ఏ నీరు వాడవలెను?",
+      "en": "What water should be used for Sandhyavandanam?"
+     },
+     "a": {
+      "te": "సంధ్యావందనవమును ప్రవాహజలవమందు కాని,జలాశయమున గాని, చెరువునందు లేక వాడుగునందు గాని చేయ్యవలెను. ఇవి అందుబాటులో తేకున్న మంచిబావిలోనీటిని కంచుగిన్నెయందుగాని, మేడిపాత్ర యందుగాని, బంగారుపాత్రయందు గాని, వెండి లేక కర్ర పాత్రయందు గాని ఎడవ చేతియందు తీర్థపాత్రనుంచుకొనియైనను చేయవచ్చును. వుట్టిపాత్రతో తీర్థవమును ఎడవ చేతిలో నుంచుకొని సంధ్యావందనమును చేయరాదు.\n\nఈ విధముగా నీరులభించనిచో, భూమినుండి నేరుగా గ్రహించిన, స్వచ్చమైన, పరిశుభ్రమైన నీటిని ఉపయోగించవచ్చును.",
+      "en": "Sandhyavandanam should be done in flowing water, a reservoir, a pond or a stream. If these are not at hand, it may be done with good well water kept in a bronze cup or a vessel of fig (uḍumbara) wood, gold, silver or wood, holding the water vessel in the left hand. Do not do Sandhyavandanam holding the water in a clay vessel in the left hand.\n\nIf such water cannot be had, clean, pure water drawn straight from the ground may be used."
+     }
+    },
+    {
+     "id": "q50",
+     "book": 50,
+     "page": 68,
+     "q": {
+      "te": "సంధ్యావందనము చేసిన తరువాత మిగిలిన నీటిని ఏమి చేయవలెను.",
+      "en": "What should be done with the water left over after Sandhyavandanam?"
+     },
+     "a": {
+      "te": "అర్ఘ్యమును, దేవతర్పణమును నదిలోకాక ఒడ్డున సమర్పించునపుడు పవిత్రవైన ప్రదేశములో, ఎవ్వరూతొక్కని ప్రదేశములో ఆ నీటిని విడువవలెను లేదా మంచి పళ్ళెము, పాత్రయందైనను విడువవచ్చును. చివరగా మిగిలిన నీళ్ళను తులసిమొక్క మొదలులోనో లేక పూలమొక్కల మొదలులోనో విడువవలెను.",
+      "en": "When arghya and tarpanam to the gods are offered on the bank and not into the river, pour that water in a clean place where no one walks, or into a good plate or vessel. Finally, pour the remaining water at the root of a tulasi plant or of flowering plants."
+     }
+    }
+   ]
+  },
+  {
+   "id": "yajnopavita",
+   "title": {
+    "te": "యజ్ఞోపవీతం",
+    "en": "Yajnopavita"
+   },
+   "items": [
+    {
+     "id": "q7",
+     "book": 7,
+     "page": 36,
+     "q": {
+      "te": "యజ్ఞోపవీతము యొక్క కొలమానము ఎంత ఉండాలి? ఆ సంఖ్య ప్రాముఖ్యము ఏమి?",
+      "en": "How long should the yajnopavita be? What is the importance of that number?"
+     },
+     "a": {
+      "te": "మూడుపోచలు ఒకే సూత్రముగా అలాంటి సూత్రములు మూడుపేటలుగా మొత్తము యజ్ఞోపవీతము యొక్క పరిమాణము వారివారి చేత్తో 96 బెత్తలుమాత్రము ఉండవలెను. 96 గాలభించే కాలములో సంధ్యావందన ఆచరణము అవశ్యకర్తవ్యము అని యజ్ఞోపవీతం గుర్తుచేస్తుంది అంటారు.\n\n1) తిథివారశ్చ నక్షత్రం తత్త్వ వేద గుణాన్వితమ్| కాలత్రయం చ మాసాశ్చ బ్రహ్మసూత్రం హి షణ్ణవమ్|| (భాస్కర్య పరిశిష్టము)\n\nతిథులు 15, వారములు 7, నక్షత్రములు 27, తత్త్వములు 25, వేదములు 4, గుణములు 3, కాలములు 3, మాసములు 12, మొత్తము 96.\n\n2) 4 వేదాలలోనూ గాయత్రీమంత్రమున్నది దానికి అక్షరసంఖ్య 24. నాలుగువేదాలలోనూ కలపి ఆ గాయత్రీకి అక్షరసంఖ్య 4 X 24 = 96అగును. వేదాధ్యయనమును చేయు అధికారము గాయత్రీమంత్రోపదేశం ద్వారా అది ధరించిన ద్విజునకు ఏర్పడుతుందని తెలిపేందుకే 96 బెత్తల పరిమాణము' అని కొందరు అంటారు.\n\n3) కానీ, ముఖ్యంగా ద్విజునకు 96 కర్మలను ఆచరించు బాధ్యత ఉన్నదని 96 బెత్తలతో చేసిన యజ్ఞోపవీతం గుర్తింపచేస్తూఉంటుంది అనేది శిష్టులందరు అంగీకరిస్తారు.",
+      "en": "Three strands make one thread, and three such threads make the yajnopavita. Its whole length should be 96 finger-widths (bettalu) of the wearer's own hand. It is said that the yajnopavita, through the number 96, reminds one that doing Sandhyavandanam is a must. (Part of this line is unclear in the book.)\n\n1. \"tithi-vāraś ca nakṣatraṁ tattva-veda-guṇānvitam, kāla-trayaṁ ca māsāś ca brahma-sūtraṁ hi ṣaṇṇavam\" (Bhāskarya pariśiṣṭa): tithis 15, weekdays 7, nakshatras 27, tattvas 25, Vedas 4, gunas 3, times of day 3, months 12, making 96 in all.\n2. The Gayatri mantra is found in all four Vedas and has 24 syllables. Across the four Vedas that makes 4 × 24 = 96 syllables. Some say the length of 96 shows that the twice-born who wears it gains the right to study the Veda through being taught the Gayatri.\n3. But above all, all the learned agree that a yajnopavita of 96 finger-widths keeps reminding the twice-born that he has 96 rites (karmas) to perform."
+     }
+    },
+    {
+     "id": "q8",
+     "book": 8,
+     "page": 38,
+     "q": {
+      "te": "యజ్ఞోపవీతమునకు మూడుపోచలు, మూడు పేటలు ఎందుకుండాలి?",
+      "en": "Why should the yajnopavita have three strands in three threads?"
+     },
+     "a": {
+      "te": "మూడు పోచలు, మూడు పేటలుగా ఏర్పడిన యజ్ఞోపవీతము 9 తంతువులుకలది. ఈ తొమ్మిదిపోచల యందును తొమ్మండుగురు దేవతలు ఆహ్వానింపబడి అధిష్ఠింతురు. 9 మంది దేవతలనూ సదా ఆవాహనచేసి తనలో నిలుపుకోవడం కోసం 9 పోచలుంటాయి.\n\n\"ఓంకారోఽగ్నిశ్చ వాగశ్చ సోమః పితృప్రజాపతీ| వాయు సూర్యశ్చ సర్వశ్చ తన్తుదేవా అమీనవ||\"\n\nఓంకారః ప్రథమే తన్తో ద్వితీయేఽగ్నిస్తథైవచ తృతీయే నాగదైవత్యం, చతుర్థే సోమ దేవతా|| పంచమే పితృదైవత్యం, షష్ఠే చైవ ప్రజాపతిః| సప్తమే మారుతశ్చైవ అష్టమే సూర్యే ఏవచ| సర్వదేవాస్తు నవమే ఇత్యేతాస్తు దేవతాః||\n\n1) ఓంకారము 2)అగ్ని 3)అనంతులు అనే సర్పాలు 4) చంద్రుడు 5) పితృగణము\n\n6) ప్రజాపతి 7) వాయువు 8) సూర్యుడు 9) సర్వదేవతలు అను ఈ తొమ్మిది మంది దేవతలనూ 9 పోచలయందు ఆహ్వానించాలి. ఓంకారమువలన బ్రహ్మప్రాప్తి, అగ్నివలన తేజస్విత్వము, అనంతులవలన ధైర్యము, చంద్రునివలన ఆష్టాదకత్వము, పిత్రుగణము వలన స్నేహము, ప్రజాపతి వలన ప్రజాపాలనము, వాయువు వలన శుచిత్వము, సూర్యుని వలన ప్రాణము, సర్వదేవతలూ సకల గుణము లను ప్రసాదింతురు.",
+      "en": "A yajnopavita of three strands in three threads has nine strands in all. Nine deities are invited into these nine strands and dwell in them. There are nine strands so that one always keeps these nine deities invoked within oneself.\n\n\"oṅkāro 'gniś ca vāgaś ca somaḥ pitṛprajāpatī, vāyu sūryaś ca sarvaś ca tantudevā amīnava\"\n\n\"oṅkāraḥ prathame tantau dvitīye 'gnis tathaiva ca, tṛtīye nāga-daivatyaṁ caturthe soma-devatā, pañcame pitṛ-daivatyaṁ ṣaṣṭhe caiva prajāpatiḥ, saptame mārutaś caiva aṣṭame sūrye eva ca, sarvadevās tu navame ity etās tu devatāḥ\"\n\nThe nine deities to be invited into the nine strands are: 1. Omkara, 2. Agni, 3. the serpents called Ananta, 4. the Moon, 5. the ancestors (pitṛs), 6. Prajapati, 7. Vayu, 8. the Sun, 9. all the gods. From Omkara one attains Brahman, from Agni radiance, from the Anantas courage, from the Moon the gift of bringing joy to others, from the ancestors affection, from Prajapati care for those in one's charge, from Vayu purity, and from the Sun life; and all the gods grant every good quality."
+     }
+    },
+    {
+     "id": "q9",
+     "book": 9,
+     "page": 39,
+     "q": {
+      "te": "తొమ్మిదిసూత్రాలను కలిపేవేసే ముడిని ఏమంటారు? ధరించునపుడు అది ఎలా ఉండాలి?",
+      "en": "What is the knot that joins the nine threads called? How should it sit when worn?"
+     },
+     "a": {
+      "te": "మూడుపోచలతో, మూడు పేటలతో ఏర్పడిన తొమ్మిది సూత్రాల యజ్ఞోపవీతము యొక్క ముడిని 'బ్రహ్మముడి' అందురు. అది హృదయ\n\nస్థానమునకు పైభాగంలో, ముడికొనలు పైవైపు ఉండునట్లుగా ధరించవలెను.",
+      "en": "The knot of the yajnopavita of nine threads (three strands in three threads) is called the \"Brahma knot\" (brahma-muḍi). It should be worn just above the heart, with the ends of the knot pointing upward."
+     }
+    },
+    {
+     "id": "q10",
+     "book": 10,
+     "page": 40,
+     "q": {
+      "te": "యజ్ఞోపవీతాన్ని ధరించే పద్ధతి ఏది?",
+      "en": "What is the way to wear the yajnopavita?"
+     },
+     "a": {
+      "te": "ఎడమభుజం నుండి కుడిచేతి క్రిందికి వక్షస్థలము మీదుగా నాభివరకు ధరించవలెను. అంతకంటే ఎక్కువగాకాని, పొట్టిగాకాని ఉండతగదు. ఇలా ధరించడాన్ని \"ఉపవీతి\" అనియు \"సవ్యము\" అనియు అందురు.",
+      "en": "It should be worn from the left shoulder, across the chest, to under the right arm, reaching down to the navel. It should be neither longer nor shorter than that. Wearing it this way is called \"upavītī\" or \"savya\"."
+     }
+    },
+    {
+     "id": "q12",
+     "book": 12,
+     "page": 40,
+     "q": {
+      "te": "అశుచి సమయములో యజ్ఞోపవీతమును కుడిచెవికి ఎందుకు చుట్టుకోవలెను?",
+      "en": "Why should the yajnopavita be wound around the right ear at times of impurity?"
+     },
+     "a": {
+      "te": "దేహమలములను విసర్జించునపుడు దేహము అపవిత్రమగును. కుడిచెవికి అపవిత్రత లేదు. అందుచేత యజ్ఞోపవీతాన్ని దానికి చుట్టి ఉంచటం ద్వారా యజ్ఞోపవీతం పవిత్రంగా ఉంటుంది.\n\n\"ఆదిత్యావసవో రుద్రా వాయురగ్నిశ్చ ధర్మరాట్ విప్రస్య దక్షిణ కర్తే నిత్యం తిష్ఠన్తి దేవతాః॥\"\n\n\"సూర్యుడు, వసువులు, రుద్రులు, వాయువు, అగ్ని, యమధర్మరాజు మొదలగు దేవతలంద రెల్లప్పుడును బ్రాహ్మణుని కుడిచేవి యందుందురు. కావున నాతని కుడిచేవిసదా పవిత్రమై యుండును. అని ధర్మశాస్త్రం చెబుతోంది\".",
+      "en": "The body becomes impure while passing waste. The right ear does not become impure. So winding the yajnopavita around it keeps the yajnopavita pure.\n\n\"ādityā vasavo rudrā vāyur agniś ca dharmarāṭ, viprasya dakṣiṇa karte nityaṁ tiṣṭhanti devatāḥ\": the dharma shastra says, \"The Sun, the Vasus, the Rudras, Vayu, Agni, Yama Dharmaraja and the other gods always dwell in a Brahmin's right ear, so his right ear is always pure.\""
+     }
+    },
+    {
+     "id": "q13",
+     "book": 13,
+     "page": 41,
+     "q": {
+      "te": "ఏ స్థితిలో యజ్ఞోపవీతము అవశ్యము మార్చవలసి యుండును?",
+      "en": "When must the yajnopavita be changed?"
+     },
+     "a": {
+      "te": "1) ఉత్తమ కర్మ ఆరంభం చేసేటప్పుడు.\n\n2) మలమూత్ర విసర్జన సమయములలో యజ్ఞోపవీతమును నివీతిగా కుడిచేవికి చుట్టుకోకపోయినా,\n\n3) జాత, మృత ఆశౌచములు (బంధువులు పుట్టినప్పుడు ఏర్పడు 'మైల' లేదా సూతకాన్ని\n\n\"జాతాశౌచం\" అనిన్ని, చనిపోయినప్పుడు ఏర్పడే మైల/సూతకాన్ని మృతాశౌచమని అంటారు.) ఏర్పడి శుచి అయిన తరువాత\n\n4) క్షౌరము చేయించుకున్న తరువాత\n\n5) రజస్వలను కానీ, అపవిత్రముగా ఉన్న వ్యక్తిని కానీ, శవమునుకానీ తాకిన తరువాత.\n\n6) యజ్ఞోపవీతమునకు రక్త, మూత్ర, పురీషాది స్పర్శ ఏర్పడినప్పుడు\n\n7) ఒక్క పోచరైనను తెగినప్పుడు.\n\n8) ఏ జంతువైనా దానిని దాటితే,\n\n9) ఏ కారణం చేతనైనా జారిపోతే మరల దానిని ధరించరాదు.\n\n10) దానమును పరిగ్రహించినప్పుడు.",
+      "en": "1. When beginning an important rite.\n2. If, while passing urine or stool, one did not turn it to nivīta (worn like a garland) and wind it around the right ear.\n3. After the impurity from a birth or a death in the family is over. (The impurity, called maila or sūtaka, after a relative's birth is jātāśauca; after a death it is mṛtāśauca.)\n4. After a haircut or shave.\n5. After touching a woman during her monthly period, a person who is impure, or a dead body.\n6. When blood, urine, stool or the like touches it.\n7. When even one strand breaks.\n8. If any animal steps over it.\n9. If it slips off for any reason, it should not be worn again.\n10. After accepting a gift (dāna)."
+     }
+    },
+    {
+     "id": "q14",
+     "book": 14,
+     "page": 42,
+     "q": {
+      "te": "యజ్ఞోపవీతములు ఎవరు ఎన్ని ధరించవలెను?",
+      "en": "Who should wear how many yajnopavitas?"
+     },
+     "a": {
+      "te": "విద్యాభ్యాసము చేయు బ్రహ్మచారి ఒక ముడి యజ్ఞోపవీతమును ధరించవలెను. సన్యాసులకు 3 సూత్రములు కలిగిన ముడి ఒకటి. ఒకే సూత్రము కలిగిన ముడి మరొకటి ధరించవలెను. గృహస్థులు, వానప్రస్థులుకాని మూడు సూత్రములు కలిగిన ముడులు రెండు ధరించవలెను. కొందరు ఉత్తరీయము కొఱకు 3వ యజ్ఞోపవీతము ధరించుట కూడ కలదు.",
+      "en": "A brahmachari who is studying should wear one yajnopavita (one knot). Sannyasis wear one with three threads and another with a single thread. Householders and vanaprasthas should wear two, each of three threads. Some also wear a third in place of the upper cloth (uttarīya)."
+     }
+    },
+    {
+     "id": "q15",
+     "book": 15,
+     "page": 43,
+     "q": {
+      "te": "యజ్ఞోపవీతాన్ని దేనితో తయారు చేయాలి?",
+      "en": "What should the yajnopavita be made of?"
+     },
+     "a": {
+      "te": "మంచి ప్రతితో తయారుచేయాలి. దానిని స్వయంగా వడుకుకొనుట మంచిది.",
+      "en": "It should be made of good cotton. It is good to spin it yourself."
+     }
+    },
+    {
+     "id": "q16",
+     "book": 16,
+     "page": 43,
+     "q": {
+      "te": "యజ్ఞోపవీత ప్రతిష్ఠా విధానమేది?",
+      "en": "How is a yajnopavita consecrated?"
+     },
+     "a": {
+      "te": "యజ్ఞోపవీతమును అలంకరించి, ఆచమన, ప్రాణాయామాలుచేసి, యజ్ఞోపవీత ప్రతిష్ఠకై\n\nసంకల్పము చెప్పి, మూడు వ్యాహృతులతో యజ్ఞోపవీతపమును విడివిడిగా స్పృశిస్తూ ప్రతిష్ఠించుచున్నాను అని చెప్పి, \"భూ రగ్నించ పృథివీంచ మాంచ ధృవా సీద\" అని అభి మంత్రించి నవతంతువుల యందు ఆయా దేవతలను ఆవాహనచేసి, యజ్ఞసూత్రాని కంతకూ పరవాత్మయగు శ్రియఃపతిని ఆవాహనచేసి, వారిని షోడశోపచారములతో పూజించి, \"ఆ సత్యేన ......... తస్తుషశ్చ\" అని సూర్యునికి చూపించి, ఆపై 108సార్లు గాయత్రిని జపించి చివర \"త్రయంబకం\" అనుమంత్రమును పరించవలెను. ఇలాగ కొన్ని యజ్ఞోపవీతాలను ప్రతిష్ఠించుకొని ముందుగానే పెట్టుకోవచ్చును. ధరించునపుడు ఆచవన, ప్రాణాయామం, సంకల్పాలుచెప్పి, ఋషి, ఛందో, దేవతలను చెప్పి యజ్ఞోపవీతధారణ మంత్రాన్ని\n\n\"యజ్ఞోపవీతం పరమం పవిత్రం ప్రజాపతేః యత్ సహజం పురస్తాత్\n\nఆయుష్య మగ్ర్యం ప్రతిముంచ శుభ్రమ్ యజ్ఞోపవీతం బలమస్తు తేజః\" అని పరిస్తూ సవ్యముగా ధరించవలెను. తదుపరి పురాతన యజ్ఞోపవీతాన్ని తీసివేయవలెను. పురాతన యజ్ఞోపవీతమును తొలగించుటకు కొందరు విసర్జన మంత్రాన్ని చదువుతారు. కానీ అది శిష్టాచారంలోలేదు.",
+      "en": "Decorate the yajnopavita, do achamanam and pranayamam, and say the sankalpam for consecrating it. Touch it separately with each of the three vyahritis, saying \"I consecrate it\", and charge it with \"bhūr agniṁ ca pṛthivīṁ ca māṁ ca … dhruvā sīda\". Invite the deities into the nine strands, and invite Śriyaḥpati, the Supreme Self, into the whole thread. Worship them with the sixteen offerings (ṣoḍaśopacāra), show it to the Sun with \"ā satyena … tasthuṣaś ca\", then recite the Gayatri 108 times, and finally recite the \"tryambakam\" mantra. In this way you can consecrate a few yajnopavitas and keep them ready.\n\nWhen putting one on, do achamanam, pranayamam and sankalpam, say the rishi, chandas and devata, and wear it in the savya way while reciting the mantra for wearing it: \"yajñopavītaṁ paramaṁ pavitraṁ prajāpater yat sahajaṁ purastāt, āyuṣyam agryaṁ pratimuñca śubhraṁ yajñopavītaṁ balam astu tejaḥ\". After that, remove the old yajnopavita. Some recite a mantra for discarding the old one, but that is not part of the practice of the learned (śiṣṭācāra)."
+     }
+    },
+    {
+     "id": "q17",
+     "book": 17,
+     "page": 45,
+     "q": {
+      "te": "జపము చేసేసమయమునందు యజ్ఞోపవీతమును పట్టుకొనవలెనా?",
+      "en": "Should one hold the yajnopavita during japa?"
+     },
+     "a": {
+      "te": "గాయత్రీ జప సమయంలో యజ్ఞోపవీతమును పట్టుకొనవసరము లేదు.",
+      "en": "There is no need to hold the yajnopavita during Gayatri japa."
+     }
+    }
+   ]
+  },
+  {
+   "id": "achamanam",
+   "title": {
+    "te": "ఆచమనం, ప్రాణాయామం, మార్జనం",
+    "en": "Achamanam, Pranayamam and Marjanam"
+   },
+   "items": [
+    {
+     "id": "q21",
+     "book": 21,
+     "page": 47,
+     "q": {
+      "te": "ఆచమనము ఎన్నిరకాలు? సంధ్యావందన ములో గ్రహించునది ఏది?",
+      "en": "How many kinds of achamanam are there? Which one is used in Sandhyavandanam?"
+     },
+     "a": {
+      "te": "ఆచవనవము నాలుగురకాలు అవి\n\n1) శ్రౌతాచమనము, 2) స్మార్తాచమనము, 3) పురాణాచమనము, 4) తాంత్రికాచమనము. సంధ్యావందనములో గ్రహించవలసినది పురాణాచమనము.",
+      "en": "There are four kinds of achamanam: 1. śrauta, 2. smārta, 3. paurāṇika, 4. tāntrika. The one used in Sandhyavandanam is the paurāṇika achamanam."
+     }
+    },
+    {
+     "id": "q22",
+     "book": 22,
+     "page": 47,
+     "q": {
+      "te": "ఆచమనము ఎందుకు చేయవలెను?",
+      "en": "Why should achamanam be done?"
+     },
+     "a": {
+      "te": "మనస్సు నిలకడగా ఉండుట కోసం ఆచమనం చేయవలెను.",
+      "en": "Achamanam should be done to keep the mind steady."
+     }
+    },
+    {
+     "id": "q23",
+     "book": 23,
+     "page": 48,
+     "q": {
+      "te": "ఆచమనం చేయునపుడు చేతిని ఏముద్రలో ఉంచవలెను?",
+      "en": "In which mudra should the hand be held during achamanam?"
+     },
+     "a": {
+      "te": "గోకర్ణ ముద్రలో పెట్టవలెను. బ్రొటనవేలును మధ్యవేలుయొక్క మధ్యమపర్వాన్ని తాకించి, చూపుడు వేలు ఆ బ్రొటనవేలు పైనుండి ముడువవలెను. మిగిలిన మూడు వేళ్ళు చాపి ఉంచవలెను. దీనిని గోకర్ణముద్ర అంటారు.",
+      "en": "In the gokarna mudra. Touch the thumb to the middle joint of the middle finger, and fold the index finger down over the thumb. Keep the other three fingers stretched out. This is called the gokarna mudra."
+     }
+    },
+    {
+     "id": "q24",
+     "book": 24,
+     "page": 48,
+     "q": {
+      "te": "ఆచమనమునకు నియమములేవి?",
+      "en": "What are the rules for achamanam?"
+     },
+     "a": {
+      "te": "1) నీటిలో ఉన్నప్పుడుమాత్రమే ఆచమనము కాని, ప్రాణాయామముకాని, నించుని చేయ వలెను. మిగిలిన సమయములలో నిలబడిగాని, వంగిగాని ఆచమనం చేయకూడదు.\n\n2) కూర్చునే ఆచమనం చేయవలెను.\n\n3) మధ్యాహ్నము వరకు తూర్పువైపు తిరిగి కూర్చుని ఆచమనం చేయవలెను\n\nమధ్యాహ్నము తరువాత ఉత్తరం వైపు తిరిగి కూర్చుని ఆచమనం చేయవలెను. పశ్చిమ, దక్షిణ దిక్కుల వైపు తిరిగి చేయరాదు. పడమరవైపు ఆచమనమును ఆచరిస్తే మరల తూర్పుతిరిగి చేయుటయే శుద్ధి. దక్షిణం వైపు తిరిగి ఆచమనాన్ని ఆచరిస్తే స్నానముతోనే శుద్ధి అగును.\n\n4) మోకాళ్ళకు బయటవైపు చేతులుపెట్టి ఆచమనము చేయకూడదు.\n\n5) దిగంబరుడై ఆచమనం చేయకూడదు.\n\n6) నురుగుకల నీటితో ఆచమనం చేయకూడదు. మురికినీరుకూడ పనికిరాదు.\n\n7) యజ్ఞోపవీతము సవ్యముగా లేకుండా చేయకూడదు.\n\n8) నీటిని నోట్లోకి చిమ్ముకుంటూ ఆచమనము చేయకూడదు.\n\n9) శబ్దముచేస్తూ ఆచమనము చేయకూడదు.\n\n10) ఆచమనానంతరం చేతిని తలకి రాసుకో కూడదు.",
+      "en": "1. Achamanam or pranayamam may be done standing only when you are standing in water. At other times, do not do achamanam standing or bending.\n2. Do achamanam seated.\n3. Until midday, sit facing east for achamanam. After midday, sit facing north. Do not face west or south. If you do it facing west, doing it again facing east purifies it. If you do it facing south, only a bath purifies it.\n4. Do not do achamanam with your hands outside your knees.\n5. Do not do achamanam unclothed.\n6. Do not use frothy water. Dirty water is also unfit.\n7. Do not do it when the yajnopavita is not in the savya position.\n8. Do not splash the water into your mouth.\n9. Do not make a sound while sipping.\n10. After achamanam, do not wipe your hand on your head."
+     }
+    },
+    {
+     "id": "q25",
+     "book": 25,
+     "page": 50,
+     "q": {
+      "te": "ఆచమన తీర్థమును ఎట్లుత్రాగవలెను? ఏ పరిమాణములో త్రాగవలెను?",
+      "en": "How should the achamanam water be sipped, and how much?"
+     },
+     "a": {
+      "te": "\"మాషమగ్నం పిబేత్ జలం\" మినుపగింజ మునగునంత పరిమాణములో అని అంటూంటారు. కానీ అది సరికాదు. అరచేతిలో నాలుగువేళ్ళకు కింద అడ్డముగా ఉండు రేఖను 'మాషము' అందురు. చేతిని గోకర్ణాకృతిలో ఉంచినప్పుడు అరచేతిలో ఏర్పడ్డ స్థలములో ఆ రేఖ నిండునంత వరకు జలమును పోసుకొని త్రాగవలెను. ఆ నీటి పరిచాణవమును\n\n\"మాషమగ్న\" జలమని, \"హృదయంగమము\" అని అంటారు. బ్రహ్మధారనుండి తీర్థమును లోపలకు త్రాగవలెను.",
+      "en": "\"māṣa-magnaṁ pibej jalam\". People often say this means \"as much water as would cover a black gram (minapa) seed\", but that is not right. The line that runs across the palm just below the four fingers is called \"māṣa\". With the hand in the gokarna shape, pour water into the hollow of the palm until it reaches that line, and sip it. That amount is called \"māṣa-magna\" water, and also \"hṛdayaṅgama\" (enough to reach the heart). Sip the water in through the brāhma tīrtha."
+     }
+    },
+    {
+     "id": "q26",
+     "book": 26,
+     "page": 51,
+     "q": {
+      "te": "అరచేతిలో ఉందేధారలు ఏవి? వాటికి వినియోగము ఎట్లు?",
+      "en": "What are the channels (tīrthas) of the palm, and what is each used for?"
+     },
+     "a": {
+      "te": "అరచేతి ద్వారా వదలే ధారలు నాలుగు. వేళ్ళ అంచుల్లోంచి వదిలేతీర్థాన్ని \"దైవతీర్థం\" అని అంటారు. బ్రొటనవేలు అంచుమీద నుంచి వదిలేతీర్థాన్ని \"పితృయము\" లేక \"పితృతీర్థము\" అంటారు. చిటికిన వేలు ప్రక్కనుంచి వదిలేతీర్థాన్ని\n\n\"ఋషితీర్థ\"మని అంటారు. బ్రొటనవేలు క్రిందనుంచి వదిలేతీర్థాన్ని \"బ్రాహ్మం\" లేక\n\n\"బ్రాహ్మతీర్థ\" మనిఅంటారు. లోపలకు తీసుకోనే ఏ తీర్థమైనా బ్రాహ్మతీర్థంద్వారానే తీసుకోవాలి.",
+      "en": "Water leaves the palm by four channels. Water poured off the fingertips is called \"daiva tīrtha\". Water poured over the edge of the thumb is called \"pitṛ tīrtha\". Water poured from beside the little finger is called \"ṛṣi tīrtha\". Water poured from the base of the thumb is called \"brāhma tīrtha\". Any water that is taken in must be taken through the brāhma tīrtha."
+     }
+    },
+    {
+     "id": "q27",
+     "book": 27,
+     "page": 52,
+     "q": {
+      "te": "ఆచమనము ఏ నామములతో చేయవలెను..",
+      "en": "With which names should achamanam be done?"
+     },
+     "a": {
+      "te": "'అచ్యుతానంత గోవింద నామభిస్త్రిః పిబేద్ద్విధః' అనగా కేశవాది నామములతోగాక అచ్యుత, అనంత, గోవింద అను నామములతో (ఓం అచ్యుతాయ నమః, ఇట్లు) మూడుమార్లు తీర్థమును త్రాగవలెను. ఇదియే శిష్టాచారముగానున్నది. శిష్టులైన పెద్ద లంతా ఈ పద్ధతినే అనుసరిస్తారు. 'నామత్రయేణ మంత్రేణ మాషమగ్న జలం పిబేత్ 'ఏకో భవేత్తధాచామః త్రిధాపానేన పద్మజ॥ శ్రీవిష్ణుతిలకములోని 3వ అధ్యా. ఇందు అచ్యుత, అనంత, గోవింద అను నామము లనే నామత్రయమందురు. ఆ నామములలోనే ఆచమనము చేయవలెనని చెప్పబడినది. 'కుర్యాద్ద్వాదశ మూర్తీనాం వ్యాసమంగేషు వైక్రమాత్, తాల్వోరున్యయనోర్పాసారంధ్రయోః శ్రోత్రయో రపి॥ భుజయోః ఉదరేమూర్త్నే పూర్వస్యార్దక్షిణేతలే మూర్తీనాం కేశవాదీనాం మంత్రేణన్యసనం భవేత్॥'\n\nకేశవాది ద్వాదశ నామములను మంత్రరూపంగా చేసి, ఆయా అంగములను స్పృశిస్తూ ఆచమన మును అంగన్యాసమును చేయవలెను.",
+      "en": "\"acyutānanta govinda nāmabhis triḥ pibed dvidhaḥ\": that is, sip the water three times with the names Achyuta, Ananta and Govinda (om acyutāya namaḥ, and so on), not with Keshava and the other names. This is the practice of the learned; all respected elders follow this way.\n\n\"nāma-trayeṇa mantreṇa māṣa-magnaṁ jalaṁ pibet, eko bhavet tathācāmas tridhā pānena padmaja\" (Sri Vishnu Tilaka, chapter 3). Here Achyuta, Ananta and Govinda are called \"the three names\", and it says that achamanam should be done with these names.\n\n\"kuryād dvādaśa mūrtīnāṁ vyāsam aṅgeṣu vaikramāt, tālvoru nyayanor pāsārandhrayoḥ śrotrayor api, bhujayoḥ udare mūrtne pūrvasyārdakṣiṇetale, mūrtīnāṁ keśavādīnāṁ mantreṇa nyasanaṁ bhavet\": make the twelve names beginning with Keshava into mantras, and touch the matching parts of the body with them, doing the aṅga-nyāsa of the achamanam."
+     }
+    },
+    {
+     "id": "q42",
+     "book": 42,
+     "page": 62,
+     "q": {
+      "te": "ప్రాణాయామం సంధ్యావందనంలో ఎప్పుడెప్పుడు ఆచరించవలెను?",
+      "en": "When is pranayamam done during Sandhyavandanam?"
+     },
+     "a": {
+      "te": "సంధ్యావందనానికి ముందు, సంకల్పానికి ముందు, అర్ఘ్యప్రదానానికి ముందు ప్రాయశ్చిత్తార్యమునకు ముందు, జపమునకు ముందు, ఉపస్థానానికి ముందు ప్రాణాయామం చేయవలెను. సంధ్యావందనం ముగిసిన వెంటనే కూడా ప్రాణాయామం చేయుట కలదు.",
+      "en": "Pranayamam should be done before Sandhyavandanam begins, before the sankalpam, before offering arghya, before the atonement arghya, before japa, and before upasthanam. Pranayamam is also done right after Sandhyavandanam ends."
+     }
+    },
+    {
+     "id": "q52",
+     "book": 52,
+     "page": 70,
+     "q": {
+      "te": "మార్జన ఎక్కడ ఎలాచేయాలి?",
+      "en": "Where and how should marjanam be done?"
+     },
+     "a": {
+      "te": "'మార్జనజలదిస్తుర్యథా క్షితితలే న చ్యుతో భవతి తథా శిరస్యేవ మార్జనం యత్నత: కుర్యాత్‌॥' మార్జనము చేయునపుడు ఒక్కనీటిచుక్క రైనను నేలపై పడకుండునట్లు ప్రయత్నపూర్వకముగా తలపైన మాత్రమే పడునట్లు ప్రోక్తంచుకొన వలెను.\n\n'నవప్రణవయుక్తేన ఆపోహిష్ఠీయ్యచేన తు। సంవత్సర్కృతం పాపం మార్జనానే వినశ్యతి॥ రజస్తమోమోహజాతాన్‌ జాగ్రత్స్వప్నసుషుప్తిజాన్‌। వాఙ్మనః కాయజాన్ దోషాన్ నవైతాన్నవభిర్దహేత్॥'\n\nతొమ్మిది ప్రణవములతో కూడిన ఆపోహిష్ఠేత్యాది మార్జన మంత్రముతో ఒకసారి మార్జనను పూర్తిగావించుసరికి ఒకసంవత్సరమంతయు చేసిన పాపమంతయు నశించును. రజస్సు, తమస్సు అజ్ఞానమువలన బుట్టిన, జాగ్రద్దశ స్వప్నదశ సుషుప్తులలో పుట్టిన, త్రికరణములచే పుట్టినట్టియు తొమ్మిది విధములగు దోషములను తనయందలి తొమ్మిది మంత్రములచేతను యీమార్జన మంత్రము దహించి వేయును.",
+      "en": "\"mārjanajaladistur yathā kṣititale na cyuto bhavati, tathā śirasyeva mārjanaṁ yatnataḥ kuryāt\": while doing marjanam, sprinkle the water carefully so that not even one drop falls to the ground and it falls only on the head.\n\n\"navapraṇavayuktena āpohiṣṭhīyyacena tu, saṁvatsarkṛtaṁ pāpaṁ mārjanāne vinaśyati, rajastamomohajātān jāgratsvapnasuṣuptijān, vāṅmanaḥ kāyajān doṣān navaitān navabhir dahet\": by completing one marjanam with the \"āpo hi ṣṭhā\" marjanam mantra joined with nine Oms, all the sins of a whole year are destroyed. The nine kinds of faults, born of rajas, tamas and ignorance, arising in waking, dream and deep sleep, and caused by speech, mind and body, are burned away by the nine mantras of this marjanam."
+     }
+    }
+   ]
+  },
+  {
+   "id": "arghya",
+   "title": {
+    "te": "అర్ఘ్యం",
+    "en": "Arghya"
+   },
+   "items": [
+    {
+     "id": "q20",
+     "book": 20,
+     "page": 46,
+     "q": {
+      "te": "అర్ఘ్యప్రదానము ఎట్లుచేయవలెను?",
+      "en": "How should arghya be offered?"
+     },
+     "a": {
+      "te": "1) ఉదయము, మధ్యాహ్నము తూర్పుదిక్కునకు తిరిగి వదలవలెను. సాయంత్రం పశ్చిమదిక్కు నకు తిరిగి వదలవలెను.\n\n2) అర్ఘ్యము వదులునపుడు దానిని గోశృంగ ప్రమాణముగా, కొద్దిగా వంగి శిరస్సు దోసిలి అంత ఎత్తుగా ఉంచి నీటిని చిమ్మవలెను.\n\n3) అర్ఘ్యప్రదానము నిలబడే ఇవ్వవలెను.\n\n4) అర్ఘ్యవమునుగాని, తర్పణమునుగాని, మునివ్రేళ్ళమీదలేచి వదలవలెను.",
+      "en": "1. In the morning and at midday, face east and offer it. In the evening, face west and offer it.\n2. When offering arghya, raise the cupped hands to about the height of a cow's horn, bend a little, keep the cupped hands at the height of the head, and toss the water.\n3. Arghya should be offered standing.\n4. Offer arghya or tarpanam rising up on your toes."
+     }
+    },
+    {
+     "id": "q28",
+     "book": 28,
+     "page": 53,
+     "q": {
+      "te": "'అర్ఘ్యము' అనగానేమి?",
+      "en": "What is arghya?"
+     },
+     "a": {
+      "te": "ఇష్టదేవతలను పూజించు సాధనములను అర్ఘ్యము అందురు. ఇది నిలబడి మాత్రమే ఇవ్వవలెను. సూర్యుని కర్త్యము నెప్పుడూ నిలబడే ఇవ్వవలెను.\n\n\"ప్రక్యాళ్యపాదా వాచామేత్ స్నాత్యా భోజన మాచరేత్ స్థిత్వా అర్ఘ్యం భానవే దద్యా ధ్యాత్వాదేవం మనుం జపేత్\" పాదవులుకడుగుకొని ఆచవించవలెను. స్నానము దేసిభోజనము చేయవలెను. నిలుచుని సూర్యునకు అర్ఘ్యమియ్యవలెను. భగవంతుని ధ్యానించి మంత్రం జపించవలెను.\n\n\"కరాభ్యాం తోయమాదాయ గాయత్ర్యా చాభి మన్త్రితం ఆదిత్యాభి ముఖ స్తిష్ఠన్ త్రిరార్ఘ్యం సంధ్య యోక్తిపేత్\" దోసిటి జలము తీసుకొని గోశృంగమాత్రము పైకెత్తి సూర్యునిచూచి గాయత్రితో మంత్రించి సూర్యునికెదురుగా నిలబడి మూడుమార్లు సంధ్యలయందు జలమును ఎగజల్లవలెను. వంగి అర్ఘ్యమునీయరాదు.",
+      "en": "The means of worshipping one's chosen deity is called arghya. It should be offered only standing. Arghya to the Sun should always be offered standing.\n\n\"prakyāḷya pādā vācāmet snātyā bhojanam ācaret, sthitvā arghyaṁ bhānave dadyā dhyātvā devaṁ manuṁ japet\": wash the feet and do achamanam; bathe and then eat; stand and offer arghya to the Sun; meditate on the Lord and recite the mantra.\n\n\"karābhyāṁ toyam ādāya gāyatryā cābhimantritam, ādityābhimukhas tiṣṭhan trirārghyaṁ sandhyayoktipet\": take water in the cupped hands, raise it to about the height of a cow's horn, look at the Sun, charge it with the Gayatri, and standing facing the Sun, toss the water up three times at the sandhyas. Do not bend down while offering arghya."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gayatri",
+   "title": {
+    "te": "గాయత్రీ, జపం",
+    "en": "Gayatri and japa"
+   },
+   "items": [
+    {
+     "id": "q29",
+     "book": 29,
+     "page": 54,
+     "q": {
+      "te": "గాయత్రీమంత్రమునకు పేర్లేవి?",
+      "en": "What are the names of the Gayatri mantra?"
+     },
+     "a": {
+      "te": "1) గానము చేయువానిని రక్షించునది కనుక ఉదయము \"గాయత్రీ\" అని అంటారు.\n\n2) జగత్తును సృజించునది కనుక మధ్యాహ్నము\n\n\"సావిత్రీ\" అని అంటారు.\n\nసంధ్యావందనము\n\n3) తననుండి వాఙ్మయమును ప్రకాశింపచేయునది కనుక \"సరస్వతీ\" అనిఅంటారు.\n\nగాయత్రికి రంగు ఎరుపు, సావిత్రికి రంగు తెలుపు, సరస్వతికి రంగు నలుపు,",
+      "en": "1. In the morning it is called \"Gayatri\", because it protects the one who chants it.\n2. At midday it is called \"Savitri\", because it creates the world.\n3. It is called \"Sarasvati\" because it makes speech and learning shine forth from itself.\n\nGayatri's colour is red, Savitri's is white, and Sarasvati's is black."
+     }
+    },
+    {
+     "id": "q30",
+     "book": 30,
+     "page": 55,
+     "q": {
+      "te": "గాయత్రీమంత్రమును ఎవరు ఎట్లు జపించవలెను?",
+      "en": "Who should recite the Gayatri mantra, and how?"
+     },
+     "a": {
+      "te": "బ్రహ్మాచారి, గృహస్తు జపించువిధము :\n\n\"ఓం భూర్భువస్సువః తత్సవితుర్వరేణ్యం, భర్గోదేవస్యధీమహి, ధియోయోనః ప్రచోదయాత్\" దీనిని 'ఏకప్రణవ గాయత్రి' అంటారు. కొందరు వ్యాహృతుల తరువాత మరొక ఓంకారము చేర్చి చెప్పుచుందురు. అప్పుడుఅది ప్రణవద్వయ గాయత్రి అగును. ఇది వీరికి శ్రేయస్కరముకాదు. అందుచేత చేయకూడదు.\n\nవానప్రస్థులు ప్రణవద్వయ గాయత్రిని ఉచ్చరింతురు.\n\nగృహస్తుకాని, బ్రహ్మాచారిగాని ప్రణవ ద్వయ గాయత్రిని ఉచ్చరించినఅదివారి శ్రేయస్సును అడ్డును.\n\nయతులు షడోంకార గాయత్రిని ఉపాసించవలెను.",
+      "en": "How a brahmachari and a householder recite it: \"om bhūr bhuvas suvaḥ tat savitur vareṇyaṁ bhargo devasya dhīmahi dhiyo yo naḥ pracodayāt\". This is called the \"eka-praṇava gāyatrī\" (Gayatri with one Om). Some add another Om after the vyahritis; it then becomes the \"praṇava-dvaya gāyatrī\" (Gayatri with two Oms). This is not good for them, so they should not do it.\n\nVanaprasthas recite the Gayatri with two Oms. If a householder or a brahmachari recites the Gayatri with two Oms, it blocks their well-being.\n\nYatis (renunciants) should worship with the Gayatri of six Oms."
+     }
+    },
+    {
+     "id": "q31",
+     "book": 31,
+     "page": 56,
+     "q": {
+      "te": "ప్రణవము అనగానేమి?",
+      "en": "What is the pranava?"
+     },
+     "a": {
+      "te": "'ఓమ్ కారము'",
+      "en": "The syllable Om (oṅkāra)."
+     }
+    },
+    {
+     "id": "q32",
+     "book": 32,
+     "page": 56,
+     "q": {
+      "te": "వ్యాహృతులనగానేమి?",
+      "en": "What are the vyahritis?"
+     },
+     "a": {
+      "te": "భూః, భువః, సువః, మహః, జనః, తపః, సత్యం అనే ఏడింటిని వ్యాహృతులు అంటారు.",
+      "en": "These seven are called the vyahritis: bhūḥ, bhuvaḥ, suvaḥ, mahaḥ, janaḥ, tapaḥ, satyam."
+     }
+    },
+    {
+     "id": "q33",
+     "book": 33,
+     "page": 56,
+     "q": {
+      "te": "గాయత్రి అనగానేమి?",
+      "en": "What is the Gayatri?"
+     },
+     "a": {
+      "te": "\"తత్సవితుర్వరేణ్యం భర్గోదేవస్య ధీమహి ధియోయోనః ప్రచోదయాత్\" అనే మంత్రాన్ని గాయత్రి అంటారు. ఉపాసించువారిని కాపాడునది అని ఆపదానికి అర్థం.",
+      "en": "The mantra \"tat savitur vareṇyaṁ bhargo devasya dhīmahi dhiyo yo naḥ pracodayāt\" is called the Gayatri. The word means \"that which protects those who worship with it\"."
+     }
+    },
+    {
+     "id": "q34",
+     "book": 34,
+     "page": 57,
+     "q": {
+      "te": "సావిత్రిఅనగానేమి?",
+      "en": "What is the Savitri?"
+     },
+     "a": {
+      "te": "ఓమ్‌కారము, వ్యాహృతులు, గాయత్రీలను కలపినపుడు 'సావిత్రి' అనాలని శ్రీపాంచరాత్రాగమాలలో కన్పిస్తుంది.",
+      "en": "The Sri Pancharatra Agamas say that Om, the vyahritis and the Gayatri, when joined together, should be called the \"Savitri\"."
+     }
+    },
+    {
+     "id": "q35",
+     "book": 35,
+     "page": 57,
+     "q": {
+      "te": "గాయత్రీ జపము చేయునపుడు ఆవాహనచేయు, ధ్యానించు రూపము ఏది?",
+      "en": "During Gayatri japa, which form should be invoked and meditated upon?"
+     },
+     "a": {
+      "te": "గాయత్రి అనునది ఛందస్సునకు పేరు. 24 అక్షరవములు 3పాదవములుగా ఉండే వేద ఛందస్సును 'గాయత్రి' అని అంటారు. శబ్దదృష్ట్యా గాయత్రి, సావిత్రి, సరస్వతీ ఇవి స్త్రీలింగములు. అందుచేత ఆవాహన చేయు దేవతను స్త్రీగా కొందరు భావిస్తారు. వీటితోపాటే 'సంధ్యాదేవీ' అనికూడ దీనినే అంటారు. అది కూడ స్త్రీలింగశబ్దము ఈ నాలుగింటినిబట్టి గాయత్రీ ప్రతిపాద్యదేవత స్త్రీగా కొందరు భావిస్తారు. కాని అది తప్పు గాయత్రి, సావిత్రి, సరస్వతీ, సంధ్య పదములు స్త్రీలింగములు కనుక ఆ మంత్రము యొక్క ఆధిభౌతిక రూపము స్త్రీగాను, ఉపాసనచేయవలసినది సూర్య మండలంలో కనుక ఆ సూర్యమండలం ఆధిదైవిక రూపముగాను, ఉపాసనలో దర్శించుమూర్తి మాత్రము ఆ మంత్రార్థమైన సూర్యమండలమునకు మధ్యనున్న సర్వాంగసుందరుడగు స్వృహాజీయుడునగు శ్రీమన్నారాయణుడను పురుషోత్తముడే. స్త్రీ కాదు. మంత్రమునకు అర్థముకూడా దీనినే స్థిరపరచును.",
+      "en": "Gayatri is the name of a metre: the Vedic metre of 24 syllables in three lines is called \"Gayatri\". As words, Gayatri, Savitri and Sarasvati are feminine. So some think of the deity invoked as female. The same is also called \"Sandhya Devi\", which is also a feminine word. Because of these four words, some take the deity of the Gayatri to be female.\n\nBut that is wrong. Because the words Gayatri, Savitri, Sarasvati and Sandhya are feminine, the mantra's physical (ādhibhautika) form is female. Because it is worshipped in the orb of the Sun, the Sun's orb is its divine (ādhidaivika) form. But the form seen in worship is only Sriman Narayana, the Supreme Person (Purushottama), beautiful in every limb and worthy of all longing, who is in the middle of the Sun's orb and is the meaning of the mantra. It is not female. The meaning of the mantra also confirms this."
+     }
+    },
+    {
+     "id": "q36",
+     "book": 36,
+     "page": 58,
+     "q": {
+      "te": "గాయత్రీమంత్రము కనీసం ఎన్నిసార్లు చేయవలెను?",
+      "en": "At least how many times should the Gayatri mantra be recited?"
+     },
+     "a": {
+      "te": "కనీసం 10సార్లు చేయవలెను.108 సార్లు చేస్తే మంచిది. 1008 సార్లు చేస్తే ఉత్తమం.",
+      "en": "At least 10 times. 108 times is good. 1008 times is best."
+     }
+    },
+    {
+     "id": "q43",
+     "book": 43,
+     "page": 63,
+     "q": {
+      "te": "గాయత్రీ జపం చేసేటప్పుడు చేతులు ఎక్కడ ఉంచుకోవాలి?",
+      "en": "Where should the hands be kept during Gayatri japa?"
+     },
+     "a": {
+      "te": "ఉదయం నాభి దగ్గరచేర్చిఉంచి గాయత్రి మంత్ర సంఖ్య లెక్క పెట్టవలెను.\n\nమధ్యాహ్నం హృదయం దగ్గర, సాయంకాలం ముక్కునకు ఎదురుగా చేతులు చేర్చి ఉంచి పైన వస్త్రమును కప్పుకొని జప సంఖ్యలెక్క పెట్టవలెను.",
+      "en": "In the morning, keep the hands together near the navel while counting the Gayatri mantras.\n\nAt midday, keep them together near the heart, and in the evening in front of the nose. Cover the hands with a cloth while counting the japa."
+     }
+    },
+    {
+     "id": "q44",
+     "book": 44,
+     "page": 63,
+     "q": {
+      "te": "గాయత్రీ మంత్రాన్ని ఎక్కడెక్కడ నిలుపుతూ జపించవలెను?",
+      "en": "At which points should one pause while reciting the Gayatri mantra?"
+     },
+     "a": {
+      "te": "\"ఓం, భూర్భువస్సువః, తత్సవితుర్వరేణ్యం, భర్గోదేవస్య ధీమహి, ధియోయోనః ప్రచోదయాత్\" అని అయిదు స్థానములలోనూ నిలుపుతూ మంత్రాన్ని జపంచేయాలి.",
+      "en": "Recite the mantra pausing at five places: \"om | bhūr bhuvas suvaḥ | tat savitur vareṇyam | bhargo devasya dhīmahi | dhiyo yo naḥ pracodayāt\"."
+     }
+    },
+    {
+     "id": "q45",
+     "book": 45,
+     "page": 64,
+     "q": {
+      "te": "జపంచేస్తూ మాట్లాడవలసి వస్తే ఎంచేయాలి?",
+      "en": "What if one has to speak during japa?"
+     },
+     "a": {
+      "te": "జపమధ్యమందు మాట్లాడవలసి వచ్చినచో \"ఇదం విష్ణుర్విచక్రమే త్రేధానిధదే పదం సముూఢమస్య పాగ్ం సురే\" అను బుక్కు జపించవలెను. లేదా విష్ణుధ్యానము చేయవలెను.\n\n\"జపకాలేన భాషేత వరత హోమాదికేషు చ ఏతేష్వే వాసతంతు యద్య గచ్చేద్విజోత్తమః అధివార్య తతోవిప్రం యోగక్షేమంచ కీర్తయేత్\"\n\nజపకాలవందు, వ్రతసవయవందు, హోమాదులందు మాటలాడరాదు. బ్రాహ్మణ శ్రేష్టుడు (భక్తుడు, ప్రపన్నుడు) వచ్చినేని నమస్కరించి యోగక్షేమములు విచారింప వచ్చును. వారికి తగిన ఏర్పాటుచేసి వారి అనుజ్ఞలో జపమును యథాక్రమము నిలిపిన చోటునుండే పూర్తిచేసుకొన వచ్చును.",
+      "en": "If you have to speak in the middle of japa, recite the Rig verse \"idaṁ viṣṇur vi cakrame tredhā ni dadhe padam, samūḍham asya pāṁsure\", or meditate on Vishnu.\n\n\"japakālena bhāṣeta varata homādikeṣu ca, eteṣve vāsatantu yadya gaccheddvijottamaḥ, adhivārya tato vipraṁ yogakṣemañca kīrtayet\"\n\nDo not speak during japa, a vrata, a homa and the like. If an eminent Brahmin (a devotee, one who has surrendered to the Lord) arrives, you may bow to him and ask after his well-being. After making suitable arrangements for him, with his leave you may finish the japa in order, from the point where you stopped."
+     }
+    },
+    {
+     "id": "q47",
+     "book": 47,
+     "page": 66,
+     "q": {
+      "te": "సంధ్యావందనమందు జపం ఎక్కడ చేసిన ఎంత ఫలితము కలుగును?",
+      "en": "During Sandhyavandanam, how much merit does japa bring in different places?"
+     },
+     "a": {
+      "te": "సంధ్యావందనమందు జపము ఇంటియందు చేసిన గుణము ఒకటి, నదులు మొదలగు వానియందు రెండింతలు, ఆవులమంద యందు పదింతలు, అగ్నిహోత్ర గృహవందు నూరింతలు, సిద్ధక్షేత్రములందు, తీర్థములందు, దేవతాసన్నిధానమందు వేయినూర్లక్ఱంతలు. విష్ణుపసన్నిధియందు చేసిన అనంత ఫలము కలుగును.",
+      "en": "Japa done at home brings one measure of merit; at a river and such places, twice as much; among a herd of cows, ten times; in the room of the sacred fire (agnihotra), a hundred times; at holy places (siddha kṣetras), tīrthas and in the presence of a deity, a thousand times or more (the exact number is unclear in the book); and in the presence of Vishnu, endless merit."
+     }
+    },
+    {
+     "id": "q51",
+     "book": 51,
+     "page": 68,
+     "q": {
+      "te": "జపమును చేయునపుడు వేళ్ళతోనెట్లు లెక్కంపవలెను.",
+      "en": "How should japa be counted on the fingers?"
+     },
+     "a": {
+      "te": "జపమునకు వేరుగా తులసి లేక తామర\n\nపూసలమాల ఉపయోగించవలెను. అట్టు జపవాలు లేనప్పుడు రెండుఅరచేతులా దగ్గరకుచేర్చి, ముందు ఉంగరంవేలు నడిమి కణుపుతో ఆరంభించి తరువాత దాని క్రిందకణుపు ఆపై కనిష్ఠిక (చిటికెన వేలు) క్రింది కణుపు, దాని పై కణుపు, దాని పై కణుపు, అనామిక పైకణుపు, నడిమివేలు పైకణుపు, చూపుడువేలు పైకణుపు, దాని క్రింది కణుపు, దాని క్రింది కణుపు ఈ విధముగా కుడిచేతి బొటకన వేలి అంచుతో కుడి వేళ్ళపై లెక్కంచిన 10 సంఖ్య అగును. కుడిచేతి నడిమివేలి క్రింది కణుపులకు మేరువని పేరు. వాటిని దాటుట మాతృయోనిని దాటుటయని చెప్పుదురు. అదికూడదు. కావున బొటనవేలిని వచ్చిన త్రోవన మరల వెనుకకు దీసుకొని పోయి మరల పై ప్రకారము లెక్కంపవలెను. ఒక 10 కి ఎడమచేయి బొటనవేలును చూపుడువేలు\n\nక్రింది కణుపు మీద ఉంచి కుడిచేతిలోలెక్కంచి నట్లుగానే ఒక్కొక్క పదికి ఒక్కొక్క కణుపు మీదుగా ఎడమ ఉంగరంవేలివడిపి కణుపు వరకు లెక్కంచిన 100 అగును. ఇట్టు లెక్కంపవలెను.",
+      "en": "Use a separate rosary of tulasi or lotus beads for japa. When there is no rosary, bring the two palms close together. Start at the middle joint of the ring finger, then its lower joint, then the lower joint of the little finger, its middle joint, its top joint, the top joint of the ring finger, the top joint of the middle finger, the top joint of the index finger, its middle joint, and its lower joint. Counting this way with the tip of the right thumb on the fingers of the right hand makes 10.\n\nThe lower joints of the right middle finger are called the meru. Crossing them is said to be as wrong as crossing one's mother, so it must not be done. So take the thumb back the way it came and count again as above.\n\nFor each 10, place the left thumb first on the lower joint of the left index finger and, just as you counted on the right hand, move one joint for every ten, up to the middle joint of the left ring finger. That makes 100. Count in this way."
+     }
+    },
+    {
+     "id": "q53",
+     "book": 53,
+     "page": 71,
+     "q": {
+      "te": "అంగన్యాస కరన్యాసాలు గాయత్రీ జపముకు అవసరమా?",
+      "en": "Are aṅga-nyāsa and kara-nyāsa needed for Gayatri japa?"
+     },
+     "a": {
+      "te": "ఏదైనాప్రయోజనాన్నికోరికాని, పురశ్చరణా దులుకాని చేసేటప్పుడు అంగన్యాస కరన్యాసాలు తప్పని సరిగా చెయ్యాలి. \"నా మంత్రః మంత్రముచ్చరేత్\" అనేనియమం ఈ విషయాన్ని స్పష్టపరుస్తుంది. నిత్యకర్మగా సంధ్యాదులలో మంత్రాన్ని జపించేటప్పుడు అంగన్యాసాదులు అవసరంలేదు. అంగన్యాసాలు చేసేవిధానాన్ని ఇలా గుర్తించాలి.\n\nజపానికి ముందు :\n\nకరన్యాసము\n\n- ఓం తత్సవితు: · అంగుష్ఠాభ్యాం నమ:\n\n- ఓం వరేణ్యమ్‌ · తర్జనీభ్యాం నమ:\n\n- ఓం భర్గోదేవస్య · మధ్యమాభ్యాం నమ:\n\n- ఓం ధీమహి · అనామికాభ్యాం నమ:\n\n- ఓం ధియోయోన: · కనిష్ఠికాభ్యాం నమ:\n\n- ఓం ప్రచోదయాత్‌ · కరతల కరపృష్ఠాభ్యాం నమ:\n\nఅంగన్యాసము\n\n- ఓం తత్సవితు: · హృదయాయ నమ: · హృదయ ముద్ర\n\n- ఓం వరేణ్యమ్‌ · శిరసే స్వాహ · శీర్ష ముద్ర\n\n- ఓం భర్గోదేవస్య · శిఖాయై వౌషట్‌ · శిఖా ముద్ర\n\n- ఓం ధీమహి · నేత్రాభ్యాం వషట్‌ · నేత్ర ముద్ర\n\n- ఓం ధియోయోన: · కవచాయ హుమ్‌ · కవచ ముద్ర\n\n- ఓం ప్రచోదయాత్‌ · అస్త్రాయ ఫట్‌ · అస్త్ర ముద్ర\n\nభూర్భువస్సువరోమ్‌ ఇతి దిగ్బంధ:\n\nజపానంతరం\n\n- ఓం తత్సవితు: · అంగుష్ఠాభ్యాం నమ:\n\n- ఓం వరేణ్యమ్‌ · తర్జనీభ్యాం నమ:\n\n- ఓం భర్గోదేవస్య · మధ్యమాభ్యాం నమ:\n\n- ఓం ధీమహి · అనామికాభ్యాం నమ:\n\n- ఓం ధియోయోన: · కనిష్ఠికాభ్యాం నమ:\n\n- ఓం ప్రచోదయాత్‌ · కరతల కరపృష్ఠాభ్యాం నమ:\n\n- ఓం తత్సవితు: · హృదయాయ నమ: · హృదయ ముద్ర\n\n- ఓం వరేణ్యమ్‌ · శిరసే స్వాహ · శీర్ష ముద్ర\n\n- ఓం భర్గోదేవస్య · శిఖాయై వౌషట్‌ · శిఖా ముద్ర\n\n- ఓం ధీమహి · నేత్రాభ్యాం వషట్‌ · నేత్ర ముద్ర\n\n- ఓం ధియోయోన: · కవచాయ హుమ్‌ · కవచ ముద్ర\n\n- ఓం ప్రచోదయాత్‌ · అస్త్రాయ ఫట్‌ · అస్త్ర ముద్ర\n\nభూర్భువస్సువరోమ్‌ ఇతి దిగ్విమోక:",
+      "en": "When doing japa for a particular wish, or a puraścaraṇa (a set course of japa), aṅga-nyāsa and kara-nyāsa must be done; the rule quoted in the book makes this clear. When reciting the mantra as a daily duty, in the sandhya and the like, nyāsa is not needed.\n\nHow to do the nyāsa:\n\nBefore japa, kara-nyāsa (on the hands):\n- om tat savituḥ: aṅguṣṭhābhyāṁ namaḥ (thumbs)\n- om vareṇyam: tarjanībhyāṁ namaḥ (index fingers)\n- om bhargo devasya: madhyamābhyāṁ namaḥ (middle fingers)\n- om dhīmahi: anāmikābhyāṁ namaḥ (ring fingers)\n- om dhiyo yo naḥ: kaniṣṭhikābhyāṁ namaḥ (little fingers)\n- om pracodayāt: karatala-karapṛṣṭhābhyāṁ namaḥ (palms and backs of the hands)\n\nAṅga-nyāsa (on the body), each with its mudra:\n- om tat savituḥ: hṛdayāya namaḥ (heart; heart mudra)\n- om vareṇyam: śirase svāhā (head; head mudra)\n- om bhargo devasya: śikhāyai vauṣaṭ (tuft of hair; śikhā mudra)\n- om dhīmahi: netrābhyāṁ vaṣaṭ (eyes; eye mudra)\n- om dhiyo yo naḥ: kavacāya hum (armour; kavaca mudra)\n- om pracodayāt: astrāya phaṭ (weapon; astra mudra)\n\n\"bhūr bhuvas suvar om iti digbandhaḥ\" (binding the directions).\n\nAfter japa: repeat the same kara-nyāsa and aṅga-nyāsa, then \"bhūr bhuvas suvar om iti digvimokaḥ\" (releasing the directions)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "panchangam",
+   "title": {
+    "te": "పంచాంగం: ప్రాథమికాలు",
+    "en": "Panchangam basics"
+   },
+   "note": {
+    "en": "The words that change in your Sankalpam each day. The questions are ours; the answers are the lists printed at the back of the book.",
+    "te": "మీ సంకల్పంలో రోజూ మారే పదాలు. ప్రశ్నలు మావి; సమాధానాలు పుస్తకం చివర ముద్రించిన జాబితాలు."
+   },
+   "items": [
+    {
+     "id": "r1",
+     "page": "89-91",
+     "ours": true,
+     "q": {
+      "en": "How many years are in the cycle, and what are they called?",
+      "te": "సంవత్సరాల చక్రంలో ఎన్ని సంవత్సరాలు? వాటి పేర్లేమిటి?"
+     },
+     "a": {
+      "en": "60. Prabhava, Vibhava, Shukla, Pramoduta, Prajotpatti, Angirasa, Shrimukha, Bhava, Yuva, Dhata, Ishvara, Bahudhanya, Pramadi, Vikrama, Vrisha, Chitrabhanu, Svabhanu, Tarana, Parthiva, Vyaya, Sarvajit, Sarvadhari, Virodhi, Vikriti, Khara, Nandana, Vijaya, Jaya, Manmatha, Durmukhi, Hevilambi, Vilambi, Vikari, Sharvari, Plava, Shubhakrit, Shobhakrit, Krodhi, Vishvavasu, Parabhava, Plavanga, Kilaka, Saumya, Sadharana, Virodhikrit, Paridhavi, Pramadicha, Ananda, Rakshasa, Nala, Pingala, Kalayukti, Siddharthi, Raudri, Durmukhi, Dundubhi, Rudhirodgari, Raktakshi, Krodhana, Akshaya. (Book, p. 89 to 91)",
+      "te": "60. ప్రభవ, విభవ, శుక్ల, ప్రమోదూత, ప్రజోత్పృత్తి, ఆంగీరస, శ్రీముఖ, భావ, యువా, ధాతా, ఈశ్వర, బహుధాన్య, ప్రమాదీ, విక్రమ, వృష, చిత్రభాను, స్వభాను, తారణ, పార్థివ, వ్యయ, సర్వజిత్, సర్వధారీ, విరోధీ, వికృతి, ఖర, నందన, విజయ, జయ, మన్మథ, దుర్ముఖి, హేవిళంబీ, విళంబీ, వికారీ, శార్వరీ, ప్లవ, శుభకృత్, శోభకృత్, క్రోధీ, విశ్వావసు, పరాభవ, ప్లవంగ, కీలక, సౌమ్య, సాధారణ, విరోధికృత్, పరీధావీ, ప్రమాదీచ, ఆనంద, రాక్షస, నళ, పింగళ, కాళయుక్తి, సిద్దార్థి, రౌద్రీ, దుర్ముఖీ, దుందుభి, రుధిరోద్గారీ, రక్తాక్షీ, క్రోధన, అక్షయ."
+     }
+    },
+    {
+     "id": "r2",
+     "page": "91",
+     "ours": true,
+     "q": {
+      "en": "What are the two ayanas?",
+      "te": "రెండు అయనాలు ఏవి?"
+     },
+     "a": {
+      "en": "Uttarayanam: six months from the Sun's entry into Makara. Dakshinayanam: six months from the Sun's entry into Karkataka.",
+      "te": "- ఉత్తరాయనం: మకర సంక్రమణం నుండి ఆరు నెలలు\n\n- దక్షిణాయనం: కర్కాటక సంక్రమణం నుండి ఆరునెలలు"
+     }
+    },
+    {
+     "id": "r3",
+     "page": "92",
+     "ours": true,
+     "q": {
+      "en": "What are the six ritus (seasons), and which months are in each?",
+      "te": "ఆరు ఋతువులు ఏవి? ఒక్కొక్క ఋతువులో ఏ మాసాలు?"
+     },
+     "a": {
+      "en": "Vasanta: Chaitra, Vaishakha. Grishma: Jyeshtha, Ashadha. Varsha: Shravana, Bhadrapada. Sharad: Ashvayuja, Kartika. Hemanta: Margashira, Pushya. Shishira: Magha, Phalguna.",
+      "te": "- వసంత ఋతువు: చైత్ర, వైశాఖములు\n\n- గ్రీష్మ ఋతువు: జ్యేష్ఠ, ఆషాఢములు\n\n- వర్ష ఋతువు: శ్రావణ, భాద్రపదములు\n\n- శరదృతువు: ఆశ్వీజ, కార్తీకములు\n\n- హేమంత ఋతువు: మార్గశిర, పుష్యములు\n\n- శిశిర ఋతువు: మాఘ, ఫాల్గుణములు"
+     }
+    },
+    {
+     "id": "r4",
+     "page": "92-93",
+     "ours": true,
+     "q": {
+      "en": "What are the 12 masas (months)?",
+      "te": "పన్నెండు మాసాలు ఏవి?"
+     },
+     "a": {
+      "en": "Chaitra, Vaishakha, Jyeshtha, Ashadha, Shravana, Bhadrapada, Ashvayuja, Kartika, Margashira, Pushya, Magha, Phalguna.",
+      "te": "చైత్రః - చైత్రము, వైశాఖః - వైశాఖము, జ్యేష్ఠః - జ్యేష్ఠము, ఆషాఢః - ఆషాఢము, శ్రావణః - శ్రావణము, భాద్రపదః - భాద్రపదము, ఆశ్వయుజః - ఆశ్వయుజము, కార్తీకః - కార్తీకము, మార్గశీర్షః - మార్గశిరము, పుష్యః - పుష్యము, మాఘః - మాఘము, ఫాల్గుణః - ఫాల్గుణము."
+     }
+    },
+    {
+     "id": "r5",
+     "page": "94",
+     "ours": true,
+     "q": {
+      "en": "What are the two pakshas?",
+      "te": "రెండు పక్షాలు ఏవి?"
+     },
+     "a": {
+      "en": "Shukla paksha: from Amavasya to Purnima. Krishna paksha: from Purnima to Amavasya.",
+      "te": "- శుక్లపక్షము: అమావాస్య నుండి పూర్తిమ వరకు\n\n- కృష్ణపక్షము: పూర్తిమ నుండి అమావాస్య"
+     }
+    },
+    {
+     "id": "r6",
+     "page": "93",
+     "ours": true,
+     "q": {
+      "en": "What are the 15 tithis?",
+      "te": "పదిహేను తిథులు ఏవి?"
+     },
+     "a": {
+      "en": "Padyami, Vidiya, Tadiya, Chaviti, Panchami, Shashthi, Saptami, Ashtami, Navami, Dashami, Ekadashi, Dvadashi, Trayodashi, Chaturdashi, and Purnima or Amavasya.",
+      "te": "పాడ్యమి, విదియ, తదియ, చవితి, పంచమి, షష్ఠి, సప్తమి, అష్టమి, నవమి, దశమి, ఏకాదశి, ద్వాదశి, త్రయోదశి, చతుర్దశి, పౌర్ణమి లేదా అమావాస్య."
+     }
+    },
+    {
+     "id": "r7",
+     "page": "94",
+     "ours": true,
+     "q": {
+      "en": "What are the seven varas (weekdays)?",
+      "te": "ఏడు వారాలు ఏవి?"
+     },
+     "a": {
+      "en": "Bhanu vasara (Sunday), Indu vasara (Monday), Bhauma vasara (Tuesday), Saumya vasara (Wednesday), Guru vasara (Thursday), Bhrigu vasara (Friday), Manda vasara (Saturday).",
+      "te": "- భానువాసరః - ఆదివారము\n\n- ఇందువాసరః - సోమవారము\n\n- భౌమ వాసరః - మంగళవారము\n\n- సౌమ్యవాసరః - బుధవారము\n\n- గురువాసరః - గురువారము\n\n- భృగువాసరః - శుక్రవారము\n\n- మందవాసరః - శనివారము"
+     }
+    },
+    {
+     "id": "r8",
+     "page": "95",
+     "ours": true,
+     "q": {
+      "en": "What are the 27 nakshatras?",
+      "te": "ఇరవై ఏడు నక్షత్రాలు ఏవి?"
+     },
+     "a": {
+      "en": "Ashvini, Bharani, Krittika, Rohini, Mrigashira, Ardra, Punarvasu, Pushyami, Ashlesha, Magha, Purva Phalguni, Uttara Phalguni, Hasta, Chitta, Svati, Vishakha, Anuradha, Jyeshtha, Mula, Purvashadha, Uttarashadha, Shravanam, Dhanishtha, Shatabhisha, Purvabhadra, Uttarabhadra, Revati.",
+      "te": "అశ్వనీ, భరణీ, కృత్తికా, రోహిణీ, మృగశిర, ఆర్ద్రా, పునర్వసూ, పుష్యమీ, ఆశ్లేషా, మఖా, పూర్వాఫల్గునీ, ఉత్తర ఫల్గునీ, హస్తా, చిత్తా, స్వాతీ, విశాఖా, అనూరాధా, జ్యేష్ఠా, మూలా, పూర్వాషాఢా, ఉత్తరాషాఢా, శ్రవణం, ధనిష్ఠా, శతభిషా, పూర్వాభాద్రా, ఉత్తరాభాద్రా, రేవతీ."
+     }
+    },
+    {
+     "id": "r9",
+     "page": "96",
+     "ours": true,
+     "q": {
+      "en": "What are the 27 yogas?",
+      "te": "ఇరవై ఏడు యోగాలు ఏవి?"
+     },
+     "a": {
+      "en": "Vishkambha, Priti, Ayushman, Saubhagya, Shobhana, Atiganda, Sukarma, Dhriti, Shula, Ganda, Vriddhi, Dhruva, Vyaghata, Harshana, Vajra, Siddhi, Vyatipata, Variyan, Parigha, Shiva, Siddha, Sadhya, Shubha, Shubhra, Brahma, Aindra, Vaidhriti.",
+      "te": "విష్కంభ, ప్రీతి, ఆయుష్మాన్, సౌభాగ్యమ్, శోభనమ్, అతిగండ, సుకర్మ, ధృతి, శూలమ్, గండ, వృద్ధి, ధృవమ్, వ్యాఘాత, హర్షణమ్, వజ్రమ్, సిద్ధి, వ్యతీపాత్, వరీయాన్, పరిఘ, శివ, సిద్ధ, సాధ్య, శుభమ్, శుభ్ర, బ్రాహ్మాః, ఐంద్రః, వైధృతీః."
+     }
+    },
+    {
+     "id": "r10",
+     "page": "97",
+     "ours": true,
+     "q": {
+      "en": "What are the 11 karanas?",
+      "te": "పదకొండు కరణాలు ఏవి?"
+     },
+     "a": {
+      "en": "Bava, Balava, Kaulava, Taitula, Garaji, Vanaji, Shakuni, Bhadra, Chatushpat, Nagava, Kimstughna.",
+      "te": "బవా, బాలవా, కౌలవా, తైతులా, గరజీ, వణజీ, శకుని, భద్రా, చతుష్పాత్, నాగవ, కిమస్తుఘ్న."
+     }
+    },
+    {
+     "id": "r11",
+     "page": "97",
+     "ours": true,
+     "q": {
+      "en": "What are the 12 rashis?",
+      "te": "పన్నెండు రాశులు ఏవి?"
+     },
+     "a": {
+      "en": "Mesha, Vrishabha, Mithuna, Karkataka, Simha, Kanya, Tula, Vrishchika, Dhanu, Makara, Kumbha, Mina.",
+      "te": "మేష, వృషభ, మిథునమ్, కర్కాటక, సింహా, కన్యా, తులా, వృశ్చిక, ధను, మకర, కుంభ, మీన."
+     }
+    },
+    {
+     "id": "r12",
+     "page": "98",
+     "ours": true,
+     "q": {
+      "en": "What are the nine grahas?",
+      "te": "తొమ్మిది గ్రహాలు ఏవి?"
+     },
+     "a": {
+      "en": "Surya, Chandra, Kuja, Budha, Guru, Shukra, Shanaishchara (Shani), Rahu, Ketu.",
+      "te": "సూర్యః - సూర్యుడు, చంద్రః - చంద్రుడు, కుజః - కుజుడు, బుధః - బుధుడు, గురుః - గురుడు, శుక్రః - శుక్రుడు, శనైశ్చరః - శని, రాహుః - రాహువు, కేతుః - కేతువు."
+     }
+    },
+    {
+     "id": "r13",
+     "page": "98",
+     "ours": true,
+     "q": {
+      "en": "What are the four yugas, and how long is each?",
+      "te": "నాలుగు యుగాలు ఏవి? ఒక్కొక్కటి ఎన్ని సంవత్సరాలు?"
+     },
+     "a": {
+      "en": "Krita yuga 17,28,000 years; Treta yuga 12,96,000; Dvapara yuga 8,66,000; Kali yuga 4,32,000.",
+      "te": "- కృతయుగము - 17,28,000 సంవత్సరములు\n\n- త్రేతాయుగము - 12,96,000 సంవత్సరములు\n\n- ద్వాపరయుగము - 8,66,000 సంవత్సరములు\n\n- కలియుగము - 4,32,000 సంవత్సరములు"
+     }
+    }
+   ]
+  },
+  {
+   "id": "places",
+   "title": {
+    "te": "సంకల్పంలోని ప్రదేశాలు",
+    "en": "Places named in the Sankalpam"
+   },
+   "note": {
+    "en": "The questions are ours; the answers are the lists printed at the back of the book.",
+    "te": "ప్రశ్నలు మావి; సమాధానాలు పుస్తకం చివర ముద్రించిన జాబితాలు."
+   },
+   "items": [
+    {
+     "id": "r14",
+     "page": "99",
+     "ours": true,
+     "q": {
+      "en": "What are the seven dvipas?",
+      "te": "ఏడు ద్వీపాలు ఏవి?"
+     },
+     "a": {
+      "en": "Jambu, Plaksha, Kusha, Krauncha, Shaka, Shalmali, Pushkara.",
+      "te": "జంబూద్వీపము, ప్లక్ష ద్వీపము, కుశద్వీపము, క్రౌంచ ద్వీపము, శాకద్వీపము, శాల్మలీద్వీపము, పుష్కరద్వీపము."
+     }
+    },
+    {
+     "id": "r15",
+     "page": "99",
+     "ours": true,
+     "q": {
+      "en": "What are the nine varshas?",
+      "te": "తొమ్మిది వర్షాలు ఏవి?"
+     },
+     "a": {
+      "en": "Bharata, Kimpurusha, Hari, Ilavrita, Ramyaka, Hairanyaka, Kuru, Bhadrashva, Ketumala.",
+      "te": "భారతవర్షము, కింపురుష వర్షము, హరివర్షము, ఇలావృత వర్షము, రమ్యకవర్షము, హైరణ్యక వర్షము, కురువర్షము, భద్రాశ్వ వర్షము, కేతుమాలా వర్షము."
+     }
+    },
+    {
+     "id": "r16",
+     "page": "99",
+     "ours": true,
+     "q": {
+      "en": "What are the eight parvatas (mountains)?",
+      "te": "ఎనిమిది పర్వతాలు ఏవి?"
+     },
+     "a": {
+      "en": "Himachala, Hemakuta, Nishadha, Nila, Shveta, Shringi, Malyavanta, Gandhamadana.",
+      "te": "హిమాచలము, హేమకూటము, నిషధము, నీలము, శ్వేతము, శృంగి, మాల్యవంతము, గంధమాదనము."
+     }
+    },
+    {
+     "id": "r17",
+     "page": "100",
+     "ours": true,
+     "q": {
+      "en": "What are the nine khandas?",
+      "te": "తొమ్మిది ఖండాలు ఏవి?"
+     },
+     "a": {
+      "en": "Bharata, Indra, Charu, Gabhasti, Naga, Tamra, Varuni, Saumya, Gandharva.",
+      "te": "భరతఖండము, ఇంద్రఖండము, చరుఖండము, గభస్తి ఖండము, నాగ ఖండము, తామ్ర ఖండము, వారుణీ ఖండము, సౌమ్య ఖండము, గంధర్వ ఖండము."
+     }
+    },
+    {
+     "id": "r18",
+     "page": "100-104",
+     "ours": true,
+     "q": {
+      "en": "Which rivers does the book list, and where do they rise?",
+      "te": "పుస్తకంలో ఏ నదులు ఉన్నాయి? అవి ఎక్కడ పుడతాయి?"
+     },
+     "a": {
+      "en": "- Ganga: rises at Gangotri in the Himalayas; flows through Uttar Pradesh, Bihar and West Bengal.\n- Yamuna: rises at Yamunotri in the Himalayas; flows past Delhi, Brindavan and Mathura.\n- Sarasvati: rises at Plaksha Prasravana in the Himalayas; flows past Badrinath.\n- Sindhu: rises near Mount Kailash in the Himalayas; flows through Kashmir.\n- Brahmaputra (Pushkaravahini): rises at Manasarovar; flows through Assam.\n- Sarayu: rises in the Kumaon hills; flows past Ayodhya.\n- Shipra: rises in the Pariyatra hills; flows past Ujjain.\n- Sabarmati: rises in the Mewar hills of the Aravallis; flows past Ahmedabad.\n- Mahanadi: rises near Sihawa in Madhya Pradesh; flows through Orissa.\n- Narmada (Reva): rises at Amarkantak.\n- Godavari: rises at Brahmagiri near Tryambak, by Nasik; flows past Tryambakam, Rajahmundry, Kotipalli, Draksharamam and Bhadrachalam.\n- Pranita: rises in the Sahya hills.\n- Bhima (Bhimarathi, Tamraparni): rises in the Sahya hills of the Western Ghats; flows past Pune, Sholapur, Raichur, Tirunelveli and Cape Comorin.\n- Tungabhadra: rises at Varaha hill in the Western Ghats.\n- Krishna: rises at Mahabaleshwar in the Sahya hills; flows past Srisailam, Amaravati, Nagarjunakonda and Vijayawada.\n- Tapati: rises in the Vindhya hills; flows through Gujarat and Surat.\n- Kaveri: rises at Brahmagiri hill in Coorg, in the Western Ghats; flows through Karnataka and Tamil Nadu, past Chidambaram, Srirangam, Thanjavur, Kumbakonam and Tiruchirappalli.\n- Gandaki: rises in Nepal, south of the Himalayas.\n\nThe book then names 27 more: Chandravasa, Avatoda, Kritamala, Vaihayasi, Veni, Payasvini, Sharkaravarta, Nirvindhya, Payoshni, Tapi, Surasa, Charmanvati, Vedasmriti, Rishikulya, Trisama, Kaushiki, Drishadvati, Gomati (Naimisharanya), Rodhasvati, Saptavati, Sushoma, Shatadru, Chandrabhaga, Marudvridha, Vitasta, Asikni and Vishva.",
+      "te": "- గంగ - హిమాలయ పర్వతంపై 'గంగోత్రి' ఉత్తరప్రదేశ్, బీహార్, పశ్చిమబెంగాల్ గుండా ప్రవహిస్తుంది.\n\n- యమున - హిమాలయ పర్వతంపై 'జమునోత్రి' ఢిల్లీ, బృందావనం, మధుర గుండా ప్రవహిస్తుంది.\n\n- సరస్వతి - హిమాలయ పర్వతం పై 'ప్లక్ష ప్రస్రవణం' బదరీనాథ్ మీదుగా ప్రవహిస్తుంది.\n\n- సింధు - హిమాలయాలలోని 'కైలాసశిఖరం' కాశ్మీరు, కంచిల గుండా ప్రవహిస్తుంది.\n\n- బ్రహ్మపుత్ర (లేక) పుష్కరవాహిణి - 'మానససరోవరం' అస్సాం గుండా ప్రవహిస్తుంది.\n\n- సరయూ - కుమాయూన్ పర్వతాలలో 'మానససరోవరం' అయోధ్యవీదుగా ప్రవహిస్తుంది.\n\n- శిప్రా - 'పారియాత్ర పర్వతం' ఉజ్జయిని మీదుగా ప్రవహిస్తుంది.\n\n- సబర్మతి - ఆరావళి పర్వతాల గుండా 'మివార్ కొండలు' అహ్మదాబాద్ గుండా ప్రవహిస్తుంది.\n\n- మహానది - మధ్యప్రదేశ్‌లో 'సికోవా' గ్రామం ఒరిస్సాలో ప్రవహిస్తుంది.\n\n- నర్మద (లేక) రేవా - 'అమరకంటక పర్వతాలు' బ్రహ్మగిరినుండి ప్రవహిస్తుంది.\n\n- గోదవరి - నాసిక్ దగ్గర త్ర్యంబక గ్రామానికి చేరువల 'బ్రహ్మగిరి' త్ర్యంబకం, రామజంద్రి, కోటిపల్లి, ద్రాక్షారామం, భద్రాచలంల గుండా ప్రవహిస్తుంది.\n\n- ప్రణీత - 'సహ్యపర్వతాలు'\n\n- భీమ (లేక) భీమరధి (లేక) తామ్రపర్ణి - పడమటి కనుమలలో 'సహ్యపర్వత శిఖరం' పూనా, షోలాపూర్, రాయచూరు, తిరునల్వేలి, కేప్ కమరిన్ లలో ప్రవహిస్తుంది.\n\n- తుంగభద్ర - పడమటి కనుమలలోని 'వరాహ పర్వతం'వద్ద\n\n- కృష్ణ - సహ్యపర్వతాలలోని 'మహాబలేశ్వరం' శ్రీశైలం, అమరావతి, నాగార్జునకొండ, విజయవాడ.\n\n- తపతి - 'వింధ్యపర్వతా'లలో, గుజరాత్, సూరత్‌లలో గుండా ప్రవహించును.\n\n- కావేరీ - పడమటి కనుమలలో కూర్గ్‌లోని 'బ్రహ్మగిరి కొండ' కర్ణాటక, తమిళనాడు, చిదంబరం, శ్రీరంగం, తంజావూరు, తిరురాయూరు, కుంభకోణం, తిరుచిరాపల్లి పట్టణం గుండా ప్రవహించును.\n\n- గండకి - హిమాలయాలకు దక్షిణాంగల 'నేపాల్'\n\n- చంద్రవస\n\n- అవటోదా\n\n- కృతమాలా\n\n- వైహాయసీ\n\n- వేణీ\n\n- పయస్వినీ\n\n- శర్కరావర్తా\n\n- నిర్వింధ్య\n\n- పయోష్టి\n\n- తాపీ\n\n- సురస\n\n- చర్మణ్వతీ\n\n- వేదస్మృతి\n\n- బుషికుల్యా\n\n- త్రిసామా\n\n- కౌశికీ\n\n- దృషద్వతీ\n\n- గోమతీ - నైమిశారణ్యం\n\n- రోధస్వతీ\n\n- సప్తవతీ\n\n- సుషోమా\n\n- శతద్రు\n\n- చంద్రభాగా\n\n- మరుధ్వ్వృధా\n\n- విత్తస్తా\n\n- అసిక్నీ\n\n- విస్వా మేషే గంగా వృషే రేవా మిధునే చ సరస్వతీ కర్కటే యమునా ప్రోక్తా సింహేగోదావరీ స్మృతా కన్యయా కృష్ణవేణీ చ కావేరీ ఘటకే స్మృతా వృశ్చికే తామ్రపర్ణీ చ చాపే పుష్కర వాహినీ మకరే తుంగభద్రా చ కుంభే సింధు నదీ స్మృతి మీనే ప్రభీతా, చ నదీ గురోస్సంక్రమణే స్మృతి పుష్కరాభ్యో మునీనాం హి ప్రదేశో'త్రబుదై స్మృతిః"
+     }
+    }
+   ]
+  }
+ ]
+}

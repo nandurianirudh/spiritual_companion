@@ -1,4 +1,6 @@
+import { lazy, Suspense } from "react";
 import { AboutScreen } from "./about/AboutScreen";
+import { TermsScreen } from "./about/TermsScreen";
 import { LibraryScreen } from "./library/LibraryScreen";
 import { TextView } from "./library/TextView";
 import { useRoute } from "./nav/route";
@@ -9,6 +11,10 @@ import { AppHeader } from "./ui/AppHeader";
 import { ErrorBoundary } from "./ui/ErrorBoundary";
 import { TabBar } from "./ui/TabBar";
 import { TopNav } from "./ui/TopNav";
+import { Loading } from "./ui/Loading";
+
+// The FAQ carries the book's 52 questions in two scripts: loaded only when opened.
+const FaqScreen = lazy(() => import("./about/FaqScreen").then((m) => ({ default: m.FaqScreen })));
 
 export function App() {
   const route = useRoute();
@@ -20,7 +26,18 @@ export function App() {
         {route.tab === "today" && ("practice" in route ? <PracticeFlow key={route.practice} id={route.practice} /> : <TodayScreen />)}
         {route.tab === "library" &&
           ("text" in route ? <TextView key={route.text} id={route.text} /> : <LibraryScreen key={route.step ?? ""} step={route.step} />)}
-        {route.tab === "profile" && ("about" in route && route.about ? <AboutScreen /> : <ProfileScreen />)}
+        {route.tab === "profile" &&
+          ("page" in route && route.page === "about" ? (
+            <AboutScreen />
+          ) : "page" in route && route.page === "faq" ? (
+            <Suspense fallback={<Loading lang="en" lines={4} />}>
+              <FaqScreen />
+            </Suspense>
+          ) : "page" in route && route.page === "terms" ? (
+            <TermsScreen />
+          ) : (
+            <ProfileScreen />
+          ))}
       </ErrorBoundary>
       <TabBar active={route.tab} />
     </div>

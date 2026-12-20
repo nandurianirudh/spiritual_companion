@@ -127,11 +127,30 @@ export function ProfileScreen() {
         <SvaraSetting lang={lang} />
         <AshtottaramField lang={lang} value={saved.ashtottaram} onChange={(v) => setting({ ashtottaram: v })} />
       </Accordion>
-      <a className="card practice-card" href={href.about} lang={tl}>
-        <span className="practice-title">{L("ఈ యాప్ గురించి", "About Saarathi")}</span>
-        <span className="practice-meta">{L("సారథి ఎందుకు, ఎవరు చేశారు", "Why it was made, and by whom")}</span>
-        <span className="chev" aria-hidden="true">›</span>
-      </a>
+      {/* Same sans style as the Profile and Settings rows (audit item 25). */}
+      <nav className="card link-rows" aria-label={L("సారథి గురించి", "About Saarathi")} lang={tl}>
+        <a href={href.about}>
+          <span>
+            <b>{L("ఈ యాప్ గురించి", "About Saarathi")}</b>
+            <small>{L("సారథి ఏమిటి, ఎందుకు, ఎలా వాడాలి", "What it is, why it was made, how to use it")}</small>
+          </span>
+          <span className="chev" aria-hidden="true">›</span>
+        </a>
+        <a href={href.faq}>
+          <span>
+            <b>{L("తరచుగా అడిగే ప్రశ్నలు", "FAQ")}</b>
+            <small>{L("సంధ్యావందనం పుస్తకం నుండి ప్రశ్నోత్తరాలు", "Questions and answers from the Sandhyavandanam book")}</small>
+          </span>
+          <span className="chev" aria-hidden="true">›</span>
+        </a>
+        <a href={href.terms}>
+          <span>
+            <b>{L("నిబంధనలు, గోప్యత", "Terms and Privacy")}</b>
+            <small>{L("మీ వివరాలు ఈ పరికరంలోనే", "Your details stay on this device")}</small>
+          </span>
+          <span className="chev" aria-hidden="true">›</span>
+        </a>
+      </nav>
       <p className="footer" lang={tl}>
         {L("అన్నీ ఈ పరికరంలో మాత్రమే భద్రపరుస్తాం. బ్రౌజర్ డేటా తుడిచినా, ఫోన్ మార్చినా పోతాయి.", "Everything is saved only on this device. Clearing your browser data or switching phones removes it.")}
       </p>
