@@ -126,7 +126,11 @@ const L = {
   continueBlanks: { te: "ఖాళీలతో కొనసాగు", en: "Continue with blanks" },
   blanksNote: { te: "పంచాంగం లేకుండా: ____ చోట్ల మీరే చెప్పండి.", en: "Without the panchangam: fill each ____ yourself." },
   offline: { te: "ఆఫ్‌లైన్", en: "Offline" },
-  offlineHint: { te: "ఈ పరికరంలో దాచిన పాఠం చూపుతున్నాం.", en: "Showing the copy saved on this device." },
+  offlineHint: { te: "ఈ పరికరంలో భద్రపరిచిన పాఠం చూపుతున్నాం.", en: "Showing the copy saved on this device." },
+  offlineBundled: {
+    te: "ఇంటర్నెట్ లేదు, అందుకే యాప్‌తో వచ్చిన పాఠం చూపుతున్నాం. ఇంటర్నెట్ రాగానే తాజాది వస్తుంది.",
+    en: "You're offline, so this is the copy that came with the app. It updates when you're back online.",
+  },
   badLat: { te: "అక్షాంశం -90 నుండి 90 మధ్య ఉండాలి.", en: "Latitude must be between -90 and 90." },
   badLng: { te: "రేఖాంశం -180 నుండి 180 మధ్య ఉండాలి.", en: "Longitude must be between -180 and 180." },
   badDate: { te: "1950 నుండి 2100 మధ్య సరైన తేదీ ఇవ్వండి.", en: "Pick a real date between 1950 and 2100." },

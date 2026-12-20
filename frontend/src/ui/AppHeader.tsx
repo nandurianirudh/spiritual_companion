@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useOffline } from "../api/offline";
+import { useBundled, useOffline } from "../api/offline";
 import { SCALES, useReaderPrefs } from "../pooja/readerPrefs";
 import { type Profile, useProfile } from "../profile/profile";
 import { t } from "./i18n";
@@ -24,6 +24,7 @@ export function AppHeader() {
   const set = (patch: Partial<Profile>) => save({ ...profile, ...patch });
   const { lang } = profile;
   const offline = useOffline();
+  const bundled = useBundled();
   const showLength = useLengthPillShown();
   const [{ size }] = useReaderPrefs();
 
@@ -55,7 +56,7 @@ export function AppHeader() {
       )}
       {offline && (
         <p className="offline-strip" role="status" lang={lang === "te" ? "te" : undefined}>
-          <span className="offline-badge">{t(lang, "offline")}</span> {t(lang, "offlineHint")}
+          <span className="offline-badge">{t(lang, "offline")}</span> {t(lang, bundled ? "offlineBundled" : "offlineHint")}
         </p>
       )}
     </header>

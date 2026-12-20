@@ -867,3 +867,4 @@ select.compact { min-height: 44px; }
   .flow-aside .step-kind { margin: 12px 0 4px; }
   .flow-aside .step-list button { font-size: 0.92rem; }
 }
+.copy-btn { min-height: 48px; }

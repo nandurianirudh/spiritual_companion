@@ -13,20 +13,34 @@
 import { useSyncExternalStore } from "react";
 
 let offline = false;
+/** True while some text on screen is the copy bundled with the app (no device-saved copy either). */
+let bundled = false;
 let reconnects = 0;
 const listeners = new Set<() => void>();
 const onReconnect = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
 function set(v: boolean) {
-  if (offline === v) return;
+  if (offline === v && (v || !bundled)) return;
   offline = v;
+  if (!v) bundled = false;
   emit();
 }
 
 export const markOffline = () => set(true);
 export const markLive = () => set(false);
 export const isOffline = () => offline;
+export function markBundled() {
+  offline = true;
+  if (bundled) return emit();
+  bundled = true;
+  emit();
+}
+const isBundled = () => bundled;
+/** The Offline strip says which copy is showing: saved on this device, or bundled with the app. */
+export function useBundled(): boolean {
+  return useSyncExternalStore(subscribe, isBundled, isBundled);
+}
 
 /** Called (before hooks refetch) whenever the connection is back; the client clears its memo here. */
 export function whenReconnected(fn: () => void) {
@@ -53,6 +67,7 @@ export function reconnected() {
   onReconnect.forEach((fn) => fn());
   reconnects += 1;
   offline = false;
+  bundled = false;
   emit();
 }
 
@@ -60,7 +75,8 @@ async function probe(tries = 3) {
   for (let i = 0; i < tries; i++) {
     try {
       const res = await fetch("/health", { cache: "no-store" });
-      if (res.ok) return reconnected();
+      // Only the service's JSON counts: a dev server answers /health with index.html (audit item 31).
+      if (res.ok && (res.headers.get("content-type") ?? "").includes("json")) return reconnected();
     } catch {
       /* still offline */
     }

@@ -9,6 +9,7 @@
  *   "x-saarathi-offline: 1" header so the app shows its Offline badge.
  * - /v1/sankalpam, /v1/panchangam, /v1/pravara: never saved (online only, and they
  *   carry the user's place, name and gotra).
+ * - /docs, /openapi.json, /health: straight to the network, never saved as the app shell.
  * - Errors are never saved.
  */
 const SHELL = "saarathi-shell-v1";
@@ -17,6 +18,7 @@ const ASSETS = "saarathi-assets-v1";
 const KEEP = [SHELL, TEXTS, ASSETS];
 const PERSONAL = /^\/v1\/(sankalpam|panchangam|pravara)\b/;
 const MAX_ASSETS = 80;
+const BACKEND_PAGES = /^\/(docs|redoc|openapi\.json|health)\b/;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(["/", "/manifest.webmanifest", "/favicon.svg"])).then(() => self.skipWaiting()));
@@ -36,6 +38,8 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // The API's own pages are never the app: opening /docs once must not become the offline start page.
+  if (BACKEND_PAGES.test(url.pathname)) return;
 
   if (req.mode === "navigate") return e.respondWith(page(req));
   if (url.pathname.startsWith("/v1/")) {

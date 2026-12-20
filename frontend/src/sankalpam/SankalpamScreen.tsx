@@ -156,24 +156,27 @@ export function SankalpamScreen() {
 
   return (
     <main className="screen">
-      <header className="hero">
-        <a className="back floating" href={href.library()} aria-label={`${t(lang, "back")}: ${t(lang, "library")}`}>‹</a>
-        <p className="eyebrow" lang={tl}>{t(lang, "library")}</p>
-        {lang === "te" ? (
-          <h1 lang="te">సంకల్పం</h1>
-        ) : (
-          <h1>
-            Sankalpam <span lang="te">సంకల్పం</span>
+      {/* Same header as every Library page: back, small "Library", the title (audit item 12). */}
+      <header className="flow-head">
+        <a className="back" href={href.library()} aria-label={`${t(lang, "back")}: ${t(lang, "library")}`}>
+          ‹
+        </a>
+        <div>
+          <p className="eyebrow" lang={tl}>
+            {t(lang, "library")}
+          </p>
+          <h1 className="flow-title" lang={tl}>
+            {tx(lang, "సంకల్పం", "Sankalpam")}
           </h1>
-        )}
-        <p className="lede" lang={tl}>
+        </div>
+      </header>
+      <p className="hint" lang={tl}>
           {tx(
             lang,
             "కర్మ ప్రారంభంలో చెప్పే సంకల్పం, మీ తేదీ, సమయం, ప్రదేశానికి సరైన పంచాంగంతో.",
             "The opening resolve of the ritual, filled in with the exact Panchangam for your date, time and place.",
           )}
-        </p>
-      </header>
+      </p>
 
       <form className="card form" onSubmit={onSubmit} aria-label={tx(lang, "కర్మ వివరాలు", "Ritual details")} lang={tl} noValidate>
         <div className="field">

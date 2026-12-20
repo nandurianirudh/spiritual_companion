@@ -221,7 +221,8 @@ export function ReadAlong({
   }, []);
 
   useEffect(() => {
-    verseRefs.current[vi]?.scrollIntoView({ block: "center", behavior: "smooth" });
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    verseRefs.current[vi]?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
   }, [ti, vi]);
   useEffect(() => onVerse?.(vi), [vi, onVerse]);
 
