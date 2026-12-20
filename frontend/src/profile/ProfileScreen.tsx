@@ -1,12 +1,13 @@
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { fetchGotras, fetchUpacharas, type Gotra, type Lang } from "../api/client";
 import { href } from "../nav/route";
-import { PLACES } from "../sankalpam/places";
+import { PLACES, placeName } from "../sankalpam/places";
 import { t, tx } from "../ui/i18n";
+import { Seg } from "../ui/Seg";
 import { useTitle } from "../ui/useTitle";
 import { type Length, type Profile, type Seating, type Theme, type Threads, useProfile } from "./profile";
 import { useReconnects } from "../api/offline";
-import { SIZE_LABELS, useReaderPrefs } from "../pooja/readerPrefs";
+import { sizeLabels, useReaderPrefs } from "../pooja/readerPrefs";
 
 const OTHER = "__other__";
 
@@ -70,7 +71,7 @@ export function ProfileScreen() {
           onChange={(v) => setting({ theme: v })}
         />
         <Seg<Length>
-          label={L("పాఠం నిడివి (డిఫాల్ట్)", "Recitation length (default)")}
+          label={L("మామూలుగా పాఠం నిడివి", "Recitation length (default)")}
           hint={L("ఆచరణలో, రెండు రూపాలున్న పాఠాలలో పైన బటన్‌తో కూడా మార్చవచ్చు.", "Also on the button at the top inside a practice, and on texts that have both versions.")}
           value={saved.length}
           options={[
@@ -130,7 +131,7 @@ export function ProfileScreen() {
         <span className="chev" aria-hidden="true">›</span>
       </a>
       <p className="footer" lang={tl}>
-        {L("అన్నీ ఈ పరికరంలో మాత్రమే దాచుతాం. బ్రౌజర్ డేటా తుడిచినా, ఫోన్ మార్చినా పోతాయి.", "Everything is saved only on this device. Clearing your browser data or switching phones removes it.")}
+        {L("అన్నీ ఈ పరికరంలో మాత్రమే భద్రపరుస్తాం. బ్రౌజర్ డేటా తుడిచినా, ఫోన్ మార్చినా పోతాయి.", "Everything is saved only on this device. Clearing your browser data or switching phones removes it.")}
       </p>
     </main>
   );
@@ -154,22 +155,6 @@ function Accordion({ title, sub, open, onToggle, lang, children }: { title: stri
         {children}
       </div>
     </section>
-  );
-}
-
-function Seg<V extends string>({ label, hint, value, options, onChange }: { label: string; hint?: string; value: V; options: [V, string][]; onChange: (v: V) => void }) {
-  return (
-    <div className="field">
-      <span className="choice-label">{label}</span>
-      <div className="choice" role="group" aria-label={label}>
-        {options.map(([v, text]) => (
-          <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)} lang={/[ఀ-౿]/.test(text) ? "te" : undefined}>
-            {text}
-          </button>
-        ))}
-      </div>
-      {hint && <p className="hint">{hint}</p>}
-    </div>
   );
 }
 
@@ -248,7 +233,7 @@ function ProfileForm() {
           <option value="">{L("మీ గోత్రం ఎంచుకోండి", "Choose your gotra")}</option>
           {gotras.map((g) => (
             <option key={g.id} value={g.en}>
-              {g.en} ({g.te})
+              {lang === "te" ? `${g.te} (${g.en})` : `${g.en} (${g.te})`}
             </option>
           ))}
           <option value={OTHER}>{L("ఇతరం (టైప్ చేయండి)", "Other (type it)")}</option>
@@ -271,17 +256,17 @@ function ProfileForm() {
         <select id="p-place" value={draft.placeId} onChange={(e) => set({ placeId: e.target.value })}>
           {PLACES.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.city}
+              {placeName(p, lang)}
             </option>
           ))}
         </select>
       </div>
       <button type="submit" className="primary">
-        {L("దాచు", "Save")}
+        {L("భద్రపరచు", "Save")}
       </button>
       {done && (
         <p className="hint" role="status">
-          {L("ఈ పరికరంలో దాచాం.", "Saved on this device.")}
+          {L("ఈ పరికరంలో భద్రపరిచాం.", "Saved on this device.")}
         </p>
       )}
     </form>
@@ -297,7 +282,7 @@ function TextSizeSetting({ lang }: { lang: Lang }) {
       label={t(lang, "textSize")}
       hint={tx(lang, "శ్లోకాలు, మంత్రాల అక్షరాలకు మాత్రమే.", "For verses and mantras only.")}
       value={String(prefs.size) as Step}
-      options={SIZE_LABELS.map((l, i) => [String(i) as Step, l])}
+      options={sizeLabels(lang).map((l, i) => [String(i) as Step, l])}
       onChange={(v) => setPrefs({ ...prefs, size: Number(v) })}
     />
   );

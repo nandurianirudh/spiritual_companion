@@ -11,7 +11,7 @@ const TABS: { id: Tab; to: string; icon: string }[] = [
 export function TabBar({ active }: { active: Tab }) {
   const [{ lang }] = useProfile();
   return (
-    <nav className="tabbar" aria-label="Main">
+    <nav className="tabbar" aria-label={t(lang, "mainMenu")}>
       {TABS.map((tab) => (
         <a key={tab.id} href={tab.to} aria-current={active === tab.id ? "page" : undefined}>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

@@ -8,8 +8,8 @@ describe("parseProfile", () => {
   });
 
   it("keeps valid fields and drops unknown places", () => {
-    const p = parseProfile(JSON.stringify({ name: "అనిరుద్ధ", gotra: "కౌశిక", placeId: "nowhere", lang: "en" }));
-    expect(p).toEqual({ ...EMPTY_PROFILE, name: "అనిరుద్ధ", gotra: "కౌశిక", lang: "en" });
+    const p = parseProfile(JSON.stringify({ name: "అనిరుద్ధ", gotra: "కౌశిక", placeId: "nowhere", lang: "te" }));
+    expect(p).toEqual({ ...EMPTY_PROFILE, name: "అనిరుద్ధ", gotra: "కౌశిక", lang: "te" });
   });
 
   it("reads header choices and falls back to Short and system theme", () => {
@@ -23,5 +23,18 @@ describe("parseProfile", () => {
       length: "short",
       ashtottaram: "krishna_ashtottaram",
     });
+  });
+});
+
+describe("first visit and time zone", () => {
+  it("opens in English with India time until the user chooses", () => {
+    expect(EMPTY_PROFILE.lang).toBe("en");
+    expect(EMPTY_PROFILE.tz).toBe("Asia/Kolkata");
+    expect(parseProfile(JSON.stringify({ lang: "te" })).lang).toBe("te");
+  });
+
+  it("keeps a real time zone and drops a made-up one", () => {
+    expect(parseProfile(JSON.stringify({ tz: "America/Chicago" })).tz).toBe("America/Chicago");
+    expect(parseProfile(JSON.stringify({ tz: "Nowhere/Here" })).tz).toBe("Asia/Kolkata");
   });
 });

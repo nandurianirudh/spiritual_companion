@@ -38,7 +38,7 @@ export function PranayamamGuide({ lang, breathOnly = false }: { lang: Lang; brea
     const v = viniyoga[i]!;
     card = (
       <>
-        <p className="step-kind">Viniyoga · line {i + 1} of {viniyoga.length}</p>
+        <p className="step-kind" lang={tlang}>{tx(lang, `వినియోగం · పంక్తి ${i + 1}/${viniyoga.length}`, `Viniyoga · line ${i + 1} of ${viniyoga.length}`)}</p>
         <p className={`mantra verse-${lang}`} lang={lang === "te" ? "te" : "sa-Latn"}>
           {v.mantra}
         </p>
@@ -46,7 +46,7 @@ export function PranayamamGuide({ lang, breathOnly = false }: { lang: Lang; brea
           {v.body_part ? (lang === "te" ? TOUCH_TE[v.body_part] : TOUCH_EN[v.body_part]) : lang === "te" ? "" : "No touch"}
         </p>
         <div className="guide-art">
-          <BodyDiagram part={(v.body_part as BodyPart | null) ?? null} label={v.body_part ?? tx(lang, "స్పర్శ లేదు", "No touch")} lang={lang} />
+          <BodyDiagram part={(v.body_part as BodyPart | null) ?? null} label={v.body_part ? (lang === "te" ? TOUCH_TE[v.body_part] : TOUCH_EN[v.body_part]) ?? v.body_part : tx(lang, "స్పర్శ లేదు", "No touch")} lang={lang} />
         </div>
       </>
     );

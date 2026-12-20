@@ -70,7 +70,7 @@ export async function request<T>(path: string, isValid: (b: unknown) => b is T, 
   let res: Response;
   try {
     res = await fetchImpl(`${API_URL}${path}`, {
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      signal: signal ? anySignal(signal, timeout) : timeout,
       headers: { Accept: "application/json" },
     });
   } catch (e) {
@@ -89,6 +89,23 @@ export async function request<T>(path: string, isValid: (b: unknown) => b is T, 
   if (res.status === 429) return { kind: "rate_limited" };
   if (!res.ok || !isValid(body)) return { kind: "unavailable", status: res.status };
   return { kind: "ok", data: body, offline: res.headers.get(OFFLINE_HEADER) === "1" };
+}
+
+/**
+ * Either signal aborts the request. `AbortSignal.any` needs Safari 17.4+, so older iPhones
+ * get a small fallback instead of every request failing (audit item 15).
+ */
+export function anySignal(a: AbortSignal, b: AbortSignal): AbortSignal {
+  if (typeof AbortSignal.any === "function") return AbortSignal.any([a, b]);
+  const c = new AbortController();
+  for (const s of [a, b]) {
+    if (s.aborted) {
+      c.abort(s.reason);
+      break;
+    }
+    s.addEventListener("abort", () => c.abort(s.reason), { once: true });
+  }
+  return c.signal;
 }
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null;

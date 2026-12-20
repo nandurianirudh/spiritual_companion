@@ -3,6 +3,7 @@ import type { Lang } from "../api/client";
 import { BodyDiagram, type BodyPart } from "../guide/BodyDiagram";
 import { Deck } from "../guide/Deck";
 import { glue } from "../pooja/flow";
+import { tx } from "../ui/i18n";
 
 const TOUCH: Record<string, { te: string; en: string }> = {
   head: { te: "శిరస్సును స్పృశిస్తూ", en: "Touch the head" },
@@ -34,7 +35,7 @@ export function ViniyogaTouches({ lines, lang }: { lines: Line[]; lang: Lang }) 
   const c = cards[i];
   if (!c) return null;
   return (
-    <Deck count={cards.length} index={i} onIndex={setIndex} label="Viniyoga">
+    <Deck count={cards.length} index={i} onIndex={setIndex} label={tx(lang, "వినియోగం", "Viniyoga")}>
       <p className="step-kind">
         {lang === "te" ? "వినియోగం" : "Viniyoga"} · {i + 1} / {cards.length}
       </p>

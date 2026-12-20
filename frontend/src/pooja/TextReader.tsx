@@ -50,12 +50,13 @@ export function SvaraToggle({ lang }: { lang: Lang }) {
   return (
     <button
       type="button"
+      role="switch"
       className="svara-toggle"
-      aria-pressed={prefs.svaras}
+      aria-checked={prefs.svaras}
       onClick={() => setPrefs({ ...prefs, svaras: !prefs.svaras })}
       lang={tl}
     >
-      {t(lang, prefs.svaras ? "hideSvaras" : "showSvaras")}
+      {t(lang, "hideSvaras")} <b>{t(lang, prefs.svaras ? "on" : "off")}</b>
     </button>
   );
 }
@@ -256,12 +257,12 @@ export function ReadAlong({
   const tl = lang === "te" ? "te" : undefined;
   const size = (d: number) => setPrefs({ ...prefs, size: Math.max(0, Math.min(SCALES.length - 1, prefs.size + d)) });
   const sizer = (
-    <div className="pill" role="group" aria-label="Text size">
-      <button type="button" onClick={() => size(-1)} disabled={prefs.size === 0} aria-label="Smaller text">
-        A−
+    <div className="pill" role="group" aria-label={t(lang, "textSize")}>
+      <button type="button" onClick={() => size(-1)} disabled={prefs.size === 0} aria-label={tx(lang, "అక్షరాలు చిన్నగా", "Smaller text")} lang={tl}>
+        {tx(lang, "అ−", "A−")}
       </button>
-      <button type="button" onClick={() => size(1)} disabled={prefs.size === SCALES.length - 1} aria-label="Larger text">
-        A+
+      <button type="button" onClick={() => size(1)} disabled={prefs.size === SCALES.length - 1} aria-label={tx(lang, "అక్షరాలు పెద్దగా", "Larger text")} lang={tl}>
+        {tx(lang, "అ+", "A+")}
       </button>
     </div>
   );
@@ -280,7 +281,7 @@ export function ReadAlong({
           type="button"
           className="home"
           onClick={() => close(here())}
-          aria-label={anchor ? t(lang, "shrink") : t(lang, "done")}
+          aria-label={anchor ? t(lang, "shrink") : t(lang, "close")}
           title={anchor ? t(lang, "shrink") : undefined}
         >
           {anchor ? "⤡" : "✕"}

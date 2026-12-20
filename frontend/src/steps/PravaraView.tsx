@@ -26,7 +26,9 @@ export function PravaraView({ lang }: { lang: Lang }) {
   if (!gotra)
     return (
       <p className="notice">
-        {t(lang, "addGotra")} <a href={href.profile}>{t(lang, "profile")}</a> {t(lang, "addGotraEnd")}
+        {t(lang, "addGotra")} <a className="link" href={href.profile}>{t(lang, "profile")}</a>
+        {lang === "te" ? "" : " "}
+        {t(lang, "addGotraEnd")}
       </p>
     );
   if (!result) return <Loading lang={lang} lines={2} />;

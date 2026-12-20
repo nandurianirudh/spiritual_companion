@@ -3,7 +3,7 @@ import { fetchPractices, type Practice } from "../api/client";
 import { href } from "../nav/route";
 import { PURPOSE_LABELS, sandhyaForTime } from "../practices/sandhya";
 import { placeOf, useProfile } from "../profile/profile";
-import { nowIn } from "../sankalpam/places";
+import { clockIn, nowIn, placeName, zoneLabel } from "../sankalpam/places";
 import { t, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
 import { useTitle } from "../ui/useTitle";
@@ -24,7 +24,8 @@ export function TodayScreen() {
   const [profile] = useProfile();
   const place = placeOf(profile);
   const [practices, setPractices] = useState<Practice[] | null>(null);
-  const { date, time } = nowIn(place.tz);
+  // The sandhya on the card follows the clock at the place (its own sunrise and sunset).
+  const { time } = nowIn(place.tz);
   const { lang } = profile;
   const tl = lang === "te" ? "te" : undefined;
   const net = useReconnects();
@@ -38,7 +39,10 @@ export function TodayScreen() {
     }
   };
   useTitle(t(lang, "today"));
-  const day = new Intl.DateTimeFormat(lang === "te" ? "te-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: place.tz }).format(new Date());
+  // Date and clock in the user's time zone (India unless changed in Settings), always labelled.
+  const now = new Date();
+  const day = new Intl.DateTimeFormat(lang === "te" ? "te-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: profile.tz }).format(now);
+  const clock = `${clockIn(now, profile.tz, lang)} ${zoneLabel(profile.tz)}`;
 
   useEffect(() => {
     let live = true;
@@ -51,12 +55,15 @@ export function TodayScreen() {
   return (
     <main className="screen">
       <header className="hero">
-        <p className="eyebrow" lang={tl}>{t(lang, "today")}</p>
-        <h1>
-          Practices <span lang="te">నిత్యానుష్ఠానం</span>
-        </h1>
-        <p className="lede">
-          {day} · {place.city} · <time dateTime={`${date}T${time}`}>{time}</time>
+        {lang === "te" ? (
+          <h1 lang="te">నిత్యానుష్ఠానం</h1>
+        ) : (
+          <h1>
+            Practices <span lang="te">నిత్యానుష్ఠానం</span>
+          </h1>
+        )}
+        <p className="lede" lang={tl}>
+          {day} · {placeName(place, lang)} · <time dateTime={now.toISOString()}>{clock}</time>
         </p>
       </header>
 

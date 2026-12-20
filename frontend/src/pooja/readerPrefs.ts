@@ -18,6 +18,9 @@ const DEFAULT: ReaderPrefs = { size: 1, awake: true, svaras: true };
  */
 export const SCALES = [0.88, 1, 1.15, 1.35];
 export const SIZE_LABELS = ["అ−", "అ", "అ+", "అ++"];
+const SIZE_LABELS_EN = ["A−", "A", "A+", "A++"];
+/** The four text-size steps, named in the script the app is shown in. */
+export const sizeLabels = (lang: "te" | "en") => (lang === "te" ? SIZE_LABELS : SIZE_LABELS_EN);
 
 export function parsePrefs(raw: string | null): ReaderPrefs {
   try {

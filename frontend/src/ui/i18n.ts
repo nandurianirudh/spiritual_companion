@@ -81,8 +81,8 @@ const L = {
   keepAwake: { te: "పఠనంలో స్క్రీన్ ఆరిపోకుండా", en: "Keep screen on while reciting" },
   textSize: { te: "అక్షరాల పరిమాణం", en: "Text size" },
   svaras: { te: "వేద స్వరాలు చూపు", en: "Show Vedic svara marks" },
-  showSvaras: { te: "స్వరాలు చూపు", en: "Show svaras" },
-  hideSvaras: { te: "స్వరాలు దాచు", en: "Hide svaras" },
+  mainMenu: { te: "ప్రధాన మెను", en: "Main" },
+  hideSvaras: { te: "వేద స్వరాలు", en: "Svara marks" },
   finishAll: { te: "అన్నీ ముగించి ఉపచారానికి వెళ్ళు", en: "Finish all, back to the upachara" },
   closing: { te: "ముగింపు", en: "Closing" },
   light: { te: "లేత", en: "Light" },
@@ -98,7 +98,7 @@ const L = {
     te: "గ్రంథం ప్రకారం ఆరాధకులు స్వామికి కుడివైపున కూర్చుంటారు, అంటే స్వామి మీ ఎడమవైపు. పాత్రలు అవే చోట్ల ఉంటాయి; చిత్రం మీరు కూర్చున్న వైపు నుండి కనిపిస్తుంది. దీన్ని ఇక్కడ గానీ, మీరు ట్యాబ్‌లో గానీ మార్చవచ్చు.",
     en: "The book seats you at the Lord's right, so the Lord is on your left. The vessels stay where they are; the picture turns to match your seat. Change this here or in the You tab.",
   },
-  facingLord: { te: "స్వామికి ఎదురుగా", en: "facing the Lord" },
+  facingLord: { te: "స్వామికి ఎదురుగా", en: "Facing the Lord" },
   lordOnLeft: { te: "స్వామి ఎడమవైపు", en: "Lord on your left" },
   yourAchamana: { te: "మీ ఆచమన పాత్ర", en: "your achamana patra" },
   replay: { te: "మళ్ళీ చూపు", en: "Replay" },
@@ -130,17 +130,15 @@ const L = {
   badLat: { te: "అక్షాంశం -90 నుండి 90 మధ్య ఉండాలి.", en: "Latitude must be between -90 and 90." },
   badLng: { te: "రేఖాంశం -180 నుండి 180 మధ్య ఉండాలి.", en: "Longitude must be between -180 and 180." },
   badDate: { te: "1950 నుండి 2100 మధ్య సరైన తేదీ ఇవ్వండి.", en: "Pick a real date between 1950 and 2100." },
-  badTime: { te: "సమయం గంటలు:నిమిషాలు (HH:MM) లో ఇవ్వండి.", en: "Enter the time as hours:minutes." },
+  badTime: { te: "సమయం గంటలు:నిమిషాలుగా ఇవ్వండి, ఉదా. 06:30.", en: "Enter the time as hours:minutes, for example 06:30." },
   badTz: { te: "ఈ ప్రదేశపు సమయ మండలం తెలియలేదు. మరో ప్రదేశం ఎంచుకోండి.", en: "This place's time zone isn't known. Pick another place." },
   badName: { te: "పేరు చాలా పొడవుగా ఉంది.", en: "That name is too long." },
   badGotra: { te: "ఈ గోత్రం జాబితాలో లేదు. వివరాలలో ఎంచుకోండి.", en: "That gotra isn't in the list. Pick one in Profile." },
   badInput: { te: "ఇచ్చిన వివరాలలో పొరపాటు ఉంది.", en: "Something in these details isn't right." },
   addNameGotra: { te: "ఖాళీలు నింపడానికి పేరు, గోత్రం", en: "Add your name and gotra in" },
-  addNameGotraEnd: { te: "లో ఇవ్వండి.", en: "to fill the blanks." },
+  addNameGotraEnd: { te: "లో ఇవ్వండి.", en: "to fill the blanks." }, // joined without a space in Telugu: వివరాలలో
   addGotra: { te: "మీ ప్రవర కోసం గోత్రం", en: "Add your gotra in" },
-  addGotraEnd: { te: "లో ఇవ్వండి.", en: "to see your pravara." },
-  forPlaceNow: { te: "ఇప్పటి సమయానికి,", en: "For now, at" },
-  changePlace: { te: "ప్రదేశం మార్చడానికి:", en: "Change the place in" },
+  addGotraEnd: { te: "లో ఇవ్వండి.", en: "to see your pravara." }, // joined without a space in Telugu
   close: { te: "మూసివేయి", en: "Close" },
   stepList: { te: "అడుగులు", en: "Steps" },
   openSteps: { te: "అడుగుల జాబితా తెరువు", en: "Open the step list" },
@@ -182,4 +180,10 @@ export function failureText(
 /** One-off label in both scripts, for strings used in a single component. */
 export function tx(lang: Lang, te: string, en: string): string {
   return lang === "te" ? te : en;
+}
+
+/** A book page reference: "p. 41" / "pp. 114-119" in English, "పుట 41" / "పుటలు 114-119" in Telugu. */
+export function pagesLabel(lang: Lang, pages: string): string {
+  const many = /[-–,]/.test(pages);
+  return lang === "te" ? `${many ? "పుటలు" : "పుట"} ${pages}` : `${many ? "pp." : "p."} ${pages}`;
 }

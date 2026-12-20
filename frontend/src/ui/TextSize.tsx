@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { SIZE_LABELS, useReaderPrefs } from "../pooja/readerPrefs";
+import { sizeLabels, useReaderPrefs } from "../pooja/readerPrefs";
 import type { Lang } from "../api/client";
 import { t, tx } from "./i18n";
 import { useDialog } from "./useDialog";
@@ -9,14 +9,14 @@ export function SizeChoices({ lang }: { lang: Lang }) {
   const [prefs, setPrefs] = useReaderPrefs();
   return (
     <div className="size-seg" role="group" aria-label={t(lang, "textSize")}>
-      {SIZE_LABELS.map((label, i) => (
+      {sizeLabels(lang).map((label, i) => (
         <button
           key={label}
           type="button"
           aria-pressed={prefs.size === i}
           onClick={() => setPrefs({ ...prefs, size: i })}
           style={{ fontSize: `${0.85 + i * 0.18}rem` }}
-          lang="te"
+          lang={lang === "te" ? "te" : undefined}
         >
           {label}
         </button>
@@ -39,8 +39,8 @@ export function TextSizeButton({ lang }: { lang: Lang }) {
         aria-label={t(lang, "textSize")}
         onClick={() => setOpen(!open)}
       >
-        <small aria-hidden="true">అ</small>
-        <span aria-hidden="true">అ</span>
+        <small aria-hidden="true">{tx(lang, "అ", "A")}</small>
+        <span aria-hidden="true">{tx(lang, "అ", "a")}</span>
       </button>
       {open && <SizePopover lang={lang} tl={tl} onClose={() => setOpen(false)} />}
     </>
@@ -64,7 +64,7 @@ function SizePopover({ lang, tl, onClose }: { lang: Lang; tl?: "te"; onClose: ()
       <p lang={tl}>{t(lang, "textSize")}</p>
       <SizeChoices lang={lang} />
       <p className="hint" lang={tl}>
-        {tx(lang, "మీ ఫోన్‌లో గుర్తుంటుంది. మీరు › సెట్టింగ్స్‌లో కూడా మార్చవచ్చు.", "Saved on this device. You can also change it in You › Settings.")}
+        {tx(lang, "ఈ పరికరంలో భద్రపరుస్తాం. మీరు › అమరికలులో కూడా మార్చవచ్చు.", "Saved on this device. You can also change it in You › Settings.")}
       </p>
     </div>
   );

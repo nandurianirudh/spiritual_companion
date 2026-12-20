@@ -140,7 +140,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
   font-size: 1.05rem;
 }
 .secondary {
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -168,7 +168,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
 
 .toggle { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
 .toggle button {
-  min-height: 40px;
+  min-height: 44px;
   min-width: 84px;
   padding: 4px 14px;
   border: 0;
@@ -296,7 +296,7 @@ mark {
 .progress li { flex: 1; }
 .progress button {
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   padding: 4px 6px;
   border: 0;
   border-top: 4px solid var(--line);
@@ -317,8 +317,10 @@ mark {
   background: linear-gradient(transparent, var(--bg) 30%);
 }
 .flow-nav .secondary { min-height: 52px; padding: 0 20px; }
+.flow-nav.solo { grid-template-columns: 1fr; }
+.missing-title { margin: 0; font-weight: 600; font-size: 1.05rem; }
 .as-button { display: grid; place-items: center; text-decoration: none; }
-select.compact { width: auto; min-height: 40px; padding: 6px 10px; }
+select.compact { width: auto; min-height: 44px; padding: 6px 10px; }
 
 .verse.plain { white-space: pre-line; }
 
@@ -500,7 +502,7 @@ html[lang="te"] .eyebrow, html[lang="te"] .step-kind { letter-spacing: 0.02em; }
 .rb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); }
 .rb-hint { font-size: 0.78rem; color: var(--ink-soft); margin-right: auto; }
 .svara-toggle { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); font-size: 0.85rem; }
-.svara-toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.svara-toggle[aria-checked="true"] { color: var(--accent); border-color: var(--accent); }
 .svara-row { position: relative; display: flex; justify-content: flex-end; gap: 8px; margin: 4px 0 8px; }
 /* Text size (user-approved 2026-12-17): అఅ opens అ− అ అ+ అ++ for every recitation. */
 .size-btn { min-height: 44px; min-width: 56px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--accent); font: 600 1rem var(--font-verse); }

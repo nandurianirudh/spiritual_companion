@@ -4,7 +4,7 @@ import { moveFor, spoons, waterItems, type Move } from "../patra/patra";
 import { PatraDiagram } from "../patra/PatraDiagram";
 import { usePatra } from "../patra/PatraSetup";
 import type { Seating } from "../profile/profile";
-import { countOf, t, tx } from "../ui/i18n";
+import { countOf, pagesLabel, t, tx } from "../ui/i18n";
 import { glue, includedByDefault, runs, selectedTexts, showFormula } from "./flow";
 import { RecitationBox, useReadTexts } from "./TextReader";
 
@@ -247,7 +247,7 @@ export function UpacharaCard({
           </p>
         </div>
       )}
-      <p className="hint">p.{up.pages}</p>
+      <p className="hint" lang={lang === "te" ? "te" : undefined}>{pagesLabel(lang, up.pages)}</p>
     </div>
   );
 }

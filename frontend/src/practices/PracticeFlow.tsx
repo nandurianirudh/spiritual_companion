@@ -10,7 +10,7 @@ import { useLengthPill } from "../ui/lengthPill";
 import { SandhyaCard } from "../sandhya/SandhyaCard";
 import { visibleSteps } from "../sandhya/sandhya";
 import { STEP_TITLES, StepView } from "../steps/StepView";
-import { countOf, t } from "../ui/i18n";
+import { countOf, t, tx } from "../ui/i18n";
 import { Loading } from "../ui/Loading";
 import { useSwipe } from "../ui/swipe";
 import { useTitle } from "../ui/useTitle";
@@ -21,10 +21,11 @@ import { hasSandhyaStep, usePractice, useSandhya } from "./usePracticeData";
 
 export function PracticeFlow({ id }: { id: string }) {
   const [profile] = useProfile();
-  useLengthPill(true); // every practice changes with Short/Long (counts, formula, Gayatri touches)
   const { lang } = profile;
   const place = placeOf(profile);
   const { practice, ups, purpose, setPurpose, hasUpacharas } = usePractice(id, lang, place.tz);
+  // Every practice changes with Short/Long (counts, formula, Gayatri touches); an unknown link doesn't.
+  useLengthPill(practice !== null);
   const hasSandhya = hasSandhyaStep(practice);
   const { sd, lateByClock, loading: sandhyaLoading } = useSandhya(hasSandhya, purpose, lang, profile.length, place);
   // -1 = "Before you begin"; otherwise a slot index. Kept for the sitting.
@@ -89,9 +90,13 @@ export function PracticeFlow({ id }: { id: string }) {
   if (practice === null)
     return (
       <main className="screen">
-        <p className="notice">
-          {lang === "te" ? "ఈ అనుష్ఠానం లేదు." : "This practice isn't available."} <a href={href.today}>{t(lang, "today")}</a>
-        </p>
+        <section className="card form" lang={lang === "te" ? "te" : undefined}>
+          <p className="missing-title">{tx(lang, "ఈ అనుష్ఠానం కనబడలేదు.", "We couldn't find that practice.")}</p>
+          <p className="hint">{tx(lang, "లింక్ పాతది కావచ్చు.", "The link may be old.")}</p>
+          <a className="primary as-button" href={href.today}>
+            {tx(lang, "ఈరోజుకి వెళ్ళు ›", "Back to Today ›")}
+          </a>
+        </section>
       </main>
     );
 
@@ -158,6 +163,7 @@ export function PracticeFlow({ id }: { id: string }) {
         threads={profile.threads}
         length={profile.length}
         onReading={setReading}
+        inFlow
       />
     );
   }
@@ -223,10 +229,13 @@ export function PracticeFlow({ id }: { id: string }) {
         </p>
       )}
       {!reading && (
-        <div className="flow-nav" lang={tl}>
-          <button type="button" className="secondary" disabled={i <= first} onClick={() => go(i - 1)}>
-            {t(lang, "back")}
-          </button>
+        <div className={i <= first ? "flow-nav solo" : "flow-nav"} lang={tl}>
+          {/* No greyed-out Back on the first screen (audit item 20). */}
+          {i > first && (
+            <button type="button" className="secondary" onClick={() => go(i - 1)}>
+              {t(lang, "back")}
+            </button>
+          )}
           {last ? (
             <a
               className="primary as-button"
