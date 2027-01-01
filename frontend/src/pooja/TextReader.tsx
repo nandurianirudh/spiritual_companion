@@ -185,6 +185,7 @@ export function ReadAlong({
   const [status, setStatus] = useState<Status[]>(() => start?.status ?? startPlace(n).status);
   const [sheet, setSheet] = useState(false);
   const verseRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const scroller = useRef<HTMLDivElement | null>(null);
   const root = useRef<HTMLDivElement | null>(null);
   const closing = useRef(false);
   useWakeLock(prefs.awake);
@@ -222,12 +223,22 @@ export function ReadAlong({
 
   useEffect(() => {
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    verseRefs.current[vi]?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+    const behavior = still ? "auto" : "smooth";
+    const el = verseRefs.current[vi];
+    if (el) el.scrollIntoView({ block: "center", behavior });
+    else scroller.current?.scrollTo?.({ top: 0, behavior }); // the pinned pallavi
   }, [ti, vi]);
   useEffect(() => onVerse?.(vi), [vi, onVerse]);
 
   const cur = texts[ti];
   const verses = cur?.verses ?? [];
+  // A sankirtana's pallavi stays pinned above the charanams (user, 2027-01-01), which count from 1.
+  const pallavi = cur?.pallavi ? verses[0] : undefined;
+  const place = !pallavi
+    ? countOf(lang, vi + 1, verses.length)
+    : vi === 0
+      ? tx(lang, "పల్లవి", "Pallavi")
+      : tx(lang, `చరణం ${vi} / ${verses.length - 1}`, `Charanam ${vi} of ${verses.length - 1}`);
   const mark = (i: number, s: Status) => setStatus((x) => x.map((v, j) => (j === i ? s : v)));
   const nextTodo = (from: number, st = status) => {
     for (let j = from + 1; j < n; j++) if (st[j] === "todo") return j;
@@ -313,19 +324,31 @@ export function ReadAlong({
 
       {standalone && (start?.verse ?? 0) > 0 && (
         <div className="ra-resume" lang={tl}>
-          <span>{tx(lang, `${start!.verse + 1}వ శ్లోకం నుండి కొనసాగుతోంది`, `Picking up at verse ${start!.verse + 1}`)}</span>
+          <span>
+            {pallavi
+              ? tx(lang, `${start!.verse}వ చరణం నుండి కొనసాగుతోంది`, `Picking up at charanam ${start!.verse}`)
+              : tx(lang, `${start!.verse + 1}వ శ్లోకం నుండి కొనసాగుతోంది`, `Picking up at verse ${start!.verse + 1}`)}
+          </span>
           <button type="button" className="secondary small" onClick={() => setVi(0)}>
             {t(lang, "startOver")}
           </button>
         </div>
       )}
-      <div className="ra-scroll">
+      {pallavi && (
+        <section className={`ra-pallavi ${vi === 0 ? "cur" : ""}`} aria-label={tx(lang, "పల్లవి", "Pallavi")} aria-current={vi === 0 ? "true" : undefined} tabIndex={0}>
+          <p className="ra-pallavi-tag" lang={tl}>
+            {tx(lang, "పల్లవి · ప్రతి చరణం తర్వాత మళ్ళీ", "Pallavi · again after each charanam")}
+          </p>
+          <VerseBody v={pallavi} lang={lang} />
+        </section>
+      )}
+      <div className="ra-scroll" ref={scroller}>
         {!cur && (
           <p className="notice error" role="alert" lang={tl}>
             {t(lang, "couldntLoad")}
           </p>
         )}
-        {verses.map((v, j) => (
+        {verses.map((v, j) => pallavi && j === 0 ? null : (
           <button
             key={`${ti}-${j}`}
             type="button"
@@ -336,7 +359,7 @@ export function ReadAlong({
             onClick={() => setVi(j)}
             aria-current={j === vi ? "true" : undefined}
           >
-            <span className="n">{j + 1}</span>
+            <span className="n">{pallavi ? j : j + 1}</span>
             <VerseBody v={v} lang={lang} rep={j === vi ? rep : undefined} />
           </button>
         ))}
@@ -359,7 +382,7 @@ export function ReadAlong({
           )}
           <button type="button" className="primary" onClick={next}>
             {again ? `${tx(lang, "మళ్ళీ చదవండి", "Say it again")} ↻` : !lastVerse ? `${t(lang, "nextVerse")} ↓` : moreTexts ? `${t(lang, "nextText")} ›` : `${t(lang, "finishRecitation")} ✓`}
-            {standalone && verses.length > 0 && <small className="ra-count">{countOf(lang, vi + 1, verses.length)}</small>}
+            {standalone && verses.length > 0 && <small className="ra-count">{place}</small>}
           </button>
           <button type="button" className="secondary" onClick={() => close(here())}>
             {t(lang, "done")} ✓
@@ -378,7 +401,7 @@ export function ReadAlong({
                   <button type="button" className="ra-item" onClick={() => openText(j)}>
                     <span aria-hidden="true">{j === ti ? "▶" : status[j] === "done" ? "✓" : status[j] === "skipped" ? "⏭" : "○"}</span>
                     <b lang={tl}>{x?.title ?? "…"}</b>
-                    <small>{j === ti ? `${vi + 1} / ${verses.length}` : (x?.verses.length ?? "")}</small>
+                    <small lang={tl}>{j === ti ? (pallavi ? place : `${vi + 1} / ${verses.length}`) : (x?.verses.length ?? "")}</small>
                   </button>
                   {status[j] === "todo" && (
                     <button type="button" className="secondary small" onClick={() => (j === ti ? leaveText("skipped") : mark(j, "skipped"))} lang={tl}>

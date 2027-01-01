@@ -215,6 +215,8 @@ recitation box, key frames and GIFs).
   `bhajanakeertnalu.pdf` (Bhajana Keertanalu): నారాయణ కృష్ణ వామన (pp.101-102),
   నారాయణహరి గోవిందాయని (pp.26-27), రామానుజ రామానుజ (p.154), నారాయణ నారాయణ
   జయగోపాలహరే (p.154), శ్యామసుందర బాలకృష్ణా (pp.35-36). Typed as printed.
+- [x] Read-along pins the pallavi above the charanams (user, 2027-01-01; rejected: pallavi as
+  its own stop after each charanam, and pallavi repeated inside each charanam's card).
 
 ## Done: own domain (user GO 2026-12-18)
 

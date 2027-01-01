@@ -5,7 +5,7 @@ All notable changes to Saarathi. Dates are when the change reached `main`.
 ## [Unreleased]
 
 ### Added
-- Library group సంకీర్తనలు · Sankirtanalu with five keertanas from Bhajana Keertanalu, in Telugu and IAST, each with its raga, tala and author: నారాయణ కృష్ణ వామన, నారాయణహరి గోవిందాయని, రామానుజ రామానుజ, నారాయణ నారాయణ జయగోపాలహరే, శ్యామసుందర బాలకృష్ణా.
+- Library group సంకీర్తనలు · Sankirtanalu with five keertanas from Bhajana Keertanalu, in Telugu and IAST, each with its raga, tala and author: నారాయణ కృష్ణ వామన, నారాయణహరి గోవిందాయని, రామానుజ రామానుజ, నారాయణ నారాయణ జయగోపాలహరే, శ్యామసుందర బాలకృష్ణా. In the read-along the pallavi stays pinned on top, since it is sung again after every charanam.
 - Time zone setting: India (IST) by default, a short list of common zones, then every zone with search. Every time on screen shows on that clock with its label, and the Library Sankalpam converts the time you enter to the place's clock.
 - "Use my location" in Profile.
 - Laptop layout from 900 px: top bar with the chariot emblem, Library in two columns, and guided practices with the step list on the left.
@@ -35,6 +35,7 @@ All notable changes to Saarathi. Dates are when the change reached `main`.
 
 ### Fixed
 - A "!" in a recitation no longer wraps onto a line of its own.
+- Laptop read-along: the verses sit in the centre, in line with the title and buttons.
 - The ‹ n/N › row in guided steps no longer hides under the bottom buttons.
 - The step count no longer jumps while the sandhya clock check loads.
 - An old practice link shows a "couldn't find" card with a way back.
