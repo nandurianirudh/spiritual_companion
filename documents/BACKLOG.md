@@ -209,6 +209,15 @@ recitation box, key frames and GIFs).
 - [x] Short ⓘ note per dhyana sloka (whom it praises, author), Library page only;
   texts can carry an optional lang-keyed `note` (user OK 2026-12-11).
 
+## Done: Sankirtanalu in the Library (user GO 2027-01-01)
+
+- [x] New group సంకీర్తనలు · Sankirtanalu (text kind `sankirtana`, after Songs), from
+  `bhajanakeertnalu.pdf` (Bhajana Keertanalu): నారాయణ కృష్ణ వామన (pp.101-102),
+  నారాయణహరి గోవిందాయని (pp.26-27), రామానుజ రామానుజ (p.154), నారాయణ నారాయణ
+  జయగోపాలహరే (p.154), శ్యామసుందర బాలకృష్ణా (pp.35-36). Typed as printed.
+- [x] Read-along pins the pallavi above the charanams (user, 2027-01-01; rejected: pallavi as
+  its own stop after each charanam, and pallavi repeated inside each charanam's card).
+
 ## Done: own domain (user GO 2026-12-18)
 
 - [x] App moved to https://saarathi.nandurianirudh.com (Vercel primary domain;

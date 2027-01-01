@@ -3,10 +3,15 @@
 Typed from page images of `documents/nityanusthanam_230312_184928.pdf`
 (Mumukshujana Mahapeetham Nityanusandhanam; its PDF text layer is unusable), except
 texts whose `data.py` entry says `"book": "stutimala"`: those are from the Sripathi
-Stutimala (`documents/book_Books_Sripathi_Stutimala_Telugu-1.md`). Each module
+Stutimala (`documents/book_Books_Sripathi_Stutimala_Telugu-1.md`), and `"book": "bhajana"`: those (`sk_*`) are from
+`documents/bhajanakeertnalu.pdf` (Bhajana Keertanalu, page images). Each module
 holds one `TEXT` string with the source page(s) in its docstring.
 
 Format: verses are separated by a blank line, lines within a verse by a newline.
+
+Sankirtanas (`sk_*`): the pallavi (with any anupallavi) is the first verse, then one
+verse per charanam. The book's return-to-pallavi cue (॥నారాయణ॥) is each verse's last
+line; its ప॥ / అ॥ labels and charanam numbers are left out.
 
 Short/Long markers (parsed by `rituals/texts/rules.py`, never shown):
 - `@s` on its own line marks the next verse as part of the Short version.

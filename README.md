@@ -75,6 +75,7 @@ CI runs all of these on every pull request, plus `pip-audit`, `npm audit`, and a
 - *Sandhyavandanam (Krishna Yajurveda)*, Jeeyar Educational Trust, Sitanagaram, August 2001.
   A Telugu transcription is in `documents/`.
 - *Sripati Stutimala* and *Nityanusthanam* for the pooja and recitations.
+- *Bhajana Keertanalu* for the Library's Sankirtanalu.
 - Panchangam data from TeluguPanchangam.app.
 
 The texts are still awaiting a priest's review. When in doubt, follow your acharya.

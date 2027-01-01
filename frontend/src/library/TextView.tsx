@@ -59,11 +59,15 @@ export function TextView({ id }: { id: string }) {
         {text && (
           <>
             <button type="button" className="primary ra-start" onClick={() => open(saved)} lang={tl}>
-              ▶ {saved > 0 ? tx(lang, `${saved + 1}వ శ్లోకం నుండి పఠనం కొనసాగించు`, `Continue read-along at verse ${saved + 1}`) : t(lang, "startReadAlong")}
+              ▶ {saved === 0
+                ? t(lang, "startReadAlong")
+                : text.kind === "sankirtana"
+                  ? tx(lang, `${saved}వ చరణం నుండి పఠనం కొనసాగించు`, `Continue read-along at charanam ${saved}`)
+                  : tx(lang, `${saved + 1}వ శ్లోకం నుండి పఠనం కొనసాగించు`, `Continue read-along at verse ${saved + 1}`)}
             </button>
             {saved > 0 && (
               <button type="button" className="link ra-from-start" onClick={() => open(0)} lang={tl}>
-                {t(lang, "fromVerse1")}
+                {text.kind === "sankirtana" ? tx(lang, "పల్లవి నుండి", "Start from the pallavi") : t(lang, "fromVerse1")}
               </button>
             )}
             <p className="hint">

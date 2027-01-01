@@ -39,6 +39,18 @@ describe("recitation texts", () => {
     expect(t.hasSvara).toBe(false);
   });
 
+  it("marks a sankirtana's pallavi and drops the cue to return to it, in both scripts", () => {
+    const sk = (verses: string[][], kind: "sankirtana" | "song" = "sankirtana") =>
+      fromTextResponse({ id: "k", title: "K", kind, source: "p.1", has_short: false, has_svara: false, length: "long", verses, notes: verses.map(() => []), repeats: verses.map(() => 1) });
+    const te = sk([["పల్లవి", "॥నారాయణ॥"], ["చరణం ॥", "॥నారాయణ॥"]]);
+    expect(te.pallavi).toBe(true);
+    expect(te.verses).toEqual([{ lines: ["పల్లవి"] }, { lines: ["చరణం ॥"] }]);
+    expect(sk([["a", "||nārāyaṇa||"]]).verses).toEqual([{ lines: ["a"] }]);
+    const song = sk([["a", "॥రామ॥"]], "song");
+    expect(song.pallavi).toBeUndefined();
+    expect(song.verses[0]!.lines).toHaveLength(2);
+  });
+
   it("carries the book's cues and repeat counts", () => {
     const t = fromTextResponse({
       id: "s", title: "S", kind: "stotra", source: "p.40", has_short: false, has_svara: false, length: "long",
