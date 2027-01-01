@@ -3,12 +3,15 @@
 Texts are typed from Nityanusthanam (Mumukshujana Mahapeetham;
 documents/nityanusthanam_230312_184928.pdf, PDF page == printed page), or from
 the Jeeyar Educational Trust's Sripathi Stutimala where `book` is "stutimala"
-(printed pages; typed in documents/book_Books_Sripathi_Stutimala_Telugu-1.md).
+(printed pages; typed in documents/book_Books_Sripathi_Stutimala_Telugu-1.md), or
+from Bhajana Keertanalu where it is "bhajana" (documents/bhajanakeertnalu.pdf, PDF
+page == printed page; its text layer is unusable, so typed from page images).
 Wording lives in `corpus/<id>.py`; see corpus/README.md for the format and
 the Short/Long markers. Not priest-verified.
 
 kind: vedic (suktam/upanishad), stotra (shloka, ashtottaram), song (Telugu keertana),
-prayer (Telugu prose prayer), dhyana (one dhyana sloka each).
+prayer (Telugu prose prayer), dhyana (one dhyana sloka each),
+sankirtana (bhajana keertanas).
 note: optional lang-keyed line about the text (whom it praises, author), sourced
 (dhyana notes: koyil.org taniyans, ramanuja.org, drikpanchang; user OK 2026-12-11).
 """
@@ -204,6 +207,57 @@ TEXTS: dict[str, dict] = {
             "en": "The full stotram with purva peetika, dhyanam, the thousand names and uttara peetika (Mahabharata, Anushasana parva).",
         },
     },
+    # Bhajana Keertanalu (user-picked 2027-01-01); raga, tala and author as the book prints them.
+    "sk_narayana_krishna": {
+        "title": {"te": "నారాయణ కృష్ణ వామన", "en": "Nārāyaṇa kr̥ṣṇa vāmana"},
+        "kind": "sankirtana",
+        "pages": "101-102",
+        "book": "bhajana",
+        "note": {
+            "te": "పున్నాగ రాగం, ఆది తాళం. రచన: శ్రీ ముత్తీవి సుందరరామదాసు.",
+            "en": "Punnaga ragam, Adi talam. By Sri Muttivi Sundararamadasu.",
+        },
+    },
+    "sk_narayana_hari": {
+        "title": {"te": "నారాయణహరి గోవిందాయని", "en": "Nārāyaṇahari gōvindāyani"},
+        "kind": "sankirtana",
+        "pages": "26-27",
+        "book": "bhajana",
+        "note": {
+            "te": "శంకరాభరణ రాగం, ఆది తాళం. రచన: శ్రీ సీతారామయతీంద్ర గురుదేవులు.",
+            "en": "Shankarabharanam ragam, Adi talam. By Sri Sitaramayatindra.",
+        },
+    },
+    "sk_ramanuja": {
+        "title": {"te": "రామానుజ రామానుజ", "en": "Rāmānuja rāmānuja"},
+        "kind": "sankirtana",
+        "pages": "154",
+        "book": "bhajana",
+        "note": {
+            "te": "శంకరాభరణ రాగం, రూపక తాళం. రచన: ఒకానొక భక్తులు.",
+            "en": "Shankarabharanam ragam, Rupaka talam. By a devotee the book does not name.",
+        },
+    },
+    "sk_jaya_gopala": {
+        "title": {"te": "నారాయణ నారాయణ జయగోపాలహరే", "en": "Nārāyaṇa nārāyaṇa jayagōpālaharē"},
+        "kind": "sankirtana",
+        "pages": "154",
+        "book": "bhajana",
+        "note": {
+            "te": "రచన: శ్రీ ఆదిశంకరులు (పుస్తకం ప్రకారం).",
+            "en": "By Sri Adi Shankara, according to the book.",
+        },
+    },
+    "sk_shyamasundara": {
+        "title": {"te": "శ్యామసుందర బాలకృష్ణా", "en": "Śyāmasundara bālakr̥ṣṇā"},
+        "kind": "sankirtana",
+        "pages": "35-36",
+        "book": "bhajana",
+        "note": {
+            "te": "హిందూస్థాన్ తోడి రాగం, ఏక తాళం. రచన: శ్రీ సీతారామయతీంద్ర గురుదేవులు.",
+            "en": "Hindustani Todi ragam, Eka talam. By Sri Sitaramayatindra.",
+        },
+    },
 }
 
 # Pushpam (upachara 11) offers one of these in Long mode; the user picks which.
@@ -218,6 +272,7 @@ ASHTOTTARAMS = (
 SOURCES = {
     "nityanusthanam": {"te": "నిత్యానుష్ఠానము", "en": "Nityānuṣṭhānamu"},
     "stutimala": {"te": "శ్రీపతి స్తుతిమాల", "en": "Śrīpati stutimāla"},
+    "bhajana": {"te": "భజన కీర్తనలు", "en": "Bhajana kīrtanalu"},
 }
 
 # Stage directions a corpus verse can carry (`@cue <id>`), from the Stutimala's

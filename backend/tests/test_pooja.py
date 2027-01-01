@@ -180,3 +180,27 @@ def test_vishnu_sahasranamam_full():
     twice = [v[0] for v, r in zip(t["verses"], t["repeats"], strict=True) if r == 2]
     assert [x[:6] for x in twice] == ["శంఖభృత", "వనమాలీ"]
     assert not any(c.isdigit() for v in t["verses"] for ln in v for c in ln)
+
+
+def test_sankirtanas_come_from_the_bhajana_book():
+    listed = client.get("/v1/texts", params={"lang": "en"}).json()["texts"]
+    got = {t["id"]: t["source"] for t in listed if t["kind"] == "sankirtana"}
+    assert got == {
+        "sk_narayana_krishna": "Bhajana kīrtanalu p.101-102",
+        "sk_narayana_hari": "Bhajana kīrtanalu p.26-27",
+        "sk_ramanuja": "Bhajana kīrtanalu p.154",
+        "sk_jaya_gopala": "Bhajana kīrtanalu p.154",
+        "sk_shyamasundara": "Bhajana kīrtanalu p.35-36",
+    }
+    # Pallavi + the book's charanam count, each verse ending in the return-to-pallavi cue.
+    charanams = {
+        "sk_narayana_krishna": 6,
+        "sk_narayana_hari": 8,
+        "sk_ramanuja": 5,
+        "sk_jaya_gopala": 8,
+        "sk_shyamasundara": 6,
+    }
+    for text_id, n in charanams.items():
+        verses = build_text(text_id)["verses"]
+        assert len(verses) == n + 1
+        assert all(v[-1].startswith("॥") and v[-1].endswith("॥") for v in verses[1:])

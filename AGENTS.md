@@ -227,8 +227,8 @@ texts (`src/ui/TextSize.tsx`) or the reader's A−/A+; `AppHeader` puts it on `<
 `--verse-scale`, which only recitation font sizes multiply by. Book-vs-reference
 differences for the reviewer: `documents/svara-notes.md`.
 `GET /v1/texts` lists them, `GET /v1/texts/{id}?lang&length=short|long` returns verses.
-A text's `book` (`SOURCES` in `texts/data.py`) is the Nityanusthanam or the Sripathi
-Stutimala. Corpus markers `@cue <id>` (stage direction + icon id, returned in `notes`;
+A text's `book` (`SOURCES` in `texts/data.py`) is the Nityanusthanam, the Sripathi
+Stutimala or Bhajana Keertanalu (`bhajanakeertnalu.pdf`; the Library's Sankirtanalu, ids `sk_*`). Corpus markers `@cue <id>` (stage direction + icon id, returned in `notes`;
 mudras are described in words, drawings are a backlog item) and `@x<n>` (say it n times, `repeats`;
 the reader counts 1/n before moving on) are in `corpus/README.md`.
 `rituals/waking/` (`GET /v1/waking`, Stutimala pp.30-31) is the pooja step after Shuddhi:

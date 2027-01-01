@@ -865,7 +865,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "vedic" | "stotra" | "song" | "prayer" | "dhyana";
+            kind: "vedic" | "stotra" | "song" | "prayer" | "dhyana" | "sankirtana";
             /**
              * Source
              * @description Book and page(s) the text is typed from.
@@ -920,7 +920,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "vedic" | "stotra" | "song" | "prayer" | "dhyana";
+            kind: "vedic" | "stotra" | "song" | "prayer" | "dhyana" | "sankirtana";
             /**
              * Source
              * @description Book and page(s) the text is typed from.
