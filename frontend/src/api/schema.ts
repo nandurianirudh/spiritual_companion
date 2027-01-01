@@ -208,6 +208,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/search-index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Titles and lines of every recitation, for the Library search
+         * @description Fetched once; the app matches as you type on the device, so what is typed is never sent.
+         */
+        get: operations["search_index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/texts/{text_id}": {
         parameters: {
             query?: never;
@@ -833,6 +853,30 @@ export interface components {
             location_default: boolean;
             /** @description Canonical Panchangam values the Sankalpam was resolved against, including each anga's transition time and next value. */
             panchangam: components["schemas"]["Panchangam"];
+        };
+        /** SearchEntry */
+        SearchEntry: {
+            /** Id */
+            id: string;
+            /** @description Title in both scripts, so either one can be searched. */
+            titles: components["schemas"]["SearchTitles"];
+            /**
+             * Verses
+             * @description Every verse of the full (Long) text, in `lang`, without svara marks.
+             */
+            verses: string[][];
+        };
+        /** SearchIndex */
+        SearchIndex: {
+            /** Entries */
+            entries: components["schemas"]["SearchEntry"][];
+        };
+        /** SearchTitles */
+        SearchTitles: {
+            /** Te */
+            te: string;
+            /** En */
+            en: string;
         };
         /** Shuddhi */
         Shuddhi: {
@@ -1581,6 +1625,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Texts"];
+                };
+            };
+            /** @description Bad input */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    search_index: {
+        parameters: {
+            query?: {
+                /** @description Output script: `te` (Telugu) or `en` (IAST-romanized). Same wording either way: not a translation, just a different script. */
+                lang?: "te" | "en";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchIndex"];
                 };
             };
             /** @description Bad input */

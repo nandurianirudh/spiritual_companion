@@ -40,6 +40,7 @@ export type Upachara = S["Upachara"];
 export type UpacharaItem = S["UpacharaItem"];
 export type TextInfo = S["TextInfo"];
 export type TextResponse = S["Text"];
+export type SearchIndex = S["SearchIndex"];
 export type PatraResponse = S["Patra"];
 export type Vessel = S["Vessel"];
 export type PatraMove = S["PatraMove"];
@@ -349,6 +350,11 @@ export function fetchTexts(lang: Lang, fetchImpl?: typeof fetch): Promise<TextIn
   return cachedGet<{ texts: TextInfo[] } | null>(`/v1/texts?lang=${lang}`, has<{ texts: TextInfo[] }>("texts"), () => null, fetchImpl).then(
     (b) => b?.texts ?? null,
   );
+}
+
+/** Every recitation's titles and lines for the Library search; null if it can't be loaded (titles still work). */
+export function fetchSearchIndex(lang: Lang, fetchImpl?: typeof fetch): Promise<SearchIndex | null> {
+  return cachedGet<SearchIndex | null>(`/v1/search-index?lang=${lang}`, has<SearchIndex>("entries"), () => null, fetchImpl);
 }
 
 /** One recitation text, shared per (id, lang, length) for the session. Null if it can't be loaded. */

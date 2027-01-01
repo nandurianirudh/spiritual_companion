@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
-import { fetchPractices, fetchTexts, fetchUpacharas, type Practice, type TextInfo, type UpacharasResponse } from "../api/client";
+import { useEffect, useMemo, useState } from "react";
+import { fetchPractices, fetchSearchIndex, fetchTexts, fetchUpacharas, type Practice, type SearchIndex, type TextInfo, type UpacharasResponse } from "../api/client";
 import { BLOCKS, BLOCKS_NOTE, GROUP_TITLES, libraryGroups, type Block, type Group } from "./groups";
+import { LibrarySearch, SearchResults } from "./LibrarySearch";
+import { buildDocs, search } from "./search";
 import { href } from "../nav/route";
 import { useProfile } from "../profile/profile";
 import { SankalpamScreen } from "../sankalpam/SankalpamScreen";
@@ -10,6 +12,9 @@ import { useTitle } from "../ui/useTitle";
 import { Loading } from "../ui/Loading";
 import { useReconnects } from "../api/offline";
 
+/** Kept while the app is open, so Back from a text returns to the same results. */
+let lastQuery = "";
+
 export function LibraryScreen({ step }: { step?: string }) {
   const [profile] = useProfile();
   const { lang } = profile;
@@ -18,6 +23,12 @@ export function LibraryScreen({ step }: { step?: string }) {
   const [texts, setTexts] = useState<TextInfo[] | null | undefined>(undefined);
   const [practices, setPractices] = useState<Practice[]>([]);
   const [ups, setUps] = useState<UpacharasResponse | null>(null);
+  const [index, setIndex] = useState<SearchIndex | null>(null);
+  const [query, setQueryState] = useState(lastQuery);
+  const setQuery = (q: string) => {
+    lastQuery = q;
+    setQueryState(q);
+  };
   const net = useReconnects();
   useEffect(() => {
     if (step) return;
@@ -25,10 +36,18 @@ export function LibraryScreen({ step }: { step?: string }) {
     fetchTexts(lang).then((x) => live && setTexts(x));
     fetchPractices(lang).then((x) => live && setPractices(x));
     fetchUpacharas(lang).then((x) => live && setUps(x));
+    fetchSearchIndex(lang).then((x) => live && setIndex(x));
     return () => {
       live = false;
     };
   }, [lang, step, net]);
+
+  const groups = useMemo(() => {
+    const blockTitles = Object.fromEntries(BLOCKS.map((b) => [b, STEP_TITLES[b]![lang]])) as Record<Block, string>;
+    return libraryGroups(lang, blockTitles, practices, texts ?? null, ups);
+  }, [lang, practices, texts, ups]);
+  const docs = useMemo(() => buildDocs(groups, index, STEP_TITLES), [groups, index]);
+  const hits = useMemo(() => search(docs, query), [docs, query]);
 
   if (step === "sankalpam") return <SankalpamScreen />;
 
@@ -56,19 +75,19 @@ export function LibraryScreen({ step }: { step?: string }) {
     );
   }
 
-  const blockTitles = Object.fromEntries(BLOCKS.map((b) => [b, STEP_TITLES[b]![lang]])) as Record<Block, string>;
-  const groups = libraryGroups(lang, blockTitles, practices, texts ?? null, ups);
   const href_ = (g: Group, id: string) => (g.id === "blocks" ? href.library(id) : href.libraryText(id));
 
   return (
-    <main className="screen">
+    <main className={query ? "screen lib-searching" : "screen"}>
       <header className="hero">
         <h1 lang={tl}>{t(lang, "library")}</h1>
         <p className="lede" lang={tl}>
           {lang === "te" ? "ప్రతి భాగం, ప్రతి పాఠం విడిగా." : "Every part and recitation on its own."}
         </p>
       </header>
-      <div className="lib-cols">
+      <LibrarySearch lang={lang} query={query} onQuery={setQuery} firstHit={hits?.[0]} />
+      {hits && texts !== undefined && <SearchResults lang={lang} hits={hits} query={query} />}
+      <div className="lib-cols" hidden={hits !== null}>
         {groups.map((g) => (
           <section key={g.id} className="lib-group" aria-labelledby={`lib-${g.id}`}>
             <h2 className="lib-head" id={`lib-${g.id}`} lang={tl}>

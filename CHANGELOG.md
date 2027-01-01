@@ -5,6 +5,7 @@ All notable changes to Saarathi. Dates are when the change reached `main`.
 ## [Unreleased]
 
 ### Added
+- Library search: results update with every letter, in Telugu and English at once (shyama finds శ్యామ). It looks in titles and in every line of every text, forgives small typos, and a line result opens the text at that verse. It runs on the device: what you type is never sent.
 - Time zone setting: India (IST) by default, a short list of common zones, then every zone with search. Every time on screen shows on that clock with its label, and the Library Sankalpam converts the time you enter to the place's clock.
 - "Use my location" in Profile.
 - Laptop layout from 900 px: top bar with the chariot emblem, Library in two columns, and guided practices with the step list on the left.

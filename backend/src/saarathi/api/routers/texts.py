@@ -4,8 +4,8 @@ from fastapi import APIRouter
 
 from saarathi.api.deps import Lang, Length
 from saarathi.api.errors import ERRORS_400, ERRORS_404, ApiError
-from saarathi.rituals.texts.models import Text, Texts
-from saarathi.rituals.texts.rules import UnknownTextError, build_text, list_texts
+from saarathi.rituals.texts.models import SearchIndex, Text, Texts
+from saarathi.rituals.texts.rules import UnknownTextError, build_search_index, build_text, list_texts
 
 router = APIRouter(tags=["Recitations"], responses=ERRORS_400)
 
@@ -13,6 +13,16 @@ router = APIRouter(tags=["Recitations"], responses=ERRORS_400)
 @router.get("/texts", response_model=Texts, summary="List recitation texts (suktams, stotras, songs)")
 def texts(lang: Lang = "te") -> Texts:
     return list_texts(lang=lang)
+
+
+@router.get(
+    "/search-index",
+    response_model=SearchIndex,
+    summary="Titles and lines of every recitation, for the Library search",
+    description="Fetched once; the app matches as you type on the device, so what is typed is never sent.",
+)
+def search_index(lang: Lang = "te") -> SearchIndex:
+    return build_search_index(lang=lang)
 
 
 @router.get(

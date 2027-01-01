@@ -180,3 +180,19 @@ def test_vishnu_sahasranamam_full():
     twice = [v[0] for v, r in zip(t["verses"], t["repeats"], strict=True) if r == 2]
     assert [x[:6] for x in twice] == ["శంఖభృత", "వనమాలీ"]
     assert not any(c.isdigit() for v in t["verses"] for ln in v for c in ln)
+
+
+@pytest.mark.parametrize("lang", ["te", "en"])
+def test_search_index_covers_every_text_in_both_title_scripts(lang):
+    entries = client.get("/v1/search-index", params={"lang": lang}).json()["entries"]
+    assert [e["id"] for e in entries] == list(TEXTS)
+    for e in entries:
+        assert e["titles"] == TEXTS[e["id"]]["title"]
+        # Same verse numbering as the Long text, which the app uses to open at the matched verse.
+        assert len(e["verses"]) == len(_build_text(e["id"], lang=lang).verses)
+    everything = "".join(ln for e in entries for v in e["verses"] for ln in v)
+    assert not set(everything) & set("\u0951\u0952\u1cda")
+
+
+def test_search_index_rejects_an_unknown_lang():
+    assert client.get("/v1/search-index", params={"lang": "hi"}).status_code == 400

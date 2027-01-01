@@ -493,6 +493,21 @@ select.compact { width: auto; min-height: 44px; padding: 6px 10px; }
 .lib-tag { padding: 1px 7px; border-radius: 6px; background: var(--mark); color: var(--accent); font-size: 0.75rem; }
 .lib-row .chev { grid-row: 1 / span 2; grid-column: 2; font-size: 1.4rem; }
 html[lang="te"] .lib-head { letter-spacing: 0.02em; }
+/* Library search: results replace the groups while something is typed. */
+.lib-cols[hidden] { display: none; }
+.lib-search { position: relative; }
+.lib-search > svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+.lib-search input { padding: 10px 48px 10px 44px; min-height: 52px; border-radius: 999px; background: var(--surface); }
+.lib-search button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; background: none; color: var(--ink-soft); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.lib-list mark { padding: 0; margin: 0; background: var(--mark); color: inherit; border-radius: 3px; }
+/* While searching on a phone the heading steps aside, so results show above the keyboard. */
+@media (max-width: 899px) {
+  .lib-searching .hero { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+}
+.lib-line { grid-column: 1; min-width: 0; font-family: var(--font-verse); font-size: 0.95rem; line-height: 1.6; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.lib-list .lib-row:has(.lib-line) .chev { grid-row: 1 / span 3; }
+.lib-none { margin: 0 4px; }
+.verse-found { border-radius: 10px; background: var(--mark); }
 .shuddhi-step { display: grid; gap: 6px; }
 .label { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
 /* Wide letter-spacing breaks Telugu conjuncts. */

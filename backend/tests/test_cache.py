@@ -16,6 +16,7 @@ STATIC_ROUTES = (
     "/v1/shuddhi?lang=te",
     "/v1/upacharas?lang=te",
     "/v1/texts?lang=te",
+    "/v1/search-index?lang=te",
     "/v1/texts/purusha_suktam?lang=te&length=short",
     "/v1/patra?lang=te&count=2",
     "/v1/yajnopavita?lang=te",

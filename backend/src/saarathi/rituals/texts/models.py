@@ -25,6 +25,21 @@ class Texts(BaseModel):
     texts: list[TextInfo]
 
 
+class SearchTitles(BaseModel):
+    te: str
+    en: str
+
+
+class SearchEntry(BaseModel):
+    id: str
+    titles: SearchTitles = Field(description="Title in both scripts, so either one can be searched.")
+    verses: list[list[str]] = Field(description="Every verse of the full (Long) text, in `lang`, without svara marks.")
+
+
+class SearchIndex(BaseModel):
+    entries: list[SearchEntry]
+
+
 class TextNote(BaseModel):
     text: str = Field(description="Stage direction from the book (Telugu, or English for `en`).")
     diagram: str | None = Field(

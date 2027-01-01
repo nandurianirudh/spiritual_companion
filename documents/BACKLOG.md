@@ -34,6 +34,13 @@ Open:
   the book as printed.
 - [ ] Later: a "Mantra meanings" FAQ section from book pp.74-88 (not translated yet).
 
+## Library search (user request 2027-01-01)
+
+- [x] As-you-type search at the top of the Library, Telugu and English at the same time: titles in
+  both scripts, group names, and every line of every text. Small typos are forgiven; a line result
+  opens the text at that verse. It matches on the device (`src/library/fold.ts`, `search.ts`) over
+  one download, `GET /v1/search-index`, so there is no search server to run.
+
 ## Next: full Sandhyavandanam flow (in progress)
 
 Plan doc: https://claude.ai/artifact/XDkUzQiEBP6SKdxbt6eLf9. The source is

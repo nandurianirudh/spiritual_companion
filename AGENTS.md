@@ -231,6 +231,10 @@ A text's `book` (`SOURCES` in `texts/data.py`) is the Nityanusthanam or the Srip
 Stutimala. Corpus markers `@cue <id>` (stage direction + icon id, returned in `notes`;
 mudras are described in words, drawings are a backlog item) and `@x<n>` (say it n times, `repeats`;
 the reader counts 1/n before moving on) are in `corpus/README.md`.
+The Library search is on the device: `GET /v1/search-index?lang` (both titles and every Long verse,
+no svaras) is fetched once; `src/library/fold.ts` folds Telugu, IAST and plain English spellings to
+one key and `search.ts` ranks titles, then the opening verse, then other verses, then typos. A new
+text is searchable with no extra work. `#/library/text/<id>/<verse>` opens at a verse (Long count).
 `rituals/waking/` (`GET /v1/waking`, Stutimala pp.30-31) is the pooja step after Shuddhi:
 waking verses, 3 claps (tap counter), open the door (Long: Tiruppavai pasuram), remove the
 nirmalyam (`src/steps/WakingStep.tsx`).
