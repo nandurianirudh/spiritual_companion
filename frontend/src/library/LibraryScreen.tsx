@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { fetchPractices, fetchSearchIndex, fetchTexts, fetchUpacharas, type Practice, type SearchIndex, type TextInfo, type UpacharasResponse } from "../api/client";
 import { BLOCKS, BLOCKS_NOTE, GROUP_TITLES, libraryGroups, type Block, type Group } from "./groups";
-import { LibrarySearch, SearchResults } from "./LibrarySearch";
-import { buildDocs, search } from "./search";
+import { LibrarySearch, RecentList, RowNumber, SearchResults } from "./LibrarySearch";
+import { addRecent, getRecent } from "./recent";
+import { buildDocs, search, type Hit } from "./search";
 import { href } from "../nav/route";
 import { useProfile } from "../profile/profile";
 import { SankalpamScreen } from "../sankalpam/SankalpamScreen";
@@ -29,7 +30,12 @@ export function LibraryScreen({ step }: { step?: string }) {
     lastQuery = q;
     setQueryState(q);
   };
+  // Once the box is tapped the recent list stays, so tapping a row below never shifts it away.
+  const [opened, setOpened] = useState(false);
   const net = useReconnects();
+  useEffect(() => {
+    if (step && step in STEP_TITLES) addRecent(`step:${step}`);
+  }, [step]);
   useEffect(() => {
     if (step) return;
     let live = true;
@@ -48,6 +54,18 @@ export function LibraryScreen({ step }: { step?: string }) {
   }, [lang, practices, texts, ups]);
   const docs = useMemo(() => buildDocs(groups, index, STEP_TITLES), [groups, index]);
   const hits = useMemo(() => search(docs, query), [docs, query]);
+
+  const recent = useMemo(
+    () =>
+      (opened ? getRecent() : []).flatMap((key): Hit[] => {
+        for (const group of groups) {
+          const row = group.rows.find((r) => key === (group.id === "blocks" ? `step:${r.id}` : r.id));
+          if (row) return [{ group, row, titleMarks: [] }];
+        }
+        return [];
+      }),
+    [opened, groups],
+  );
 
   if (step === "sankalpam") return <SankalpamScreen />;
 
@@ -85,8 +103,9 @@ export function LibraryScreen({ step }: { step?: string }) {
           {lang === "te" ? "ప్రతి భాగం, ప్రతి పాఠం విడిగా." : "Every part and recitation on its own."}
         </p>
       </header>
-      <LibrarySearch lang={lang} query={query} onQuery={setQuery} firstHit={hits?.[0]} />
+      <LibrarySearch lang={lang} query={query} onQuery={setQuery} onOpen={() => setOpened(true)} firstHit={hits?.[0]} />
       {hits && texts !== undefined && <SearchResults lang={lang} hits={hits} query={query} />}
+      {!hits && recent.length > 0 && <RecentList lang={lang} hits={recent} />}
       <div className="lib-cols" hidden={hits !== null}>
         {groups.map((g) => (
           <section key={g.id} className="lib-group" aria-labelledby={`lib-${g.id}`}>
@@ -99,6 +118,7 @@ export function LibraryScreen({ step }: { step?: string }) {
                 <li key={r.id}>
                   <a className="lib-row" href={href_(g, r.id)}>
                     <span className="lib-title" lang={tl}>
+                      <RowNumber n={r.number} />
                       {r.title}
                     </span>
                     {(r.tags.length > 0 || r.where) && (

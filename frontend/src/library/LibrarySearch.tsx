@@ -19,7 +19,7 @@ function Marked({ text, marks }: { text: string; marks: Range[] }) {
 }
 
 /** The search box: results follow every keystroke, Enter opens the best one, Esc clears. */
-export function LibrarySearch({ lang, query, onQuery, firstHit }: { lang: Lang; query: string; onQuery: (q: string) => void; firstHit?: Hit }) {
+export function LibrarySearch({ lang, query, onQuery, onOpen, firstHit }: { lang: Lang; query: string; onQuery: (q: string) => void; onOpen: () => void; firstHit?: Hit }) {
   const input = useRef<HTMLInputElement>(null);
   const label = tx(lang, "తెలుగులో లేదా Englishలో వెతకండి", "Search in English or తెలుగు");
   return (
@@ -44,6 +44,7 @@ export function LibrarySearch({ lang, query, onQuery, firstHit }: { lang: Lang; 
         autoCapitalize="off"
         spellCheck={false}
         value={query}
+        onFocus={onOpen}
         onChange={(e) => onQuery(e.target.value)}
         onKeyDown={(e) => e.key === "Escape" && !e.nativeEvent.isComposing && onQuery("")}
         placeholder={label}
@@ -62,6 +63,18 @@ export function LibrarySearch({ lang, query, onQuery, firstHit }: { lang: Lang; 
         </button>
       )}
     </form>
+  );
+}
+
+/** The fixed number beside a name; `mark` letters of it highlighted (a number search). */
+export function RowNumber({ n, mark = 0 }: { n?: number; mark?: number }) {
+  if (n === undefined) return null;
+  const s = String(n);
+  return (
+    <span className="lib-no">
+      {mark > 0 && <mark>{s.slice(0, mark)}</mark>}
+      {s.slice(mark)}
+    </span>
   );
 }
 
@@ -86,6 +99,7 @@ export function SearchResults({ lang, hits, query }: { lang: Lang; hits: Hit[]; 
               <li key={`${h.group.id}/${h.row.id}`}>
                 <a className="lib-row" href={hitHref(h)}>
                   <span className="lib-title" lang={tl}>
+                    <RowNumber n={h.row.number} mark={h.numberMark} />
                     <Marked text={h.row.title} marks={h.titleMarks} />
                   </span>
                   {line && (
@@ -105,6 +119,36 @@ export function SearchResults({ lang, hits, query }: { lang: Lang; hits: Hit[]; 
           })}
         </ul>
       )}
+    </section>
+  );
+}
+
+/** What was opened lately, under the tapped, still empty search box. */
+export function RecentList({ lang, hits }: { lang: Lang; hits: Hit[] }) {
+  const tl = lang === "te" ? "te" : undefined;
+  return (
+    <section className="lib-group" aria-labelledby="lib-recent">
+      <h2 className="lib-head" id="lib-recent" lang={tl}>
+        {tx(lang, "ఇటీవల తెరిచినవి", "Recently opened")}
+      </h2>
+      <ul className="lib-list">
+        {hits.map((h) => (
+          <li key={h.row.id}>
+            <a className="lib-row" href={hitHref(h)}>
+              <span className="lib-title" lang={tl}>
+                <RowNumber n={h.row.number} />
+                {h.row.title}
+              </span>
+              <span className="lib-meta" lang={tl}>
+                {GROUP_TITLES[h.group.id][lang]}
+              </span>
+              <span className="chev" aria-hidden="true">
+                ›
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

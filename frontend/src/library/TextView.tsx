@@ -2,6 +2,7 @@ import { href } from "../nav/route";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fromTextResponse } from "../pooja/recite";
 import { ReadAlong, SvaraToggle, Verse, useTexts } from "../pooja/TextReader";
+import { addRecent } from "./recent";
 import { getPlace, setPlace } from "./readPlace";
 import { useProfile } from "../profile/profile";
 import { backLabel, t, tx } from "../ui/i18n";
@@ -26,6 +27,7 @@ export function TextView({ id, verse }: { id: string; verse?: number }) {
   const long = useTexts(verse ? [id] : [], lang, "long")?.[0];
   const wanted = verse ? long?.verses[verse - 1]?.join("\n") : undefined;
   const target = wanted && text ? (length === "long" ? verse! - 1 : text.verses.findIndex((v) => v.join("\n") === wanted)) : null;
+  useEffect(() => addRecent(id), [id]);
   const targetRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (target !== null && target > 0) targetRef.current?.scrollIntoView({ block: "center" });
@@ -52,6 +54,7 @@ export function TextView({ id, verse }: { id: string; verse?: number }) {
         <div>
           <p className="eyebrow" lang={tl}>
             {t(lang, "library")}
+            {text && ` · ${tx(lang, "సంఖ్య", "No.")} ${text.number}`}
           </p>
           <h1 className="flow-title" lang={tl}>
             {text?.title ?? (texts === undefined ? "…" : id)}
@@ -68,11 +71,15 @@ export function TextView({ id, verse }: { id: string; verse?: number }) {
         {text && (
           <>
             <button type="button" className="primary ra-start" onClick={() => open(saved)} lang={tl}>
-              ▶ {saved > 0 ? tx(lang, `${saved + 1}వ శ్లోకం నుండి పఠనం కొనసాగించు`, `Continue read-along at verse ${saved + 1}`) : t(lang, "startReadAlong")}
+              ▶ {saved === 0
+                ? t(lang, "startReadAlong")
+                : text.kind === "sankirtana"
+                  ? tx(lang, `${saved}వ చరణం నుండి పఠనం కొనసాగించు`, `Continue read-along at charanam ${saved}`)
+                  : tx(lang, `${saved + 1}వ శ్లోకం నుండి పఠనం కొనసాగించు`, `Continue read-along at verse ${saved + 1}`)}
             </button>
             {saved > 0 && (
               <button type="button" className="link ra-from-start" onClick={() => open(0)} lang={tl}>
-                {t(lang, "fromVerse1")}
+                {text.kind === "sankirtana" ? tx(lang, "పల్లవి నుండి", "Start from the pallavi") : t(lang, "fromVerse1")}
               </button>
             )}
             <p className="hint">

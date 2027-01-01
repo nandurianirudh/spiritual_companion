@@ -10,7 +10,7 @@ from typing import NamedTuple
 from saarathi.core.lang import validate_lang
 from saarathi.core.translit import te_to_iast
 from saarathi.core.types import validate_length
-from saarathi.rituals.texts.data import CUES, SOURCES, TEXTS
+from saarathi.rituals.texts.data import CUES, NUMBERS, SOURCES, TEXTS
 from saarathi.rituals.texts.models import SearchEntry, SearchIndex, SearchTitles, Text, TextInfo, Texts
 
 
@@ -88,6 +88,7 @@ def _meta(text_id: str, lang: str) -> dict[str, object]:
     t = TEXTS[text_id]
     return {
         "id": text_id,
+        "number": NUMBERS[text_id],
         "title": t["title"][lang],
         "kind": t["kind"],
         "source": f"{SOURCES[t.get('book', 'nityanusthanam')][lang]} p.{t['pages']}",

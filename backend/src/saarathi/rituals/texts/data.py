@@ -3,12 +3,15 @@
 Texts are typed from Nityanusthanam (Mumukshujana Mahapeetham;
 documents/nityanusthanam_230312_184928.pdf, PDF page == printed page), or from
 the Jeeyar Educational Trust's Sripathi Stutimala where `book` is "stutimala"
-(printed pages; typed in documents/book_Books_Sripathi_Stutimala_Telugu-1.md).
+(printed pages; typed in documents/book_Books_Sripathi_Stutimala_Telugu-1.md), or
+from Bhajana Keertanalu where it is "bhajana" (documents/bhajanakeertnalu.pdf, PDF
+page == printed page; its text layer is unusable, so typed from page images).
 Wording lives in `corpus/<id>.py`; see corpus/README.md for the format and
 the Short/Long markers. Not priest-verified.
 
 kind: vedic (suktam/upanishad), stotra (shloka, ashtottaram), song (Telugu keertana),
-prayer (Telugu prose prayer), dhyana (one dhyana sloka each).
+prayer (Telugu prose prayer), dhyana (one dhyana sloka each),
+sankirtana (bhajana keertanas).
 note: optional lang-keyed line about the text (whom it praises, author), sourced
 (dhyana notes: koyil.org taniyans, ramanuja.org, drikpanchang; user OK 2026-12-11).
 """
@@ -204,6 +207,105 @@ TEXTS: dict[str, dict] = {
             "en": "The full stotram with purva peetika, dhyanam, the thousand names and uttara peetika (Mahabharata, Anushasana parva).",
         },
     },
+    # Bhajana Keertanalu (user-picked 2027-01-01); raga, tala and author as the book prints them.
+    "sk_narayana_krishna": {
+        "title": {"te": "నారాయణ కృష్ణ వామన", "en": "Nārāyaṇa kr̥ṣṇa vāmana"},
+        "kind": "sankirtana",
+        "pages": "101-102",
+        "book": "bhajana",
+        "note": {
+            "te": "పున్నాగ రాగం, ఆది తాళం. రచన: శ్రీ ముత్తీవి సుందరరామదాసు.",
+            "en": "Punnaga ragam, Adi talam. By Sri Muttivi Sundararamadasu.",
+        },
+    },
+    "sk_narayana_hari": {
+        "title": {"te": "నారాయణహరి గోవిందాయని", "en": "Nārāyaṇahari gōvindāyani"},
+        "kind": "sankirtana",
+        "pages": "26-27",
+        "book": "bhajana",
+        "note": {
+            "te": "శంకరాభరణ రాగం, ఆది తాళం. రచన: శ్రీ సీతారామయతీంద్ర గురుదేవులు.",
+            "en": "Shankarabharanam ragam, Adi talam. By Sri Sitaramayatindra.",
+        },
+    },
+    "sk_ramanuja": {
+        "title": {"te": "రామానుజ రామానుజ", "en": "Rāmānuja rāmānuja"},
+        "kind": "sankirtana",
+        "pages": "154",
+        "book": "bhajana",
+        "note": {
+            "te": "శంకరాభరణ రాగం, రూపక తాళం. రచన: ఒకానొక భక్తులు.",
+            "en": "Shankarabharanam ragam, Rupaka talam. By a devotee the book does not name.",
+        },
+    },
+    "sk_jaya_gopala": {
+        "title": {"te": "నారాయణ నారాయణ జయగోపాలహరే", "en": "Nārāyaṇa nārāyaṇa jayagōpālaharē"},
+        "kind": "sankirtana",
+        "pages": "154",
+        "book": "bhajana",
+        "note": {
+            "te": "రచన: శ్రీ ఆదిశంకరులు (పుస్తకం ప్రకారం).",
+            "en": "By Sri Adi Shankara, according to the book.",
+        },
+    },
+    "sk_shyamasundara": {
+        "title": {"te": "శ్యామసుందర బాలకృష్ణా", "en": "Śyāmasundara bālakr̥ṣṇā"},
+        "kind": "sankirtana",
+        "pages": "35-36",
+        "book": "bhajana",
+        "note": {
+            "te": "హిందూస్థాన్ తోడి రాగం, ఏక తాళం. రచన: శ్రీ సీతారామయతీంద్ర గురుదేవులు.",
+            "en": "Hindustani Todi ragam, Eka talam. By Sri Sitaramayatindra.",
+        },
+    },
+}
+
+# Each text's fixed number: shown next to its name and found by the Library search (user
+# decision 2027-01-01). This is the only place numbers live; the app reads them from the API,
+# so a change here reaches every screen by itself. People learn and call out these numbers:
+# give a new text the next free one, and don't renumber or reuse an old one without the user.
+NUMBERS: dict[str, int] = {
+    "purusha_suktam": 1,
+    "sri_suktam": 2,
+    "narayanopanishat": 3,
+    "mantrapushpam": 4,
+    "krishna_ashtottaram": 5,
+    "lakshmi_ashtottaram": 6,
+    "rama_ashtottaram": 7,
+    "goda_ashtottaram": 8,
+    "ramanuja_ashtottaram": 9,
+    "dhyana": 10,
+    "mangalam": 11,
+    "panchayudha": 12,
+    "sharanagati": 13,
+    "gayatri_dhyeya": 14,
+    "gurustuti_1": 15,
+    "gurustuti_2": 16,
+    "ramayana_chamaram": 17,
+    "suprabhatam": 18,
+    "kavata_pasuram": 19,
+    "naivedya_slokas": 20,
+    "sattumurai": 21,
+    "sattumurai_vazhi": 22,
+    "vishnu_sahasranamam": 23,
+    "dhyana_srisailesa": 24,
+    "dhyana_lakshminatha": 25,
+    "dhyana_yo_nityam": 26,
+    "dhyana_mata_pita": 27,
+    "dhyana_bhutam_sarascha": 28,
+    "dhyana_asmaddesika": 29,
+    "dhyana_savyam_padam": 30,
+    "dhyana_lakshmim_ksheera": 31,
+    "lali": 32,
+    "rama_keertana": 33,
+    "varadobhava": 34,
+    "samashti_prarthana_pratah": 35,
+    "samashti_prarthana_ratri": 36,
+    "sk_narayana_krishna": 37,
+    "sk_narayana_hari": 38,
+    "sk_ramanuja": 39,
+    "sk_jaya_gopala": 40,
+    "sk_shyamasundara": 41,
 }
 
 # Pushpam (upachara 11) offers one of these in Long mode; the user picks which.
@@ -218,6 +320,7 @@ ASHTOTTARAMS = (
 SOURCES = {
     "nityanusthanam": {"te": "నిత్యానుష్ఠానము", "en": "Nityānuṣṭhānamu"},
     "stutimala": {"te": "శ్రీపతి స్తుతిమాల", "en": "Śrīpati stutimāla"},
+    "bhajana": {"te": "భజన కీర్తనలు", "en": "Bhajana kīrtanalu"},
 }
 
 # Stage directions a corpus verse can carry (`@cue <id>`), from the Stutimala's

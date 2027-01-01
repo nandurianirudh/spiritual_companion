@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SearchIndex } from "../api/client";
-import { fold, foldQuery, wholeLetters } from "./fold";
+import { fold, foldQuery, queryInitials, queryNumber, wholeLetters } from "./fold";
 import type { Group } from "./groups";
 import { buildDocs, excerpt, search } from "./search";
 
@@ -32,11 +32,11 @@ describe("fold", () => {
   });
 });
 
-const row = (id: string, title: string) => ({ id, title, tags: [] });
+const row = (id: string, title: string, number?: number) => ({ id, title, number, tags: [] });
 const groups: Group[] = [
   { id: "blocks", rows: [row("patra", "పాత్రల అమరిక"), row("sankalpam", "సంకల్పం")] },
-  { id: "vedic", rows: [row("purusha", "పురుష సూక్తము")] },
-  { id: "song", rows: [row("hari", "నారాయణహరి గోవిందాయని"), row("shyama", "శ్యామసుందర బాలకృష్ణా")] },
+  { id: "vedic", rows: [row("purusha", "పురుష సూక్తము", 1)] },
+  { id: "song", rows: [row("hari", "నారాయణహరి గోవిందాయని", 12), row("shyama", "శ్యామసుందర బాలకృష్ణా", 21)] },
 ];
 const index: SearchIndex = {
   entries: [
@@ -81,6 +81,30 @@ describe("library search", () => {
     expect(ids("shyama sundara")).toEqual(["shyama"]);
     expect(ids("purusha suktam")).toEqual(["purusha"]);
     expect(ids("shyama suktam")).toEqual([]);
+  });
+
+  it("finds a text by its number, exact first, in either script's digits", () => {
+    expect(ids("1")).toEqual(["purusha", "hari"]);
+    expect(ids("21")).toEqual(["shyama"]);
+    expect(ids("#12")).toEqual(["hari"]);
+    expect(ids("౧౨")).toEqual(["hari"]);
+    expect(ids("99")).toEqual([]);
+    expect(queryNumber("gurustuti 2")).toBeNull();
+  });
+
+  it("follows the number in the data, so a changed number is found at once", () => {
+    const moved: Group[] = [{ id: "song", rows: [row("shyama", "శ్యామసుందర బాలకృష్ణా", 77)] }];
+    expect(search(buildDocs(moved, index, {}), "77")!.map((h) => h.row.number)).toEqual([77]);
+    expect(search(buildDocs(moved, index, {}), "21")).toEqual([]);
+  });
+
+  it("finds a text by the first letters of its name", () => {
+    for (const q of ["sb", "s b", "SB", "శబ"]) expect(ids(q)![0]).toBe("shyama");
+    expect(ids("ng")).toContain("hari");
+    expect(ids("ps")![0]).toBe("purusha");
+    expect(queryInitials("sri ram")).toBeNull();
+    expect(queryInitials("శ్యామ")).toBeNull();
+    expect(search(docs, "sb")![0]!.titleMarks).toEqual([[0, 4], [11, 13]]);
   });
 
   it("forgives a typo", () => {

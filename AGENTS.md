@@ -227,14 +227,17 @@ texts (`src/ui/TextSize.tsx`) or the reader's A−/A+; `AppHeader` puts it on `<
 `--verse-scale`, which only recitation font sizes multiply by. Book-vs-reference
 differences for the reviewer: `documents/svara-notes.md`.
 `GET /v1/texts` lists them, `GET /v1/texts/{id}?lang&length=short|long` returns verses.
-A text's `book` (`SOURCES` in `texts/data.py`) is the Nityanusthanam or the Sripathi
-Stutimala. Corpus markers `@cue <id>` (stage direction + icon id, returned in `notes`;
+A text's `book` (`SOURCES` in `texts/data.py`) is the Nityanusthanam, the Sripathi
+Stutimala or Bhajana Keertanalu (`bhajanakeertnalu.pdf`; the Library's Sankirtanalu, ids `sk_*`,
+whose first verse is the pallavi: the read-along pins it on top and drops the ॥…॥ cue). Corpus markers `@cue <id>` (stage direction + icon id, returned in `notes`;
 mudras are described in words, drawings are a backlog item) and `@x<n>` (say it n times, `repeats`;
 the reader counts 1/n before moving on) are in `corpus/README.md`.
 The Library search is on the device: `GET /v1/search-index?lang` (both titles and every Long verse,
 no svaras) is fetched once; `src/library/fold.ts` folds Telugu, IAST and plain English spellings to
-one key and `search.ts` ranks titles, then the opening verse, then other verses, then typos. A new
-text is searchable with no extra work. `#/library/text/<id>/<verse>` opens at a verse (Long count).
+one key and `search.ts` ranks titles, then the opening verse, then other verses, then typos. A text
+is also found by its fixed number (`NUMBERS` in `texts/data.py`, the only place numbers live: a new
+text takes the next free one; never renumber or reuse without the user) and by the first letters of
+its name (nkv). `src/library/recent.ts` keeps the recently opened list on the device. `#/library/text/<id>/<verse>` opens at a verse (Long count).
 `rituals/waking/` (`GET /v1/waking`, Stutimala pp.30-31) is the pooja step after Shuddhi:
 waking verses, 3 claps (tap counter), open the door (Long: Tiruppavai pasuram), remove the
 nirmalyam (`src/steps/WakingStep.tsx`).

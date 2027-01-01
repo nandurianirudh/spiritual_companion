@@ -23,7 +23,7 @@ const SHORT: Record<string, { te: string; en: string }> = {
   yajnopavita: { te: "యజ్ఞోపవీతం", en: "Yajnopavita" },
 };
 
-export type GroupId = "blocks" | "vedic" | "ashtottaram" | "shloka" | "song" | "prayer" | "dhyana";
+export type GroupId = "blocks" | "vedic" | "ashtottaram" | "shloka" | "song" | "prayer" | "dhyana" | "sankirtana";
 
 export const GROUP_TITLES: Record<GroupId, { te: string; en: string }> = {
   blocks: { te: "మూల విధులు", en: "Building blocks" },
@@ -32,6 +32,7 @@ export const GROUP_TITLES: Record<GroupId, { te: string; en: string }> = {
   shloka: { te: "శ్లోకాలు", en: "Shlokas" },
   dhyana: { te: "ధ్యాన శ్లోకాలు", en: "Dhyana shlokas" },
   song: { te: "కీర్తనలు", en: "Songs" },
+  sankirtana: { te: "సంకీర్తనలు", en: "Sankirtanalu" },
   prayer: { te: "ప్రార్థనలు", en: "Prayers" },
 };
 
@@ -41,6 +42,8 @@ export type Row = {
   /** Step id (blocks) or text id (recitations). */
   id: string;
   title: string;
+  /** The text's fixed number, from the API (building blocks have none). */
+  number?: number;
   /** Short names of the practices that use it. */
   tags: string[];
   /** Pooja recitations: where it is recited, e.g. "Snanam · Long". */
@@ -89,15 +92,15 @@ export function libraryGroups(
   const where = recitedAt(ups, lang);
   const reciting = practices.filter((p) => p.steps.includes("upacharas"));
   const kindOf = (x: TextInfo): GroupId =>
-    x.kind === "vedic" ? "vedic" : x.kind === "song" ? "song" : x.kind === "prayer" ? "prayer" : x.kind === "dhyana" ? "dhyana" : ashtottarams.has(x.id) ? "ashtottaram" : "shloka";
-  const order: GroupId[] = ["vedic", "ashtottaram", "shloka", "dhyana", "song", "prayer"];
+    x.kind === "vedic" ? "vedic" : x.kind === "song" ? "song" : x.kind === "prayer" ? "prayer" : x.kind === "dhyana" ? "dhyana" : x.kind === "sankirtana" ? "sankirtana" : ashtottarams.has(x.id) ? "ashtottaram" : "shloka";
+  const order: GroupId[] = ["vedic", "ashtottaram", "shloka", "dhyana", "song", "sankirtana", "prayer"];
   const textGroups = order.map((id) => ({
     id,
     rows: (texts ?? [])
       .filter((x) => kindOf(x) === id)
       .map((x) => {
         const at = where.get(x.id);
-        return { id: x.id, title: x.title, tags: at ? reciting.map((p) => practiceTag(p, lang)) : [], where: at };
+        return { id: x.id, number: x.number, title: x.title, tags: at ? reciting.map((p) => practiceTag(p, lang)) : [], where: at };
       }),
   }));
   return [blocks, ...textGroups].filter((g) => g.rows.length > 0);

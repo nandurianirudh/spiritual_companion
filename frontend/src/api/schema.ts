@@ -901,6 +901,11 @@ export interface components {
             /** Id */
             id: string;
             /**
+             * Number
+             * @description The text's fixed number in the Library, the same in both scripts.
+             */
+            number: number;
+            /**
              * Title
              * @description Display name, in `lang`.
              */
@@ -909,7 +914,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "vedic" | "stotra" | "song" | "prayer" | "dhyana";
+            kind: "vedic" | "stotra" | "song" | "prayer" | "dhyana" | "sankirtana";
             /**
              * Source
              * @description Book and page(s) the text is typed from.
@@ -956,6 +961,11 @@ export interface components {
             /** Id */
             id: string;
             /**
+             * Number
+             * @description The text's fixed number in the Library, the same in both scripts.
+             */
+            number: number;
+            /**
              * Title
              * @description Display name, in `lang`.
              */
@@ -964,7 +974,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "vedic" | "stotra" | "song" | "prayer" | "dhyana";
+            kind: "vedic" | "stotra" | "song" | "prayer" | "dhyana" | "sankirtana";
             /**
              * Source
              * @description Book and page(s) the text is typed from.

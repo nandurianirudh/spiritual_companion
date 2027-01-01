@@ -111,7 +111,7 @@ export function showFormula(length: Length, n: number, total: number, formulaOrd
   return n === 1 && formulaOrdinal === 0;
 }
 
-/** Keeps ।, ॥ (and their IAST | ||) on the same line as the word before them. */
+/** Keeps ।, ॥ (and their IAST | ||) and ! on the same line as the word before them. */
 export function glue(line: string): string {
-  return line.replace(/ +(?=[।॥|])/g, " ");
+  return line.replace(/ +(?=[।॥|!])/g, " ");
 }

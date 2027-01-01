@@ -2,11 +2,12 @@
  * As-you-type Library search (user request 2027-01-01). It runs on the device over the whole
  * index (`GET /v1/search-index`, one small download), so every keystroke answers at once, it
  * works offline, and nothing typed is sent anywhere. Every word typed must match: in the title
- * (either script), the group name, or one and the same verse. Best matches come first:
+ * (either script), the group name, or one and the same verse. A text's number (12) and the first
+ * letters of its name (nkv) find it too. Best matches come first:
  * title, then the opening verse, then the rest; near-misses (a typo) come last.
  */
 import type { SearchIndex } from "../api/client";
-import { fold, foldQuery, wholeLetters, type Folded } from "./fold";
+import { fold, foldQuery, initials, queryInitials, queryNumber, wholeLetters, type Folded } from "./fold";
 import { GROUP_TITLES, type Group, type Row } from "./groups";
 
 export type Range = [number, number];
@@ -17,6 +18,8 @@ export type Hit = {
   group: Group;
   row: Row;
   titleMarks: Range[];
+  /** How much of the row's number matched ("1" in 12). */
+  numberMark?: number;
   /** The line that matched, when the title alone doesn't explain the result. `verse` counts from 1. */
   line?: { text: string; marks: Range[]; verse: number };
 };
@@ -151,11 +154,44 @@ function match(d: Doc, query: string[][], fuzzyVerses: boolean): { hit: Hit; sco
   return best;
 }
 
+/** "nkv" finds Nārāyaṇa kr̥ṣṇa vāmana; "nk" too, lower. A leading Śrī may be left out. */
+function byInitials(d: Doc, q: string): { hit: Hit; score: number } | null {
+  let best: { hit: Hit; score: number } | null = null;
+  for (const x of [d.title, d.otherTitle]) {
+    if (!x) continue;
+    const all = initials(x.f);
+    const starts = [...x.f.starts];
+    for (const skip of x.f.key.startsWith("sri") && starts[1] === 3 ? [0, 1] : [0]) {
+      const code = all.slice(skip);
+      if (code.length < 2 || !code.startsWith(q)) continue;
+      const score = code === q ? 95 : 55;
+      if (best && best.score >= score) continue;
+      const found = starts.slice(skip, skip + q.length).map((at) => ({ at, end: at + 1, score: 1 }));
+      best = { score, hit: { group: d.group, row: d.row, titleMarks: x === d.title ? marks(x, found) : [] } };
+    }
+  }
+  return best;
+}
+
+/** "12" finds number 12 first, then numbers that start with it (1 -> 1, 10, 11...). */
+function byNumber(d: Doc, q: string): { hit: Hit; score: number } | null {
+  const n = d.row.number === undefined ? "" : String(d.row.number);
+  if (!n.startsWith(q)) return null;
+  return { score: n === q ? 1000 : 500 - d.row.number!, hit: { group: d.group, row: d.row, titleMarks: [], numberMark: q.length } };
+}
+
 /** Best matches first; ties keep the Library's own order. Null for an empty query. */
 export function search(docs: Doc[], query: string): Hit[] | null {
   const q = foldQuery(query);
   if (!q.length) return null;
-  const run = (fuzzyVerses: boolean) => docs.map((d) => match(d, q, fuzzyVerses)).filter((r) => r !== null);
+  const num = queryNumber(query);
+  const code = num ? null : queryInitials(query);
+  const run = (fuzzyVerses: boolean) =>
+    docs
+      .map((d) =>
+        [match(d, q, fuzzyVerses), num ? byNumber(d, num) : null, code ? byInitials(d, code) : null].reduce((a, b) => (b && (!a || b.score > a.score) ? b : a)),
+      )
+      .filter((r) => r !== null);
   let found = run(false);
   if (!found.length) found = run(true); // nothing exact anywhere: allow a typo inside the verses too
   return found.sort((a, b) => b.score - a.score).map((r) => r.hit);

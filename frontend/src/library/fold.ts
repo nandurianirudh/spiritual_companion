@@ -59,6 +59,7 @@ function letters(src: string): Unit[] {
       continue;
     }
     if (VOWELS[ch]) push(VOWELS[ch], i, i + 1);
+    else if (/[౦-౯]/.test(ch)) push(String(ch.charCodeAt(0) - 0x0c66), i, i + 1);
     else if (ch === "ం") push("m", i, i + 1);
     else if (ch === "ః") push("h", i, i + 1);
     else if (MARK.test(ch)) {
@@ -136,6 +137,26 @@ export function foldQuery(query: string): string[][] {
     out.push(alt && k.length > 1 ? [k, k.slice(0, -1) + alt] : [k]);
   });
   return out;
+}
+
+/** "12", "#12" or "౧౨" as digits; null if the query is anything else. */
+export function queryNumber(query: string): string | null {
+  const s = query.trim().replace(/^(#|no\.?\s*)/i, "").replace(/[౦-౯]/g, (c) => String(c.charCodeAt(0) - 0x0c66));
+  return /^\d{1,4}$/.test(s) ? String(Number(s)) : null;
+}
+
+/** First letter of each word of a name: "Nārāyaṇa kr̥ṣṇa vāmana" -> "nkv". */
+export const initials = (f: Folded): string => [...f.starts].map((i) => f.key[i]).join("");
+
+/** The query read as first letters ("nkv", "n k v", "నకవ"), or null if it can't be that. */
+export function queryInitials(query: string): string | null {
+  const q = query.trim();
+  const letters = [...q.replace(/[\s.]+/g, "")];
+  if (letters.length < 2 || letters.length > 8) return null;
+  // "sri ram" is words, not initials: with spaces, every part must be a single letter.
+  if (/\s/.test(q) && q.split(/[\s.]+/).some((w) => [...w].length > 1)) return null;
+  const out = letters.map((c) => (/[a-zA-Z]/.test(c) || CONSONANTS[c] || VOWELS[c] ? (fold(c).key[0] ?? "") : ""));
+  return out.every(Boolean) ? out.join("") : null;
 }
 
 /** Widens a source range to whole written letters, so a highlight never splits an akshara. */

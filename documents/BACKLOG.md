@@ -40,6 +40,9 @@ Open:
   both scripts, group names, and every line of every text. Small typos are forgiven; a line result
   opens the text at that verse. It matches on the device (`src/library/fold.ts`, `search.ts`) over
   one download, `GET /v1/search-index`, so there is no search server to run.
+- [x] Shortcuts: a fixed number for every text, the first letters of its name (nkv), and a recently
+  opened list on the empty box. Numbers live only in `NUMBERS` (`rituals/texts/data.py`) and reach
+  the app through the API, so a changed number shows by itself. Book page numbers were rejected.
 
 ## Next: full Sandhyavandanam flow (in progress)
 
@@ -215,6 +218,15 @@ recitation box, key frames and GIFs).
   సవ్యం పాదం, లక్ష్మీం క్షీర). No Gurustuti verses here (user, 2026-12-11).
 - [x] Short ⓘ note per dhyana sloka (whom it praises, author), Library page only;
   texts can carry an optional lang-keyed `note` (user OK 2026-12-11).
+
+## Done: Sankirtanalu in the Library (user GO 2027-01-01)
+
+- [x] New group సంకీర్తనలు · Sankirtanalu (text kind `sankirtana`, after Songs), from
+  `bhajanakeertnalu.pdf` (Bhajana Keertanalu): నారాయణ కృష్ణ వామన (pp.101-102),
+  నారాయణహరి గోవిందాయని (pp.26-27), రామానుజ రామానుజ (p.154), నారాయణ నారాయణ
+  జయగోపాలహరే (p.154), శ్యామసుందర బాలకృష్ణా (pp.35-36). Typed as printed.
+- [x] Read-along pins the pallavi above the charanams (user, 2027-01-01; rejected: pallavi as
+  its own stop after each charanam, and pallavi repeated inside each charanam's card).
 
 ## Done: own domain (user GO 2026-12-18)
 

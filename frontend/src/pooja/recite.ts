@@ -22,6 +22,8 @@ export interface ReadText {
   source?: string;
   /** The verses carry Vedic svara marks (the reader offers to hide them). */
   hasSvara?: boolean;
+  /** A sankirtana: verse 0 is the pallavi, sung again after every charanam (the reader pins it on top). */
+  pallavi?: boolean;
   verses: ReadVerse[];
 }
 
@@ -36,12 +38,19 @@ export interface ReadPlace {
 
 export const startPlace = (n: number): ReadPlace => ({ text: 0, verse: 0, status: Array<Status>(n).fill("todo") });
 
+/** The book's "back to the pallavi" cue closing a sankirtana's verse: ॥నారాయణ॥ or ||nārāyaṇa||. */
+const PALLAVI_CUE = /^(॥|\|\|)[^॥|]+(॥|\|\|)$/;
+
 export function fromTextResponse(t: TextResponse): ReadText {
+  const pallavi = t.kind === "sankirtana";
   return {
     title: t.title,
     source: t.source,
     hasSvara: t.has_svara,
-    verses: t.verses.map((lines, i) => {
+    ...(pallavi ? { pallavi } : {}),
+    verses: t.verses.map((all, i) => {
+      // The reader shows the pallavi itself, so the cue to return to it is not needed there.
+      const lines = pallavi ? all.filter((l) => !PALLAVI_CUE.test(l)) : all;
       const notes = t.notes?.[i] ?? [];
       const repeat = t.repeats?.[i] ?? 1;
       return { lines, ...(notes.length ? { notes } : {}), ...(repeat > 1 ? { repeat } : {}) };
