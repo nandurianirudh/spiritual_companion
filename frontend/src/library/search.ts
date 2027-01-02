@@ -8,7 +8,7 @@
  */
 import type { SearchIndex } from "../api/client";
 import { fold, foldQuery, initials, queryInitials, queryNumber, wholeLetters, type Folded } from "./fold";
-import { GROUP_TITLES, type Group, type Row } from "./groups";
+import { GROUP_ALIASES, GROUP_TITLES, type Group, type Row } from "./groups";
 
 export type Range = [number, number];
 type Field = { text: string; f: Folded };
@@ -45,7 +45,7 @@ export function buildDocs(groups: Group[], index: SearchIndex | null, titles: Re
         row: { ...row, code: shortcut(both?.en) },
         title: field(row.title),
         otherTitle: other ? field(other) : null,
-        groupNames: Object.values(GROUP_TITLES[group.id]).map(field),
+        groupNames: [...Object.values(GROUP_TITLES[group.id]), ...(GROUP_ALIASES[group.id] ?? [])].map(field),
         verses: (entry?.verses ?? []).map((v) => v.map(field)),
       };
     }),

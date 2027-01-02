@@ -225,6 +225,11 @@ recitation box, key frames and GIFs).
   `bhajanakeertnalu.pdf` (Bhajana Keertanalu): నారాయణ కృష్ణ వామన (pp.101-102),
   నారాయణహరి గోవిందాయని (pp.26-27), రామానుజ రామానుజ (p.154), నారాయణ నారాయణ
   జయగోపాలహరే (p.154), శ్యామసుందర బాలకృష్ణా (pp.35-36). Typed as printed.
+- [x] Songs (కీర్తనలు) and Sankirtanalu shown as one group, సంకీర్తనలు · Sankirtanalu, last in the
+  Library so new songs continue the numbers (user, 2027-01-02). The text kinds `song` and
+  `sankirtana` stay apart: only a `sankirtana` pins its pallavi.
+- [x] Text `lali` is titled లాల, as the book prints it (p.84), not లాలి (user, 2027-01-02); its
+  text was compared line by line with pp.84-86 and two slips fixed. The id stays `lali`.
 - [x] Read-along pins the pallavi above the charanams (user, 2027-01-01; rejected: pallavi as
   its own stop after each charanam, and pallavi repeated inside each charanam's card).
 

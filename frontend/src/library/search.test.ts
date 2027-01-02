@@ -36,7 +36,7 @@ const row = (id: string, title: string, number?: number) => ({ id, title, number
 const groups: Group[] = [
   { id: "blocks", rows: [row("patra", "పాత్రల అమరిక"), row("sankalpam", "సంకల్పం")] },
   { id: "vedic", rows: [row("purusha", "పురుష సూక్తము", 1)] },
-  { id: "song", rows: [row("hari", "నారాయణహరి గోవిందాయని", 12), row("shyama", "శ్యామసుందర బాలకృష్ణా", 21)] },
+  { id: "sankirtana", rows: [row("hari", "నారాయణహరి గోవిందాయని", 12), row("shyama", "శ్యామసుందర బాలకృష్ణా", 21)] },
 ];
 const index: SearchIndex = {
   entries: [
@@ -63,6 +63,10 @@ describe("library search", () => {
 
   it("finds building blocks by their name in the other language", () => {
     expect(ids("vessel")).toEqual(["patra"]);
+  });
+
+  it("finds the sankirtanas by the group's other names", () => {
+    for (const q of ["songs", "keertanalu", "కీర్తనలు"]) expect(ids(q)).toEqual(["hari", "shyama"]);
   });
 
   it("finds a remembered line and says which verse", () => {
@@ -93,7 +97,7 @@ describe("library search", () => {
   });
 
   it("follows the number in the data, so a changed number is found at once", () => {
-    const moved: Group[] = [{ id: "song", rows: [row("shyama", "శ్యామసుందర బాలకృష్ణా", 77)] }];
+    const moved: Group[] = [{ id: "sankirtana", rows: [row("shyama", "శ్యామసుందర బాలకృష్ణా", 77)] }];
     expect(search(buildDocs(moved, index, {}), "77")!.map((h) => h.row.number)).toEqual([77]);
     expect(search(buildDocs(moved, index, {}), "21")).toEqual([]);
   });
@@ -110,7 +114,7 @@ describe("library search", () => {
   it("shows a shortcut that finds its own text, in both scripts", () => {
     expect(shortcut("Nārāyaṇa kr̥ṣṇa vāmana")).toBe("NKV");
     expect(shortcut("Gurustuti 1")).toBe("G1");
-    expect(shortcut("Lāli")).toBeUndefined();
+    expect(shortcut("Lāla")).toBeUndefined();
     expect(shortcut(undefined)).toBeUndefined();
     const coded = docs.filter((d) => d.row.code);
     expect(coded.map((d) => d.row.code)).toEqual(["VS", "PS", "NG", "SB"]);

@@ -49,8 +49,8 @@ const L = {
   beforeBegin: { te: "ప్రారంభించే ముందు", en: "Before you begin" },
   mode: { te: "పాఠం నిడివి", en: "Recitation length" },
   modeHint: {
-    te: "సంక్షిప్తం: మంగళం 12 శ్లోకాలు, మంత్రపుష్పం రాజాధిరాజాయ నుండి. పూర్తి: లాలి, నారాయణోపనిషత్తు, అష్టోత్తరం కూడా.",
-    en: "Short: 12 mangalam verses, mantrapushpam from rajadhirajaya. Long adds lali, Narayanopanishat and an ashtottaram.",
+    te: "సంక్షిప్తం: మంగళం 12 శ్లోకాలు, మంత్రపుష్పం రాజాధిరాజాయ నుండి. పూర్తి: లాల, నారాయణోపనిషత్తు, అష్టోత్తరం కూడా.",
+    en: "Short: 12 mangalam verses, mantrapushpam from rajadhirajaya. Long adds lala, Narayanopanishat and an ashtottaram.",
   },
   sandhyaModeHint: {
     te: "సంక్షిప్తం: జపానికి ముందు 3 ప్రాణాయామాలు, అష్టాక్షరి 3 సార్లు. పూర్తి: 11 సార్లు.",
