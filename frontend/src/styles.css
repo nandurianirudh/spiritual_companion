@@ -502,6 +502,10 @@ html[lang="te"] .lib-head { letter-spacing: 0.02em; }
 /* A long name wraps under itself, not under its number. */
 .lib-title:has(.lib-no) { padding-left: 2rem; text-indent: -2rem; }
 .lib-no { display: inline-block; width: 2rem; text-indent: 0; font-family: var(--font-ui); font-size: 0.85em; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.lib-row:has(.lib-code) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.lib-code { grid-column: 2; grid-row: 1 / span 2; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-soft); }
+.lib-row:has(.lib-code) .chev { grid-column: 3; }
+.lib-list .lib-row:has(.lib-line) .lib-code { grid-row: 1 / span 3; }
 .lib-list mark { padding: 0; margin: 0; background: var(--mark); color: inherit; border-radius: 3px; }
 /* While searching on a phone the heading steps aside, so results show above the keyboard. */
 @media (max-width: 899px) {

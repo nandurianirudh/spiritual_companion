@@ -155,7 +155,7 @@ export function queryInitials(query: string): string | null {
   if (letters.length < 2 || letters.length > 8) return null;
   // "sri ram" is words, not initials: with spaces, every part must be a single letter.
   if (/\s/.test(q) && q.split(/[\s.]+/).some((w) => [...w].length > 1)) return null;
-  const out = letters.map((c) => (/[a-zA-Z]/.test(c) || CONSONANTS[c] || VOWELS[c] ? (fold(c).key[0] ?? "") : ""));
+  const out = letters.map((c) => (/[a-zA-Z0-9]/.test(c) || CONSONANTS[c] || VOWELS[c] ? (fold(c).key[0] ?? "") : ""));
   return out.every(Boolean) ? out.join("") : null;
 }
 

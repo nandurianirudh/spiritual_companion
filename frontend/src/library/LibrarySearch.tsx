@@ -78,6 +78,11 @@ export function RowNumber({ n, mark = 0 }: { n?: number; mark?: number }) {
   );
 }
 
+/** The first-letters shortcut at the end of a row (user-requested 2027-01-02). */
+export function RowCode({ code }: { code?: string }) {
+  return code ? <span className="lib-code">{code}</span> : null;
+}
+
 export function SearchResults({ lang, hits, query }: { lang: Lang; hits: Hit[]; query: string }) {
   const tl = lang === "te" ? "te" : undefined;
   const n = hits.length;
@@ -110,6 +115,7 @@ export function SearchResults({ lang, hits, query }: { lang: Lang; hits: Hit[]; 
                   <span className="lib-meta" lang={tl}>
                     {GROUP_TITLES[h.group.id][lang]}
                   </span>
+                  <RowCode code={h.row.code} />
                   <span className="chev" aria-hidden="true">
                     ›
                   </span>
@@ -142,6 +148,7 @@ export function RecentList({ lang, hits }: { lang: Lang; hits: Hit[] }) {
               <span className="lib-meta" lang={tl}>
                 {GROUP_TITLES[h.group.id][lang]}
               </span>
+              <RowCode code={h.row.code} />
               <span className="chev" aria-hidden="true">
                 ›
               </span>

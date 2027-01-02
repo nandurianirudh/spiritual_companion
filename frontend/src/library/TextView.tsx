@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { fromTextResponse } from "../pooja/recite";
 import { ReadAlong, SvaraToggle, Verse, useTexts } from "../pooja/TextReader";
 import { addRecent } from "./recent";
+import { shortcut } from "./search";
+import { fetchSearchIndex } from "../api/client";
 import { getPlace, setPlace } from "./readPlace";
 import { useProfile } from "../profile/profile";
 import { backLabel, t, tx } from "../ui/i18n";
@@ -28,6 +30,14 @@ export function TextView({ id, verse }: { id: string; verse?: number }) {
   const wanted = verse ? long?.verses[verse - 1]?.join("\n") : undefined;
   const target = wanted && text ? (length === "long" ? verse! - 1 : text.verses.findIndex((v) => v.join("\n") === wanted)) : null;
   useEffect(() => addRecent(id), [id]);
+  const [code, setCode] = useState<string>();
+  useEffect(() => {
+    let live = true;
+    fetchSearchIndex(lang).then((x) => live && setCode(shortcut(x?.entries.find((e) => e.id === id)?.titles.en)));
+    return () => {
+      live = false;
+    };
+  }, [id, lang]);
   const targetRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (target !== null && target > 0) targetRef.current?.scrollIntoView({ block: "center" });
@@ -54,7 +64,7 @@ export function TextView({ id, verse }: { id: string; verse?: number }) {
         <div>
           <p className="eyebrow" lang={tl}>
             {t(lang, "library")}
-            {text && ` · ${tx(lang, "సంఖ్య", "No.")} ${text.number}`}
+            {text && ` · ${tx(lang, "సంఖ్య", "No.")} ${text.number}${code ? ` · ${code}` : ""}`}
           </p>
           <h1 className="flow-title" lang={tl}>
             {text?.title ?? (texts === undefined ? "…" : id)}

@@ -44,6 +44,8 @@ export type Row = {
   title: string;
   /** The text's fixed number, from the API (building blocks have none). */
   number?: number;
+  /** First letters of its English-letter name ("NKV"), typed in the search to find it. */
+  code?: string;
   /** Short names of the practices that use it. */
   tags: string[];
   /** Pooja recitations: where it is recited, e.g. "Snanam · Long". */

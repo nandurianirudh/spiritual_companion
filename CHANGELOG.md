@@ -6,7 +6,7 @@ All notable changes to Saarathi. Dates are when the change reached `main`.
 
 ### Added
 - Library search: results update with every letter, in Telugu and English at once (shyama finds శ్యామ). It looks in titles and in every line of every text, forgives small typos, and a line result opens the text at that verse. It runs on the device: what you type is never sent.
-- Every Library text has a fixed number, shown beside its name. Search finds a text by its number (41), or by the first letters of its name (nkv finds నారాయణ కృష్ణ వామన). Tapping the empty search box lists what you opened last, kept only on this device.
+- Every Library text has a fixed number, shown beside its name. Search finds a text by its number (41), or by the first letters of its name (nkv finds నారాయణ కృష్ణ వామన). Those letters are shown at the end of its row and on its page. Tapping the empty search box lists what you opened last, kept only on this device.
 - Library group సంకీర్తనలు · Sankirtanalu with five keertanas from Bhajana Keertanalu, in Telugu and IAST, each with its raga, tala and author: నారాయణ కృష్ణ వామన, నారాయణహరి గోవిందాయని, రామానుజ రామానుజ, నారాయణ నారాయణ జయగోపాలహరే, శ్యామసుందర బాలకృష్ణా. In the read-along the pallavi stays pinned on top, since it is sung again after every charanam.
 - Time zone setting: India (IST) by default, a short list of common zones, then every zone with search. Every time on screen shows on that clock with its label, and the Library Sankalpam converts the time you enter to the place's clock.
 - "Use my location" in Profile.

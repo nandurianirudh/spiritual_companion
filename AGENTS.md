@@ -237,7 +237,7 @@ no svaras) is fetched once; `src/library/fold.ts` folds Telugu, IAST and plain E
 one key and `search.ts` ranks titles, then the opening verse, then other verses, then typos. A text
 is also found by its fixed number (`NUMBERS` in `texts/data.py`, the only place numbers live: a new
 text takes the next free one; never renumber or reuse without the user) and by the first letters of
-its name (nkv). `src/library/recent.ts` keeps the recently opened list on the device. `#/library/text/<id>/<verse>` opens at a verse (Long count).
+its name (nkv; `shortcut()` in `search.ts` makes the letters shown on rows and the text page). `src/library/recent.ts` keeps the recently opened list on the device. `#/library/text/<id>/<verse>` opens at a verse (Long count).
 `rituals/waking/` (`GET /v1/waking`, Stutimala pp.30-31) is the pooja step after Shuddhi:
 waking verses, 3 claps (tap counter), open the door (Long: Tiruppavai pasuram), remove the
 nirmalyam (`src/steps/WakingStep.tsx`).

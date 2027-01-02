@@ -26,6 +26,12 @@ export type Hit = {
 
 const field = (text: string): Field => ({ text, f: fold(text) });
 
+/** The first-letters shortcut shown beside a name ("NKV"); none for one word, which has nothing to shorten. */
+export function shortcut(englishName: string | undefined): string | undefined {
+  const code = englishName ? initials(fold(englishName)) : "";
+  return code.length > 1 ? code.toUpperCase() : undefined;
+}
+
 /** Folds everything once; searching then only compares strings. */
 export function buildDocs(groups: Group[], index: SearchIndex | null, titles: Record<string, { te: string; en: string }>): Doc[] {
   const byId = new Map(index?.entries.map((e) => [e.id, e]));
@@ -36,7 +42,7 @@ export function buildDocs(groups: Group[], index: SearchIndex | null, titles: Re
       const other = both && Object.values(both).find((x) => x !== row.title);
       return {
         group,
-        row,
+        row: { ...row, code: shortcut(both?.en) },
         title: field(row.title),
         otherTitle: other ? field(other) : null,
         groupNames: Object.values(GROUP_TITLES[group.id]).map(field),

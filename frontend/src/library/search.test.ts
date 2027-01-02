@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { SearchIndex } from "../api/client";
 import { fold, foldQuery, queryInitials, queryNumber, wholeLetters } from "./fold";
 import type { Group } from "./groups";
-import { buildDocs, excerpt, search } from "./search";
+import { buildDocs, excerpt, search, shortcut } from "./search";
 
 describe("fold", () => {
   it.each([
@@ -105,6 +105,16 @@ describe("library search", () => {
     expect(queryInitials("sri ram")).toBeNull();
     expect(queryInitials("శ్యామ")).toBeNull();
     expect(search(docs, "sb")![0]!.titleMarks).toEqual([[0, 4], [11, 13]]);
+  });
+
+  it("shows a shortcut that finds its own text, in both scripts", () => {
+    expect(shortcut("Nārāyaṇa kr̥ṣṇa vāmana")).toBe("NKV");
+    expect(shortcut("Gurustuti 1")).toBe("G1");
+    expect(shortcut("Lāli")).toBeUndefined();
+    expect(shortcut(undefined)).toBeUndefined();
+    const coded = docs.filter((d) => d.row.code);
+    expect(coded.map((d) => d.row.code)).toEqual(["VS", "PS", "NG", "SB"]);
+    for (const d of coded) expect(ids(d.row.code!)).toContain(d.row.id);
   });
 
   it("forgives a typo", () => {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { fetchPractices, fetchSearchIndex, fetchTexts, fetchUpacharas, type Practice, type SearchIndex, type TextInfo, type UpacharasResponse } from "../api/client";
 import { BLOCKS, BLOCKS_NOTE, GROUP_TITLES, libraryGroups, type Block, type Group } from "./groups";
-import { LibrarySearch, RecentList, RowNumber, SearchResults } from "./LibrarySearch";
+import { LibrarySearch, RecentList, RowCode, RowNumber, SearchResults } from "./LibrarySearch";
 import { addRecent, getRecent } from "./recent";
 import { buildDocs, search, type Hit } from "./search";
 import { href } from "../nav/route";
@@ -53,6 +53,7 @@ export function LibraryScreen({ step }: { step?: string }) {
     return libraryGroups(lang, blockTitles, practices, texts ?? null, ups);
   }, [lang, practices, texts, ups]);
   const docs = useMemo(() => buildDocs(groups, index, STEP_TITLES), [groups, index]);
+  const codes = useMemo(() => new Map(docs.map((d) => [`${d.group.id}/${d.row.id}`, d.row.code])), [docs]);
   const hits = useMemo(() => search(docs, query), [docs, query]);
 
   const recent = useMemo(
@@ -60,11 +61,11 @@ export function LibraryScreen({ step }: { step?: string }) {
       (opened ? getRecent() : []).flatMap((key): Hit[] => {
         for (const group of groups) {
           const row = group.rows.find((r) => key === (group.id === "blocks" ? `step:${r.id}` : r.id));
-          if (row) return [{ group, row, titleMarks: [] }];
+          if (row) return [{ group, row: { ...row, code: codes.get(`${group.id}/${row.id}`) }, titleMarks: [] }];
         }
         return [];
       }),
-    [opened, groups],
+    [opened, groups, codes],
   );
 
   if (step === "sankalpam") return <SankalpamScreen />;
@@ -131,6 +132,7 @@ export function LibraryScreen({ step }: { step?: string }) {
                         {r.where && <span>{r.where}</span>}
                       </span>
                     )}
+                    <RowCode code={codes.get(`${g.id}/${r.id}`)} />
                     <span className="chev" aria-hidden="true">
                       ›
                     </span>
