@@ -34,6 +34,16 @@ Open:
   the book as printed.
 - [ ] Later: a "Mantra meanings" FAQ section from book pp.74-88 (not translated yet).
 
+## Library search (user request 2027-01-01)
+
+- [x] As-you-type search at the top of the Library, Telugu and English at the same time: titles in
+  both scripts, group names, and every line of every text. Small typos are forgiven; a line result
+  opens the text at that verse. It matches on the device (`src/library/fold.ts`, `search.ts`) over
+  one download, `GET /v1/search-index`, so there is no search server to run.
+- [x] Shortcuts: a fixed number for every text, the first letters of its name (nkv), and a recently
+  opened list on the empty box. Numbers live only in `NUMBERS` (`rituals/texts/data.py`) and reach
+  the app through the API, so a changed number shows by itself. Book page numbers were rejected.
+
 ## Next: full Sandhyavandanam flow (in progress)
 
 Plan doc: https://claude.ai/artifact/XDkUzQiEBP6SKdxbt6eLf9. The source is
@@ -208,6 +218,20 @@ recitation box, key frames and GIFs).
   సవ్యం పాదం, లక్ష్మీం క్షీర). No Gurustuti verses here (user, 2026-12-11).
 - [x] Short ⓘ note per dhyana sloka (whom it praises, author), Library page only;
   texts can carry an optional lang-keyed `note` (user OK 2026-12-11).
+
+## Done: Sankirtanalu in the Library (user GO 2027-01-01)
+
+- [x] New group సంకీర్తనలు · Sankirtanalu (text kind `sankirtana`, after Songs), from
+  `bhajanakeertnalu.pdf` (Bhajana Keertanalu): నారాయణ కృష్ణ వామన (pp.101-102),
+  నారాయణహరి గోవిందాయని (pp.26-27), రామానుజ రామానుజ (p.154), నారాయణ నారాయణ
+  జయగోపాలహరే (p.154), శ్యామసుందర బాలకృష్ణా (pp.35-36). Typed as printed.
+- [x] Songs (కీర్తనలు) and Sankirtanalu shown as one group, సంకీర్తనలు · Sankirtanalu, last in the
+  Library so new songs continue the numbers (user, 2027-01-02). The text kinds `song` and
+  `sankirtana` stay apart: only a `sankirtana` pins its pallavi.
+- [x] Text `lali` is titled లాల, as the book prints it (p.84), not లాలి (user, 2027-01-02); its
+  text was compared line by line with pp.84-86 and two slips fixed. The id stays `lali`.
+- [x] Read-along pins the pallavi above the charanams (user, 2027-01-01; rejected: pallavi as
+  its own stop after each charanam, and pallavi repeated inside each charanam's card).
 
 ## Done: own domain (user GO 2026-12-18)
 

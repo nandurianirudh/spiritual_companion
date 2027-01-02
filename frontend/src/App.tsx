@@ -45,7 +45,7 @@ export function App() {
       <ErrorBoundary resetKey={window.location.hash}>
         {route.tab === "today" && ("practice" in route ? <PracticeFlow key={route.practice} id={route.practice} /> : <TodayScreen />)}
         {route.tab === "library" &&
-          ("text" in route ? <TextView key={route.text} id={route.text} /> : <LibraryScreen key={route.step ?? ""} step={route.step} />)}
+          ("text" in route ? <TextView key={`${route.text}/${route.verse ?? ""}`} id={route.text} verse={route.verse} /> : <LibraryScreen key={route.step ?? ""} step={route.step} />)}
         {route.tab === "profile" &&
           ("page" in route && route.page === "about" ? (
             <AboutScreen />

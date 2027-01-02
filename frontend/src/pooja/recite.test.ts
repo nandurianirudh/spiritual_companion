@@ -34,14 +34,26 @@ describe("recitation texts", () => {
   });
 
   it("wraps API texts verse by verse", () => {
-    const t = fromTextResponse({ id: "x", title: "X", kind: "stotra", source: "p.1", has_short: false, has_svara: false, length: "long", verses: [["a"], ["b", "c"]], notes: [[], []], repeats: [1, 1] });
+    const t = fromTextResponse({ id: "x", number: 1, title: "X", kind: "stotra", source: "p.1", has_short: false, has_svara: false, length: "long", verses: [["a"], ["b", "c"]], notes: [[], []], repeats: [1, 1] });
     expect(t.verses).toEqual([{ lines: ["a"] }, { lines: ["b", "c"] }]);
     expect(t.hasSvara).toBe(false);
   });
 
+  it("marks a sankirtana's pallavi and drops the cue to return to it, in both scripts", () => {
+    const sk = (verses: string[][], kind: "sankirtana" | "song" = "sankirtana") =>
+      fromTextResponse({ id: "k", number: 1, title: "K", kind, source: "p.1", has_short: false, has_svara: false, length: "long", verses, notes: verses.map(() => []), repeats: verses.map(() => 1) });
+    const te = sk([["పల్లవి", "॥నారాయణ॥"], ["చరణం ॥", "॥నారాయణ॥"]]);
+    expect(te.pallavi).toBe(true);
+    expect(te.verses).toEqual([{ lines: ["పల్లవి"] }, { lines: ["చరణం ॥"] }]);
+    expect(sk([["a", "||nārāyaṇa||"]]).verses).toEqual([{ lines: ["a"] }]);
+    const song = sk([["a", "॥రామ॥"]], "song");
+    expect(song.pallavi).toBeUndefined();
+    expect(song.verses[0]!.lines).toHaveLength(2);
+  });
+
   it("carries the book's cues and repeat counts", () => {
     const t = fromTextResponse({
-      id: "s", title: "S", kind: "stotra", source: "p.40", has_short: false, has_svara: false, length: "long",
+      id: "s", number: 1, title: "S", kind: "stotra", source: "p.40", has_short: false, has_svara: false, length: "long",
       verses: [["a"], ["b"]],
       notes: [[{ text: "Fan the chamaram", diagram: "chamaram" }], []],
       repeats: [2, 1],

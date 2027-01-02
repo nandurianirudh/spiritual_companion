@@ -10,6 +10,8 @@ describe("parseRoute", () => {
     ["#/library", { tab: "library" }],
     ["#/library/achamanam", { tab: "library", step: "achamanam" }],
     ["#/library/text/mangalam", { tab: "library", text: "mangalam" }],
+    ["#/library/text/mangalam/12", { tab: "library", text: "mangalam", verse: 12 }],
+    ["#/library/text/mangalam/0", { tab: "library", text: "mangalam" }],
     ["#/profile", { tab: "profile" }],
     ["#/profile/about", { tab: "profile", page: "about" }],
     ["#/profile/faq", { tab: "profile", page: "faq" }],

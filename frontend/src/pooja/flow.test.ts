@@ -55,6 +55,7 @@ describe("formula and line glue", () => {
     expect(glue("సమర్పయామి ॥")).toBe("సమర్పయామి ॥");
     expect(glue("namaḥ |")).toBe("namaḥ |");
     expect(glue("a । b ॥")).toBe("a । b ॥");
+    expect(glue("కృష్ణా ! – కృష్ణా !")).toBe("కృష్ణా\u00a0! – కృష్ణా\u00a0!");
   });
 });
 

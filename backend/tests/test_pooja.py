@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from saarathi.api import app
-from saarathi.rituals.texts.data import ASHTOTTARAMS, TEXTS
+from saarathi.rituals.texts.data import ASHTOTTARAMS, NUMBERS, TEXTS
 from saarathi.rituals.texts.rules import build_text as _build_text
 
 
@@ -180,3 +180,51 @@ def test_vishnu_sahasranamam_full():
     twice = [v[0] for v, r in zip(t["verses"], t["repeats"], strict=True) if r == 2]
     assert [x[:6] for x in twice] == ["శంఖభృత", "వనమాలీ"]
     assert not any(c.isdigit() for v in t["verses"] for ln in v for c in ln)
+
+
+@pytest.mark.parametrize("lang", ["te", "en"])
+def test_search_index_covers_every_text_in_both_title_scripts(lang):
+    entries = client.get("/v1/search-index", params={"lang": lang}).json()["entries"]
+    assert [e["id"] for e in entries] == list(TEXTS)
+    for e in entries:
+        assert e["titles"] == TEXTS[e["id"]]["title"]
+        # Same verse numbering as the Long text, which the app uses to open at the matched verse.
+        assert len(e["verses"]) == len(_build_text(e["id"], lang=lang).verses)
+    everything = "".join(ln for e in entries for v in e["verses"] for ln in v)
+    assert not set(everything) & set("\u0951\u0952\u1cda")
+
+
+def test_search_index_rejects_an_unknown_lang():
+    assert client.get("/v1/search-index", params={"lang": "hi"}).status_code == 400
+
+
+def test_sankirtanas_come_from_the_bhajana_book():
+    listed = client.get("/v1/texts", params={"lang": "en"}).json()["texts"]
+    got = {t["id"]: t["source"] for t in listed if t["kind"] == "sankirtana"}
+    assert got == {
+        "sk_narayana_krishna": "Bhajana kīrtanalu p.101-102",
+        "sk_narayana_hari": "Bhajana kīrtanalu p.26-27",
+        "sk_ramanuja": "Bhajana kīrtanalu p.154",
+        "sk_jaya_gopala": "Bhajana kīrtanalu p.154",
+        "sk_shyamasundara": "Bhajana kīrtanalu p.35-36",
+    }
+    # Pallavi + the book's charanam count, each verse ending in the return-to-pallavi cue.
+    charanams = {
+        "sk_narayana_krishna": 6,
+        "sk_narayana_hari": 8,
+        "sk_ramanuja": 5,
+        "sk_jaya_gopala": 8,
+        "sk_shyamasundara": 6,
+    }
+    for text_id, n in charanams.items():
+        verses = build_text(text_id)["verses"]
+        assert len(verses) == n + 1
+        assert all(v[-1].startswith("॥") and v[-1].endswith("॥") for v in verses[1:])
+
+
+def test_every_text_has_its_own_number():
+    assert set(NUMBERS) == set(TEXTS)
+    assert len(set(NUMBERS.values())) == len(NUMBERS)
+    for lang in ("te", "en"):
+        listed = client.get("/v1/texts", params={"lang": lang}).json()["texts"]
+        assert {t["id"]: t["number"] for t in listed} == NUMBERS

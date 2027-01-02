@@ -10,8 +10,8 @@ from typing import NamedTuple
 from saarathi.core.lang import validate_lang
 from saarathi.core.translit import te_to_iast
 from saarathi.core.types import validate_length
-from saarathi.rituals.texts.data import CUES, SOURCES, TEXTS
-from saarathi.rituals.texts.models import Text, TextInfo, Texts
+from saarathi.rituals.texts.data import CUES, NUMBERS, SOURCES, TEXTS
+from saarathi.rituals.texts.models import SearchEntry, SearchIndex, SearchTitles, Text, TextInfo, Texts
 
 
 class UnknownTextError(LookupError):
@@ -88,6 +88,7 @@ def _meta(text_id: str, lang: str) -> dict[str, object]:
     t = TEXTS[text_id]
     return {
         "id": text_id,
+        "number": NUMBERS[text_id],
         "title": t["title"][lang],
         "kind": t["kind"],
         "source": f"{SOURCES[t.get('book', 'nityanusthanam')][lang]} p.{t['pages']}",
@@ -100,6 +101,26 @@ def _meta(text_id: str, lang: str) -> dict[str, object]:
 def list_texts(*, lang: str = "te") -> Texts:
     validate_lang(lang)
     return Texts(texts=[TextInfo.model_validate(_meta(tid, lang)) for tid in TEXTS])
+
+
+_NO_SVARA = str.maketrans("", "", SVARA_MARKS)
+
+
+@cache
+def build_search_index(*, lang: str = "te") -> SearchIndex:
+    """Every text's titles and lines in one answer, for the Library's as-you-type search."""
+    validate_lang(lang)
+    script = (lambda s: s) if lang == "te" else te_to_iast
+    return SearchIndex(
+        entries=[
+            SearchEntry(
+                id=tid,
+                titles=SearchTitles.model_validate(t["title"]),
+                verses=[[script(ln.translate(_NO_SVARA)) for ln in v.lines] for v in _parsed(tid)[0]],
+            )
+            for tid, t in TEXTS.items()
+        ]
+    )
 
 
 def build_text(text_id: str, *, lang: str = "te", length: str = "long") -> Text:

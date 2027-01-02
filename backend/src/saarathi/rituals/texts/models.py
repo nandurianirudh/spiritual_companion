@@ -9,8 +9,9 @@ from saarathi.core.types import Length
 
 class TextInfo(BaseModel):
     id: str
+    number: int = Field(description="The text's fixed number in the Library, the same in both scripts.")
     title: str = Field(description="Display name, in `lang`.")
-    kind: Literal["vedic", "stotra", "song", "prayer", "dhyana"]
+    kind: Literal["vedic", "stotra", "song", "prayer", "dhyana", "sankirtana"]
     source: str = Field(description="Book and page(s) the text is typed from.")
     has_short: bool = Field(description="True if `length=short` gives a shorter version.")
     has_svara: bool = Field(
@@ -23,6 +24,21 @@ class TextInfo(BaseModel):
 
 class Texts(BaseModel):
     texts: list[TextInfo]
+
+
+class SearchTitles(BaseModel):
+    te: str
+    en: str
+
+
+class SearchEntry(BaseModel):
+    id: str
+    titles: SearchTitles = Field(description="Title in both scripts, so either one can be searched.")
+    verses: list[list[str]] = Field(description="Every verse of the full (Long) text, in `lang`, without svara marks.")
+
+
+class SearchIndex(BaseModel):
+    entries: list[SearchEntry]
 
 
 class TextNote(BaseModel):
